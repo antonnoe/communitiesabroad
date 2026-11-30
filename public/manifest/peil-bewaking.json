@@ -1,19 +1,19 @@
 {
   "meta": {
-    "run": "2026-11-30T13:51:06.464Z",
+    "run": "2026-11-30T13:56:57.654Z",
     "droog": false,
     "samenvatting": {
       "kandidaten": 5,
       "waakpunten": 8,
-      "voorstel_b": 0,
+      "voorstel_b": 1,
       "voorstel_a": 3,
-      "naar_opdrachtgever": 9,
+      "naar_opdrachtgever": 8,
       "geen": 1,
       "niet_opgehaald": 0,
       "niet_beoordeeld": 0,
       "regels_toegevoegd": 2,
-      "fase_a": 2,
-      "fase_b": 0,
+      "fase_a": 1,
+      "fase_b": 1,
       "fase_c": 0
     },
     "fouten": 0
@@ -33,9 +33,9 @@
           "fase": "a",
           "nieuwe_waarde": null,
           "ingangsdatum": "2027-01-01",
-          "citaat": "sera modifié à partir du 1er janvier 2027",
+          "citaat": "sera modifié à partir du 1er janvier 2027, ce qui augmentera le reste à charge de certains bénéficiaires",
           "citaat_klopt": true,
-          "toelichting": "De krant meldt een décret in het Journal officiel dat de berekening van de APA thuis vanaf 1 januari 2027 wijzigt, maar noemt geen nummer of datum van het décret en geen nieuwe drempels of coëfficiënten (alleen dat de laagste inkomens onder ongeveer 940 euro vrijgesteld blijven), dus het blijft bij "
+          "toelichting": "De tekst meldt een décret in het Journal officiel dat de berekening van de APA-eigen bijdrage per 1 januari 2027 wijzigt, maar noemt geen nummer of datum van het décret en geen nieuwe drempels of schijven (alleen 'minder dan 940 euro' blijft vrijgesteld), dus als krantenbericht is dit geen vaststell"
         },
         {
           "door": "auditor-2",
@@ -45,7 +45,7 @@
           "ingangsdatum": "2027-01-01",
           "citaat": "sera modifié à partir du 1er janvier 2027, ce qui augmentera le reste à charge de certains bénéficiaires, indique un décret paru vendredi au Journal officiel",
           "citaat_klopt": true,
-          "toelichting": "Het artikel meldt een in de Journal officiel gepubliceerd decreet dat de berekening van de eigen bijdrage aan de APA thuis per 1 januari 2027 wijzigt, maar noemt geen decreetnummer of publicatiedatum en geeft geen nieuwe drempels of coëfficiënten (de genoemde 940 euro vrijstelling lijkt een afrondin"
+          "toelichting": "Volgens de krant wijzigt een in de Journal officiel gepubliceerd décret vanaf 1 januari 2027 de berekening van de eigen bijdrage voor APA thuis, maar de tekst noemt geen nummer of exacte datum van het décret en geen nieuwe schijven of percentages (alleen de afgeronde vrijstellingsgrens van 940 euro)"
         }
       ]
     },
@@ -63,9 +63,9 @@
           "fase": "a",
           "nieuwe_waarde": null,
           "ingangsdatum": "2027-01-01",
-          "citaat": "sera modifié à partir du 1er janvier 2027",
+          "citaat": "sera modifié à partir du 1er janvier 2027, ce qui augmentera le reste à charge de certains bénéficiaires",
           "citaat_klopt": true,
-          "toelichting": "De krant meldt een décret in het Journal officiel dat de APA-berekening per 1 januari 2027 wijzigt, maar noemt geen nummer of exacte datum en geen nieuwe drempels of coëfficiënten (alleen dat de laagste inkomens onder ongeveer 940 euro vrijgesteld blijven), dus fase b is niet te bevestigen."
+          "toelichting": "De krant meldt een décret in de Journal officiel dat de APA-berekening per 1 januari 2027 wijzigt, maar noemt geen nummer of datum van het décret en geen nieuwe drempels, schijven of coëfficiënten (alleen dat inkomens onder 940 euro vrijgesteld blijven), dus fase b is niet te bevestigen."
         },
         {
           "door": "auditor-2",
@@ -75,37 +75,97 @@
           "ingangsdatum": "2027-01-01",
           "citaat": "sera modifié à partir du 1er janvier 2027, ce qui augmentera le reste à charge de certains bénéficiaires, indique un décret paru vendredi au Journal officiel",
           "citaat_klopt": true,
-          "toelichting": "Het krantenbericht meldt een décret in de Journal officiel dat vanaf 1 januari 2027 alleen de APA-berekening thuis wijzigt, maar noemt geen decreetnummer of exacte publicatiedatum en geeft geen nieuwe drempels of schijven (alleen de afgeronde vrijstelling van 'moins de 940 euros'), dus fase 'b' kan "
+          "toelichting": "Het krantenbericht meldt een in de Journal officiel gepubliceerd décret dat de APA-berekening thuis per 1 januari 2027 wijzigt, maar noemt geen nummer van het décret en geen nieuwe drempels of schijven (de 940 euro is een afgerond bedrag dat overeenkomt met de huidige vrijstelling), dus fase b is vo"
         }
       ]
     },
     {
-      "mutatie": null,
-      "parameter": "p.fr.tf.revalorisation_valeurs_locatives",
-      "naam": "Jaarlijkse herwaardering valeur locative (woningen en industriële panden)",
+      "mutatie": "m.2026.0034",
+      "parameter": "p.nl.ib.ak_afbouw_start",
+      "naam": "Startpunt afbouw arbeidskorting",
       "titel": null,
-      "bron_url": "https://www.sudouest.fr/economie/impots/taxe-fonciere-2027-elle-augmentera-d-au-moins-3-2-pour-l-ensemble-des-proprietaires-selon-l-insee-31690429.php",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "1,032 (+3,2 %) voor belastingjaar 2027",
+          "fase": "geen",
+          "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": "la base d'imposition de la taxe foncière augmentera automatiquement de 3,2 % pour la totalité des propriétaires français en 2027",
-          "citaat_klopt": true,
-          "toelichting": "De krant meldt dat de valeur locative in 2027 met minstens 3,2 % stijgt op basis van de voorlopige IPCH van november 2026, maar het definitieve cijfer volgt half december en er is geen gepubliceerde wettekst (loi de finances) met ingangsdatum genoemd."
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De tekst is een sleuteltabel met budgettaire effecten voor 2027 (afbouwpunt arbeidskorting € 47.834) en kondigt of stelt geen wijziging van de parameter vast; het is slechts een indicatieve berekening."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "1,032 (+3,2 %) voor belastingjaar 2027",
+          "nieuwe_waarde": "47.834 euro",
           "ingangsdatum": null,
-          "citaat": "avec un IPCH de 3,2 % en novembre 2026 sur un an, la base d'imposition de la taxe foncière augmentera automatiquement de 3,2 % pour la totalité des propriétaires français en 2027",
+          "citaat": "Afbouwpunt arbeidskorting € 47.834 € 1.000 -212",
           "citaat_klopt": true,
-          "toelichting": "Het krantenartikel leidt de herwaardering van +3,2 % voor 2027 af uit het voorlopige IPCH-cijfer van het Insee (definitief pas half december, 'au moins'), zonder verwijzing naar een gepubliceerde vaststellende tekst met nummer en datum."
+          "toelichting": "De sleuteltabel (versie september 2026) noemt als niveau voor 2027 een afbouwpunt van € 47.834; dat wijkt af van de registerwaarde, maar het is een indicatieve budgettaire tabel zonder vaststelling, ingangsdatum of verwijzing naar een gepubliceerde regeling."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0035",
+      "parameter": "p.nl.ib.algemene_heffingskorting_max",
+      "naam": "Algemene heffingskorting, maximum",
+      "titel": null,
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De sleuteltabel 2027 noemt het niveau van de algemene heffingskorting (€ 3.154) alleen als budgettaire rekenbasis en kondigt of stelt geen wijziging van de parameter voor, dus geen fase a of b."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "3.154 euro",
+          "ingangsdatum": null,
+          "citaat": "Algemene heffingskorting € 3.154 € 100 -853",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel noemt voor 2027 een niveau van € 3.154 in plaats van de geregistreerde € 3.115, maar is alleen een budgettaire indicatie zonder vaststelling, wetsnummer of ingangsdatum, en ook zonder letterlijke vermelding van een wijziging."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0036",
+      "parameter": "p.nl.ib.alleenstaande_ouderenkorting",
+      "naam": "Alleenstaande ouderenkorting",
+      "titel": null,
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De sleuteltabel 2027 noemt de alleenstaande ouderenkorting (€ 547 in 2027) alleen als budgettaire rekeneenheid en kondigt geen wijziging van de wettelijke waarde aan of stelt die vast."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "547 euro",
+          "ingangsdatum": null,
+          "citaat": "Alleenstaande ouderenkorting € 547 € 100 -112",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel noemt voor 2027 een niveau van € 547 in plaats van de huidige € 540, maar dat is een budgettaire raming (vermoedelijk indexatie) en geen vastgestelde of letterlijk aangekondigde wijziging."
         }
       ]
     },
@@ -120,22 +180,22 @@
         {
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
-          "fase": "b",
+          "fase": "a",
           "nieuwe_waarde": "67 jaar en 3 maanden",
-          "ingangsdatum": "2028-01-01",
+          "ingangsdatum": null,
           "citaat": "2028 67 jaar en 3 maanden",
           "citaat_klopt": true,
-          "toelichting": "De officiële Rijksoverheid-pagina zegt dat de AOW-leeftijd is vastgesteld en niet meer wijzigt, en noemt 67 jaar en 3 maanden vanaf 2028; de Kamerbrief wordt zonder nummer of datum genoemd en 1 januari 2028 is een afgeleide ingangsdatum."
+          "toelichting": "De pagina noemt voor 2028 t/m 2032 een AOW-leeftijd van 67 jaar en 3 maanden (nu 67 jaar), maar geeft geen Staatsblad-publicatie met nummer, datum of exacte ingangsdatum; de Kamerbrief wordt alleen genoemd zonder nummer of datum, dus fase b is niet te onderbouwen."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
           "nieuwe_waarde": "67 jaar en 3 maanden",
-          "ingangsdatum": null,
+          "ingangsdatum": "2028-01-01",
           "citaat": "2028 67 jaar en 3 maanden",
           "citaat_klopt": true,
-          "toelichting": "De Rijksoverheid-pagina noemt een AOW-leeftijd van 67 jaar en 3 maanden vanaf 2028 en zegt dat de leeftijd door het kabinet wordt vastgesteld, maar verwijst niet met nummer en datum naar een gepubliceerde regeling (Staatsblad) en geeft geen exacte ingangsdatum, dus fase b kan niet worden toegekend."
+          "toelichting": "De tabel noemt voor 2028 een AOW-leeftijd van 67 jaar en 3 maanden en zegt dat het kabinet die vaststelt, maar de pagina is geen gepubliceerde regeling en verwijst niet naar een Staatsblad-nummer met datum, dus fase b kan hier niet worden aangetoond."
         }
       ]
     },
@@ -155,7 +215,7 @@
           "ingangsdatum": null,
           "citaat": null,
           "citaat_klopt": false,
-          "toelichting": "De sleuteltabel 2027 noemt een arbeidskorting-maximum van € 5.929 als niveau voor 2027, maar dat is een budgettaire indicatie (opbrengst per eenheid), geen vastgestelde of voorgestelde wijziging; de tekst kondigt dus geen wijziging aan."
+          "toelichting": "De tekst is een sleuteltabel 2027 met budgettaire effecten (maximum arbeidskorting € 5.929 in 2027), geen vastgestelde of voorgestelde wijziging van de parameter; het is een indicatief niveau voor 2027 en geen besluit."
         },
         {
           "door": "auditor-2",
@@ -165,7 +225,7 @@
           "ingangsdatum": null,
           "citaat": "Arbeidskorting: maximum € 5.929 € 100 -503",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel (versie september 2026) noemt als niveau voor 2027 een maximale arbeidskorting van € 5.929 in plaats van € 5.685, maar het is een indicatief budgettair overzicht en geen vastgestelde regel; de tabel noemt geen ingangsdatum of vaststellende instantie."
+          "toelichting": "De sleuteltabel (versie september 2026) noemt als 'Niveau 2027' een maximale arbeidskorting van € 5.929 in plaats van € 5.685, maar dit is een budgettaire indicatietabel en geen vastgestelde wettekst met ingangsdatum."
         }
       ]
     },
@@ -185,107 +245,17 @@
           "ingangsdatum": null,
           "citaat": null,
           "citaat_klopt": false,
-          "toelichting": "De sleuteltabel 2027 toont alleen het budgettaire effect van hypothetische tariefwijzigingen en kondigt geen wijziging van het eigenwoningforfait aan; de genoemde grens van € 1.360.000 is alleen het niveau in 2027 (indexatie), geen vastgestelde of voorgestelde wijziging."
+          "toelichting": "De tekst is een sleuteltabel met budgettaire effecten van hypothetische maatregelen en kondigt geen wijziging van het eigenwoningforfait aan (de grens van € 1.360.000 is slechts het niveau 2027 in de tabel)."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "0,35 procent van de WOZ-waarde tot 1.360.000 euro; vanaf 1.360.000 euro 2,35 procent (niveau 2027 volgens de sleuteltabe",
+          "nieuwe_waarde": "0,35 procent van de WOZ-waarde tot 1.360.000 euro; vanaf 1.360.000 euro 2,35 procent (vast bedrag en lage schijven niet ",
           "ingangsdatum": null,
           "citaat": "Eigenwoningforfait tot € 1.360.000 0,35% 0,05%-punt 419",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel 2027 (versie september 2026) noemt als niveau voor 2027 een grens van 1.360.000 euro in plaats van de 1.350.000 euro uit het register, met ongewijzigde percentages. Dit is een budgettaire indicatietabel en geen vastgestelde regeling met ingangsdatum, dus het gaat hooguit om een verwa"
-        }
-      ]
-    },
-    {
-      "mutatie": "m.2026.0041",
-      "parameter": "p.nl.ib.grens_schijf_2",
-      "naam": "Grens tweede schijf box 1",
-      "titel": null,
-      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-37022-2.html",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "geen",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": "€ 39.247 € 78.426 € 3.367 38,16",
-          "citaat_klopt": true,
-          "toelichting": "Het wetsvoorstel Belastingplan 2027 laat de grens van de tweede schijf voor 2027 op € 78.426 staan; pas vanaf 2028 wordt dit bedrag in artikel II met € 1.166 verhoogd. Dat is een voorgestelde wijziging in een wetsvoorstel en nog niet vastgesteld, maar voor de huidige waarde verandert er niets."
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": null,
-          "ingangsdatum": "2028-01-01",
-          "citaat": "Het in de eerste en tweede kolom laatstvermelde bedrag wordt verhoogd met € 1.166",
-          "citaat_klopt": true,
-          "toelichting": "Het wetsvoorstel Belastingplan 2027 (Kamerstuk 37022, nr. 2) handhaaft de grens voor 2027 op € 78.426 maar stelt per 1 januari 2028 een verhoging met € 1.166 voor (impliciet € 79.592, niet letterlijk genoemd) en in latere jaren verdere verhogingen; dit is nog niet vastgesteld."
-        }
-      ]
-    },
-    {
-      "mutatie": "m.2026.0042",
-      "parameter": "p.nl.ib.hk_afbouw_start",
-      "naam": "Startpunt afbouw algemene heffingskorting",
-      "titel": null,
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "geen",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": null,
-          "citaat_klopt": false,
-          "toelichting": "De tekst is een sleuteltabel met budgettaire effecten voor 2027 (afbouwpunt algemene heffingskorting € 30.910) en kondigt geen wijziging van de parameter aan of stelt die vast; het is slechts een indicatie van effecten."
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "30.910 euro",
-          "ingangsdatum": null,
-          "citaat": "Afbouwpunt algemene heffingskorting € 30.910 € 1.000 -303",
-          "citaat_klopt": true,
-          "toelichting": "De sleuteltabel (versie september 2026) noemt voor 2027 een afbouwpunt van € 30.910 in plaats van € 29.736, maar dat is een indicatief niveau in een budgettaire bijlage en geen gepubliceerde vaststelling met ingangsdatum."
-        }
-      ]
-    },
-    {
-      "mutatie": "m.2026.0044",
-      "parameter": "p.nl.ib.ouderenkorting",
-      "naam": "Ouderenkorting",
-      "titel": null,
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "geen",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": null,
-          "citaat_klopt": false,
-          "toelichting": "De tekst is een sleuteltabel met budgettaire effecten van hypothetische maatregelen en kondigt geen wijziging van de ouderenkorting aan of stelt er een vast; de vermelde 2027-niveaus (€ 1.993, afbouwpunt € 46.577, 15%) zijn alleen indicatieve uitgangspunten voor berekeningen."
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "1.993 euro, verminderd met 15 procent van het verzamelinkomen boven 46.577 euro (niveau 2027)",
-          "ingangsdatum": null,
-          "citaat": "Ouderenkorting € 1.993 € 100 -196",
-          "citaat_klopt": true,
-          "toelichting": "De sleuteltabel 2027 (versie september 2026) noemt als niveau voor 2027 een ouderenkorting van € 1.993 met afbouwpunt € 46.577; dit is een budgettaire indicatie en geen vastgestelde regel met ingangsdatum, dus hooguit een verwachte wijziging."
+          "toelichting": "De sleuteltabel 2027 noemt als niveau voor 2027 een grens van € 1.360.000 in plaats van € 1.350.000 (de percentages blijven 0,35% en 2,35%), maar dit is een budgettaire indicatie en geen vastgestelde regel, dus hooguit een verwachte wijziging."
         }
       ]
     }
