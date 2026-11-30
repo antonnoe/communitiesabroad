@@ -25,7 +25,7 @@ tellers:
   toolsUitleg: "Bekijk de toolkaarten"
 waarschuwer:
   titel: "De waarschuwer"
-  tekst: "Peil leest elke dag de Journal officiel, de Staatscourant en de sites van de Franse en Nederlandse overheid. Raakt een bericht een bedrag uit Peil, dan ziet u dat hier, vaak al voordat het bedrag zelf verandert."
+  tekst: "Peil leest elke dag de Journal officiel, de Staatscourant en de sites van de Franse en Nederlandse overheid, en krijgt tips van onze eigen nieuwsvoorziening op nieuws.infofrankrijk.com. Raakt een bericht een bedrag uit Peil, dan ziet u dat hier, vaak al voordat het bedrag zelf verandert. Een nieuwsbericht is alleen een tip: de waarde zelf wordt altijd nagelopen in de officiële tekst."
   aantalLabel: "berichten die een bedrag raken, afgelopen 7 dagen"
   geenGegevens: "nog geen gegevens"
   nul: "Deze week geen nieuwe berichten die een bedrag raken. De wijzigingen die al bekend zijn, staan hieronder."
