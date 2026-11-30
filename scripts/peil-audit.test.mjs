@@ -186,7 +186,7 @@ test("peil-pagina-301: ongewijzigd_volgens_registertekst staat bij Ongewijzigd m
     assert.ok(!muts.wijzigingen.some((w) => w.id === m.id), `${id} niet bij wijzigingen`);
     assert.equal(regelMet(id).volgens_register, true, id);
   }
-  assert.ok(/volgens Peil ongewijzigd, bron nog niet gelezen/.test(content));
+  assert.ok(/volgens Peil ongewijzigd, bron nog niet gelezen/i.test(content));
 });
 test("peil-pagina-302: de zinnen over een niet gelezen bron blijven heel of worden één vaste zin", { ...echtOpties }, () => {
   for (const id of ["0122", "0123", "0124"]) {
@@ -263,7 +263,8 @@ async function zoekWeergave(vandaag = "2026-11-30") {
   return uit;
 }
 const weergave = await zoekWeergave();
-const htmlVanKaart = (p) => { const h = weergave.get(p.id) ?? ""; const i = h.indexOf(`>${p.naam.replace(/&/g, "&amp;")}</div><div class="waarde">`); return i < 0 ? h : h.slice(Math.max(0, h.lastIndexOf("<article", i)), h.indexOf("</article>", i)); };
+const htmlVanKaart = (p) => { const h = weergave.get(p.id) ?? ""; const i = h.indexOf(`>${p.naam.replace(/&/g, "&amp;").replace(/(\d{1,2}) (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) (\d{4})/gi, "$1\u00a0$2\u00a0$3")}</div><div class="waarde">`); return i < 0 ? h : h.slice(Math.max(0, h.lastIndexOf("<article", i)), h.indexOf("</article>", i)); };
+const platTekst = (h) => h.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, "\u00a0").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
 const zichtbaar4 = [...zichtbaar, ...teksten(toolBedragen)];
 
 test("peil-pagina-401: bronlabels kloppen: wetsvoorstel, begrotingsstuk, nieuwsbericht overheid en nieuwsbron", () => {
@@ -309,7 +310,7 @@ test("peil-pagina-402: bronnamen zijn nooit afgekapt, hebben geen open haakje of
     }
   }
   // De gerenderde zoekkaarten tonen dezelfde namen.
-  for (const p of zoek.parameters.filter((x) => x.bron_url && x.bron_naam)) assert.ok(htmlVanKaart(p).includes(`>${p.bron_naam.replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/"/g, "&quot;")}</a>`), `zoekkaart ${p.id}`);
+  for (const p of zoek.parameters.filter((x) => x.bron_url && x.bron_naam)) assert.ok(platTekst(htmlVanKaart(p)).replace(/\u00a0/g, " ").replace(/\s+/g, " ").includes(p.bron_naam.replace(/\s+/g, " ")), `zoekkaart ${p.id}`);
 });
 
 test("peil-pagina-403: geen LEGIARTI-nummers of kenmerken, geen (niet vaststellend) in bronnamen, 'percentage nog niet bekend'", () => {
@@ -368,8 +369,8 @@ test("peil-pagina-405: een aankondiging met een ingangsdatum in het verleden sta
     el("q").value = verleden.naam; el("q").listeners.input();
     return el("res").innerHTML;
   };
-  assert.ok(!/Verandert per 6 november 2026/.test(await draai("2026-11-30")), "verleden datum getoond");
-  assert.ok(/Verandert per 6 november 2026/.test(await draai("2026-11-01")), "toekomstige datum verdwenen");
+  assert.ok(!/Verandert per 6[\s\u00a0]november/.test(await draai("2026-11-30")), "verleden datum getoond");
+  assert.ok(/Verandert per 6\u00a0november\u00a0\d{4}|Verandert per 6 november 2026/.test((await draai("2026-11-01")).replace(/&nbsp;/g, "\u00a0")), "toekomstige datum verdwenen");
 });
 
 test("peil-pagina-406: Bevestigd ongewijzigd alleen bij regels met een controle, anders volgens Peil ongewijzigd", () => {
@@ -414,4 +415,127 @@ test("peil-pagina-408: het zoekframe heeft geen ondergrens van 520 pixels", () =
   assert.ok(!/520/.test(f) && !/Math\.max\(minHoogte/.test(f) && !/minHoogte/.test(f));
   assert.ok(/setHoogte\(Math\.ceil\(d\.hoogte\)\)/.test(f));
   assert.ok(!/min-height|minHeight/.test(f));
+});
+
+// ---- Herstelronde 5 (eindkeuring): één status, geen tegenspraak, klikdoelen ----
+import { statusVan, isZinStatus, onbekendWoord } from "./peil-weergave.mjs";
+const regelsOnderParameter = (id) => alleRegels.filter((w) => w.parameter === id);
+const STATUSSEN = new Set(["Aangekondigd", "Vastgesteld", "In gebruik", "Bevestigd ongewijzigd", "Volgens Peil ongewijzigd.", "Volgens Peil ongewijzigd, bron nog niet gelezen.", "Vastgesteld in de officiële tekst; controle door Peil loopt.", "Wettelijke status nog niet vastgelegd."]);
+
+test("peil-pagina-501: de zoekfunctie en de wijzigingenpagina tonen dezelfde status uit dezelfde exportvelden", () => {
+  let gezien = 0;
+  for (const p of zoek.parameters) {
+    const a = p.aangekondigd;
+    if (!a) continue;
+    assert.ok(typeof a.status === "string" && STATUSSEN.has(a.status), `${p.id}: status ${a.status}`);
+    const regel = regelsOnderParameter(p.id).find((w) => w.ingangsdatum === a.datum);
+    if (regel) { gezien++; assert.equal(a.status, regel.status, `${p.id}: zoek ${a.status} tegen wijzigingen ${regel.status}`); assert.equal(regel.status, statusVan(regel, regel.status.startsWith("Volgens") || regel.status === "Bevestigd ongewijzigd"), p.id); }
+  }
+  assert.ok(gezien > 30);
+  for (const id of ["p.xb.cak.woonlandfactor_fr"]) assert.ok(zoek.parameters.find((p) => p.id === id).aangekondigd.status);
+  for (const w of alleRegels) assert.ok(STATUSSEN.has(w.status), `${w.id}: ${w.status}`);
+  // De zoekkaart toont de status ook bij een volgende periode (woonlandfactor).
+  const kaart = htmlVanKaart(zoek.parameters.find((p) => p.id === "p.xb.cak.woonlandfactor_fr"));
+  assert.ok(/Vastgesteld in de officiële tekst; controle door Peil loopt\./.test(platTekst(kaart)));
+});
+
+test("peil-pagina-502: ongewijzigd zonder controle toont op de zoekkaart Volgens Peil ongewijzigd. en herhaalt de waarde niet", () => {
+  const zonder = muts.bevestigd_ongewijzigd.filter((w) => w.status.startsWith("Volgens Peil"));
+  assert.ok(zonder.length >= 2);
+  for (const w of zonder) {
+    const p = zoek.parameters.find((x) => x.id === w.parameter);
+    if (!p?.aangekondigd?.ongewijzigd) continue;
+    const t = platTekst(htmlVanKaart(p));
+    assert.ok(t.includes(w.status), `${p.id}: ${w.status}`);
+    assert.ok(!/Blijft:/.test(t), `${p.id}: Blijft: herhaalt de waarde`);
+  }
+});
+
+test("peil-pagina-503: officieel vastgestelde regels en regels met een bestaande wet krijgen hun eigen status", () => {
+  const st = (id) => alleRegels.find((w) => w.id === `m.2026.${id}`)?.status;
+  assert.equal(st("0090"), "Vastgesteld in de officiële tekst; controle door Peil loopt.");
+  assert.equal(st("0157"), "Wettelijke status nog niet vastgelegd.");
+  for (const w of alleRegels) {
+    if (w.status.startsWith("Vastgesteld in de officiële")) assert.ok(w.bronsoort === "primair" && /officielebekendmakingen|legifrance/.test(w.bron_url), w.id);
+    if (w.status.startsWith("Wettelijke status")) assert.ok(w.bronsoort === "secundair" && /(loi de finances|wet van financiën) 20\d\d/i.test(w.tekst), w.id);
+    if (w.bronsoort === "secundair" && w.fase === "a" && !w.status.startsWith("Wettelijke") && !w.status.startsWith("Volgens") && !w.status.startsWith("Bevestigd")) assert.equal(w.status, "Aangekondigd", w.id);
+  }
+});
+
+test("peil-pagina-504: de zin over wetsvoorstel 36943 staat als aparte regel zonder tegenspraak", () => {
+  const w = alleRegels.find((x) => x.id === "m.2026.0055");
+  assert.ok(/Daarnaast ligt wetsvoorstel 36943 voor \(nog niet aangenomen\)\./.test(w.toelichting), w.toelichting);
+  assert.ok(!/staat bij de Tweede Kamer/.test(w.toelichting));
+  assert.ok(/Daarnaast ligt wetsvoorstel/.test(lees("src", "components", "peil-mutatie.tsx")));
+});
+
+test("peil-pagina-505: AOW-leeftijd op de zoekkaart toont geen tegenspraak", () => {
+  const p = zoek.parameters.find((x) => x.id === "p.nl.ib.aow_leeftijd");
+  assert.ok(!/tot en met 2027/.test(p.aangekondigd.waarde), p.aangekondigd.waarde);
+  assert.ok(/67 jaar en 3 maanden/.test(p.aangekondigd.waarde));
+  assert.ok(!/Vanaf 1 januari 2028: 67 jaar tot en met 2027/.test(platTekst(htmlVanKaart(p))));
+});
+
+test("peil-pagina-506: per regel maximaal één statuszin", () => {
+  for (const w of alleRegels) {
+    const toev = wordtToevoeging(w, teksten4);
+    if (/^(Volgens|Bevestigd)/.test(w.status)) continue;
+    assert.ok(!(toev && isZinStatus(w.status)), `${w.id}: ${toev} naast ${w.status}`);
+    assert.ok(!/nog niet definitief/.test(toev), `${w.id}: ${toev}`);
+    if (w.nieuwe_waarde) assert.ok(!/nog niet nagelezen/.test(w.toelichting), `${w.id}: ${w.toelichting}`);
+    if (w.status.startsWith("Volgens Peil")) assert.ok(!/nog niet nagelezen|niet gelezen/.test(w.toelichting) , `${w.id}`);
+    assert.ok(!/\(voorlopig\)\s*\(/.test(`${w.nieuwe_waarde} ${toev}`), w.id);
+  }
+  for (const id of ["0123", "0124", "0151"]) { const w = regelMet(id); const t = `${wordtToevoeging(w, teksten4)} ${w.toelichting}`; assert.ok(((t.match(/nog niet (nagelezen|gelezen|definitief)|\(verwacht/g)) ?? []).length <= 1, `${id}: ${t}`); }
+});
+
+test("peil-pagina-507: geen registertekst in zichtbare tekst", () => {
+  for (const t of [...zichtbaar4, contentTekst]) assert.ok(!/registertekst/i.test(t), t.slice(0, 100));
+  for (const w of alleRegels) assert.ok(!/registertekst/i.test(`${w.tekst} ${w.toelichting}`), w.id);
+});
+
+test("peil-pagina-508: statusteksten beginnen met een hoofdletter en zinnen eindigen op een punt", () => {
+  for (const st of STATUSSEN) { assert.ok(/^[A-ZÉ]/.test(st), st); if (/\s.*\s/.test(st) && st !== "Bevestigd ongewijzigd") assert.ok(/\.$/.test(st), st); }
+  for (const t of ["volgensPeil", "volgensRegister"]) assert.ok(/^[A-Z].*\.$/.test(teksten4[t]), t);
+});
+
+test("peil-pagina-509: op de zoekkaart breken datums en paginanummers niet af en begint geen regel met een komma of een middenpunt", () => {
+  const h = lees("public", "manifest", "peil-zoek.html");
+  assert.ok(/function nb\(/.test(h) && /&nbsp;&middot;/.test(h) && !/' &middot; '/.test(h));
+  for (const p of zoek.parameters) {
+    const t = platTekst(htmlVanKaart(p));
+    assert.ok(!/\b\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) \d{4}/.test(t), `${p.id}: datum met gewone spaties: ${t.match(/.{20}\b\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) \d{4}.{5}/)?.[0]}`);
+    assert.ok(!/\bp\. \d/.test(t), `${p.id}: p. met gewone spatie`);
+    assert.ok(!/ · /.test(t), `${p.id}: middenpunt na gewone spatie`);
+  }
+});
+
+test("peil-pagina-510: klikdoelen zijn minstens 44 pixels", () => {
+  const css = lees("src", "app", "peil", "peil.css");
+  assert.ok(/\.pl \.aank-zin a \{[^}]*min-height: 44px/.test(css));
+  assert.ok(/\.pl \.mut-bron a, \.pl \.naartool, \.pl \.tool-naam a, \.pl table a[^{]*\{[^}]*min-height: 44px/.test(css));
+  assert.ok(/\.klein a\{[^}]*padding:11px 0/.test(lees("public", "manifest", "peil-zoek.html")));
+});
+
+test("peil-pagina-511: 1 bron in plaats van 1 bronnen", () => {
+  assert.equal(teksten4 && matter(lees("content", "peil.md")).data.waarschuwer.gatenLabelEen, "bron vandaag niet bereikt");
+  assert.ok(/wMislukt === 1 \? t\.waarschuwer\.gatenLabelEen/.test(lees("src", "app", "peil", "page.tsx")));
+});
+
+test("peil-pagina-512: Wat er aankomt zet de naam op 390 pixels over de volle breedte onder datum en badge", () => {
+  const css = lees("src", "app", "peil", "peil.css");
+  assert.ok(/grid-template-areas: "datum badge" "naam naam" "zin zin"/.test(css));
+});
+
+test("peil-pagina-513: procent in plaats van %, kleine letter na Verwacht:, datum volgt, mailregel pas na melden", () => {
+  const velden = [];
+  for (const w of alleRegels) velden.push(w.tekst, w.toelichting, w.nu, w.nieuwe_waarde, w.vorige_waarde, w.naam);
+  for (const p of zoek.parameters) velden.push(p.waarde_weergave, p.naam, p.aangekondigd?.omschrijving, p.aangekondigd?.waarde);
+  for (const t of velden) if (t) assert.ok(!/\d\s?%/.test(t), t.slice(0, 100));
+  for (const w of alleRegels) if (/^Verwacht: [A-ZÉ][a-zà-ÿ]/.test(w.tekst)) assert.fail(`${w.id}: ${w.tekst.slice(0, 40)}`);
+  const datum = alleRegels.find((w) => w.parameter.includes("efact.datum") && !w.nieuwe_waarde);
+  assert.ok(datum && onbekendWoord(datum, teksten4) === "datum volgt", "datum volgt");
+  const kaart = htmlVanKaart(zoek.parameters.find((p) => p.id === "p.fr.efact.datum_uitgifteplicht_pme"));
+  assert.ok(/datum volgt/.test(kaart) && !/bedrag volgt/.test(kaart));
+  assert.ok(!/Geen mailprogramma/.test(platTekst([...weergave.values()].join("")).replace(/<[^>]*hidden[^>]*>[^<]*/g, "")) || [...weergave.values()].every((h) => !/Geen mailprogramma/.test(h) || /id="mailvoet" hidden/.test(h)));
 });

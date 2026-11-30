@@ -130,7 +130,7 @@ export function zonderKenmerken(invoer) {
 const NIET_VASTSTELLEND = /niet (?:de )?(?:vaststellend\w*|wettekst)|nog niet (?:vastgesteld|aangenomen)|voorstel, nog niet aangenomen/i;
 /** Bronnaam voor een bezoeker: zonder "(niet vaststellend)" en dergelijke (dat zegt het label bij de regel), zonder kenmerken, netjes afgesloten. */
 export function schoneBronNaam(invoer) {
-  let t = zonderKenmerken(publiekeTekst(invoer));
+  let t = zonderKenmerken(publiekeTekst(invoer, false));
   t = t.replace(/\s*\(([^()]*)\)/g, (m, binnen) => {
     if (!NIET_VASTSTELLEND.test(binnen)) return m;
     const rest = binnen.split(/\s*[;,]\s*/).filter((d) => d && !NIET_VASTSTELLEND.test(d) && !/^voorstel$/i.test(d));
@@ -160,9 +160,12 @@ export function bronLabelVoor(url, naam, bronsoort, tekst = "") {
 }
 
 /** Alles wat een bezoeker niet hoeft te zien of niet kan lezen: NOR-nummers, artikelnummers van een vrijstelling, m2. */
-export function publiekeTekst(invoer) {
+export function publiekeTekst(invoer, procent = true) {
   let t = zonderKenmerken(datumsNaarTekst(invoer));
   t = t
+    .replace(/\b([Vv])olgens de registertekst\b/g, "$1olgens Peil")
+    .replace(/\bde registertekst\b/g, "Peil")
+    .replace(/\bregistertekst\b/gi, "Peil")
     .replace(/;?\s*concreet percentage niet primair bekend/gi, "; percentage nog niet bekend")
     .replace(/\b(de )?belastingjaren (\d{4})\b(?!\s*(?:,|\/|-|en\b|tot\b|t\/m\b))/g, (m, de, j) => `${de ? "het " : ""}belastingjaar ${j}`)
     .replace(/(?<![A-Za-z0-9])m2(?!\d)/g, "m²")
@@ -172,6 +175,7 @@ export function publiekeTekst(invoer) {
     .replace(/\b(?:(?:art\.|artikel)\s*)?790 A bis\b/gi, "de vrijstelling voor giften voor nieuwbouw en energierenovatie")
     .replace(/\s+,/g, ",")
     .replace(/\s{2,}/g, " ");
+  if (procent) t = t.replace(/(\d[\d.,/]*)\s?%-(\w)/g, "$1-procents$2").replace(/(\d[\d.,]*)\s?%/g, "$1 procent");
   return t.trim();
 }
 
@@ -192,6 +196,8 @@ const hoofdletter = (z) => z.charAt(0).toUpperCase() + z.slice(1);
 export function toelichtingVoor({ tekst, nieuwe_waarde, nu, bronsoort }) {
   let t = String(tekst ?? "").trim();
   if (!t) return "";
+  t = t.replace(/Wetsvoorstel (\d+) \([^)]*\) staat[^.]*\./, "Daarnaast ligt wetsvoorstel $1 voor (nog niet aangenomen).");
+  if (nieuwe_waarde) t = t.replace(/\s*De officiële tekst is nog niet nagelezen\.?/, "").trim();
   if (nieuwe_waarde) {
     const bekend = new Set([...getallenIn(nieuwe_waarde), ...getallenIn(nu)]);
     const nieuw = getallenIn(t).filter((g) => !bekend.has(g));
@@ -236,7 +242,7 @@ function bovenNiveauKnippen(t, max) {
 
 /** Naam van de bron op een zoekkaart: de eerste vindplaats, zonder datums van de bronpagina en kenmerken, nooit afgekapt midden in een woord. */
 export function bronNaamZoek(kenmerk) {
-  let t = zonderKenmerken(publiekeTekst(normaliseerKenmerk(kenmerk))).trim();
+  let t = zonderKenmerken(publiekeTekst(normaliseerKenmerk(kenmerk), false)).trim();
   if (!t) return null;
   t = t.replace(/\s*\(\s*bijgewerkt door de bron op [^)]*\)/gi, "").replace(/\s*,?\s*bijgewerkt door de bron op \d{1,2} [a-z]+ \d{4}/gi, "");
   t = bovenNiveauKnippen(t.trim(), 100);
@@ -250,4 +256,12 @@ export function ramingOpruimen(tekst) {
   const onbekend = /nog niet (gepubliceerd|vastgesteld|bekend)|niet gepubliceerd|volgt/i.test(uit);
   if (/\(raming[^)]*\)/i.test(uit) && (onbekend || !/\d[\d.,]*\s*(euro|%|procent)/i.test(uit))) return uit.replace(/\s*\(raming[^)]*\)/gi, "").replace(/\s+([,.;:])/g, "$1").trim();
   return uit;
+}
+
+/** Korte waarde voor de zoekkaart: bij een reeks met "vanaf <jaar>" alleen het deel dat vanaf de ingangsdatum geldt, zonder tegenspraak. */
+export function zoekWaarde(waarde, ingangsdatum) {
+  if (!waarde || !ingangsdatum || !waarde.includes(";")) return waarde;
+  const jaar = ingangsdatum.slice(0, 4);
+  const deel = waarde.split(/;\s+/).find((d) => new RegExp(`vanaf ${jaar}\\b`).test(d));
+  return deel ? deel.replace(new RegExp(`\\s*vanaf ${jaar}\\b`), "").replace(/\s+,/g, ",").trim() : waarde;
 }

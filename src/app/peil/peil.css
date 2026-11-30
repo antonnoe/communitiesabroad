@@ -243,13 +243,21 @@
 .pl .fase-c { color: #0f5a2a; background: #e6f4ea; border-color: #b9dcc4; }
 .pl .fase-0 { color: #3b4452; background: #eef1f5; border-color: #d3d9e1; }
 .pl .aankomst { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.pl .aank { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 14px 18px; background: var(--vlak); border: 1px solid var(--lijn); border-radius: 12px; }
+.pl .aank { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(auto, 36%); gap: 4px 16px; align-items: start; padding: 14px 18px; background: var(--vlak); border: 1px solid var(--lijn); border-radius: 12px; }
 .pl .aank-datum { white-space: nowrap; font-family: var(--font-heading), Poppins, system-ui, sans-serif; font-weight: 600; color: var(--merk); font-size: 0.95rem; line-height: 1.5; }
 .pl .aank-naam { min-width: 0; color: var(--tekst); font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
-.pl .aank .fase { justify-self: end; white-space: nowrap; }
+.pl .aank .fase { justify-self: end; text-align: right; }
+.pl .fase.fase-zin, .pl .fase-0 { white-space: normal; border-radius: 14px; }
 .pl .aank-zin { grid-column: 1 / -1; margin: 0; font-size: 0.95rem; line-height: 1.5; color: #3b4452; }
-.pl .aank-zin a { font-weight: 700; display: inline-block; padding-block: 6px; white-space: nowrap; }
-@media (max-width: 640px) { .pl .aank { grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; padding: 12px 14px; } .pl .aank-datum { font-size: 0.85rem; } .pl .aank-naam { font-size: 0.95rem; } .pl .aank .fase { font-size: 0.75rem; padding: 2px 9px; } }
+.pl .aank-zin a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 640px) {
+  .pl .aank { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "datum badge" "naam naam" "zin zin"; gap: 4px 10px; padding: 12px 14px; }
+  .pl .aank-datum { grid-area: datum; font-size: 0.9rem; align-self: center; }
+  .pl .aank .fase { grid-area: badge; font-size: 0.75rem; padding: 2px 9px; max-width: 100%; }
+  .pl .aank-naam { grid-area: naam; font-size: 1rem; }
+  .pl .aank-zin { grid-area: zin; }
+  .pl .mut-bron a, .pl .naartool, .pl .tool-naam a, .pl table a, .pl .termen a, .pl .kpis a { display: inline-flex; align-items: center; min-height: 44px; }
+}
 .pl .mut-nu { display: grid; gap: 2px; }
 .pl .mut-meer { justify-self: start; font: inherit; font-size: 0.9rem; color: var(--merk); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 10px 0; min-height: 44px; }
 .pl .nieuwsbron-regel { font-size: 0.9rem; color: #4a5361; margin-top: 2px; }

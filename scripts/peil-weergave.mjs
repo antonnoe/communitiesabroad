@@ -39,15 +39,38 @@ export const metPunt = (z) => {
   return t && !/[.!?]$/.test(t) ? `${t}.` : t;
 };
 
-/** Toevoeging achter de nieuwe waarde: "(verwacht)" bij een secundaire bron of raming, "(nog niet definitief)" bij een aangekondigde wijziging. */
-export function wordtToevoeging(m, t) {
-  // Een waarde die zelf al "(voorlopig)" zegt, krijgt geen tweede toevoeging.
-  if (m.nieuwe_waarde && /\(voorlopig\)\s*$/i.test(m.nieuwe_waarde)) return "";
-  const verwacht = m.bronsoort === "secundair" || m.bronsoort === "raming";
-  if (verwacht && m.fase === "a") return t.verwachtNogNiet;
-  if (verwacht) return t.verwacht;
-  return m.fase === "a" ? t.nogNietDefinitief : "";
+const OFFICIEEL_HOST = /(^|\.)(officielebekendmakingen\.nl|legifrance\.gouv\.fr)$/;
+const hostVan = (u) => { try { return new URL(u ?? "").hostname.replace(/^www\./, ""); } catch { return ""; } };
+
+/**
+ * De status van een regel, één functie voor /peil/wijzigingen én de zoekfunctie (de export schrijft haar in beide bestanden).
+ * Alleen deze statussen bestaan; statussen die een zin zijn beginnen met een hoofdletter en eindigen op een punt.
+ */
+export function statusVan(m, ongewijzigd = false) {
+  if (ongewijzigd) {
+    if (m.volgens_register) return "Volgens Peil ongewijzigd, bron nog niet gelezen.";
+    return (m.controles ?? []).some((c) => c.uitkomst === "bevestigd") ? "Bevestigd ongewijzigd" : "Volgens Peil ongewijzigd.";
+  }
+  if (m.fase === "b") return "Vastgesteld";
+  if (m.fase === "c") return "In gebruik";
+  if (m.bronsoort === "primair" && m.nieuwe_waarde && OFFICIEEL_HOST.test(hostVan(m.bron_url))) return "Vastgesteld in de officiële tekst; controle door Peil loopt.";
+  if (m.bronsoort === "secundair" && /(loi de finances|wet van financiën) 20(?:1\d|2[0-5])\b/i.test(m.tekst ?? "")) return "Wettelijke status nog niet vastgelegd.";
+  return "Aangekondigd";
 }
+/** Een status die geen badgewoord is maar een zin. */
+export const isZinStatus = (st) => /[.;]/.test(String(st));
+
+/** Toevoeging achter de nieuwe waarde: "(verwacht)" bij een secundaire bron of raming; niets naast "(voorlopig)" of naast een status die zelf een zin is. */
+export function wordtToevoeging(m, t) {
+  if (m.nieuwe_waarde && /\(voorlopig\)\s*$/i.test(m.nieuwe_waarde)) return "";
+  if (isZinStatus(statusVan(m))) return "";
+  const verwacht = m.bronsoort === "secundair" || m.bronsoort === "raming";
+  return verwacht ? t.verwacht : "";
+}
+
+/** Een parameter die een datum is (geen bedrag): daar volgt een datum, geen bedrag. */
+export const isDatumParameter = (id) => /(^|[._])datum([._]|$)/.test(String(id ?? ""));
+export const onbekendWoord = (m, t) => (isDatumParameter(m.parameter) ? t.wordtOnbekendDatum : t.wordtOnbekend);
 
 /** Kernwaarde zonder tussenhaakjes of opsommingen, zodat de zin kort en volledig blijft. */
 const kortWaarde = (w) => String(w).split(/;| \(/)[0].trim();
@@ -69,8 +92,8 @@ export function aankomstZin(m, t) {
   const zin = eersteZin(ramingLabel(toelichtingTekst(m), t.ramingUitleg).replace(/\s*\([^)]*raming[^)]*\)\s*$/i, ""), 160);
   if (zin && !zin.endsWith("…")) return metPunt(zin);
   const nu = m.nu ? kortWaarde(m.nu) : null;
-  if (nu && m.ingangsdatum) return `${t.nu} ${nu}. ${t.wordt} ${t.wordtOnbekend}.`;
-  return `${t.wordt} ${t.wordtOnbekend}.`;
+  if (nu && m.ingangsdatum) return `${t.nu} ${nu}. ${t.wordt} ${onbekendWoord(m, t)}.`;
+  return `${t.wordt} ${onbekendWoord(m, t)}.`;
 }
 
 /** Het label bij de bron van een regel, uit de export (bron_label). Alleen deze sleutels bestaan. */

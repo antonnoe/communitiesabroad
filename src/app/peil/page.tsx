@@ -53,7 +53,7 @@ interface PeilTekst {
   };
   waarschuwer: {
     titel: string; tekst: string; bronnenOk: string; bronnenMislukt: string; aantalLabel: string; periode: string; periodeEen: string;
-    gelezenLabel: string; gatenLabel: string; geenGegevens: string; nul: string; bijgewerkt: string; bronBewaking: string;
+    gelezenLabel: string; gatenLabel: string; gatenLabelEen: string; geenGegevens: string; nul: string; bijgewerkt: string; bronBewaking: string;
   };
   signalen: {
     titel: string; afwijkend: string; afwijkendUitleg: string; verouderd: string; verouderdUitleg: string; veranderd: string; veranderdUitleg: string;
@@ -82,6 +82,7 @@ interface PeilTekst {
     nu: string;
     wordt: string;
     wordtOnbekend: string;
+    wordtOnbekendDatum: string;
     nogNietDefinitief: string;
     verwacht: string;
     verwachtNogNiet: string;
@@ -352,7 +353,7 @@ export default function PeilPage() {
                     </div>
                     <div className="minitegel">
                       <b>{wMislukt}</b>
-                      <span>{t.waarschuwer.gatenLabel}</span>
+                      <span>{wMislukt === 1 ? t.waarschuwer.gatenLabelEen : t.waarschuwer.gatenLabel}</span>
                     </div>
                     {ws.aantal_raakt_bedrag === 0 ? <p className="minitegel-noot">{t.waarschuwer.nul}</p> : null}
                   </>

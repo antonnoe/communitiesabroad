@@ -624,6 +624,188 @@
       },
       "status": "gehaald",
       "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-501",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "Zoekfunctie en wijzigingenpagina toonden niet dezelfde status; woonlandfactor en nominale premie hadden in de zoekfunctie geen status.",
+      "ernst": "misleidend",
+      "criterium": "Eén gedeelde functie bepaalt de status; voor elke parameter met een aankondiging is de status in peil-zoek.json gelijk aan die in peil-mutaties.json.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-501: de zoekfunctie en de wijzigingenpagina tonen dezelfde status uit dezelfde exportvelden"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-502",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "Ongewijzigd zonder controle toonde in de zoekfunctie geen Volgens Peil ongewijzigd en herhaalde de waarde via Blijft:.",
+      "ernst": "misleidend",
+      "criterium": "De zoekkaart toont Volgens Peil ongewijzigd. en herhaalt de waarde niet.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-502: ongewijzigd zonder controle toont op de zoekkaart Volgens Peil ongewijzigd. en herhaalt de waarde niet"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-503",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "Een officieel vastgestelde waarde (woonlandfactor) heette Aangekondigd; btw RSD heette verwacht terwijl de wet bestaat.",
+      "ernst": "misleidend",
+      "criterium": "Primair vaststellende bron (Staatscourant, Staatsblad, JORF) toont Vastgesteld in de officiële tekst; controle door Peil loopt.; secundaire bron bij een bestaande wet toont Wettelijke status nog niet vastgelegd.; verder geen nieuwe status.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-503: officieel vastgestelde regels en regels met een bestaande wet krijgen hun eigen status"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-504",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "De zin over wetsvoorstel 36943 las als tegenspraak bij het eigen risico.",
+      "ernst": "misleidend",
+      "criterium": "De zin staat als aparte regel: Daarnaast ligt wetsvoorstel 36943 voor (nog niet aangenomen).",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-504: de zin over wetsvoorstel 36943 staat als aparte regel zonder tegenspraak"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-505",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "AOW-leeftijd op de zoekkaart: Vanaf 1 januari 2028: 67 jaar tot en met 2027.",
+      "ernst": "misleidend",
+      "criterium": "De zoekkaart toont de nieuwe waarde zonder tegenspraak.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-505: AOW-leeftijd op de zoekkaart toont geen tegenspraak"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-506",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "Meer dan één statuszin per regel (DPE, VEFA, assurance vie, PASS).",
+      "ernst": "cosmetisch",
+      "criterium": "Per regel maximaal één statuszin.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-506: per regel maximaal één statuszin"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-507",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "Het woord registertekst stond in zichtbare tekst.",
+      "ernst": "cosmetisch",
+      "criterium": "Geen registertekst in zichtbare tekst; er staat volgens Peil.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-507: geen registertekst in zichtbare tekst"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-508",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "Statusteksten zonder hoofdletter of punt.",
+      "ernst": "cosmetisch",
+      "criterium": "Statusteksten beginnen met een hoofdletter en zinnen eindigen op een punt.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-508: statusteksten beginnen met een hoofdletter en zinnen eindigen op een punt"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-509",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "Op 390 pixels braken datums en p. 371 af en begon een regel met een komma of middenpunt.",
+      "ernst": "cosmetisch",
+      "criterium": "Op de zoekkaart staan niet-afbrekende spaties in datums, paginanummers en bedragen, en vóór het middenpunt.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-509: op de zoekkaart breken datums en paginanummers niet af en begint geen regel met een komma of een middenpunt"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-510",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "Klikdoelen kleiner dan 44 pixels op 390.",
+      "ernst": "cosmetisch",
+      "criterium": "Bron en controles, toolnamen en bronlinks hebben minstens 44 pixels klikdoel.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-510: klikdoelen zijn minstens 44 pixels"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-511",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "1 bronnen.",
+      "ernst": "cosmetisch",
+      "criterium": "Bij één bron staat 1 bron.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-511: 1 bron in plaats van 1 bronnen"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-512",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "Wat er aankomt op 390: naam in een smalle kolom.",
+      "ernst": "cosmetisch",
+      "criterium": "Op 390 pixels staat de naam over de volle breedte onder datum en badge.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-512: Wat er aankomt zet de naam op 390 pixels over de volle breedte onder datum en badge"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-513",
+      "audit": "Herstelronde 5, eindkeuring, 30-11-2026",
+      "bevinding": "% in tekst, hoofdletter na Verwacht:, bedrag volgt bij een datum, losse regel Geen mailprogramma.",
+      "ernst": "cosmetisch",
+      "criterium": "Procent in plaats van %, kleine letter na Verwacht:, datum volgt bij een datum, mailregel pas na een klik op melden.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-513: procent in plaats van %, kleine letter na Verwacht:, datum volgt, mailregel pas na melden"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
     }
   ]
 }

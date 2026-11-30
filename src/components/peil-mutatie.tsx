@@ -1,6 +1,6 @@
 import { datumLang } from "@/lib/toolkaart";
 import { bronLabel, nietBreken, ramingLabel, type Mutatie } from "@/lib/peil-open";
-import { eersteZin as eersteZinGedeeld, toelichtingTekst, wordtToevoeging as wordtToevoegingGedeeld } from "../../scripts/peil-weergave.mjs";
+import { eersteZin as eersteZinGedeeld, isDatumParameter, statusVan, toelichtingTekst, wordtToevoeging as wordtToevoegingGedeeld } from "../../scripts/peil-weergave.mjs";
 import PeilNu from "@/components/peil-nu";
 
 export interface MutatieTeksten {
@@ -15,6 +15,7 @@ export interface MutatieTeksten {
   nu: string;
   wordt: string;
   wordtOnbekend: string;
+  wordtOnbekendDatum: string;
   nogNietDefinitief: string;
   verwacht: string;
   verwachtNogNiet: string;
@@ -46,8 +47,9 @@ export const wordtToevoeging: (m: Mutatie, t: MutatieTeksten) => string = wordtT
 
 export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzigd = false, zonderDatum = false }: { m: Mutatie; t: MutatieTeksten; metControles?: boolean; ongewijzigd?: boolean; zonderDatum?: boolean }) {
   const bevestigd = m.controles.filter((c) => c.uitkomst === "bevestigd").length;
-  const fase = ongewijzigd ? t.ongewijzigd : { a: t.faseA, b: t.faseB, c: t.faseC }[m.fase];
-  const faseKlasse = ongewijzigd ? "fase-0" : `fase-${m.fase}`;
+  const status: string = m.status ?? statusVan(m, ongewijzigd);
+  const fase = ongewijzigd ? t.ongewijzigd : status;
+  const faseKlasse = ongewijzigd || /[.;]/.test(status) ? "fase-0" : `fase-${m.fase}`;
   const toelichting = nietBreken(ramingLabel(toelichtingTekst(m), t.ramingUitleg));
   const nu = m.nu ?? null;
   const nuLang = nu !== null && nu.length > KORT;
@@ -61,7 +63,7 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
     <li className="mut" id={m.id}>
       <div className="mut-wanneer">
         {m.ingangsdatum ? <b>{nietBreken(datumLang(m.ingangsdatum))}</b> : zonderDatum ? null : <b>{t.datumOnbekend}</b>}
-        <span className={`fase ${faseKlasse}`}>{fase}</span>
+        <span className={`fase ${faseKlasse}${!ongewijzigd && /[.;]/.test(status) ? " fase-zin" : ""}`}>{fase}</span>
       </div>
       <div className="mut-tekst">
         <h3>{m.naam}</h3>
@@ -76,13 +78,11 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
         ) : null}
         {ongewijzigd ? null : (
           <p className="mut-waarde">
-            {t.wordt} <b>{nietBreken(m.nieuwe_waarde ?? t.wordtOnbekend)}</b>
+            {t.wordt} <b>{nietBreken(m.nieuwe_waarde ?? (isDatumParameter(m.parameter) ? t.wordtOnbekendDatum : t.wordtOnbekend))}</b>
             {m.nieuwe_waarde && wordtToevoeging(m, t) ? <span className="zacht"> {wordtToevoeging(m, t)}</span> : null}
           </p>
         )}
-        {ongewijzigd && volgensRegister ? <p className="mut-toelichting">{t.volgensRegister}</p> : null}
-        {ongewijzigd && !volgensRegister && bevestigd === 0 ? <p className="mut-toelichting">{t.volgensPeil}</p> : null}
-        {toelichting ? <p className="mut-toelichting">{toelichting}</p> : null}
+        {toelichting ? toelichting.split(/\s(?=Daarnaast ligt wetsvoorstel)/).map((deel, i) => <p key={i} className="mut-toelichting">{deel}</p>) : null}
         <p className="mut-bron">
           <span>{t.bronregel}</span>{" "}
           {m.bron_url ? (
@@ -102,7 +102,7 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
           <p className="mut-controle">
             {bevestigd > 0
               ? `${ongewijzigd ? `${t.ongewijzigdBevestigd}: ` : ""}${bevestigd} ${bevestigd === 1 ? t.controleEen : t.controleMeer}${m.akkoord ? `, ${t.akkoord}` : ""}`
-              : ongewijzigd ? t.volgensPeil : t.geenControles}
+              : ongewijzigd ? (volgensRegister ? t.volgensRegister : t.volgensPeil) : t.geenControles}
           </p>
         ) : null}
       </div>

@@ -7,12 +7,13 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { trefwoordenVoor } from "./peil-trefwoorden.mjs";
 import { bronVelden, normaliseerKenmerk } from "./peil-bron.mjs";
-import { bronLabelVoor, bronNaamZoek, datumsNaarTekst, eindpunt, ontdubbelPerParameter, publiekeTekst, ramingOpruimen, schoneBronNaam, schoonOmschrijving, toelichtingVoor, zegtOnveranderd, zonderIngangsdatum } from "./peil-mutatie-tekst.mjs";
+import { statusVan as regelStatus } from "./peil-weergave.mjs";
+import { bronLabelVoor, zoekWaarde, bronNaamZoek, datumsNaarTekst, eindpunt, ontdubbelPerParameter, publiekeTekst, ramingOpruimen, schoneBronNaam, schoonOmschrijving, toelichtingVoor, zegtOnveranderd, zonderIngangsdatum } from "./peil-mutatie-tekst.mjs";
 
 /** JSON voor publiek gebruik: "m2" wordt "m²". */
 const json = (o) => JSON.stringify(o).replace(/(?<![A-Za-z0-9])m2(?!\d)/g, "m²");
 const exportDag = (process.env.PEIL_EXPORT_DATUM ?? new Date().toISOString()).slice(0, 10);
-const kenm = (k) => publiekeTekst(datumsNaarTekst(normaliseerKenmerk(k)));
+const kenm = (k) => publiekeTekst(datumsNaarTekst(normaliseerKenmerk(k)), false);
 const bron = process.argv[2];
 if (!bron) {
   console.error("Gebruik: node scripts/peil-export.mjs /pad/naar/register.json [/pad/naar/tools.json]");
@@ -326,7 +327,7 @@ function bouwKaart(slug, repos, openbaar) {
       bron_kenmerk: p.bron_kenmerk ? kenm(p.bron_kenmerk) : null,
       // Documentnaam voor de linktekst, de overige vindplaatsen en de datum waarop de bronpagina zelf is bijgewerkt.
       bron_naam: bronNaamZoek(p.bron_kenmerk),
-      bron_rest: publiekeTekst(datumsNaarTekst(bronVelden(p.bron_kenmerk).rest)),
+      bron_rest: publiekeTekst(datumsNaarTekst(bronVelden(p.bron_kenmerk).rest), false),
       bron_bijgewerkt: bronVelden(p.bron_kenmerk).bijgewerkt,
       instantie: p.instantie ?? null,
       verificatiedatum: p.verificatiedatum ?? null,
@@ -440,7 +441,8 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
 
 const ONGEWIJZIGD_SOORTEN = new Set(["bevestigd_ongewijzigd", "ongewijzigd_volgens_registertekst", "verwacht_ongewijzigd"]);
 // Een regel met een secundaire bron of raming is een verwachting: de tekst zegt dat altijd, ook als de regel zelf het woord mist.
-const verwachtTekst = (t, bronsoort) => ((bronsoort === "secundair" || bronsoort === "raming") && t && !/verwacht/i.test(t) ? `Verwacht: ${t}` : t);
+const kleinBegin = (t) => (/^[A-ZÉ][a-zà-ÿ-]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t);
+const verwachtTekst = (t, bronsoort) => ((bronsoort === "secundair" || bronsoort === "raming") && t && !/verwacht/i.test(t) ? `Verwacht: ${kleinBegin(t)}` : t);
 let mutatieWijzigingen = [];
 let mutatieOnveranderd = [];
 // Mutatierapport (data/mutaties.json). Een correctie vervangt de regel waar zij naar verwijst; bij dezelfde parameter
@@ -464,7 +466,7 @@ let mutatieOnveranderd = [];
     }
     const publiek = (v) => (v == null ? null : publiekeTekst(v));
     const alle = [...verste.values()].map((m) => {
-      const tekst = verwachtTekst(schoonOmschrijving(m.omschrijving), m.bronsoort);
+      const tekst = verwachtTekst(schoonOmschrijving(m.omschrijving), m.bronsoort).replace(/^(Verwacht(?:, afgeleid)?: )([A-ZÉ][a-zà-ÿ-])/, (x, a, b) => a + b.toLowerCase());
       const nu = publiek(huidig.get(m.parameter) ?? m.vorige_waarde_weergave ?? null);
       const nieuwe = zonderIngangsdatum(publiek(m.nieuwe_waarde_weergave ?? null), isoDatum(m.ingangsdatum));
       const bronNaam = m.bron_naam ? schoneBronNaam(m.bron_naam) : null;
@@ -502,7 +504,7 @@ let mutatieOnveranderd = [];
     // zeggen dat er niets verandert apart zetten als "bevestigd ongewijzigd".
     const gesorteerd = ontdubbelPerParameter(alle)
       .sort((a, b) => (a.ingangsdatum ?? "9999").localeCompare(b.ingangsdatum ?? "9999") || a.id.localeCompare(b.id));
-    const zonderIntern = (w) => { const c = { ...w }; delete c._onveranderd; return c; };
+    const zonderIntern = (w) => { const c = { ...w }; delete c._onveranderd; c.status = regelStatus(c, w._onveranderd); return c; };
     const wijzigingen = gesorteerd.filter((w) => !w._onveranderd).map(zonderIntern);
     const bevestigd_ongewijzigd = gesorteerd.filter((w) => w._onveranderd).map(zonderIntern);
     const per_fase = { a: 0, b: 0, c: 0 };
@@ -528,15 +530,16 @@ let mutatieOnveranderd = [];
   // Ongewijzigd: dezelfde status als op /peil/wijzigingen ("Ongewijzigd", "Blijft: <huidige waarde>").
   for (const w of mutatieOnveranderd) {
     const p = uit.parameters.find((x) => x.id === w.parameter);
-    if (p && !perParameter.has(p.id)) { p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst || "Blijft ongewijzigd.", bron: w.bron_url, waarde: null, ongewijzigd: true }; aangevuld++; }
+    if (p && !perParameter.has(p.id)) { p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst || "Blijft ongewijzigd.", bron: w.bron_url, waarde: null, ongewijzigd: true, status: w.status }; aangevuld++; }
   }
   for (const p of uit.parameters) {
     const w = perParameter.get(p.id);
     if (!w) continue;
-    const waarde = w.nieuwe_waarde ?? null;
+    const waarde = zoekWaarde(w.nieuwe_waarde ?? null, w.ingangsdatum);
     const extra = { definitief: w.fase === "b" || w.fase === "c", verwacht: w.bronsoort === "secundair" || w.bronsoort === "raming" };
     const bestaand = p.aangekondigd ?? null;
     if (bestaand) {
+      bestaand.status = w.status;
       if (waarde && !bestaand.waarde) {
         bestaand.waarde = waarde; Object.assign(bestaand, extra); if (!bestaand.datum) bestaand.datum = w.ingangsdatum; aangevuld++;
         // Geen oude omschrijving (met "(raming)") naast de nieuwe waarde: de omschrijving van de regel zelf gaat voor.
@@ -544,7 +547,7 @@ let mutatieOnveranderd = [];
       }
       else if (!("waarde" in bestaand)) bestaand.waarde = null;
     } else {
-      p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst, bron: w.bron_url, waarde, ongewijzigd: false, ...(waarde ? extra : {}) };
+      p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst, bron: w.bron_url, waarde, ongewijzigd: false, status: w.status, ...(waarde ? extra : {}) };
       aangevuld++;
     }
   }
@@ -553,7 +556,7 @@ let mutatieOnveranderd = [];
     const a = p.aangekondigd;
     if (a?.waarde && a.verwacht && /\(raming\)/i.test(a.omschrijving ?? "")) a.omschrijving = a.omschrijving.replace(/\s*\(raming\)/gi, "").trim();
   }
-  for (const p of uit.parameters) if (p.aangekondigd) { if (!("waarde" in p.aangekondigd)) p.aangekondigd.waarde = null; if (!("ongewijzigd" in p.aangekondigd)) p.aangekondigd.ongewijzigd = false; }
+  for (const p of uit.parameters) if (p.aangekondigd) { if (!p.aangekondigd.status) p.aangekondigd.status = "Aangekondigd"; if (!("waarde" in p.aangekondigd)) p.aangekondigd.waarde = null; if (!("ongewijzigd" in p.aangekondigd)) p.aangekondigd.ongewijzigd = false; }
   writeFileSync(doel, json(uit) + "\n");
   console.log(`peil-zoek.json: aangekondigd aangevuld bij ${aangevuld} parameters`);
 }

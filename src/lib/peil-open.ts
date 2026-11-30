@@ -127,6 +127,8 @@ export interface Mutatie {
   /** Toelichting zoals de bezoeker haar ziet (zonder herhaling van Nu en Wordt). Ontbreekt bij een oudere export: dan geldt tekst. */
   toelichting?: string;
   bron_label?: BronLabel | null;
+  /** Status zoals de export hem bepaalt (één functie voor de wijzigingenpagina en de zoekfunctie). */
+  status?: string;
 }
 
 export interface PeilMutaties {
