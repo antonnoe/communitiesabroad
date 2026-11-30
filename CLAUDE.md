@@ -41,7 +41,7 @@ src/
 │   ├── diensten/     # Diensten pagina
 │   ├── hoe-wij-werken/  # Hoe wij werken pagina
 │   ├── partners/     # Partners pagina
-│   ├── peil/         # Peil, zoekpagina voor gecontroleerde cijfers
+│   ├── peil/         # Peil, open keuken: zoeken, tellers, waarschuwer, mutatierapport (+ /peil/wijzigingen)
 │   ├── manifest/     # /manifest/tools (overzicht) en /manifest/tool/[slug] (toolkaart)
 │   ├── api/peil-melding/  # POST-route voor een melding bij een toolkaart
 │   ├── contact/      # Contact pagina
@@ -86,6 +86,7 @@ npm run test:peil # Test van scripts/peil-export.mjs
 ## Peil, toolkaarten en externe diensten
 
 - De Peil-data (`public/manifest/peil-zoek.json` en `public/manifest/tools/*.json`) komt uit `scripts/peil-export.mjs` (zie README, onderdeel Peil-export). De pagina's `/manifest/tools` en `/manifest/tool/<slug>` worden bij de build uit die JSON gemaakt.
+- Open keuken van `/peil`: `peil-open.json` (tellers), `peil-mutaties.json` (mutatierapport uit data/mutaties.json van Peil), `peil-waarschuwer.json` (peil/waarschuwer.json, terugval peil/bewaking.json), allemaal door `scripts/peil-export.mjs`; ontbrekende invoer geeft stand `geen_invoer`. Helpers in `src/lib/peil-open.ts`.
 - `POST /api/peil-melding` (`src/app/api/peil-melding/route.ts`) stuurt een melding bij een toolkaart door naar de intake van de cockpit (antonnoe-antons-cockpit-private.vercel.app, pad `/api/intake/melding`). Honingpot en een rem van 5 meldingen per uur per IP, in het geheugen.
 - Google Fonts (Poppins, Mulish) worden in `layout.tsx` geladen. De repo gebruikt geen omgevingsvariabelen.
 

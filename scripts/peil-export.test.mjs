@@ -336,3 +336,34 @@ test("aangekondigd: alleen omschrijving, datum en een https-bron", () => {
     assert.ok(a.bron === null || a.bron.startsWith("https://"), p.id);
   }
 });
+
+// ---- Open keuken: peil-mutaties.json, peil-waarschuwer.json, peil-open.json ----
+const leesManifest = (n) => JSON.parse(readFileSync(join(dirname(pad), n), "utf8"));
+
+test("peil-mutaties.json: alleen openbare velden, fasen a, b of c, geen vervangen regels", () => {
+  const m = leesManifest("peil-mutaties.json");
+  assert.ok(["ok", "geen_invoer"].includes(m.stand));
+  assert.equal(m.aantal, m.wijzigingen.length);
+  const toegestaan = new Set(["id", "parameter", "naam", "fase", "ingangsdatum", "tekst", "vorige_waarde", "nieuwe_waarde", "bron_naam", "bron_url", "bronsoort", "vastgelegd_op", "controles", "akkoord", "corrigeert"]);
+  const vervangen = new Set(m.wijzigingen.map((w) => w.corrigeert).filter(Boolean));
+  for (const w of m.wijzigingen) {
+    for (const k of Object.keys(w)) assert.ok(toegestaan.has(k), `${w.id}: ${k}`);
+    assert.ok(["a", "b", "c"].includes(w.fase), w.id);
+    assert.ok(!vervangen.has(w.id), `${w.id} is gecorrigeerd en mag niet meer getoond worden`);
+    for (const c of w.controles) assert.deepEqual(Object.keys(c).sort(), ["datum", "uitkomst"]);
+    assert.ok(w.bron_url === null || /^https:\/\//.test(w.bron_url), w.id);
+  }
+});
+
+test("peil-waarschuwer.json en peil-open.json: vaste vorm", () => {
+  const w = leesManifest("peil-waarschuwer.json");
+  assert.ok(["ok", "geen_invoer"].includes(w.stand));
+  assert.ok(w.stand === "geen_invoer" ? w.aantal_raakt_bedrag === null : Number.isInteger(w.aantal_raakt_bedrag));
+  const o = leesManifest("peil-open.json");
+  assert.ok(Number.isInteger(o.tellers.bedragen) && o.tellers.bedragen > 0);
+  assert.equal(o.tellers.per_land.FR + o.tellers.per_land.NL + o.tellers.per_land.XB, o.tellers.bedragen);
+  assert.equal(o.tellers.bedragen, data.parameters.length);
+  assert.ok(o.tellers.gecontroleerd <= o.tellers.bedragen);
+  assert.ok(Number.isInteger(o.open.te_verifieren) && Number.isInteger(o.open.tool_wijkt_af));
+  assert.ok(!/"(opmerkingen_intern|gebruikt_in|locatie|repo)"/.test(JSON.stringify([w, o, leesManifest("peil-mutaties.json")])));
+});

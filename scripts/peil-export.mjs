@@ -406,3 +406,126 @@ const index = {
 };
 writeFileSync(join(toolsMap, "index.json"), JSON.stringify(index) + "\n");
 for (const k of kaarten) console.log(`${k.slug}: ${k.aantal_bedragen} bedragen, ${k.rekenstappen.length} rekenstappen`);
+
+// ---- Open keuken: mutatierapport, waarschuwer en tellers voor /peil ----
+// Alleen openbare velden. Ontbreekt een invoerbestand, dan geen fout maar een bestand met een duidelijke stand
+// ("geen_invoer"), zodat de pagina "nog geen gegevens" toont en niet breekt.
+// Peil-wortel: bij aanroep met ../dist-intern/data/register.json is dat de map ernaast (../), met data/, peil/ en dist-intern/.
+const peilWortel = join(dataMap, "..", "..");
+const leesJson = (kandidaten) => {
+  for (const pad of kandidaten) {
+    try { return JSON.parse(readFileSync(pad, "utf8")); } catch { /* volgende kandidaat */ }
+  }
+  return null;
+};
+const manifestMap = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "manifest");
+const schrijfManifest = (naam, inhoud) => {
+  writeFileSync(join(manifestMap, naam), JSON.stringify(inhoud) + "\n");
+  console.log(`${naam} geschreven (stand ${inhoud.stand ?? "onbekend"})`);
+};
+const isoDatum = (s) => (typeof s === "string" && /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null);
+const isoTijd = (s) => (typeof s === "string" && !Number.isNaN(Date.parse(s)) ? new Date(s).toISOString() : null);
+const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
+
+// Mutatierapport (data/mutaties.json). Een correctie vervangt de regel waar zij naar verwijst; bij dezelfde parameter
+// en ingangsdatum telt alleen de verste fase (c boven b boven a), want fase a en b beschrijven dan dezelfde wijziging.
+{
+  const bronMut = leesJson([join(dataMap, "mutaties.json"), join(peilWortel, "data", "mutaties.json")]);
+  const regels = Array.isArray(bronMut?.mutaties) ? bronMut.mutaties : null;
+  if (!regels) {
+    schrijfManifest("peil-mutaties.json", { stand: "geen_invoer", bijgewerkt: null, aantal: 0, per_fase: { a: 0, b: 0, c: 0 }, wijzigingen: [] });
+  } else {
+    const namen = new Map(register.parameters.map((p) => [p.id, p.naam_nl]));
+    const vervangen = new Set(regels.map((m) => m.corrigeert).filter(Boolean));
+    const FASE = { a: 1, b: 2, c: 3 };
+    const verste = new Map();
+    for (const m of regels) {
+      if (vervangen.has(m.id) || !FASE[m.fase]) continue;
+      const sleutel = `${m.parameter}|${m.ingangsdatum ?? ""}`;
+      const huidig = verste.get(sleutel);
+      if (!huidig || FASE[m.fase] > FASE[huidig.fase] || (FASE[m.fase] === FASE[huidig.fase] && m.id > huidig.id)) verste.set(sleutel, m);
+    }
+    const wijzigingen = [...verste.values()]
+      .map((m) => ({
+        id: m.id,
+        parameter: m.parameter,
+        naam: namen.get(m.parameter) ?? m.parameter,
+        fase: m.fase,
+        ingangsdatum: isoDatum(m.ingangsdatum),
+        tekst: String(m.omschrijving ?? "").trim(),
+        vorige_waarde: m.vorige_waarde_weergave ?? null,
+        nieuwe_waarde: m.nieuwe_waarde_weergave ?? null,
+        bron_naam: m.bron_naam ?? null,
+        bron_url: httpsOfNull(m.bron_url),
+        bronsoort: m.bronsoort ?? null,
+        vastgelegd_op: isoDatum(m.vastgelegd_op),
+        // Controles: alleen datum en uitkomst, geen citaten of namen van controleurs.
+        controles: (m.verificaties ?? []).map((v) => ({ datum: isoDatum(v.datum), uitkomst: String(v.uitkomst ?? "") })),
+        akkoord: Boolean(m.akkoord_opdrachtgever),
+        ...(m.corrigeert ? { corrigeert: m.corrigeert } : {}),
+      }))
+      .sort((a, b) => (a.ingangsdatum ?? "9999").localeCompare(b.ingangsdatum ?? "9999") || a.id.localeCompare(b.id));
+    const per_fase = { a: 0, b: 0, c: 0 };
+    for (const w of wijzigingen) per_fase[w.fase]++;
+    schrijfManifest("peil-mutaties.json", { stand: "ok", bijgewerkt: isoDatum(bronMut.meta?.bijgewerkt), aantal: wijzigingen.length, per_fase, wijzigingen });
+  }
+}
+
+// De waarschuwer: aantal berichten dat een bedrag raakt in de afgelopen 7 dagen.
+// Eerste keus peil/waarschuwer.json (samenvatting); terugval op de kandidaten in peil/bewaking.json; anders "geen_invoer".
+{
+  const getal = (v) => (Number.isInteger(v) && v >= 0 ? v : null);
+  // Tolerant voor de precieze sleutelnaam: eerste getal in de samenvatting waarvan de naam "raak" bevat en 7 of zeven noemt.
+  const uitSamenvatting = (s) => {
+    if (!s || typeof s !== "object") return null;
+    for (const [k, v] of Object.entries(s)) if (/raak/i.test(k) && /(^|\D)7(\D|$)|zeven/i.test(k) && getal(v) !== null) return v;
+    for (const [k, v] of Object.entries(s)) if (/raak/i.test(k) && getal(v) !== null) return v;
+    return null;
+  };
+  const w = leesJson([join(peilWortel, "peil", "waarschuwer.json")]);
+  const b = leesJson([join(peilWortel, "peil", "bewaking.json")]);
+  let uit = { stand: "geen_invoer", bron: null, periode_dagen: 7, aantal_raakt_bedrag: null, bijgewerkt: null };
+  const uitW = w ? uitSamenvatting(w.samenvatting ?? w.meta?.samenvatting) : null;
+  if (w && uitW !== null) {
+    uit = { stand: "ok", bron: "waarschuwer", periode_dagen: 7, aantal_raakt_bedrag: uitW, bijgewerkt: isoTijd(w.meta?.run ?? w.meta?.bijgewerkt ?? w.bijgewerkt) };
+  } else if (b && Array.isArray(b.kandidaten)) {
+    uit = { stand: "ok", bron: "bewaking", periode_dagen: 7, aantal_raakt_bedrag: b.kandidaten.length, bijgewerkt: isoTijd(b.meta?.run) };
+  }
+  schrijfManifest("peil-waarschuwer.json", uit);
+}
+
+// Tellers en open keuken (peil-open.json). Tijdgebonden getallen (mediaan, meer dan 90 dagen) rekent de pagina zelf uit
+// de verificatiedatums, zodat ze niet verouderen tussen twee exporten.
+{
+  const vast = register.parameters.filter((p) => p.status === "vastgesteld" && !TIJDELIJK_UIT.has(p.id));
+  const landen = { FR: 0, NL: 0, XB: 0 };
+  for (const p of vast) if (p.land in landen) landen[p.land]++;
+  const verificaties = {};
+  for (const p of vast) { const d = isoDatum(p.verificatiedatum); if (d) verificaties[d] = (verificaties[d] ?? 0) + 1; }
+  const state = leesJson([join(peilWortel, "peil", "state.json")]);
+  const afwijkendUitRegister = vast.filter((p) => (p.gebruikt_in ?? []).some((g) => g.afwijkend === true)).length;
+  const afwijkend = getalOfNull(state?.totalen?.afwijkend_tussen_tools) ?? afwijkendUitRegister;
+  const bw = leesJson([join(peilWortel, "peil", "bronwacht.json")]);
+  const bk = leesJson([join(peilWortel, "peil", "bewaking.json")]);
+  const tijden = [["bronwacht", isoTijd(bw?.meta?.run)], ["bewaking", isoTijd(bk?.meta?.run)]].filter(([, t]) => t).sort((x, y) => y[1].localeCompare(x[1]));
+  schrijfManifest("peil-open.json", {
+    stand: "ok",
+    versie: register.meta?.versie ?? null,
+    versiedatum: register.meta?.versiedatum ?? null,
+    peildatum: register.meta?.peildatum ?? null,
+    tellers: {
+      bedragen: vast.length,
+      per_land: landen,
+      gecontroleerd: vast.filter((p) => statusVan(p) === "gecontroleerd").length,
+      tools: kaarten.length,
+    },
+    verificaties,
+    open: {
+      te_verifieren: register.parameters.filter((p) => p.status === "te_verifieren").length,
+      tool_wijkt_af: afwijkend,
+      bron_state: state ? "state.json" : "register",
+    },
+    bewaking: { laatste_run: tijden[0]?.[1] ?? null, bron: tijden[0]?.[0] ?? null },
+  });
+}
+function getalOfNull(v) { return Number.isInteger(v) && v >= 0 ? v : null; }

@@ -6,10 +6,81 @@ import { getContent } from "@/lib/content";
 import { datumLang, getPeilAantal, getToolIndex } from "@/lib/toolkaart";
 import PeilZoekFrame from "@/components/peil-zoek-frame";
 import KopieerBronregel from "@/components/kopieer-bronregel";
+import PeilMutatieRegel from "@/components/peil-mutatie";
+import {
+  controleLeeftijd,
+  eerstvolgende,
+  getPeilMutaties,
+  getPeilOpen,
+  getPeilWaarschuwer,
+  perIngangsdatum,
+  tijdstip,
+  vandaagIso,
+} from "@/lib/peil-open";
+
+// De pagina rekent met "vandaag" (mediaan, 90 dagen, eerstvolgende wijzigingen); elk uur vernieuwen.
+export const revalidate = 3600;
 
 interface PeilTekst {
   metadata: { title: string; description: string };
-  kop: { beeld?: string; bovenregel: string; titel: string; tekst: string; zoekTitel: string; datumzin: string };
+  kop: {
+    beeld?: string;
+    bovenregel: string;
+    titel: string;
+    tekst: string;
+    zoekTitel: string;
+    bewaaktVandaag: string;
+    bewaaktEerder: string;
+    versieregel: string;
+  };
+  tellers: {
+    titel: string;
+    bedragen: string;
+    bedragenVerdeling: string;
+    gecontroleerd: string;
+    gecontroleerdUitleg: string;
+    mediaan: string;
+    mediaanLabel: string;
+    mediaanUitleg: string;
+    tools: string;
+    toolsLabel: string;
+    toolsUitleg: string;
+  };
+  waarschuwer: { titel: string; tekst: string; aantalLabel: string; geenGegevens: string; bijgewerkt: string; bronBewaking: string };
+  mutaties: {
+    titel: string;
+    tekst: string;
+    perDatum: string;
+    een: string;
+    meer: string;
+    alle: string;
+    alleHref: string;
+    leeg: string;
+    geenGegevens: string;
+    faseA: string;
+    faseB: string;
+    faseC: string;
+    datumOnbekend: string;
+    wordt: string;
+    bronOntbreekt: string;
+    bronLabel: string;
+    controleEen: string;
+    controleMeer: string;
+    akkoord: string;
+    geenControles: string;
+    fasen: string;
+  };
+  open: {
+    titel: string;
+    tekst: string;
+    teVerifieren: string;
+    teVerifierenUitleg: string;
+    toolWijkt: string;
+    toolWijktUitleg: string;
+    oud: string;
+    oudUitleg: string;
+    geenGegevens: string;
+  };
   werking: {
     titel: string;
     stappen: { titel: string; tekst: string }[];
@@ -69,7 +140,14 @@ export default function PeilPage() {
     versiedatum: datumLang(index.versiedatum),
     stand: datumLang(index.stand),
   };
-  const datumdelen = t.kop.datumzin.split(/(\{versiedatum\}|\{stand\})/);
+  const vandaag = vandaagIso();
+  const open = getPeilOpen();
+  const mutaties = getPeilMutaties();
+  const waarschuwer = getPeilWaarschuwer();
+  const bew = tijdstip(open?.bewaking.laatste_run ?? null);
+  const leeftijd = open ? controleLeeftijd(open.verificaties, vandaag) : null;
+  const komend = mutaties && mutaties.stand === "ok" ? eerstvolgende(mutaties.wijzigingen, vandaag, 6) : [];
+  const datums = mutaties && mutaties.stand === "ok" ? perIngangsdatum(mutaties.wijzigingen, vandaag, 3) : [];
   const p = t.partners;
   const k = getContent<{ rekenwijzeLabel: string; rekenwijzeUitleg: string }>("toolkaart");
   const inControle = index.tools.filter((x) => x.rekenwijze === "nog in controle").length;
@@ -87,18 +165,152 @@ export default function PeilPage() {
           <p className="bovenregel">{t.kop.bovenregel}</p>
           <h1 id="peil-t1">{t.kop.titel}</h1>
           <p className="zacht smal">{t.kop.tekst}</p>
-          <p className="datumzin">
-            {datumdelen.map((d, i) =>
-              d === "{versiedatum}" || d === "{stand}" ? (
-                <b key={i}>{waarden[d.slice(1, -1) as "versiedatum" | "stand"]}</b>
-              ) : (
-                vul(d, waarden)
-              ),
-            )}
+          <p className="live">
+            {bew ? (
+              <span className="chip">
+                <span className="stip" aria-hidden="true" />
+                {vul(bew.datum === vandaag ? t.kop.bewaaktVandaag : t.kop.bewaaktEerder, { tijd: bew.tijd, datum: datumLang(bew.datum) })}
+              </span>
+            ) : null}
+            <span className="chip chip-rustig">{vul(t.kop.versieregel, { versie: waarden.versie, versiedatum: waarden.versiedatum })}</span>
           </p>
           <div id="zoek" className="zoekanker">
             <PeilZoekFrame src="/manifest/peil-zoek.html" titel={t.kop.zoekTitel} />
           </div>
+        </div>
+      </section>
+
+
+      <section className="blok gutter" aria-labelledby="peil-tellers">
+        <div className="in">
+          <h2 id="peil-tellers" className="verborgen">{t.tellers.titel}</h2>
+          {open ? (
+            <ul className="tellers">
+              <li className="teller">
+                <b className="getal">{open.tellers.bedragen}</b>
+                <span className="tl">{t.tellers.bedragen}</span>
+                <span className="tu">
+                  {vul(t.tellers.bedragenVerdeling, {
+                    fr: String(open.tellers.per_land.FR),
+                    nl: String(open.tellers.per_land.NL),
+                    xb: String(open.tellers.per_land.XB),
+                  })}
+                </span>
+              </li>
+              <li className="teller">
+                <b className="getal">{open.tellers.gecontroleerd}</b>
+                <span className="tl">{t.tellers.gecontroleerd}</span>
+                <span className="tu">{vul(t.tellers.gecontroleerdUitleg, { n: String(open.tellers.bedragen) })}</span>
+              </li>
+              <li className="teller">
+                <b className="getal">{leeftijd?.mediaan ?? "-"}</b>
+                <span className="tl">
+                  {t.tellers.mediaan}, {t.tellers.mediaanLabel}
+                </span>
+                <span className="tu">{t.tellers.mediaanUitleg}</span>
+              </li>
+              <li className="teller">
+                <b className="getal">{open.tellers.tools}</b>
+                <span className="tl">
+                  {t.tellers.tools} {t.tellers.toolsLabel}
+                </span>
+                <span className="tu">
+                  <Link href={t.tools.knopHref}>{t.tellers.toolsUitleg}</Link>
+                </span>
+              </li>
+            </ul>
+          ) : (
+            <p className="zacht">{t.waarschuwer.geenGegevens}</p>
+          )}
+        </div>
+      </section>
+
+      <section className="waarschuwer gutter" aria-labelledby="peil-waarschuwer">
+        <div className="in waarschuwer-in">
+          <div>
+            <h2 id="peil-waarschuwer">{t.waarschuwer.titel}</h2>
+            <p>{t.waarschuwer.tekst}</p>
+          </div>
+          <div className="waarschuwer-getal">
+            {waarschuwer && waarschuwer.stand === "ok" && waarschuwer.aantal_raakt_bedrag !== null ? (
+              <>
+                <b className="groot">{waarschuwer.aantal_raakt_bedrag}</b>
+                <span>{t.waarschuwer.aantalLabel}</span>
+                {waarschuwer.bijgewerkt ? (
+                  <span className="klein">
+                    {vul(t.waarschuwer.bijgewerkt, { datum: datumLang(tijdstip(waarschuwer.bijgewerkt)?.datum ?? null) })}
+                    {waarschuwer.bron === "bewaking" ? `. ${t.waarschuwer.bronBewaking}` : ""}
+                  </span>
+                ) : null}
+              </>
+            ) : (
+              <b className="geen">{t.waarschuwer.geenGegevens}</b>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="blok gutter" aria-labelledby="peil-mutaties">
+        <div className="in">
+          <h2 id="peil-mutaties">{t.mutaties.titel}</h2>
+          <p className="zacht smal">{t.mutaties.tekst}</p>
+          {mutaties && mutaties.stand === "ok" ? (
+            <>
+              {datums.length > 0 ? (
+                <ul className="datumtellers">
+                  {datums.map((d) => (
+                    <li key={d.datum}>
+                      <b>{d.aantal}</b>{" "}
+                      {vul(t.mutaties.perDatum, { wijzigingen: d.aantal === 1 ? t.mutaties.een : t.mutaties.meer, datum: datumLang(d.datum) })}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {komend.length > 0 ? (
+                <ol className="muts">
+                  {komend.map((m) => (
+                    <PeilMutatieRegel key={m.id} m={m} t={t.mutaties} />
+                  ))}
+                </ol>
+              ) : (
+                <p>{t.mutaties.leeg}</p>
+              )}
+              <p className="zacht klein-uitleg smal">{t.mutaties.fasen}</p>
+              <Link className="naartool" href={t.mutaties.alleHref}>
+                {vul(t.mutaties.alle, { n: String(mutaties.aantal) })} &rarr;
+              </Link>
+            </>
+          ) : (
+            <p>{t.mutaties.geenGegevens}</p>
+          )}
+        </div>
+      </section>
+
+      <section className="blok gutter" aria-labelledby="peil-open">
+        <div className="in">
+          <h2 id="peil-open">{t.open.titel}</h2>
+          <p className="zacht smal">{t.open.tekst}</p>
+          {open ? (
+            <ul className="tellers drie">
+              <li className="teller">
+                <b className="getal">{open.open.te_verifieren}</b>
+                <span className="tl">{t.open.teVerifieren}</span>
+                <span className="tu">{t.open.teVerifierenUitleg}</span>
+              </li>
+              <li className="teller">
+                <b className="getal">{open.open.tool_wijkt_af}</b>
+                <span className="tl">{t.open.toolWijkt}</span>
+                <span className="tu">{t.open.toolWijktUitleg}</span>
+              </li>
+              <li className="teller">
+                <b className="getal">{leeftijd?.ouderDan90 ?? "-"}</b>
+                <span className="tl">{t.open.oud}</span>
+                <span className="tu">{t.open.oudUitleg}</span>
+              </li>
+            </ul>
+          ) : (
+            <p>{t.open.geenGegevens}</p>
+          )}
         </div>
       </section>
 

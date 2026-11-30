@@ -15,11 +15,13 @@ body{background:#fff;color:#333;font-family:Mulish,system-ui,sans-serif;font-siz
 label{display:block;font-family:Poppins,sans-serif;font-weight:600;color:#800000;margin-bottom:6px}
 input{width:100%;min-height:48px;padding:10px 14px;font:inherit;color:#333;background:#fff;border:2px solid #800000;border-radius:12px}
 input:focus{outline:3px solid rgba(128,0,0,.25);outline-offset:1px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.filters[hidden]{display:none}
 .filters button{font:inherit;font-size:.92rem;min-height:44px;padding:6px 14px;color:#800000;background:#fff;border:2px solid #800000;border-radius:22px;cursor:pointer}
 .filters button[aria-pressed=true]{background:#800000;color:#fff}
 .filters button:focus-visible{outline:3px solid rgba(128,0,0,.25);outline-offset:1px}
 .melden{margin-top:6px}
+.land{display:inline-block;margin-right:8px;padding:0 9px;font-size:.78rem;font-weight:700;line-height:1.7;letter-spacing:.03em;color:#5c0000;background:#f6eaea;border:1px solid #e3c4c4;border-radius:999px;vertical-align:1px}
+details.meer-over{margin-top:6px;font-size:.92rem}details.meer-over summary{cursor:pointer;color:#800000;font-weight:700;min-height:44px;display:flex;align-items:center}details.meer-over>div{display:grid;gap:4px}
 .kop{margin:16px 0 8px;font-size:.9rem;color:#666}
 #res{margin-top:12px;display:grid;gap:12px}
 .kaart{border:1px solid #e3d8d8;border-radius:14px;padding:14px 16px;background:#fff}
@@ -30,7 +32,7 @@ input:focus{outline:3px solid rgba(128,0,0,.25);outline-offset:1px}
 .klein a{color:#800000;text-decoration:underline;display:inline-block;padding:2px 0}
 .voet{margin-top:12px;font-size:.85rem;color:#666}.voet a{color:#800000}
 .meer{margin-top:12px;font:inherit;min-height:48px;padding:8px 18px;color:#fff;background:#800000;border:2px solid #800000;border-radius:24px;cursor:pointer}
-details.vind{margin-top:4px;font-size:.88rem;color:#555}details.vind summary{cursor:pointer;color:#800000;min-height:32px;display:list-item}details.vind div{overflow-wrap:anywhere}
+details.vind{margin-top:4px;font-size:.88rem;color:#555}details.vind summary{cursor:pointer;color:#800000;min-height:44px;display:flex;align-items:center}details.vind div{overflow-wrap:anywhere}
 .leeg{padding:14px 16px;border-radius:14px;background:#f7f1f1}
 .leeg a{color:#800000;text-decoration:underline;display:inline-block;min-height:44px;line-height:44px}
 @media(max-width:480px){.rij{flex-direction:column;gap:2px}.waarde{text-align:left;max-width:100%}}
@@ -39,20 +41,18 @@ details.vind{margin-top:4px;font-size:.88rem;color:#555}details.vind summary{cur
 <body>
 <div class="wrap">
   <label for="q">Zoek een bedrag</label>
-  <input id="q" type="search" autocomplete="off" placeholder="Bijv. schenking, IFI">
-  <div class="filters" id="cat" role="group" aria-label="Categorie"></div>
-  <div class="filters" id="land" role="group" aria-label="Land"></div>
+  <input id="q" type="search" autocomplete="off" placeholder="Bijv. schenking, IFI, taxe foncière">
+  <div class="filters" id="cat" role="group" aria-label="Onderwerp"></div>
   <div class="kop" id="kop"></div>
   <div id="res" aria-live="polite"></div>
 </div>
 <script>
 (function(){
 var CATS=[['Alles','Alle onderwerpen']].concat(['Inkomstenbelasting','Erven en schenken','Vastgoed en wonen','Zorg, sociaal en administratie','Ondernemen','Energie en verbouwen'].map(function(c){return[c,c]}));
-var LANDEN=[['Beide','Beide landen'],['FR','Frankrijk'],['NL','Nederland']];
-var cat='Alles',lnd='Beide',alle=false;
+var cat='Alles',alle=false;
 var MAIL='info@communitiesabroad.com';
 var data=[],q=document.getElementById('q'),res=document.getElementById('res'),kop=document.getElementById('kop');
-var LAND={FR:'Frankrijk',NL:'Nederland',XB:'Nederland en Frankrijk'};
+var LAND={FR:'Frankrijk',NL:'Nederland',XB:'Nederland en Frankrijk'},LABEL={FR:'FR',NL:'NL',XB:'NL-FR'};
 var MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -84,9 +84,13 @@ function kaart(p){
     var vb=vp.bron_url?'<a href="'+esc(vp.bron_url)+'" target="_blank" rel="noopener">'+esc(vk||'bron')+'</a>':esc(vk);
     vanaf='<div class="klein">Vanaf '+esc(datum(vp.geldig_van))+': <b>'+esc(vp.waarde_weergave)+'</b>'+(vb?' (bron: '+vb+(vp.verificatiedatum?', gecontroleerd op '+esc(datum(vp.verificatiedatum)):'')+')':'')+'</div>'}
   var meld='mailto:'+MAIL+'?subject='+encodeURIComponent('Peil: '+p.naam)+'&body='+encodeURIComponent('Bedrag: '+p.naam+'\nWaarde volgens Peil: '+p.waarde_weergave+'\nWat klopt er volgens u niet, en wat is uw bron?\n\n(kenmerk: '+p.id+')');
-  return '<article class="kaart"><div class="rij"><div class="naam">'+esc(p.naam)+'</div><div class="waarde">'+esc(p.waarde_weergave)+'</div></div>'+
-   vanaf+gebruikt+(geldt?'<div class="klein">'+geldt+'</div>':'')+bron+(d?'<div class="klein">Gecontroleerd op '+esc(d)+'</div>':'')+
-   '<div class="klein melden"><a href="'+esc(meld)+'">Klopt dit niet? Meld het</a></div></article>';
+  var bronkop=bron.indexOf('<details')>-1?bron.slice(0,bron.indexOf('<details')):bron;
+  var bronvol=bron.indexOf('<details')>-1?bron.slice(bron.indexOf('<details')):'';
+  var bronkort=bronkop.replace(/^<div class="klein">/,'').replace(/<\/div>$/,'');
+  var meer=(geldt?'<div class="klein">'+geldt+'</div>':'')+gebruikt+bronvol+'<div class="klein melden"><a href="'+esc(meld)+'">Klopt dit niet? Meld het</a></div>';
+  return '<article class="kaart"><div class="rij"><div class="naam"><span class="land" title="'+esc(land)+'">'+esc(LABEL[p.land]||p.land||'')+'</span>'+esc(p.naam)+'</div><div class="waarde">'+esc(p.waarde_weergave)+'</div></div>'+
+   vanaf+'<div class="klein">'+bronkort+(bronkort&&d?' &middot; ':'')+(d?'Gecontroleerd op '+esc(d):'')+'</div>'+
+   '<details class="meer-over"><summary>Meer over dit bedrag</summary><div>'+meer+'</div></details></article>';
 }
 function voorbeelden(){
   var ids=['abattement_per_kind','woonlandfactor','ir.schijven'],out=[];
@@ -115,10 +119,26 @@ function score(p,t){
   if(delen(p,t))return 6;
   return -1;
 }
+// Nederlandse en Franse varianten: wie één van beide typt, vindt ook de ander.
+var SYN={schenking:['donation','don'],donation:['schenking','schenken'],schenken:['donation'],erfenis:['succession','erfrecht'],succession:['erfenis','erfbelasting'],
+ inkomstenbelasting:['impot revenu','ir'],impot:['belasting'],belasting:['impot'],vermogensbelasting:['ifi'],ifi:['vermogensbelasting'],
+ onroerendgoedbelasting:['taxe fonciere'],grondbelasting:['taxe fonciere'],woonbelasting:['taxe habitation'],pensioen:['retraite'],retraite:['pensioen'],
+ huur:['loyer'],loyer:['huur'],notaris:['notaire'],notaire:['notaris'],btw:['tva'],tva:['btw'],meerwaarde:['plus value','plus-value'],plusvalue:['meerwaarde'],
+ overdrachtsbelasting:['dmto','droits de mutation'],zorgverzekering:['mutuelle','assurance maladie'],mutuelle:['zorgverzekering'],ziektekosten:['assurance maladie','secu'],
+ verzekering:['assurance'],assurance:['verzekering'],levensverzekering:['assurance vie'],huis:['maison','woning'],maison:['huis'],woning:['logement','huis'],
+ energielabel:['dpe'],ondernemer:['entrepreneur'],starter:['acre'],bedrijf:['entreprise'],loon:['salaire'],salaris:['salaire']};
+function zoekScore(p,w){
+  var best=score(p,w),alt=SYN[w]||[];
+  for(var a=0;a<alt.length;a++){var zin=alt[a].split(' '),som=0,ok=true;
+    for(var z=0;z<zin.length;z++){var x=score(p,zin[z]);if(x<0){ok=false;break}som+=x}
+    if(ok&&(best<0||som+1<best))best=som+1}
+  return best;
+}
 function render(){
   var t=norm(q.value).trim(),html;
-  function pas(p){return (cat==='Alles'||p.categorie===cat)&&(lnd==='Beide'||p.land===lnd||p.land==='XB')}
-  if(!t&&cat==='Alles'&&lnd==='Beide'){
+  function pas(p){return cat==='Alles'||p.categorie===cat}
+  catEl.hidden=!!t;
+  if(!t&&cat==='Alles'){
     kop.textContent='Voorbeelden';
     html=voorbeelden().map(kaart).join('');
     html+='<div class="voet">Geen mailprogramma? Mail naar '+MAIL+'.</div>';
@@ -129,7 +149,7 @@ function render(){
       if(!pas(p))return;
       var s=0;
       for(var k=0;k<woorden.length;k++){
-        var x=score(p,woorden[k]);
+        var x=zoekScore(p,woorden[k]);
         if(x<0){s=-1;break}
         s+=x;
       }
@@ -139,30 +159,23 @@ function render(){
     var tot=r.length;
     if(t&&!alle)r=r.slice(0,20);
     kop.textContent=tot?(tot>r.length?(r.length+' van '+tot+' getoond'):(tot+' gevonden')):'';
-    var elders=0;
-    if(!tot&&t&&(cat!=='Alles'||lnd!=='Beide')){
-      data.forEach(function(p){for(var k=0;k<woorden.length;k++){if(score(p,woorden[k])<0)return}elders++});
-    }
-    function label(l,w){for(var i=0;i<l.length;i++)if(l[i][0]===w)return l[i][1];return w}
     html=r.length?r.map(function(x){return kaart(x[1])}).join(''):
-      (elders?'<div class="leeg">Niets gevonden binnen de gekozen filters ('+esc([cat!=='Alles'?label(CATS,cat):'',lnd!=='Beide'?label(LANDEN,lnd):''].filter(Boolean).join(', '))+'). Zonder filters zijn er '+elders+' resultaten. <button type="button" class="meer" id="wis">Zoek in alle onderwerpen en landen</button></div>':
-      '<div class="leeg">Geen bedrag gevonden. Mist u een bedrag? Laat het ons weten per <a href="mailto:'+MAIL+'?subject='+encodeURIComponent('Peil: ontbrekend bedrag')+'">e-mail</a>.</div>');
+      '<div class="leeg">Geen bedrag gevonden. Mist u een bedrag? Laat het ons weten per <a href="mailto:'+MAIL+'?subject='+encodeURIComponent('Peil: ontbrekend bedrag')+'">e-mail</a>.</div>';
     if(tot>r.length)html+='<button type="button" class="meer" id="meer">Toon alle '+tot+'</button>';
     if(r.length)html+='<div class="voet">Geen mailprogramma? Mail naar '+MAIL+'.</div>';
   }
   res.innerHTML=html;
   var mb=document.getElementById('meer');if(mb)mb.onclick=function(){alle=true;render()};
-  var wb=document.getElementById('wis');if(wb)wb.onclick=function(){cat='Alles';lnd='Beide';alle=false;knoppen(document.getElementById('cat'),CATS,function(){return cat},function(v){cat=v});knoppen(document.getElementById('land'),LANDEN,function(){return lnd},function(v){lnd=v});render()};
   melden();
 }
+var catEl=document.getElementById('cat');
 function knoppen(el,lijst,get,set){
   el.innerHTML=lijst.map(function(x){return '<button type="button" data-w="'+esc(x[0])+'" aria-pressed="'+(get()===x[0])+'">'+esc(x[1])+'</button>'}).join('');
   el.onclick=function(e){var b=e.target.closest('button');if(!b)return;set(b.getAttribute('data-w'));alle=false;knoppen(el,lijst,get,set);render()};
 }
 function melden(){try{window.parent.postMessage({type:'ca-hoogte',id:'peil-zoek',hoogte:document.documentElement.scrollHeight},'*')}catch(e){}}
-knoppen(document.getElementById('cat'),CATS,function(){return cat},function(v){cat=v});
-knoppen(document.getElementById('land'),LANDEN,function(){return lnd},function(v){lnd=v});
-q.addEventListener('input',function(){alle=false;render()});
+knoppen(catEl,CATS,function(){return cat},function(v){cat=v});
+q.addEventListener('input',function(){alle=false;if(cat!=='Alles'){cat='Alles';knoppen(catEl,CATS,function(){return cat},function(v){cat=v})}render()});
 if(window.ResizeObserver)new ResizeObserver(melden).observe(document.body);
 window.addEventListener('load',melden);
 fetch('peil-zoek.json').then(function(r){return r.json()}).then(function(j){data=j.parameters||[];render()})
