@@ -118,12 +118,121 @@
 .pl .naartool { display: inline-flex; align-items: center; min-height: 44px; }
 .pl .knop { min-height: 44px; }
 
-/* Herstelronde: nul bij de waarschuwer, Nu/Wordt in het mutatierapport */
-.pl .waarschuwer-getal .nul { font-size: 0.88rem; line-height: 1.5; margin-top: 4px; }
-.pl .mut-waarde { font-size: 0.98rem; }
-.pl details.mut-nu summary { cursor: pointer; font-size: 0.98rem; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
-.pl details.mut-nu p { font-size: 0.95rem; }
-.pl .mut-meer { color: var(--merk); text-decoration: underline; font-size: 0.85rem; }
-.pl .mut-bron { font-size: 0.82rem !important; line-height: 1.55; }
-.pl .mut-bron a { min-height: 44px; }
-.pl .mut-controle { display: block; margin-left: 0; }
+/* Mutatiekaart: toelichting en bron in minstens 15 pixels, donkerder grijs, bronlink op een eigen regel */
+.pl .mut-waarde { font-size: 1rem; }
+.pl .mut-toelichting { font-size: 0.9rem; line-height: 1.6; color: #4a5361; }
+.pl .mut-bron { font-size: 0.9rem; line-height: 1.6; color: #4a5361; display: block; }
+.pl .mut-bron a { display: inline; font-weight: 700; padding-block: 10px; }
+.pl .mut-controle { font-size: 0.9rem; color: #4a5361; }
+.pl .nieuwsbron { display: inline-block; margin-left: 10px; font-size: 0.85rem; font-weight: 700; color: var(--let); background: var(--let-bg); border: 1px solid var(--let-rand); border-radius: 999px; padding: 0 10px; }
+.pl details.mut-nu summary { cursor: pointer; font-size: 1rem; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; list-style: none; }
+.pl details.mut-nu summary::-webkit-details-marker { display: none; }
+.pl details.mut-nu .mut-meer { color: var(--merk); text-decoration: underline; font-size: 0.9rem; }
+.pl details.mut-nu .mut-meer-open { display: none; }
+.pl details.mut-nu[open] .mut-meer-open { display: inline; }
+.pl details.mut-nu[open] .mut-meer-dicht, .pl details.mut-nu[open] .mut-kort { display: none; }
+.pl details.mut-nu p { font-size: 1rem; }
+
+/* Dashboard: kaarten in plaats van lijnen */
+.pl .dash-sectie .in { padding-block: 22px; display: grid; gap: 14px; }
+.pl .dash-kop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.pl .dash-sectie h2, .pl .dash-smal h2 { font-size: 1.5rem; }
+.pl .dash-hint { color: #4a5361; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pl .dash-twee { display: flex; flex-wrap: wrap; gap: 28px; }
+.pl .dash-breed { flex: 3 1 520px; min-width: 0; display: grid; gap: 14px; align-content: start; }
+.pl .dash-smal { flex: 2 1 340px; min-width: 0; display: grid; gap: 14px; align-content: start; }
+.pl .muts { border-top: 0; display: grid; gap: 12px; }
+.pl .mut { background: var(--vlak); border: 1px solid var(--lijn); border-radius: 12px; padding: 16px 18px; }
+.pl .zoekkop .in { max-width: 1200px; }
+.pl .dash-sectie .in, .pl .dash-kpi-sectie .in { max-width: 1200px; }
+
+/* Statuschip: groen, oranje of rood */
+.pl .chip-groen { background: #e6f4ea; border-color: #b9dcc4; color: #0f5a2a; }
+.pl .chip-oranje { background: #fff1dc; border-color: #f0c98a; color: #7a4300; }
+.pl .chip-oranje .stip { background: #c77700; animation: none; }
+.pl .chip-rood { background: #fdeaea; border-color: #e8a8a8; color: #8a1010; }
+.pl .chip-rood .stip { background: #b3261e; animation: none; }
+
+/* KPI-blok in donkerblauw */
+.pl .dash-kpi-sectie .in { padding-block: 24px 8px; }
+.pl .kpis { list-style: none; margin: 0; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; background: #0b1b33; border-radius: 16px; }
+.pl .kpis li { display: flex; flex-direction: column; gap: 6px; border-left: 1px solid rgba(95, 214, 217, 0.35); padding-left: 18px; min-width: 0; }
+.pl .kpis .getal { font-family: var(--font-heading), Poppins, system-ui, sans-serif; font-weight: 600; font-size: 2.4rem; line-height: 1.05; color: #fff; font-variant-numeric: tabular-nums; }
+.pl .kpis .tl { color: #5fd6d9; font-weight: 700; font-size: 1rem; }
+.pl .kpis .tu { color: #c9d4e4; font-size: 0.95rem; line-height: 1.5; }
+.pl .kpis a { color: #fff; }
+
+/* Waarschuwer als kaart met bordeauxrode kop */
+.pl .waarschuwer-kaart { border: 1px solid var(--lijn); border-radius: 16px; overflow: hidden; background: var(--vlak); }
+.pl .waarschuwer-kop { background: var(--merk); color: #fff; padding: 16px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.pl .waarschuwer-titel { display: flex; align-items: center; gap: 12px; }
+.pl .waarschuwer-titel h2 { color: #fff; font-size: 1.5rem; margin: 0; }
+.pl .waarschuwer-bijgewerkt { display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 600; }
+.pl .stip-wit { background: #fff; animation: peil-puls-wit 2s ease-out infinite; }
+@keyframes peil-puls-wit { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.55); } 70% { box-shadow: 0 0 0 8px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+@media (prefers-reduced-motion: reduce) { .pl .stip-wit { animation: none; } }
+.pl .waarschuwer-lijf { padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 24px; }
+.pl .waarschuwer-links { flex: 2 1 380px; min-width: 0; display: grid; gap: 12px; align-content: start; }
+.pl .waarschuwer-links p { line-height: 1.7; color: #3b4452; }
+.pl .bronchips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pl .bronchip { font-size: 0.9rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: #dff7f7; color: #0b4f52; line-height: 1.4; }
+.pl .bronchip-mis { background: #fff1dc; color: #7a4300; }
+.pl .waarschuwer-rechts { flex: 1 1 260px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; }
+.pl .minitegel { background: #f4f7fa; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pl .minitegel b { font-family: var(--font-heading), Poppins, system-ui, sans-serif; font-weight: 600; font-size: 1.75rem; color: #0b1b33; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pl .minitegel span { font-size: 0.9rem; color: #4a5361; line-height: 1.4; }
+.pl .minitegel-wit { background: #fff; }
+.pl .minitegel-noot { grid-column: 1 / -1; font-size: 0.95rem; color: #3b4452; line-height: 1.5; }
+.pl .waarschuwer-rechts .geen { grid-column: 1 / -1; font-weight: 700; }
+@media (max-width: 520px) { .pl .waarschuwer-rechts { grid-template-columns: 1fr 1fr; } }
+
+/* Bewaking vandaag */
+.pl .bewaking-paneel { background: #f4f7fa; border-radius: 12px; padding: 18px; display: grid; gap: 14px; }
+.pl .bewaking-paneel > p { font-size: 0.95rem; line-height: 1.6; color: #3b4452; }
+.pl .bewaking-tegels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pl .kleinkop { font-size: 0.85rem; font-weight: 700; color: #4a5361; letter-spacing: 0.04em; text-transform: uppercase; }
+.pl .ter-beoordeling { display: grid; gap: 6px; }
+.pl .ter-beoordeling p { font-size: 0.95rem; line-height: 1.6; }
+
+/* Signalen */
+.pl .signaalkaarten { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.pl .signaal { background: var(--vlak); border: 1px solid var(--lijn); border-top: 4px solid; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pl .signaal-rood { border-top-color: #b3261e; }
+.pl .signaal-oranje { border-top-color: #e8a33d; }
+.pl .signaal .getal { font-family: var(--font-heading), Poppins, system-ui, sans-serif; font-weight: 600; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pl .signaal .tl { font-weight: 700; }
+.pl .signaal .tu { font-size: 0.95rem; color: #4a5361; line-height: 1.5; }
+.pl .tabelwrap { overflow-x: auto; border: 1px solid var(--lijn); border-radius: 12px; background: var(--vlak); }
+.pl .dash-tabel { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 480px; }
+.pl .dash-tabel thead tr { background: #f4f7fa; text-align: left; }
+.pl .dash-tabel th, .pl .dash-tabel td { padding: 11px 16px; text-align: left; vertical-align: top; }
+.pl .dash-tabel tbody tr { border-top: 1px solid var(--lijn); }
+.pl .dash-tabel tbody th { font-weight: 600; }
+.pl .dash-tabel td { color: #3b4452; }
+.pl .tabelvoet { font-size: 0.9rem; color: #4a5361; padding: 10px 16px; border-top: 1px solid var(--lijn); }
+.pl .dash-open { margin-top: 6px; }
+
+/* Van bron tot tool */
+.pl .blokje { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; }
+.pl .blokje-nu { background: #5fd6d9; }
+.pl .blokje-straks { background: #e8a33d; margin-left: 12px; }
+.pl .route { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.pl .routekaart { background: #0b1b33; color: #e6eef8; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pl .routenr { font-family: var(--font-heading), Poppins, system-ui, sans-serif; font-size: 0.85rem; color: #5fd6d9; font-weight: 600; text-transform: uppercase; }
+.pl .routekaart h3 { font-size: 1.25rem; color: #fff; }
+.pl .routekaart p { font-size: 0.95rem; line-height: 1.55; padding-left: 10px; }
+.pl .route-nu { border-left: 3px solid #5fd6d9; }
+.pl .route-straks { border-left: 3px solid #e8a33d; color: #f6dcb0; }
+
+/* Bronnen */
+.pl .bronbalken { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pl .bronrij { display: flex; justify-content: space-between; gap: 12px; font-size: 0.95rem; }
+.pl .balk { height: 8px; background: #eef1f5; border-radius: 4px; margin-top: 5px; }
+.pl .balk div { height: 8px; border-radius: 4px; background: #0b1b33; }
+
+/* Tekst onder de kaarten leesbaar houden */
+.pl .teller .tu { font-size: 0.95rem; color: #4a5361; }
+.pl .zacht { color: #4a5361; }
+.pl .klein-uitleg { font-size: 0.92rem; }
+.pl .voorbehoud { font-size: 0.95rem; color: #4a5361; }
+.pl .dash-sectie .in.dash-twee { display: flex; }

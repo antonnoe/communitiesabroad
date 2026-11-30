@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { ontdubbelPerParameter, schoonOmschrijving, zegtOnveranderd } from "./peil-mutatie-tekst.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -328,10 +329,11 @@ test("geen Franse controletekst zichtbaar in peil-zoek.json en de toolkaarten", 
   assert.ok(!/vérifié|modifié|mis à jour/i.test(tekstenAlles));
 });
 
-test("aangekondigd: alleen omschrijving, datum en een https-bron", () => {
+test("aangekondigd: alleen omschrijving, datum, waarde en een https-bron", () => {
   for (const p of data.parameters.filter((x) => x.aangekondigd)) {
     const a = p.aangekondigd;
-    assert.deepEqual(Object.keys(a).sort(), ["bron", "datum", "omschrijving"], p.id);
+    assert.deepEqual(Object.keys(a).sort(), ["bron", "datum", "omschrijving", "waarde"], p.id);
+    assert.ok(a.waarde === null || typeof a.waarde === "string", p.id);
     assert.ok(typeof a.omschrijving === "string" && a.omschrijving.length > 0, p.id);
     assert.ok(a.bron === null || a.bron.startsWith("https://"), p.id);
   }
@@ -382,4 +384,83 @@ test("geen procesnotities van de redactie in de vindplaatsen die een bezoeker zi
     for (const b of k.bedragen) assert.ok(!verboden.test((b.bron_kenmerk ?? "") + (b.bron_rest ?? "")), `${k.slug}: ${b.id}`);
     for (const s of k.rekenstappen) assert.ok(!verboden.test(s.bron_kenmerk ?? ""), `${k.slug}: ${s.id}`);
   }
+});
+
+
+// ---- Mutatierapport voor bezoekers: geen interne taal, ontdubbeld, ongewijzigd apart ----
+const TECHNISCH = /waarde_json|\bnull\b|\bfase\s+[abc]\b|\bm\.20\d{2}\.\d{3,4}\b|verificatie|akkoord|ijkmoment|sleuteltabel|titel van het artikel gelezen|secundaire bron/i;
+
+test("schoonOmschrijving: echte teksten uit mutaties.json zonder interne taal", () => {
+  assert.equal(
+    schoonOmschrijving("Quelle revalorisation pour le Smic à compter du 1er décembre ?. Het gepubliceerde décret n° 2026-1082 verhoogt de SMIC per 1 december 2026 in het Franse vasteland tot 12,51 euro per uur; het maand- en jaarbedrag staan niet in de tekst, dus waarde_json blijft null."),
+    "Het gepubliceerde décret n° 2026-1082 verhoogt de SMIC per 1 december 2026 in het Franse vasteland tot 12,51 euro per uur; het maand- en jaarbedrag staan niet in de tekst.",
+  );
+  assert.ok(!/Quelle/.test(schoonOmschrijving("Quelle revalorisation pour le Smic à compter du 1er décembre ?. Iets in het Nederlands.")));
+  const aow = schoonOmschrijving("Correctie op m.2026.0037: de reeks liep tot en met 2031. AOW-leeftijd 67 jaar tot en met 2027. Fase b volgt met twee verificaties en akkoord.");
+  assert.equal(aow, "AOW-leeftijd 67 jaar tot en met 2027.");
+  const pensioen = schoonOmschrijving("PLF 2027 artikel 3 (regering): plafond van 4.439 naar 3.000 euro (titel van het artikel gelezen, tekst en ingangsjaar niet). Senaat wil schrappen.");
+  assert.equal(pensioen, "PLF 2027 artikel 3 (regering): plafond van 4.439 naar 3.000 euro. Senaat wil schrappen.");
+  assert.equal(schoonOmschrijving("Barème 2026 met 2,1 procent geïndexeerd (PLF 2027 art. 2; cijfers via secundaire bron, nog niet geverifieerd) (raming)"), "Barème 2026 met 2,1 procent geïndexeerd (raming)");
+  assert.equal(schoonOmschrijving("Premies volgen in december; de sleuteltabel 2027 gaat uit van 36,23 procent (raming)"), "Premies volgen in december. (raming)".replace(". (raming)", " (raming)"));
+});
+
+test("zegtOnveranderd: alleen regels die zelf zeggen dat niets verandert", () => {
+  assert.equal(zegtOnveranderd("Tarief blijft 36 procent in 2027 (raming)"), true);
+  assert.equal(zegtOnveranderd("Grens blijft 78.426 euro"), true);
+  assert.equal(zegtOnveranderd("Schijfgrens naar 162.795 euro, tarieven ongewijzigd"), false);
+  assert.equal(zegtOnveranderd("Woningtarief van 8 naar 7 procent; 2 procent ongewijzigd"), false);
+  assert.equal(zegtOnveranderd("de gunstregeling geldt alleen nog als premies in geld worden betaald; de bedragen wijzigen niet"), false);
+});
+
+test("ontdubbelPerParameter: een regel zonder datum valt weg naast een regel met datum", () => {
+  const l = [
+    { id: "a", parameter: "p.x", ingangsdatum: "2027-01-01" },
+    { id: "b", parameter: "p.x", ingangsdatum: null },
+    { id: "c", parameter: "p.y", ingangsdatum: null },
+  ];
+  assert.deepEqual(ontdubbelPerParameter(l).map((m) => m.id), ["a", "c"]);
+});
+
+const MUTATIES_BRON = "/home/claude/peil-nl-fr/data/mutaties.json";
+test("mutaties.json van Peil (als aanwezig): geen interne termen na het opschonen, geen dubbele parameter zonder datum", { skip: !existsSync(process.env.PEIL_MUTATIES ?? MUTATIES_BRON) }, () => {
+  const regels = JSON.parse(readFileSync(process.env.PEIL_MUTATIES ?? MUTATIES_BRON, "utf8")).mutaties;
+  assert.ok(regels.length > 10);
+  for (const r of regels) {
+    const t = schoonOmschrijving(r.omschrijving);
+    assert.ok(!TECHNISCH.test(t), `${r.id}: ${t}`);
+    assert.ok(!/\?\.(\s|$)/.test(t), `${r.id}: Franse kop met punt: ${t}`);
+  }
+});
+
+test("peil-mutaties.json: schone teksten, ontdubbeld en ongewijzigd apart", () => {
+  const m = leesManifest("peil-mutaties.json");
+  for (const w of [...m.wijzigingen, ...(m.bevestigd_ongewijzigd ?? [])]) assert.ok(!TECHNISCH.test(w.tekst), `${w.id}: ${w.tekst}`);
+  const metDatum = new Set(m.wijzigingen.filter((w) => w.ingangsdatum).map((w) => w.parameter));
+  for (const w of m.wijzigingen) assert.ok(w.ingangsdatum || !metDatum.has(w.parameter), `${w.id} dubbel op parameter`);
+  assert.equal(m.aantal, m.wijzigingen.length);
+  assert.equal(m.aantal_bevestigd_ongewijzigd, m.bevestigd_ongewijzigd.length);
+  assert.equal(m.per_fase.a + m.per_fase.b + m.per_fase.c, m.aantal);
+  for (const w of m.wijzigingen) assert.ok(!zegtOnveranderd(w.tekst, w.nieuwe_waarde), `${w.id} zegt zelf dat niets verandert: ${w.tekst}`);
+});
+
+test("peil-open.json: afwijkingen apart, signalen en bewakingsstatus met feiten", () => {
+  const o = leesManifest("peil-open.json");
+  if (o.afwijkingen) {
+    assert.ok(Number.isInteger(o.afwijkingen.aantoonbaar) && Number.isInteger(o.afwijkingen.niet_te_meten) && Number.isInteger(o.afwijkingen.opgelost));
+    assert.equal(o.afwijkingen.lijst.length, o.afwijkingen.aantoonbaar);
+  }
+  assert.ok(o.bewaking.status && "bronwacht_run" in o.bewaking.status && "bewaking_run" in o.bewaking.status && "bewaking_fouten" in o.bewaking.status);
+  assert.ok(Array.isArray(o.bronnen.lijst) && o.bronnen.lijst.length > 0);
+  assert.ok(Array.isArray(o.tools.lijst));
+});
+
+test("zoekkaart: vastgestelde aankondigingen dragen hun waarde (eigen risico 400 euro, SMIC 12,51 euro)", () => {
+  const per = new Map(data.parameters.map((p) => [p.id, p]));
+  assert.match(per.get("p.nl.zorg.eigen_risico").aangekondigd.waarde, /400 euro/);
+  assert.match(per.get("p.fr.sociaal.smic").aangekondigd.waarde, /12,51 euro/);
+});
+
+test("peil-waarschuwer.json: dagen_gelezen aanwezig voor het label", () => {
+  const w = leesManifest("peil-waarschuwer.json");
+  if (w.stand === "ok" && w.bron === "waarschuwer") assert.ok(Number.isInteger(w.dagen_gelezen) && w.dagen_gelezen >= 1);
 });

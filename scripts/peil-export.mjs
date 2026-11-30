@@ -7,6 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { trefwoordenVoor } from "./peil-trefwoorden.mjs";
 import { bronVelden, normaliseerKenmerk } from "./peil-bron.mjs";
+import { ontdubbelPerParameter, schoonOmschrijving, zegtOnveranderd } from "./peil-mutatie-tekst.mjs";
 
 const bron = process.argv[2];
 if (!bron) {
@@ -428,6 +429,7 @@ const isoDatum = (s) => (typeof s === "string" && /^\d{4}-\d{2}-\d{2}/.test(s) ?
 const isoTijd = (s) => (typeof s === "string" && !Number.isNaN(Date.parse(s)) ? new Date(s).toISOString() : null);
 const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
 
+let mutatieWijzigingen = [];
 // Mutatierapport (data/mutaties.json). Een correctie vervangt de regel waar zij naar verwijst; bij dezelfde parameter
 // en ingangsdatum telt alleen de verste fase (c boven b boven a), want fase a en b beschrijven dan dezelfde wijziging.
 {
@@ -447,14 +449,14 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
       const huidig = verste.get(sleutel);
       if (!huidig || FASE[m.fase] > FASE[huidig.fase] || (FASE[m.fase] === FASE[huidig.fase] && m.id > huidig.id)) verste.set(sleutel, m);
     }
-    const wijzigingen = [...verste.values()]
-      .map((m) => ({
+    const alle = [...verste.values()].map((m) => ({
         id: m.id,
         parameter: m.parameter,
         naam: namen.get(m.parameter) ?? m.parameter,
         fase: m.fase,
         ingangsdatum: isoDatum(m.ingangsdatum),
-        tekst: String(m.omschrijving ?? "").trim(),
+        // Alleen tekst voor een bezoeker: procesnotities, technische termen en Franse koppen zijn eruit gehaald.
+        tekst: schoonOmschrijving(m.omschrijving),
         // Huidige waarde in Peil (voor "Nu:"); de vorige waarde uit de mutatieregel blijft de terugval.
         nu: huidig.get(m.parameter) ?? m.vorige_waarde_weergave ?? null,
         vorige_waarde: m.vorige_waarde_weergave ?? null,
@@ -467,12 +469,50 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
         controles: (m.verificaties ?? []).map((v) => ({ datum: isoDatum(v.datum), uitkomst: String(v.uitkomst ?? "") })),
         akkoord: Boolean(m.akkoord_opdrachtgever),
         ...(m.corrigeert ? { corrigeert: m.corrigeert } : {}),
-      }))
+        _onveranderd: zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave),
+      }));
+    // Per parameter ontdubbelen (een regel zonder datum valt weg naast een regel met datum), daarna de regels die zelf
+    // zeggen dat er niets verandert apart zetten als "bevestigd ongewijzigd".
+    const gesorteerd = ontdubbelPerParameter(alle)
       .sort((a, b) => (a.ingangsdatum ?? "9999").localeCompare(b.ingangsdatum ?? "9999") || a.id.localeCompare(b.id));
+    const zonderIntern = (w) => { const c = { ...w }; delete c._onveranderd; return c; };
+    const wijzigingen = gesorteerd.filter((w) => !w._onveranderd).map(zonderIntern);
+    const bevestigd_ongewijzigd = gesorteerd.filter((w) => w._onveranderd).map(zonderIntern);
     const per_fase = { a: 0, b: 0, c: 0 };
     for (const w of wijzigingen) per_fase[w.fase]++;
-    schrijfManifest("peil-mutaties.json", { stand: "ok", bijgewerkt: isoDatum(bronMut.meta?.bijgewerkt), aantal: wijzigingen.length, per_fase, wijzigingen });
+    mutatieWijzigingen = wijzigingen;
+    schrijfManifest("peil-mutaties.json", { stand: "ok", bijgewerkt: isoDatum(bronMut.meta?.bijgewerkt), aantal: wijzigingen.length, per_fase, aantal_bevestigd_ongewijzigd: bevestigd_ongewijzigd.length, wijzigingen, bevestigd_ongewijzigd });
   }
+}
+
+// Aangekondigde wijziging op de zoekkaart: de waarde komt uit de mutatielijst (fase b of c, "vastgesteld") en de datum uit
+// de ingangsdatum. Zonder vastgestelde waarde blijft het bij "verandert per <datum>, bedrag volgt". Alleen parameters die al
+// in peil-zoek.json staan; een regel die zegt dat er niets verandert telt niet mee.
+{
+  const perParameter = new Map();
+  for (const w of mutatieWijzigingen) {
+    if (!w.ingangsdatum || w.ingangsdatum <= stand) continue;
+    const huidig = perParameter.get(w.parameter);
+    const rang = (x) => (x.fase === "c" ? 3 : x.fase === "b" ? 2 : 1);
+    if (!huidig || rang(w) > rang(huidig) || (rang(w) === rang(huidig) && w.ingangsdatum < huidig.ingangsdatum)) perParameter.set(w.parameter, w);
+  }
+  let aangevuld = 0;
+  for (const p of uit.parameters) {
+    const w = perParameter.get(p.id);
+    if (!w) continue;
+    const waarde = (w.fase === "b" || w.fase === "c") && w.nieuwe_waarde ? w.nieuwe_waarde : null;
+    const bestaand = p.aangekondigd ?? null;
+    if (bestaand) {
+      if (waarde && !bestaand.waarde) { bestaand.waarde = waarde; if (!bestaand.datum) bestaand.datum = w.ingangsdatum; aangevuld++; }
+      else if (!("waarde" in bestaand)) bestaand.waarde = null;
+    } else {
+      p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst, bron: w.bron_url, waarde };
+      aangevuld++;
+    }
+  }
+  for (const p of uit.parameters) if (p.aangekondigd && !("waarde" in p.aangekondigd)) p.aangekondigd.waarde = null;
+  writeFileSync(doel, JSON.stringify(uit) + "\n");
+  console.log(`peil-zoek.json: aangekondigd aangevuld bij ${aangevuld} parameters`);
 }
 
 // De waarschuwer: aantal berichten dat een bedrag raakt in de afgelopen 7 dagen.
@@ -493,6 +533,7 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
       aantal_raakt_bedrag: so.raken_een_bedrag,
       berichten_gelezen: getal(so.berichten_gelezen),
       dagen_gelezen: getal(so.dagen_gelezen),
+      bronnen: (w.vandaag?.bronnen ?? []).filter((x) => x && typeof x.naam === "string").map((x) => ({ naam: x.naam.replace(/\s*\([^)]*\)/g, "").trim(), gelukt: x.gelukt === true })),
       tot: isoDatum(so.tot),
       bijgewerkt: isoTijd(w.meta?.run),
     };
@@ -525,6 +566,101 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
   const bw = leesJson([join(peilWortel, "peil", "bronwacht.json")]);
   const bk = leesJson([join(peilWortel, "peil", "bewaking.json")]);
   const tijden = [["bronwacht", isoTijd(bw?.meta?.run)], ["bewaking", isoTijd(bk?.meta?.run)]].filter(([, t]) => t).sort((x, y) => y[1].localeCompare(x[1]));
+
+  // Afwijkingen tussen tools, uit de wekelijkse meting: aantoonbaar afwijkend, niet te meten en opgelost staan apart.
+  const naamPerRepo = new Map((toolsBestand.tools ?? []).map((t) => [String(t.repo).toLowerCase(), t.openbaar?.naam ?? t.naam]));
+  const metingen = Array.isArray(afw?.metingen) ? afw.metingen : [];
+  const afwijkingen = meetVers
+    ? {
+        gemeten_op: meetdatum,
+        aantoonbaar: metingen.filter((m) => m.uitkomst === "afwijkend").length,
+        niet_te_meten: metingen.filter((m) => m.uitkomst === "niet_te_bepalen").length,
+        opgelost: metingen.filter((m) => m.uitkomst === "niet_afwijkend").length,
+        lijst: metingen
+          .filter((m) => m.uitkomst === "afwijkend")
+          .map((m) => {
+            const p = vast.find((x) => x.id === m.id);
+            const tools = [...new Set((p?.gebruikt_in ?? []).filter((g) => g.afwijkend === true).map((g) => naamPerRepo.get(String(g.repo ?? "").toLowerCase())).filter(Boolean))].sort((a, b) => a.localeCompare(b, "nl"));
+            return { naam: p?.naam_nl ?? m.id, tools };
+          })
+          .sort((a, b) => a.naam.localeCompare(b.naam, "nl")),
+      }
+    : null;
+
+  // Signalen uit state.json (aantallen per soort, nooit de inhoud).
+  const perSoort = {};
+  for (const w of state?.waarschuwingen ?? []) perSoort[w.soort] = (perSoort[w.soort] ?? 0) + 1;
+  const signalen = state ? { verouderd: perSoort.verouderd ?? 0, veranderd: perSoort.veranderd ?? 0, gaat_veranderen: perSoort.gaat_veranderen ?? 0, niet_bewaakt: perSoort.niet_bewaakt ?? 0 } : null;
+
+  // Bewaking: samenvatting van de laatste run en de feiten voor de statuschip ("gelukt" of niet).
+  const bs = bk?.meta?.samenvatting;
+  const waakNamen = [...new Set((bk?.waakpunten ?? []).map((x) => x.parameter))]
+    .map((id) => register.parameters.find((p) => p.id === id)?.naam_nl)
+    .filter(Boolean);
+  const bewakingSamenvatting = bs
+    ? {
+        run: isoTijd(bk.meta.run),
+        waakpunten: getalOfNull(bs.waakpunten),
+        naar_opdrachtgever: getalOfNull(bs.naar_opdrachtgever),
+        voorstel_a: getalOfNull(bs.voorstel_a),
+        voorstel_b: getalOfNull(bs.voorstel_b),
+        geen: getalOfNull(bs.geen),
+        regels_toegevoegd: getalOfNull(bs.regels_toegevoegd),
+        ter_beoordeling: waakNamen,
+      }
+    : null;
+  const bwState = state?.meta?.bronwacht ?? null;
+  const bewakingStatus = {
+    bronwacht_run: isoTijd(bw?.meta?.run) ?? isoTijd(bwState?.laatste_run),
+    bewaking_run: isoTijd(bk?.meta?.run),
+    bewaking_fouten: Array.isArray(bk?.meta?.fouten) ? bk.meta.fouten.length : getalOfNull(bk?.meta?.fouten),
+    niet_opgehaald: bs ? getalOfNull(bs.niet_opgehaald) : null,
+    niet_beoordeeld: bs ? getalOfNull(bs.niet_beoordeeld) : null,
+    legifrance: typeof bwState?.legifrance === "string" ? bwState.legifrance : null,
+  };
+
+  // Bronnen waar de waarden vandaan komen: per site, de acht grootste, de rest samen.
+  const SITES = [
+    [/^bofip\.impots\.gouv\.fr$/, "BOFiP"], [/^(www\.)?legifrance\.gouv\.fr$/, "Légifrance"], [/^entreprendre\.service-public\.(gouv\.)?fr$/, "Entreprendre (service-public)"],
+    [/(^|\.)service-public\.(gouv\.)?fr$/, "Service-public"], [/(^|\.)impots\.gouv\.fr$/, "impots.gouv.fr"], [/^wetten\.overheid\.nl$/, "wetten.overheid.nl"],
+    [/(^|\.)belastingdienst\.nl$/, "Belastingdienst"], [/(^|\.)nederlandwereldwijd\.nl$/, "NederlandWereldwijd"], [/^zoek\.officielebekendmakingen\.nl$/, "Officiële bekendmakingen"],
+    [/(^|\.)svb\.nl$/, "SVB"], [/(^|\.)rijksoverheid\.nl$/, "Rijksoverheid"], [/(^|\.)hetcak\.nl$/, "CAK"], [/(^|\.)ameli\.fr$/, "ameli"], [/(^|\.)urssaf\.fr$/, "Urssaf"],
+  ];
+  const perBron = new Map();
+  for (const p of vast) {
+    let naam = "Overige bronnen";
+    try {
+      const h = new URL(p.bron_url).hostname;
+      naam = SITES.find(([re]) => re.test(h))?.[1] ?? h.replace(/^www\./, "");
+    } catch { /* geen bron_url */ }
+    perBron.set(naam, (perBron.get(naam) ?? 0) + 1);
+  }
+  const bronnenSorted = [...perBron].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "nl"));
+  const bronnen = bronnenSorted.slice(0, 8).map(([naam, aantal]) => ({ naam, aantal }));
+  const bronnenOverig = bronnenSorted.slice(8).reduce((n, [, a]) => n + a, 0);
+
+  // Tools: die met een toolkaart, plus tools die via de signaalroute automatisch worden bijgewerkt.
+  const adapters = (leesJson([join(dataMap, "signaal.json"), join(peilWortel, "data", "signaal.json")]) ?? {}).adapters ?? {};
+  const routeTools = state?.meta?.signaalroute?.tools ?? {};
+  const toolRepoNaam = new Map((toolsBestand.tools ?? []).map((t) => [String(t.repo).toLowerCase(), t]));
+  const automatisch = new Set(Object.keys(adapters).map((r) => r.toLowerCase()));
+  const toolsOverzicht = kaarten.map((k) => {
+    const repos = perSlug.get(k.slug)?.repos ?? [];
+    return { naam: k.naam, aantal: k.aantal_bedragen, slug: k.slug, automatisch: repos.some((r) => automatisch.has(r)) };
+  });
+  const signaalroute = [...automatisch].map((repo) => {
+    const t = toolRepoNaam.get(repo);
+    const r = routeTools[repo] ?? routeTools[t?.repo] ?? null;
+    return {
+      naam: t?.openbaar?.naam ?? t?.naam ?? repo,
+      aantal: vast.filter((p) => hoortBij(p, repo)).length,
+      peil_versie: r?.peil_versie ?? null,
+      gelukt: r ? r.gelukt === true : null,
+      datum: isoDatum(r?.datum),
+      heeft_toolkaart: toolsOverzicht.some((x) => x.naam === (t?.openbaar?.naam ?? t?.naam)),
+    };
+  });
+
   schrijfManifest("peil-open.json", {
     stand: "ok",
     versie: register.meta?.versie ?? null,
@@ -535,6 +671,10 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
       per_land: landen,
       gecontroleerd: vast.filter((p) => statusVan(p) === "gecontroleerd").length,
       tools: kaarten.length,
+      // Alle waarden in het register (ook raming, te verifiëren en vervallen), per land en per status.
+      register_totaal: register.parameters.length,
+      register_per_land: Object.fromEntries(["FR", "NL", "XB"].map((l) => [l, register.parameters.filter((p) => p.land === l).length])),
+      register_per_status: Object.fromEntries(STATUSSEN.map((st) => [st, register.parameters.filter((p) => p.status === st).length])),
     },
     verificaties,
     open: {
@@ -543,7 +683,11 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
       tool_wijkt_af_gemeten_op: meetVers ? meetdatum : null,
       bron_state: state ? "state.json" : "register",
     },
-    bewaking: { laatste_run: tijden[0]?.[1] ?? null, bron: tijden[0]?.[0] ?? null },
+    afwijkingen,
+    signalen,
+    bronnen: { lijst: bronnen, overig: bronnenOverig },
+    tools: { lijst: toolsOverzicht, signaalroute },
+    bewaking: { laatste_run: tijden[0]?.[1] ?? null, bron: tijden[0]?.[0] ?? null, samenvatting: bewakingSamenvatting, status: bewakingStatus },
   });
 }
 function getalOfNull(v) { return Number.isInteger(v) && v >= 0 ? v : null; }

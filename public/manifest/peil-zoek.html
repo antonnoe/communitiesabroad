@@ -84,6 +84,8 @@ function kaart(p){
   if(p.volgende_periode){var vp=p.volgende_periode,vk=schoon(vp.bron_kenmerk||''),vkm=/^[^()]*(\([^)]*\))?/.exec(vk);vk=(vkm?vkm[0]:vk).trim();
     var vb=vp.bron_url?'<a href="'+esc(vp.bron_url)+'" target="_blank" rel="noopener">'+esc(vk||'bron')+'</a>':esc(vk);
     vanaf='<div class="klein">Vanaf '+esc(datum(vp.geldig_van))+': <b>'+esc(vp.waarde_weergave)+'</b>'+(vb?' (bron: '+vb+(vp.verificatiedatum?', gecontroleerd op '+esc(datum(vp.verificatiedatum)):'')+')':'')+'</div>'}
+  if(!p.volgende_periode&&p.aangekondigd&&p.aangekondigd.datum){var ak=p.aangekondigd;
+    vanaf='<div class="klein aankondiging">'+(ak.waarde?'Vanaf '+esc(datum(ak.datum))+': <b>'+esc(ak.waarde)+'</b>':'Verandert per '+esc(datum(ak.datum))+', bedrag volgt')+(ak.bron?' (<a href="'+esc(ak.bron)+'" target="_blank" rel="noopener">bron</a>)':'')+'</div>'}
   var meld='mailto:'+MAIL+'?subject='+encodeURIComponent('Peil: '+p.naam)+'&body='+encodeURIComponent('Bedrag: '+p.naam+'\nWaarde volgens Peil: '+p.waarde_weergave+'\nWat klopt er volgens u niet, en wat is uw bron?\n\n(kenmerk: '+p.id+')');
   var bronkop=bron.indexOf('<details')>-1?bron.slice(0,bron.indexOf('<details')):bron;
   var bronvol=bron.indexOf('<details')>-1?bron.slice(bron.indexOf('<details')):'';

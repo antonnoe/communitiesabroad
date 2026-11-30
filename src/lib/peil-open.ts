@@ -19,10 +19,81 @@ export interface PeilOpen {
   versie: string | null;
   versiedatum: string | null;
   peildatum: string | null;
-  tellers: { bedragen: number; per_land: { FR: number; NL: number; XB: number }; gecontroleerd: number; tools: number };
+  tellers: {
+    bedragen: number;
+    per_land: { FR: number; NL: number; XB: number };
+    gecontroleerd: number;
+    tools: number;
+    register_totaal?: number;
+    register_per_land?: { FR: number; NL: number; XB: number };
+    register_per_status?: { vastgesteld: number; te_verifieren: number; raming: number; vervallen: number };
+  };
   verificaties: Record<string, number>;
   open: { te_verifieren: number; tool_wijkt_af: number | null; tool_wijkt_af_gemeten_op?: string | null; bron_state: string };
-  bewaking: { laatste_run: string | null; bron: string | null };
+  afwijkingen?: {
+    gemeten_op: string;
+    aantoonbaar: number;
+    niet_te_meten: number;
+    opgelost: number;
+    lijst: { naam: string; tools: string[] }[];
+  } | null;
+  signalen?: { verouderd: number; veranderd: number; gaat_veranderen: number; niet_bewaakt: number } | null;
+  bronnen?: { lijst: { naam: string; aantal: number }[]; overig: number };
+  tools?: {
+    lijst: { naam: string; aantal: number; slug: string; automatisch: boolean }[];
+    signaalroute: { naam: string; aantal: number; peil_versie: string | null; gelukt: boolean | null; datum: string | null; heeft_toolkaart: boolean }[];
+  };
+  bewaking: {
+    laatste_run: string | null;
+    bron: string | null;
+    samenvatting?: {
+      run: string | null;
+      waakpunten: number | null;
+      naar_opdrachtgever: number | null;
+      voorstel_a: number | null;
+      voorstel_b: number | null;
+      geen: number | null;
+      regels_toegevoegd: number | null;
+      ter_beoordeling: string[];
+    } | null;
+    status?: BewakingFeiten;
+  };
+}
+
+export interface BewakingFeiten {
+  bronwacht_run: string | null;
+  bewaking_run: string | null;
+  bewaking_fouten: number | null;
+  niet_opgehaald: number | null;
+  niet_beoordeeld: number | null;
+  legifrance: string | null;
+}
+
+export type BewakingNiveau = "groen" | "oranje" | "rood";
+
+const UUR = 3600000;
+
+/**
+ * Statuschip: groen alleen als de laatste bronwacht-run én de laatste bewakingsrun recent en zonder fouten zijn gelukt.
+ * Oranje: de runs zijn er, maar een deel is mislukt of een run is ouder dan 30 uur. Rood: een run ontbreekt of is ouder dan 48 uur,
+ * of er is niets beoordeeld. De reden is een sleutel uit content/peil.md (kop.reden...).
+ */
+export function bewakingNiveau(f: BewakingFeiten | undefined, nu: Date = new Date()): { niveau: BewakingNiveau; reden: string | null } {
+  if (!f || !f.bronwacht_run || !f.bewaking_run) return { niveau: "rood", reden: "redenGeenGegevens" };
+  const leeftijd = (iso: string) => (nu.getTime() - new Date(iso).getTime()) / UUR;
+  const bw = leeftijd(f.bronwacht_run);
+  const bk = leeftijd(f.bewaking_run);
+  if (Number.isNaN(bw) || Number.isNaN(bk)) return { niveau: "rood", reden: "redenGeenGegevens" };
+  if (bw > 48) return { niveau: "rood", reden: "redenBronwachtOud" };
+  if (bk > 48) return { niveau: "rood", reden: "redenBewakingOud" };
+  if ((f.bewaking_fouten ?? 0) > 0 && (f.niet_beoordeeld ?? 0) > 0) return { niveau: "rood", reden: "redenFouten" };
+  if (bw > 30) return { niveau: "oranje", reden: "redenBronwachtOud" };
+  if (bk > 30) return { niveau: "oranje", reden: "redenBewakingOud" };
+  if ((f.bewaking_fouten ?? 0) > 0) return { niveau: "oranje", reden: "redenFouten" };
+  if ((f.niet_opgehaald ?? 0) > 0) return { niveau: "oranje", reden: "redenNietOpgehaald" };
+  if ((f.niet_beoordeeld ?? 0) > 0) return { niveau: "oranje", reden: "redenNietBeoordeeld" };
+  if (f.legifrance !== null && f.legifrance !== "uitgevoerd") return { niveau: "oranje", reden: "redenLegifrance" };
+  return { niveau: "groen", reden: null };
 }
 
 export interface MutatieControle {
@@ -54,7 +125,9 @@ export interface PeilMutaties {
   bijgewerkt: string | null;
   aantal: number;
   per_fase: { a: number; b: number; c: number };
+  aantal_bevestigd_ongewijzigd?: number;
   wijzigingen: Mutatie[];
+  bevestigd_ongewijzigd?: Mutatie[];
 }
 
 export interface PeilWaarschuwer {
@@ -62,6 +135,9 @@ export interface PeilWaarschuwer {
   bron: "waarschuwer" | "bewaking" | null;
   periode_dagen: number;
   aantal_raakt_bedrag: number | null;
+  berichten_gelezen?: number | null;
+  dagen_gelezen?: number | null;
+  bronnen?: { naam: string; gelukt: boolean }[];
   bijgewerkt: string | null;
 }
 
@@ -128,3 +204,15 @@ export function perIngangsdatum(m: Mutatie[], vandaag: string, max: number): { d
   return [...telling].sort((a, b) => a[0].localeCompare(b[0])).slice(0, max).map(([datum, aantal]) => ({ datum, aantal }));
 }
 
+
+/**
+ * "(raming)" in een toelichting: staat het aan het eind van de tekst, dan is het het label van de hele regel en wordt het
+ * de uitleg; staat het midden in een zin, dan valt het woord weg (de fase en het label bij de regel zeggen het al).
+ */
+export function ramingLabel(tekst: string, uitleg: string): string {
+  const eind = /\s*\(raming\)\s*\.?\s*$/i;
+  const heeftEind = eind.test(tekst);
+  let t = tekst.replace(eind, "").replace(/\s*\(raming\)\s*/gi, " ").replace(/\s{2,}/g, " ").trim();
+  if (heeftEind) t = `${t.replace(/[.;,]$/, "")} (${uitleg})`;
+  return t;
+}

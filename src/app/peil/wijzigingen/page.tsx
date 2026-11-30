@@ -8,7 +8,7 @@ import { getPeilMutaties, vandaagIso, type Mutatie } from "@/lib/peil-open";
 
 export const revalidate = 3600;
 
-interface Teksten extends MutatieTeksten {
+interface Teksten {
   metaTitel: string;
   metaBeschrijving: string;
   bovenregel: string;
@@ -20,9 +20,18 @@ interface Teksten extends MutatieTeksten {
   zonderDatum: string;
   voorbij: string;
   terug: string;
+  ongewijzigdTitel: string;
+  ongewijzigdTekst: string;
 }
 
-const lees = () => getContent<{ alleMutaties: Omit<Teksten, keyof MutatieTeksten>; mutaties: MutatieTeksten & { fasen: string; plf: string } }>("peil");
+const lees = () => getContent<{ alleMutaties: Teksten; mutaties: MutatieTeksten & { fasen: string; plf: string } }>("peil");
+
+// De teksten van de pagina (alleMutaties) en die van de regels (mutaties) hebben een eigen sleutel "titel" en "tekst":
+// de regels krijgen daarom alleen de velden die MutatieTeksten kent, de pagina houdt zijn eigen kop en samenvatting.
+function regelTeksten(c: ReturnType<typeof lees>): MutatieTeksten {
+  const { faseA, faseB, faseC, datumOnbekend, nu, wordt, wordtOnbekend, bronregel, bronOntbreekt, toonVolledig, toonMinder, nieuwsbron, nieuwsbronUitleg, ramingUitleg, controleEen, controleMeer, akkoord, geenControles } = c.mutaties;
+  return { faseA, faseB, faseC, datumOnbekend, nu, wordt, wordtOnbekend, bronregel, bronOntbreekt, toonVolledig, toonMinder, nieuwsbron, nieuwsbronUitleg, ramingUitleg, controleEen, controleMeer, akkoord, geenControles };
+}
 
 export function generateMetadata(): Metadata {
   const t = lees().alleMutaties;
@@ -35,7 +44,8 @@ function vul(tekst: string, waarden: Record<string, string>): string {
 
 export default function PeilWijzigingenPage() {
   const c = lees();
-  const t: Teksten = { ...c.alleMutaties, ...c.mutaties };
+  const t = c.alleMutaties;
+  const regel = regelTeksten(c);
   const m = getPeilMutaties();
   const vandaag = vandaagIso();
   const lijst: Mutatie[] = m && m.stand === "ok" ? m.wijzigingen : [];
@@ -58,7 +68,7 @@ export default function PeilWijzigingenPage() {
           <h1 id="wijz-t1">{m && m.stand === "ok" ? vul(t.titel, { n: String(m.aantal) }) : t.titelLeeg}</h1>
           <p className="zacht smal">
             {m && m.stand === "ok"
-              ? vul(t.tekst, { a: String(m.per_fase.a), b: String(m.per_fase.b), c: String(m.per_fase.c) })
+              ? vul(t.tekst, { a: String(m.per_fase.a), b: String(m.per_fase.b), c: String(m.per_fase.c), o: String(m.aantal_bevestigd_ongewijzigd ?? 0) })
               : t.geenGegevens}
           </p>
         </div>
@@ -78,13 +88,27 @@ export default function PeilWijzigingenPage() {
               <h2 id={`wijz-${sleutel}`}>{kop}</h2>
               <ol className="muts">
                 {items.map((x) => (
-                  <PeilMutatieRegel key={x.id} m={x} t={t} metControles />
+                  <PeilMutatieRegel key={x.id} m={x} t={regel} metControles />
                 ))}
               </ol>
             </div>
           </section>
         ) : null,
       )}
+
+      {m && m.stand === "ok" && (m.bevestigd_ongewijzigd ?? []).length > 0 ? (
+        <section className="blok gutter" aria-labelledby="wijz-ongewijzigd">
+          <div className="in">
+            <h2 id="wijz-ongewijzigd">{t.ongewijzigdTitel}</h2>
+            <p className="zacht smal">{vul(t.ongewijzigdTekst, { n: String(m.aantal_bevestigd_ongewijzigd ?? 0) })}</p>
+            <ol className="muts">
+              {(m.bevestigd_ongewijzigd ?? []).map((x) => (
+                <PeilMutatieRegel key={x.id} m={x} t={regel} metControles />
+              ))}
+            </ol>
+          </div>
+        </section>
+      ) : null}
 
       <section className="blok gutter">
         <div className="in">
