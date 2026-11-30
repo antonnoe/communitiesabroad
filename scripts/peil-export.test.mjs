@@ -13,7 +13,7 @@ const data = JSON.parse(tekst);
 const TOEGESTAAN = new Set([
   "id", "naam", "naam_fr", "waarde_weergave", "eenheid", "geldig_jaar", "geldig_van", "geldig_tot",
   "land", "bron_url", "bron_kenmerk", "verificatiedatum", "volgende_periode", "aangekondigd", "trefwoorden", "categorie", "tools",
-  "status", "volgende_controle",
+  "status", "volgende_controle", "bron_naam",
 ]);
 
 test("geen sleutels buiten de vaste lijst openbare velden", () => {
@@ -347,7 +347,7 @@ test("peil-mutaties.json: alleen openbare velden, fasen a, b of c, geen vervange
   const m = leesManifest("peil-mutaties.json");
   assert.ok(["ok", "geen_invoer"].includes(m.stand));
   assert.equal(m.aantal, m.wijzigingen.length);
-  const toegestaan = new Set(["id", "parameter", "naam", "fase", "ingangsdatum", "tekst", "nu", "vorige_waarde", "nieuwe_waarde", "bron_naam", "bron_url", "bronsoort", "vastgelegd_op", "controles", "akkoord", "corrigeert", "verwacht", "volgens_register"]);
+  const toegestaan = new Set(["id", "parameter", "naam", "fase", "ingangsdatum", "tekst", "nu", "vorige_waarde", "nieuwe_waarde", "bron_naam", "bron_url", "bronsoort", "vastgelegd_op", "controles", "akkoord", "corrigeert", "verwacht", "volgens_register", "toelichting", "bron_label"]);
   const vervangen = new Set(m.wijzigingen.map((w) => w.corrigeert).filter(Boolean));
   for (const w of m.wijzigingen) {
     for (const k of Object.keys(w)) assert.ok(toegestaan.has(k), `${w.id}: ${k}`);

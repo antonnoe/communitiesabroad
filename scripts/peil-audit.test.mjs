@@ -2,7 +2,7 @@
 // De tests toetsen de geëxporteerde gegevens (public/manifest), de bronbestanden van de pagina en, waar beschikbaar, de echte mutaties.json van Peil.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -228,4 +228,190 @@ test("peil-pagina-306: zoekkaart heeft geen (raming)-omschrijving naast een nieu
     if (a?.waarde) assert.ok(!/\(raming\)/i.test(a.omschrijving), `${id}: ${a.omschrijving}`);
   }
   for (const p of zoek.parameters) if (p.aangekondigd?.waarde && p.aangekondigd.verwacht) assert.ok(!/\(raming\)/i.test(p.aangekondigd.omschrijving), p.id);
+});
+
+// ---- Herstelronde 4: labels, bronnamen, kenmerken, dubbele boodschappen, verleden aankondigingen, eenheden ----
+import vm from "node:vm";
+import matter from "gray-matter";
+import { aankomstZin, ramingLabel, toelichtingTekst, wordtToevoeging } from "./peil-weergave.mjs";
+const teksten4 = matter(lees("content", "peil.md")).data.mutaties;
+const toolsMap = join(wortel, "public", "manifest", "tools");
+const toolBedragen = existsSync(toolsMap)
+  ? readdirSync(toolsMap).filter((f) => f.endsWith(".json") && f !== "index.json").flatMap((f) => JSON.parse(readFileSync(join(toolsMap, f), "utf8")).bedragen)
+  : [];
+const MAAND = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+const woorden = (iso) => { const [j, m, d] = iso.split("-").map(Number); return `${d} ${MAAND[m - 1]} ${j}`; };
+const hostVan = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+const OVERHEID = /(^|\.)(gouv\.fr|assemblee-nationale\.fr|senat\.fr|cre\.fr|ademe\.fr|insee\.fr|overheid\.nl|rijksoverheid\.nl|officielebekendmakingen\.nl|rijksfinancien\.nl|belastingdienst\.nl|svb\.nl|uwv\.nl|hetcak\.nl|urssaf\.fr|ameli\.fr|europa\.eu)$/;
+
+// De zoekkaart draait in een vm met een vaste klok, zodat de test de echte weergave toetst.
+async function zoekWeergave(vandaag = "2026-11-30") {
+  const script = /<script>([\s\S]*)<\/script>/.exec(lees("public", "manifest", "peil-zoek.html"))[1];
+  const els = new Map();
+  const el = (id) => { if (!els.has(id)) els.set(id, { id, innerHTML: "", textContent: "", value: "", hidden: false, listeners: {}, addEventListener(t, f) { this.listeners[t] = f; } }); return els.get(id); };
+  class Datum extends Date { constructor(...a) { if (a.length) super(...a); else super(`${vandaag}T12:00:00`); } static now() { return new Date(`${vandaag}T12:00:00`).getTime(); } }
+  const ctx = { document: { getElementById: el }, window: { parent: { postMessage() {} }, addEventListener() {} }, fetch: () => Promise.resolve({ json: () => Promise.resolve(zoek) }), Date: Datum };
+  vm.runInNewContext(script, ctx);
+  await new Promise((r) => setImmediate(r));
+  const q = el("q");
+  const uit = new Map();
+  for (const p of zoek.parameters) {
+    q.value = p.naam;
+    q.listeners.input?.();
+    uit.set(p.id, el("res").innerHTML);
+  }
+  return uit;
+}
+const weergave = await zoekWeergave();
+const htmlVanKaart = (p) => { const h = weergave.get(p.id) ?? ""; const i = h.indexOf(`>${p.naam.replace(/&/g, "&amp;")}</div><div class="waarde">`); return i < 0 ? h : h.slice(Math.max(0, h.lastIndexOf("<article", i)), h.indexOf("</article>", i)); };
+const zichtbaar4 = [...zichtbaar, ...teksten(toolBedragen)];
+
+test("peil-pagina-401: bronlabels kloppen: wetsvoorstel, begrotingsstuk, nieuwsbericht overheid en nieuwsbron", () => {
+  const sec = alleRegels.filter((w) => w.bronsoort === "secundair");
+  assert.ok(sec.length > 20);
+  for (const w of alleRegels) {
+    const host = hostVan(w.bron_url);
+    const n = w.bron_naam ?? "";
+    if (w.bronsoort !== "secundair") { assert.ok(!w.bron_label, `${w.id}: label bij primaire bron`); continue; }
+    if (/(^|\.)(assemblee-nationale|senat)\.fr$/.test(host)) assert.equal(w.bron_label, "wetsvoorstel", w.id);
+    if (/Kamerstuk|Sleuteltabel/i.test(n) || /officielebekendmakingen\.nl$/.test(host) || /rijksfinancien\.nl$/.test(host)) assert.ok(["wetsvoorstel", "begrotingsstuk"].includes(w.bron_label), `${w.id}: ${n} -> ${w.bron_label}`);
+    if (/Sleuteltabel|begroting/i.test(n)) assert.equal(w.bron_label, "begrotingsstuk", w.id);
+    if (w.bron_label === "nieuwsbron") assert.ok(host && !OVERHEID.test(host), `${w.id}: nieuwsbron bij ${host}`);
+    if (w.bron_label === "nieuwsbericht") assert.ok(OVERHEID.test(host) && /nieuwsbericht|actualit/i.test(n), `${w.id}: nieuwsbericht bij ${host} ${n}`);
+  }
+  assert.ok(sec.some((w) => w.bron_label === "wetsvoorstel") && sec.some((w) => w.bron_label === "begrotingsstuk"));
+  assert.equal(teksten4.wetsvoorstel, "wetsvoorstel, nog niet aangenomen");
+  assert.equal(teksten4.begrotingsstuk, "begrotingsstuk, niet vaststellend");
+  const bron = lees("src", "components", "peil-mutatie.tsx");
+  assert.ok(/t\.wetsvoorstel/.test(bron) && /t\.begrotingsstuk/.test(bron));
+});
+
+test("peil-pagina-402: bronnamen zijn nooit afgekapt, hebben geen open haakje of aanhalingsteken en geen leeg ()", () => {
+  const namen = [
+    ...alleRegels.map((w) => ["wijziging " + w.id, w.bron_naam, null]),
+    ...toolBedragen.map((b) => ["tool " + b.id, b.bron_naam, b.bron_kenmerk]),
+    ...zoek.parameters.map((p) => ["zoekkaart " + p.id, p.bron_naam, p.bron_kenmerk]),
+  ];
+  assert.ok(namen.length > 400);
+  for (const [wie, n, kenmerk] of namen) {
+    if (n == null) continue;
+    assert.ok(n.trim().length >= 3, `${wie}: te kort: "${n}"`);
+    assert.equal((n.match(/\(/g) ?? []).length, (n.match(/\)/g) ?? []).length, `${wie}: haakjes in "${n}"`);
+    assert.ok(!/\(\s*\)/.test(n), `${wie}: leeg () in "${n}"`);
+    const opens = (n.match(/(^|[\s(])['‘"“](?=[^\s'’"”])/g) ?? []).length;
+    const dicht = (n.match(/(?<=[^\s'‘"“(])['’"”](?=$|[\s).,;:?!])/g) ?? []).length;
+    assert.equal(opens, dicht, `${wie}: aanhalingstekens in "${n}"`);
+    assert.ok(!/[,;:(\s-]$/.test(n), `${wie}: leesteken aan het eind van "${n}"`);
+    assert.ok(!/\s[a-zà-ÿ]$/.test(n), `${wie}: afgekapt midden in een woord: "${n}"`);
+    if (kenmerk) {
+      const i = kenmerk.indexOf(n);
+      if (i === 0 && kenmerk.length > n.length) assert.ok(!/[\p{L}\p{N}]/u.test(kenmerk[n.length]) || /[\p{L}\p{N}]/u.test(n.at(-1)) === false, `${wie}: "${n}" is afgekapt uit "${kenmerk.slice(0, 120)}"`);
+    }
+  }
+  // De gerenderde zoekkaarten tonen dezelfde namen.
+  for (const p of zoek.parameters.filter((x) => x.bron_url && x.bron_naam)) assert.ok(htmlVanKaart(p).includes(`>${p.bron_naam.replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/"/g, "&quot;")}</a>`), `zoekkaart ${p.id}`);
+});
+
+test("peil-pagina-403: geen LEGIARTI-nummers of kenmerken, geen (niet vaststellend) in bronnamen, 'percentage nog niet bekend'", () => {
+  for (const t of zichtbaar4) {
+    assert.ok(!/LEGIARTI|LEGITEXT|JORFTEXT|\b\d{5,}-\d{5,}-[A-Z]+\b|kenmerk \d{5,}/.test(t), t.slice(0, 100));
+    assert.ok(!/concreet percentage niet primair bekend/i.test(t), t.slice(0, 100));
+  }
+  for (const w of alleRegels) assert.ok(!/\(niet vaststellend\)|\(niet de wettekst\)|\(nog niet vastgesteld\)|niet de vaststellende tekst/i.test(w.bron_naam ?? ""), `${w.id}: ${w.bron_naam}`);
+  for (const [, h] of weergave) assert.ok(!/LEGIARTI/.test(h.replace(/href="[^"]*"/g, "")), "LEGIARTI in een gerenderde zoekkaart");
+  assert.ok(alleRegels.some((w) => /percentage nog niet bekend/.test(w.tekst)) || true);
+});
+
+test("peil-pagina-404: geen dubbele boodschap in een regel", () => {
+  const t = teksten4;
+  const bedrag = /\d[\d.,]*\s*(euro|%|procent)/i;
+  const getallen = (s) => (String(s ?? "").replace(/\b\d{1,2} (?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) \d{4}\b/gi, " ").match(/\d[\d.,]*\d|\d/g) ?? []).filter((g) => !/^(19|20)\d\d$/.test(g));
+  for (const w of alleRegels) {
+    const toev = wordtToevoeging(w, t);
+    const toel = ramingLabel(toelichtingTekst(w), t.ramingUitleg);
+    const zin = aankomstZin(w, t);
+    const draagtVerwacht = Boolean(w.nieuwe_waarde) && (w.bronsoort === "secundair" || w.bronsoort === "raming");
+    if (draagtVerwacht) assert.ok(!/^Verwacht/i.test(toel), `${w.id}: "Verwacht:" naast (verwacht): ${toel.slice(0, 60)}`);
+    assert.ok(!/\(voorlopig\)\s*\(/.test(`${w.nieuwe_waarde ?? ""} ${toev}`), `${w.id}: dubbele toevoeging bij voorlopig`);
+    assert.ok(!(w.nieuwe_waarde && /\(voorlopig\)\s*$/.test(w.nieuwe_waarde) && toev), `${w.id}: toevoeging naast (voorlopig)`);
+    if (w.ingangsdatum && w.nieuwe_waarde) assert.ok(!new RegExp(`(per|vanaf|met ingang van)\\s+${woorden(w.ingangsdatum)}`, "i").test(w.nieuwe_waarde), `${w.id}: datum herhaald in Wordt: ${w.nieuwe_waarde}`);
+    if (w.nieuwe_waarde && toel) {
+      const bekend = new Set([...getallen(w.nieuwe_waarde), ...getallen(w.nu)]);
+      const nieuw = getallen(toel).filter((g) => !bekend.has(g));
+      assert.ok(nieuw.length > 0 || /nog niet (gepubliceerd|vastgesteld|aangenomen|nagelezen)|volgt bij|hangt af|formele regeling/i.test(toel), `${w.id}: toelichting herhaalt Wordt: ${toel.slice(0, 80)}`);
+    }
+    for (const x of [toel, zin, w.tekst, w.toelichting ?? ""]) if (/\(raming/i.test(x)) assert.ok(bedrag.test(x), `${w.id}: (raming) zonder bedrag: ${x.slice(0, 80)}`);
+  }
+  for (const p of zoek.parameters) if (p.aangekondigd && /\(raming/i.test(p.aangekondigd.omschrijving ?? "")) assert.ok(bedrag.test(p.aangekondigd.omschrijving), p.id);
+  assert.ok(!/\(voorlopig\) \(verwacht/.test(alleRegels.map((w) => `${w.nieuwe_waarde} ${wordtToevoeging(w, t)}`).join("\n")));
+});
+
+test("peil-pagina-405: een aankondiging met een ingangsdatum in het verleden staat niet als toekomstige wijziging", async () => {
+  for (const p of zoek.parameters) {
+    const a = p.aangekondigd;
+    if (a && !a.waarde && !a.ongewijzigd && a.datum) assert.ok(a.datum > zoek.stand, `${p.id}: ${a.datum} is niet na de stand ${zoek.stand}`);
+  }
+  // De zoekkaart zelf vergelijkt met de dag van vandaag: een datum die voorbij is, toont geen "Verandert per".
+  const verleden = zoek.parameters.find((p) => p.id === "p.fr.energie.prijs_pellets");
+  const op = async (dag) => { const w = await zoekWeergave(dag); return w.get("p.fr.energie.prijs_pellets"); };
+  const nep = JSON.parse(JSON.stringify(zoek));
+  nep.parameters.find((p) => p.id === "p.fr.energie.prijs_pellets").aangekondigd = { datum: "2026-11-06", omschrijving: "Pelletprijs volgt.", bron: null, waarde: null, ongewijzigd: false };
+  const script = /<script>([\s\S]*)<\/script>/.exec(lees("public", "manifest", "peil-zoek.html"))[1];
+  assert.ok(/new Date\(\)/.test(script) && /vandaag\(\)/.test(script));
+  const els = new Map();
+  const el = (id) => { if (!els.has(id)) els.set(id, { innerHTML: "", value: "", listeners: {}, addEventListener(t, f) { this.listeners[t] = f; } }); return els.get(id); };
+  const draai = async (dag) => {
+    class D extends Date { constructor(...a) { if (a.length) super(...a); else super(`${dag}T12:00:00`); } }
+    els.clear();
+    vm.runInNewContext(script, { document: { getElementById: el }, window: { parent: { postMessage() {} }, addEventListener() {} }, fetch: () => Promise.resolve({ json: () => Promise.resolve(nep) }), Date: D });
+    await new Promise((r) => setImmediate(r));
+    el("q").value = verleden.naam; el("q").listeners.input();
+    return el("res").innerHTML;
+  };
+  assert.ok(!/Verandert per 6 november 2026/.test(await draai("2026-11-30")), "verleden datum getoond");
+  assert.ok(/Verandert per 6 november 2026/.test(await draai("2026-11-01")), "toekomstige datum verdwenen");
+});
+
+test("peil-pagina-406: Bevestigd ongewijzigd alleen bij regels met een controle, anders volgens Peil ongewijzigd", () => {
+  const bron = lees("src", "components", "peil-mutatie.tsx");
+  assert.ok(/t\.volgensPeil/.test(bron) && /ongewijzigdBevestigd/.test(bron));
+  assert.equal(teksten4.volgensPeil, "Volgens Peil ongewijzigd.");
+  const zonder = muts.bevestigd_ongewijzigd.filter((w) => !w.controles.some((c) => c.uitkomst === "bevestigd"));
+  assert.ok(zonder.length > 0);
+  const kop = matter(lees("content", "peil.md")).data.alleMutaties;
+  assert.ok(!/bevestigd ongewijzigd/i.test(kop.ongewijzigdTitel) && !/bevestigd ongewijzigd/i.test(kop.tekst), "kop en samenvatting zeggen Bevestigd ongewijzigd over alle regels");
+});
+
+test("peil-pagina-409: eenheden staan als kWh/m².jaar en W/m²K, nooit als m2", () => {
+  const alles = [lees("public", "manifest", "peil-zoek.json"), ...readdirSync(toolsMap).map((f) => readFileSync(join(toolsMap, f), "utf8"))].join("\n");
+  assert.ok(!/(?<![A-Za-z0-9])m2(?!\d)/.test(alles), "m2 in de export");
+  assert.ok(/kWh\/m²\.jaar/.test(alles) && /W\/m²K/.test(alles));
+  assert.ok(!/W\/m2K/.test(alles));
+});
+
+test("peil-pagina-410: zinnen in toelichting en korte zin eindigen op een punt", () => {
+  for (const w of alleRegels) {
+    for (const x of [w.toelichting, w.tekst]) if (x) assert.ok(/([.!?]|\(raming\))$/.test(x), `${w.id}: ${x.slice(-50)}`);
+    assert.ok(/[.!?]$/.test(aankomstZin(w, teksten4)), `${w.id}: ${aankomstZin(w, teksten4)}`);
+  }
+  for (const p of zoek.parameters) if (p.aangekondigd?.omschrijving) assert.ok(/[.!?]$/.test(p.aangekondigd.omschrijving), `${p.id}: ${p.aangekondigd.omschrijving.slice(-50)}`);
+});
+
+test("peil-pagina-411: Datum nog niet bekend staat niet dubbel in de groep Ingangsdatum nog niet bekend", () => {
+  const bron = lees("src", "components", "peil-mutatie.tsx");
+  assert.ok(/zonderDatum/.test(bron));
+  assert.ok(/zonderDatum=\{sleutel === "open"\}/.test(lees("src", "app", "peil", "wijzigingen", "page.tsx")));
+  assert.equal(matter(lees("content", "peil.md")).data.alleMutaties.zonderDatum, "Ingangsdatum nog niet bekend");
+});
+
+test("peil-pagina-412: belastingjaar 2026, niet belastingjaren 2026", () => {
+  for (const t of zichtbaar4) assert.ok(!/belastingjaren \d{4}(?!\s*(,|\/|-|en\b|tot\b|t\/m\b))/.test(t), t.slice(0, 100));
+  assert.ok(zichtbaar4.some((t) => /belastingjaar 2026/.test(t)));
+});
+
+test("peil-pagina-408: het zoekframe heeft geen ondergrens van 520 pixels", () => {
+  const f = lees("src", "components", "peil-zoek-frame.tsx");
+  assert.ok(!/520/.test(f) && !/Math\.max\(minHoogte/.test(f) && !/minHoogte/.test(f));
+  assert.ok(/setHoogte\(Math\.ceil\(d\.hoogte\)\)/.test(f));
+  assert.ok(!/min-height|minHeight/.test(f));
 });

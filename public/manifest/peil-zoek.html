@@ -59,6 +59,7 @@ function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').to
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function datum(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+' '+MND[+m[2]-1]+' '+m[1]:''}
 function jaar(p){if(p.geldig_jaar)return p.geldig_jaar;if(p.geldig_van&&p.geldig_tot)return datum(p.geldig_van)+' tot '+datum(p.geldig_tot);if(p.geldig_van)return 'vanaf '+datum(p.geldig_van);return ''}
+function vandaag(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function schoon(k){
   return String(k||'').replace(/\s*[,;]?\s*[^,;.]*\b(gaf|geeft) 403\b[^,;]*/gi,'').replace(/([,;.:])\s*([,;.:])/g,'$2').replace(/[\s,;]+$/,'').replace(/^[\s,;]+/,'').trim();
 }
@@ -71,8 +72,7 @@ function kaart(p){
     else if(/^(\d{4})-(\d{4})$/.test(gj)){var mm=/^(\d{4})-(\d{4})$/.exec(gj);gt='Geldt voor inkomsten '+mm[1]+' en '+mm[2]}
   }
   var geldt=gt+(gt&&land?', ':'')+esc(land);
-  var bron='',vol=schoon(kk),kort=vol.split(';')[0].trim();
-  if(kort.length>90){var cut=/^(.{3,90}?)(?: \(|, )/.exec(kort);kort=cut?cut[1]:''}
+  var bron='',vol=schoon(kk),kort=String(p.bron_naam||'').trim();
   if(p.bron_url){var t=kort;if(!t){try{t=new URL(p.bron_url).hostname.replace(/^www\./,'')}catch(e){t=p.bron_url}}
     bron='<div class="klein">Bron: <a href="'+esc(p.bron_url)+'" target="_blank" rel="noopener">'+esc(t)+'</a></div>'}
   else if(kort){bron='<div class="klein">Bron: '+esc(kort)+'</div>'}
@@ -84,7 +84,7 @@ function kaart(p){
   if(p.volgende_periode){var vp=p.volgende_periode,vk=schoon(vp.bron_kenmerk||''),vkm=/^[^()]*(\([^)]*\))?/.exec(vk);vk=(vkm?vkm[0]:vk).trim();
     var vb=vp.bron_url?'<a href="'+esc(vp.bron_url)+'" target="_blank" rel="noopener">'+esc(vk||'bron')+'</a>':esc(vk);
     vanaf='<div class="klein">Vanaf '+esc(datum(vp.geldig_van))+': <b>'+esc(vp.waarde_weergave)+'</b>'+(vb?' (bron: '+vb+(vp.verificatiedatum?', gecontroleerd op '+esc(datum(vp.verificatiedatum)):'')+')':'')+'</div>'}
-  if(!p.volgende_periode&&p.aangekondigd&&p.aangekondigd.datum){var ak=p.aangekondigd;
+  if(!p.volgende_periode&&p.aangekondigd&&p.aangekondigd.datum&&!(!p.aangekondigd.waarde&&!p.aangekondigd.ongewijzigd&&p.aangekondigd.datum<vandaag())){var ak=p.aangekondigd;
     if(ak.ongewijzigd){vanaf='<div class="klein aankondiging"><span class="ongewijzigd-badge">Ongewijzigd</span> Blijft: <b>'+esc(p.waarde_weergave)+'</b> (ook per '+esc(datum(ak.datum))+')'+(ak.bron?' (<a href="'+esc(ak.bron)+'" target="_blank" rel="noopener">bron</a>)':'')+'</div>'}else
     vanaf='<div class="klein aankondiging">'+(ak.waarde?'Vanaf '+esc(datum(ak.datum))+': <b>'+esc(ak.waarde)+'</b>'+(ak.verwacht?(ak.definitief?' (verwacht)':' (verwacht, nog niet definitief)'):(ak.definitief?'':' (nog niet definitief)')):'Verandert per '+esc(datum(ak.datum))+', bedrag volgt')+(ak.bron?' (<a href="'+esc(ak.bron)+'" target="_blank" rel="noopener">bron</a>)':'')+'</div>'}
   var meld='mailto:'+MAIL+'?subject='+encodeURIComponent('Peil: '+p.naam)+'&body='+encodeURIComponent('Bedrag: '+p.naam+'\nWaarde volgens Peil: '+p.waarde_weergave+'\nWat klopt er volgens u niet, en wat is uw bron?\n\n(kenmerk: '+p.id+')');

@@ -1,5 +1,6 @@
 import { datumLang } from "@/lib/toolkaart";
 import { bronLabel, nietBreken, ramingLabel, type Mutatie } from "@/lib/peil-open";
+import { eersteZin as eersteZinGedeeld, toelichtingTekst, wordtToevoeging as wordtToevoegingGedeeld } from "../../scripts/peil-weergave.mjs";
 import PeilNu from "@/components/peil-nu";
 
 export interface MutatieTeksten {
@@ -23,6 +24,10 @@ export interface MutatieTeksten {
   toonMinder: string;
   nieuwsbron: string;
   nieuwsbericht: string;
+  wetsvoorstel: string;
+  begrotingsstuk: string;
+  volgensPeil: string;
+  ongewijzigdBevestigd: string;
   nieuwsbronUitleg: string;
   ramingUitleg: string;
   controleEen: string;
@@ -33,31 +38,21 @@ export interface MutatieTeksten {
 
 const KORT = 120;
 
-/** Eerste zin van een toelichting, ingekort, voor de compacte regels. */
-export function eersteZin(tekst: string, max = 170): string {
-  const z = tekst.split(/(?<=[.?!])\s+(?=[A-ZÉ])/)[0] ?? "";
-  if (z.length <= max) return z;
-  return `${z.slice(0, max).replace(/\s+\S*$/, "")}…`;
-}
+/** Eerste zin van een toelichting, ingekort voor de compacte regels. */
+export const eersteZin: (tekst: string, max?: number) => string = eersteZinGedeeld;
 
-// Eén regel van het mutatierapport, opgemaakt als kaart. Hoofdtekst: de naam van het bedrag, de huidige en de nieuwe waarde.
-// Een regel die zelf zegt dat er niets verandert (ongewijzigd) toont de badge "Ongewijzigd" en "Blijft: <huidige waarde>".
-/** Toevoeging achter de nieuwe waarde: "(verwacht)" bij een secundaire bron of raming, "(nog niet definitief)" bij een aangekondigde wijziging. */
-export function wordtToevoeging(m: Mutatie, t: MutatieTeksten): string {
-  const verwacht = m.bronsoort === "secundair" || m.bronsoort === "raming";
-  if (verwacht && m.fase === "a") return t.verwachtNogNiet;
-  if (verwacht) return t.verwacht;
-  return m.fase === "a" ? t.nogNietDefinitief : "";
-}
+/** Toevoeging achter de nieuwe waarde: "(verwacht)" bij een secundaire bron of raming, "(nog niet definitief)" bij een aangekondigde wijziging; niets naast "(voorlopig)". */
+export const wordtToevoeging: (m: Mutatie, t: MutatieTeksten) => string = wordtToevoegingGedeeld;
 
-export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzigd = false }: { m: Mutatie; t: MutatieTeksten; metControles?: boolean; ongewijzigd?: boolean }) {
+export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzigd = false, zonderDatum = false }: { m: Mutatie; t: MutatieTeksten; metControles?: boolean; ongewijzigd?: boolean; zonderDatum?: boolean }) {
   const bevestigd = m.controles.filter((c) => c.uitkomst === "bevestigd").length;
   const fase = ongewijzigd ? t.ongewijzigd : { a: t.faseA, b: t.faseB, c: t.faseC }[m.fase];
   const faseKlasse = ongewijzigd ? "fase-0" : `fase-${m.fase}`;
-  const toelichting = nietBreken(ramingLabel(m.tekst, t.ramingUitleg));
+  const toelichting = nietBreken(ramingLabel(toelichtingTekst(m), t.ramingUitleg));
   const nu = m.nu ?? null;
   const nuLang = nu !== null && nu.length > KORT;
-  const label = bronLabel(m.bron_url, m.bronsoort);
+  const label = bronLabel(m);
+  const labelTekst = label ? { nieuwsbron: t.nieuwsbron, nieuwsbericht: t.nieuwsbericht, wetsvoorstel: t.wetsvoorstel, begrotingsstuk: t.begrotingsstuk }[label] : null;
   // Ongewijzigd: bij een secundaire bron of raming is het een verwachting ("Blijft naar verwachting"), nooit een feit.
   const verwachtBlijft = m.bronsoort === "secundair" || m.bronsoort === "raming";
   const blijftLabel = verwachtBlijft ? t.blijftVerwacht : t.blijft;
@@ -65,7 +60,7 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
   return (
     <li className="mut" id={m.id}>
       <div className="mut-wanneer">
-        <b>{m.ingangsdatum ? nietBreken(datumLang(m.ingangsdatum)) : t.datumOnbekend}</b>
+        {m.ingangsdatum ? <b>{nietBreken(datumLang(m.ingangsdatum))}</b> : zonderDatum ? null : <b>{t.datumOnbekend}</b>}
         <span className={`fase ${faseKlasse}`}>{fase}</span>
       </div>
       <div className="mut-tekst">
@@ -86,6 +81,7 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
           </p>
         )}
         {ongewijzigd && volgensRegister ? <p className="mut-toelichting">{t.volgensRegister}</p> : null}
+        {ongewijzigd && !volgensRegister && bevestigd === 0 ? <p className="mut-toelichting">{t.volgensPeil}</p> : null}
         {toelichting ? <p className="mut-toelichting">{toelichting}</p> : null}
         <p className="mut-bron">
           <span>{t.bronregel}</span>{" "}
@@ -99,14 +95,14 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
         </p>
         {label ? (
           <p className="nieuwsbron-regel">
-            <span className="nieuwsbron">{label === "nieuwsbron" ? t.nieuwsbron : t.nieuwsbericht}</span> {label === "nieuwsbron" ? t.nieuwsbronUitleg : ""}
+            <span className="nieuwsbron">{labelTekst}</span> {label === "nieuwsbron" ? t.nieuwsbronUitleg : ""}
           </p>
         ) : null}
         {metControles ? (
           <p className="mut-controle">
             {bevestigd > 0
-              ? `${bevestigd} ${bevestigd === 1 ? t.controleEen : t.controleMeer}${m.akkoord ? `, ${t.akkoord}` : ""}`
-              : t.geenControles}
+              ? `${ongewijzigd ? `${t.ongewijzigdBevestigd}: ` : ""}${bevestigd} ${bevestigd === 1 ? t.controleEen : t.controleMeer}${m.akkoord ? `, ${t.akkoord}` : ""}`
+              : ongewijzigd ? t.volgensPeil : t.geenControles}
           </p>
         ) : null}
       </div>

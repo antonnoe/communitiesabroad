@@ -177,7 +177,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-201: ingetrokken regels en de regels die ze corrigeren verschijnen nooit"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-11-30"
     },
     {
@@ -191,7 +191,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-202: een regel met soort bevestigd_ongewijzigd staat altijd bij Ongewijzigd"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-11-30"
     },
     {
@@ -205,7 +205,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-203: een correctie met nieuwe_waarde_weergave vult 'Wordt'"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-11-30"
     },
     {
@@ -219,7 +219,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-204: bronsoort secundair of raming blijft bij de regel, voor de toevoeging verwacht"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-11-30"
     },
     {
@@ -385,7 +385,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-301: ongewijzigd_volgens_registertekst staat bij Ongewijzigd met het label volgens Peil"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-11-30"
     },
     {
@@ -399,7 +399,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-302: de zinnen over een niet gelezen bron blijven heel of worden één vaste zin"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-11-30"
     },
     {
@@ -413,7 +413,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-303: sleuteltabel laat de omschrijving niet wegvallen en heet in gewone taal Sleuteltabel 2027"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-11-30"
     },
     {
@@ -427,7 +427,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-304: bevestigd ongewijzigd met secundaire bron toont Blijft naar verwachting"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-11-30"
     },
     {
@@ -441,7 +441,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-305: elke secundaire regel zegt verwacht"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-11-30"
     },
     {
@@ -454,6 +454,173 @@
         "soort": "test",
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-306: zoekkaart heeft geen (raming)-omschrijving naast een nieuwe verwachte waarde"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-401",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "Assemblée nationale (PLF), Sénat, Kamerstukken en de Sleuteltabel stonden als nieuwsbron of nieuwsbericht overheid.",
+      "ernst": "misleidend",
+      "criterium": "Een secundaire bron krijgt het label wetsvoorstel, nog niet aangenomen, of begrotingsstuk, niet vaststellend; nieuwsbron alleen voor kranten en commerciële sites; nieuwsbericht overheid alleen voor een echt nieuwsbericht van een overheidssite.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-401: bronlabels kloppen: wetsvoorstel, begrotingsstuk, nieuwsbericht overheid en nieuwsbron"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-402",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "Bronnamen waren afgekapt midden in een woord (\"Commission de régulation de l\"), hadden een open haakje of aanhalingsteken of een leeg ().",
+      "ernst": "misleidend",
+      "criterium": "Geen bronnaam op een zoekkaart, toolkaart of wijziging is afgekapt midden in een woord, heeft een open haakje of aanhalingsteken of een leeg ().",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-402: bronnamen zijn nooit afgekapt, hebben geen open haakje of aanhalingsteken en geen leeg ()"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-403",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "LEGIARTI-nummers en kenmerken (4527716-1104927-WJZ), (niet vaststellend) en \"concreet percentage niet primair bekend\" stonden in zichtbare tekst.",
+      "ernst": "cosmetisch",
+      "criterium": "Geen zichtbare tekst bevat LEGIARTI-nummers of kenmerken van een regeling; bronnamen hebben geen (niet vaststellend) of (niet de wettekst); er staat percentage nog niet bekend.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-403: geen LEGIARTI-nummers of kenmerken, geen (niet vaststellend) in bronnamen, 'percentage nog niet bekend'"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-404",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "Dubbele boodschappen: Verwacht: naast (verwacht), de datum in Wordt naast de kop, (voorlopig) (verwacht, nog niet definitief), een toelichting die Wordt herhaalt en (raming) zonder bedrag.",
+      "ernst": "cosmetisch",
+      "criterium": "Een regel zegt niets dubbel: geen Verwacht: naast (verwacht), geen datum van de kop in Wordt, alleen (voorlopig) naast een voorlopige waarde, geen toelichting die Wordt herhaalt en nooit (raming) zonder bedrag.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-404: geen dubbele boodschap in een regel"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-405",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "Pellets: Verandert per 6 november 2026, bedrag volgt, terwijl die datum voorbij is.",
+      "ernst": "misleidend",
+      "criterium": "Een aankondiging met een ingangsdatum in het verleden staat niet als toekomstige wijziging op de zoekkaart.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-405: een aankondiging met een ingangsdatum in het verleden staat niet als toekomstige wijziging"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-406",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "Bevestigd ongewijzigd stond bij regels zonder enige controle.",
+      "ernst": "misleidend",
+      "criterium": "Bevestigd ongewijzigd staat alleen bij regels met een bevestigde controle; de andere regels zeggen volgens Peil ongewijzigd.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-406: Bevestigd ongewijzigd alleen bij regels met een controle, anders volgens Peil ongewijzigd"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-407",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "\"Wat er aankomt\" was op 390 en 1366 pixels een rommelige indeling; de link Bron en controles stond los en Hieronder de eerste 6 stond onder de lijst.",
+      "ernst": "misleidend",
+      "criterium": "Elke regel heeft op 390 en 1366 pixels één rij met datum links, naam en badge rechts, daaronder één zin met de link Bron en controles erin; Hieronder de eerste 6 staat boven de lijst.",
+      "controle": {
+        "soort": "visueel",
+        "beschrijving": "Keurder bekijkt /peil op 1366 en 390 pixels."
+      },
+      "status": "ongetest",
+      "gemeten_op": null
+    },
+    {
+      "id": "peil-pagina-408",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "Het zoekframe had een ondergrens van 520 pixels, ook bij weinig inhoud.",
+      "ernst": "cosmetisch",
+      "criterium": "Het zoekframe krijgt precies de hoogte van de inhoud, zonder ondergrens van 520 pixels.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-408: het zoekframe heeft geen ondergrens van 520 pixels"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-409",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "De eenheid stond als W/m2K.",
+      "ernst": "cosmetisch",
+      "criterium": "Eenheden staan als kWh/m².jaar en W/m²K, nooit als m2.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-409: eenheden staan als kWh/m².jaar en W/m²K, nooit als m2"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-410",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "Zinnen in toelichtingen en de korte zin eindigden zonder punt.",
+      "ernst": "cosmetisch",
+      "criterium": "Elke toelichting en elke korte zin eindigt op een punt.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-410: zinnen in toelichting en korte zin eindigen op een punt"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-411",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "Datum nog niet bekend stond dubbel: in de kop van de groep en bij elke regel.",
+      "ernst": "cosmetisch",
+      "criterium": "In de groep Ingangsdatum nog niet bekend herhaalt geen regel Datum nog niet bekend.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-411: Datum nog niet bekend staat niet dubbel in de groep Ingangsdatum nog niet bekend"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-412",
+      "audit": "Herstelronde 4, keurder inhoud en weergave, 30-11-2026",
+      "bevinding": "Er stond belastingjaren 2026 bij een enkel jaar.",
+      "ernst": "cosmetisch",
+      "criterium": "Bij een enkel jaar staat belastingjaar 2026.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-412: belastingjaar 2026, niet belastingjaren 2026"
       },
       "status": "gehaald",
       "gemeten_op": "2026-11-30"

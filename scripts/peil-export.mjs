@@ -7,10 +7,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { trefwoordenVoor } from "./peil-trefwoorden.mjs";
 import { bronVelden, normaliseerKenmerk } from "./peil-bron.mjs";
-import { datumsNaarTekst, netjesAfsluiten, ontdubbelPerParameter, publiekeTekst, schoonOmschrijving, zegtOnveranderd } from "./peil-mutatie-tekst.mjs";
+import { bronLabelVoor, bronNaamZoek, datumsNaarTekst, eindpunt, ontdubbelPerParameter, publiekeTekst, ramingOpruimen, schoneBronNaam, schoonOmschrijving, toelichtingVoor, zegtOnveranderd, zonderIngangsdatum } from "./peil-mutatie-tekst.mjs";
 
 /** JSON voor publiek gebruik: "m2" wordt "m²". */
-const json = (o) => JSON.stringify(o).replace(/\bm2\b/g, "m²");
+const json = (o) => JSON.stringify(o).replace(/(?<![A-Za-z0-9])m2(?!\d)/g, "m²");
+const exportDag = (process.env.PEIL_EXPORT_DATUM ?? new Date().toISOString()).slice(0, 10);
 const kenm = (k) => publiekeTekst(datumsNaarTekst(normaliseerKenmerk(k)));
 const bron = process.argv[2];
 if (!bron) {
@@ -147,6 +148,7 @@ const parameters = register.parameters
       land: p.land,
       bron_url: p.bron_url ?? null,
       bron_kenmerk: p.bron_kenmerk ? kenm(p.bron_kenmerk) : null,
+      bron_naam: bronNaamZoek(p.bron_kenmerk),
       verificatiedatum: p.verificatiedatum ?? null,
       ...(volgendePeriode(p) ? { volgende_periode: volgendePeriode(p) } : {}),
       // Aangekondigde wijziging (verhoogde aandacht, bijvoorbeeld een wetsvoorstel in debat).
@@ -237,7 +239,9 @@ function aangekondigd(p) {
   if (!a || typeof a.omschrijving !== "string" || !a.omschrijving.trim()) return null;
   // Een aankondiging die zelf zegt dat er niets verandert, is geen aankondiging.
   if (zegtOnveranderd(a.omschrijving)) return null;
-  return { datum: a.datum ?? null, omschrijving: publiekeTekst(a.omschrijving.trim()), bron: typeof a.bron === "string" && a.bron.startsWith("https://") ? a.bron : null };
+  // Een aankondiging met een ingangsdatum die al voorbij is (zonder vastgestelde waarde) is geen toekomstige wijziging.
+  if (a.datum && String(a.datum).slice(0, 10) < exportDag) return null;
+  return { datum: a.datum ?? null, omschrijving: eindpunt(ramingOpruimen(publiekeTekst(a.omschrijving.trim()))), bron: typeof a.bron === "string" && a.bron.startsWith("https://") ? a.bron : null };
 }
 
 function veranderingTekst(p) {
@@ -321,7 +325,7 @@ function bouwKaart(slug, repos, openbaar) {
       bron_url: p.bron_url ?? null,
       bron_kenmerk: p.bron_kenmerk ? kenm(p.bron_kenmerk) : null,
       // Documentnaam voor de linktekst, de overige vindplaatsen en de datum waarop de bronpagina zelf is bijgewerkt.
-      bron_naam: bronVelden(p.bron_kenmerk).naam ? netjesAfsluiten(publiekeTekst(datumsNaarTekst(bronVelden(p.bron_kenmerk).naam))) : null,
+      bron_naam: bronNaamZoek(p.bron_kenmerk),
       bron_rest: publiekeTekst(datumsNaarTekst(bronVelden(p.bron_kenmerk).rest)),
       bron_bijgewerkt: bronVelden(p.bron_kenmerk).bijgewerkt,
       instantie: p.instantie ?? null,
@@ -459,21 +463,29 @@ let mutatieOnveranderd = [];
       if (!huidig || FASE[m.fase] > FASE[huidig.fase] || (FASE[m.fase] === FASE[huidig.fase] && m.id > huidig.id)) verste.set(sleutel, m);
     }
     const publiek = (v) => (v == null ? null : publiekeTekst(v));
-    const alle = [...verste.values()].map((m) => ({
+    const alle = [...verste.values()].map((m) => {
+      const tekst = verwachtTekst(schoonOmschrijving(m.omschrijving), m.bronsoort);
+      const nu = publiek(huidig.get(m.parameter) ?? m.vorige_waarde_weergave ?? null);
+      const nieuwe = zonderIngangsdatum(publiek(m.nieuwe_waarde_weergave ?? null), isoDatum(m.ingangsdatum));
+      const bronNaam = m.bron_naam ? schoneBronNaam(m.bron_naam) : null;
+      return {
         id: m.id,
         parameter: m.parameter,
         naam: publiekeTekst(namen.get(m.parameter) ?? m.parameter),
         fase: m.fase,
         ingangsdatum: isoDatum(m.ingangsdatum),
         // Alleen tekst voor een bezoeker: procesnotities, technische termen en Franse koppen zijn eruit gehaald.
-        tekst: verwachtTekst(schoonOmschrijving(m.omschrijving), m.bronsoort),
+        tekst,
+        // Toelichting zoals de bezoeker haar ziet: zonder herhaling van "Nu" en "Wordt", zonder "Verwacht:" naast "(verwacht)", altijd met een punt.
+        toelichting: toelichtingVoor({ tekst, nieuwe_waarde: nieuwe, nu, bronsoort: m.bronsoort }),
         // Huidige waarde in Peil (voor "Nu:"); de vorige waarde uit de mutatieregel blijft de terugval.
-        nu: publiek(huidig.get(m.parameter) ?? m.vorige_waarde_weergave ?? null),
+        nu,
         vorige_waarde: publiek(m.vorige_waarde_weergave ?? null),
-        nieuwe_waarde: publiek(m.nieuwe_waarde_weergave ?? null),
-        bron_naam: m.bron_naam ? netjesAfsluiten(publiekeTekst(m.bron_naam)) : null,
+        nieuwe_waarde: nieuwe,
+        bron_naam: bronNaam,
         bron_url: httpsOfNull(m.bron_url),
         bronsoort: m.bronsoort ?? null,
+        bron_label: bronLabelVoor(httpsOfNull(m.bron_url), bronNaam, m.bronsoort, tekst),
         vastgelegd_op: isoDatum(m.vastgelegd_op),
         // Controles: alleen datum en uitkomst, geen citaten of namen van controleurs.
         controles: (m.verificaties ?? []).map((v) => ({ datum: isoDatum(v.datum), uitkomst: String(v.uitkomst ?? "") })),
@@ -484,7 +496,8 @@ let mutatieOnveranderd = [];
         ...(m.soort === "ongewijzigd_volgens_registertekst" ? { volgens_register: true } : {}),
         verwacht: m.bronsoort === "secundair" || m.bronsoort === "raming",
         _onveranderd: ONGEWIJZIGD_SOORTEN.has(m.soort) || (!m.soort && !m.corrigeert && zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave, huidig.get(m.parameter))),
-      }));
+      };
+    });
     // Per parameter ontdubbelen (een regel zonder datum valt weg naast een regel met datum), daarna de regels die zelf
     // zeggen dat er niets verandert apart zetten als "bevestigd ongewijzigd".
     const gesorteerd = ontdubbelPerParameter(alle)
@@ -587,7 +600,6 @@ let mutatieOnveranderd = [];
   // ontbrekende metingen geven null: de kaart toont dan "wordt opnieuw gemeten".
   const afw = leesJson([join(peilWortel, "peil", "afwijking.json")]);
   const meetdatum = isoDatum(afw?.meta?.gemeten_op);
-  const exportDag = (process.env.PEIL_EXPORT_DATUM ?? new Date().toISOString()).slice(0, 10);
   const meetLeeftijd = meetdatum ? Math.floor((Date.parse(exportDag + "T00:00:00Z") - Date.parse(meetdatum + "T00:00:00Z")) / 86400000) : null;
   const meetVers = meetLeeftijd !== null && meetLeeftijd >= 0 && meetLeeftijd < MAX_DAGEN_METING;
   const afwijkend = meetVers

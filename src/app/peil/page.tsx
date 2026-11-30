@@ -98,6 +98,10 @@ interface PeilTekst {
     blijftVerwacht: string;
     volgensRegister: string;
     nieuwsbericht: string;
+    wetsvoorstel: string;
+    begrotingsstuk: string;
+    volgensPeil: string;
+    ongewijzigdBevestigd: string;
     meerOver: string;
     tot: string;
     bronLabel: string;
@@ -373,6 +377,7 @@ export default function PeilPage() {
             <p className="zacht smal">{t.mutaties.tekst}</p>
             {mutaties && mutaties.stand === "ok" ? (
               <>
+                {aantalKomend > komend.length ? <p className="zacht klein-uitleg smal">{vul(t.mutaties.eersteVan, { n: String(komend.length) })}</p> : null}
                 {komend.length > 0 ? (
                   <ol className="aankomst">
                     {komend.map((m) => (
@@ -382,7 +387,6 @@ export default function PeilPage() {
                 ) : (
                   <p>{t.mutaties.leeg}</p>
                 )}
-                {aantalKomend > komend.length ? <p className="zacht klein-uitleg smal">{vul(t.mutaties.eersteVan, { n: String(komend.length) })}</p> : null}
                 <p className="zacht klein-uitleg smal">{t.mutaties.fasen}</p>
                 <p className="zacht klein-uitleg smal">{t.mutaties.plf}</p>
                 <Link className="naartool" href={t.mutaties.alleHref}>

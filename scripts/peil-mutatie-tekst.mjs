@@ -1,7 +1,7 @@
 // Opschonen en indelen van de omschrijvingen uit het mutatierapport (data/mutaties.json van Peil).
 // De tekst van een mutatieregel is geschreven voor de bewaking, niet voor een bezoeker. Dit bestand haalt alles weg wat
 // alleen intern iets betekent, ontdubbelt per parameter en scheidt regels die zelf zeggen dat er niets verandert.
-import { haalProcesnotitiesWeg } from "./peil-bron.mjs";
+import { haalProcesnotitiesWeg, normaliseerKenmerk } from "./peil-bron.mjs";
 
 // Technische termen: een zin of zinsdeel dat ze draagt is voor een bezoeker onbegrijpelijk of intern.
 const TECHNISCH = /waarde_json|\bnull\b|\bfase\s+[abc]\b|\bm\.20\d{2}\.\d{3,4}\b|verificatie|akkoord|ijkmoment|titel van het artikel gelezen|secundaire bron/i;
@@ -55,7 +55,8 @@ export function schoonOmschrijving(invoer) {
   let uit = publiekeTekst(over.join(" ")).replace(/\s+([,.;:])/g, "$1").replace(/\s{2,}/g, " ").trim();
   uit = uit.replace(/\.\./g, ".").replace(/^[\s,;:.]+/, "");
   if (eindigtOpRaming && uit && !/\(raming\)\s*\.?\s*$/i.test(uit)) uit = `${uit.replace(/\.$/, "")} (raming)`;
-  return uit;
+  uit = ramingOpruimen(uit);
+  return uit && !/[.!?]$|\(raming\)$/i.test(uit) ? `${uit}.` : uit;
 }
 
 // Een regel die zelf zegt dat er niets verandert, is geen wijziging maar een bevestiging. Ook als de regel naast "de bedragen
@@ -86,33 +87,167 @@ export function datumsNaarTekst(t) {
     .replace(/\b(20\d{2})-(\d{2})-(\d{2})\b/g, (m, j, mm, d) => (+mm >= 1 && +mm <= 12 ? `${+d} ${MAAND_NL[+mm - 1]} ${j}` : m));
 }
 
-/** Een open haakje of aanhalingsteken wordt gesloten of afgekapt op een woordgrens, zonder losse leestekens. */
+/**
+ * Een open haakje of aanhalingsteken wordt gesloten of afgekapt op een woordgrens, zonder losse leestekens. Een apostrof
+ * midden in een woord ("l'énergie", "d'accès") telt niet als aanhalingsteken. Lege haakjes verdwijnen.
+ */
 export function netjesAfsluiten(invoer) {
-  let t = String(invoer ?? "").trim();
+  let t = String(invoer ?? "").trim().replace(/\s*\(\s*\)/g, "");
   const opens = (t.match(/\(/g) ?? []).length - (t.match(/\)/g) ?? []).length;
   if (opens > 0) {
     const i = t.lastIndexOf("(");
     const binnen = t.slice(i + 1).trim();
     t = binnen.length >= 4 ? `${t}${")".repeat(opens)}` : t.slice(0, i);
   }
-  const aanhaal = (t.match(/['‘"“]/g) ?? []).length;
-  if (aanhaal % 2 === 1) {
-    const i = Math.max(t.lastIndexOf("'"), t.lastIndexOf("‘"), t.lastIndexOf('"'), t.lastIndexOf("“"));
-    t = t.slice(0, i);
+  // Openend: aan het begin, na een spatie of haakje, direct gevolgd door een teken. Sluitend: direct na een teken, voor een spatie, leesteken of het einde.
+  const openRe = /(^|[\s(])(['‘"“])(?=[^\s'’"”])/g;
+  const sluitRe = /(?<=[^\s'‘"“(])(['’"”])(?=$|[\s).,;:?!])/g;
+  const open = [...t.matchAll(openRe)];
+  const dicht = [...t.matchAll(sluitRe)];
+  if (open.length > dicht.length) {
+    const laatste = open[open.length - 1];
+    const pos = laatste.index + laatste[1].length;
+    const q = laatste[2];
+    if (t.length - pos - 1 >= 4) t = `${t.replace(/[\s,;:…(-]+$/, "")}${q === "‘" ? "’" : q === "“" ? "”" : q}`;
+    else t = t.slice(0, pos);
   }
-  return t.replace(/[\s,;:…'‘"“(-]+$/, "").replace(/\s{2,}/g, " ").trim();
+  return t.replace(/[\s,;:…(-]+$/, "").replace(/\s{2,}/g, " ").trim();
+}
+
+/** Technische kenmerken (LEGIARTI-nummers, kenmerken van een regeling) horen niet in zichtbare tekst. */
+export function zonderKenmerken(invoer) {
+  let t = String(invoer ?? "");
+  if (/LEGIARTI|LEGITEXT|JORFTEXT|JORFSCTA|LEGISCTA/.test(t)) {
+    t = t.replace(/\b(?:LEGIARTI|LEGITEXT|JORFTEXT|JORFSCTA|LEGISCTA)\d+\b/g, "\u00a7");
+    t = t.replace(/\(\u00a7\s*,\s*/g, "(").replace(/,\s*\u00a7(?=\s*[,;)])/g, "").replace(/\u00a7\s*,\s*/g, "").replace(/\u00a7/g, "");
+    t = t.replace(/\(\s*\)/g, "").replace(/\(\s*([,;])/g, "(").replace(/\s+([,;.:)])/g, "$1").replace(/\s{2,}/g, " ");
+  }
+  // "kenmerk 4527716-1104927-WJZ" van een ministeriële regeling.
+  t = t.replace(/,?\s*kenmerk\s+[A-Z0-9][A-Z0-9-]{6,}\b/g, "").replace(/\b\d{5,}-\d{5,}-[A-Z]{2,}\b/g, "");
+  return t;
+}
+
+const NIET_VASTSTELLEND = /niet (?:de )?(?:vaststellend\w*|wettekst)|nog niet (?:vastgesteld|aangenomen)|voorstel, nog niet aangenomen/i;
+/** Bronnaam voor een bezoeker: zonder "(niet vaststellend)" en dergelijke (dat zegt het label bij de regel), zonder kenmerken, netjes afgesloten. */
+export function schoneBronNaam(invoer) {
+  let t = zonderKenmerken(publiekeTekst(invoer));
+  t = t.replace(/\s*\(([^()]*)\)/g, (m, binnen) => {
+    if (!NIET_VASTSTELLEND.test(binnen)) return m;
+    const rest = binnen.split(/\s*[;,]\s*/).filter((d) => d && !NIET_VASTSTELLEND.test(d) && !/^voorstel$/i.test(d));
+    return rest.length ? ` (${rest.join(", ")})` : "";
+  });
+  return netjesAfsluiten(t);
+}
+
+const OVERHEID_HOST = /(^|\.)(gouv\.fr|assemblee-nationale\.fr|senat\.fr|cre\.fr|ademe\.fr|insee\.fr|vie-publique\.fr|banque-france\.fr|service-public\.fr|urssaf\.fr|ameli\.fr|europa\.eu|overheid\.nl|rijksoverheid\.nl|officielebekendmakingen\.nl|rijksfinancien\.nl|tweedekamer\.nl|eerstekamer\.nl|belastingdienst\.nl|svb\.nl|uwv\.nl|hetcak\.nl)$/;
+/**
+ * Label bij de bron van een regel met een secundaire bron:
+ * wetsvoorstel (nog niet aangenomen), begrotingsstuk (niet vaststellend), nieuwsbericht (alleen een echt nieuwsbericht van een overheidssite),
+ * nieuwsbron (alleen kranten en commerciële sites). Anders geen label.
+ */
+export function bronLabelVoor(url, naam, bronsoort, tekst = "") {
+  if (bronsoort !== "secundair") return null;
+  let host = "";
+  try { host = new URL(url ?? "").hostname.replace(/^www\./, ""); } catch { return null; }
+  const n = String(naam ?? "");
+  if (/(^|\.)(assemblee-nationale|senat)\.fr$/.test(host)) return "wetsvoorstel";
+  if (/sleuteltabel|begroting|miljoenennota|prinsjesdag/i.test(n) || /(^|\.)rijksfinancien\.nl$/.test(host)) return "begrotingsstuk";
+  if (/\bPLF\b|\bPLFSS\b|projet de loi|wetsvoorstel|kamerstuk|tweede kamer|eerste kamer/i.test(n)) return "wetsvoorstel";
+  if (/(^|\.)officielebekendmakingen\.nl$/.test(host)) return /sleuteltabel|begroting/i.test(tekst) ? "begrotingsstuk" : "wetsvoorstel";
+  if (!OVERHEID_HOST.test(host)) return "nieuwsbron";
+  if (/(^|\.)service-public\.(gouv\.)?fr$/.test(host)) return null;
+  return /nieuwsbericht|actualit[eé]|persbericht/i.test(n) ? "nieuwsbericht" : null;
 }
 
 /** Alles wat een bezoeker niet hoeft te zien of niet kan lezen: NOR-nummers, artikelnummers van een vrijstelling, m2. */
 export function publiekeTekst(invoer) {
-  let t = datumsNaarTekst(invoer);
+  let t = zonderKenmerken(datumsNaarTekst(invoer));
   t = t
+    .replace(/;?\s*concreet percentage niet primair bekend/gi, "; percentage nog niet bekend")
+    .replace(/\b(de )?belastingjaren (\d{4})\b(?!\s*(?:,|\/|-|en\b|tot\b|t\/m\b))/g, (m, de, j) => `${de ? "het " : ""}belastingjaar ${j}`)
+    .replace(/(?<![A-Za-z0-9])m2(?!\d)/g, "m²")
     .replace(/,?\s*\bNOR\s+[A-Z0-9]{8,}\b,?/g, "")
     .replace(/\s*\((?:art\.|artikel)\s*790 G\)/gi, "")
     .replace(/\b790 G-plafond\b/g, "plafond voor geldschenkingen")
     .replace(/\b(?:(?:art\.|artikel)\s*)?790 A bis\b/gi, "de vrijstelling voor giften voor nieuwbouw en energierenovatie")
-    .replace(/\bm2\b/g, "m²")
     .replace(/\s+,/g, ",")
     .replace(/\s{2,}/g, " ");
   return t.trim();
+}
+
+// ---- Weergave van een mutatieregel: toelichting zonder herhaling, nieuwe waarde zonder dubbele datum ----
+const MAAND_RE = MAANDEN_RE();
+function MAANDEN_RE() { return MAAND_NL.join("|"); }
+const getallenIn = (t) =>
+  (String(t ?? "").replace(new RegExp(`\\b\\d{1,2} (?:${MAAND_RE}) \\d{4}\\b`, "gi"), " ").match(/\d[\d.,]*\d|\d/g) ?? [])
+    .filter((g) => !/^(?:19|20)\d\d$/.test(g));
+const VOORBEHOUD = /\bnog niet (?:gepubliceerd|vastgesteld|aangenomen|nagelezen|gelezen)\b|\bvolgt bij\b|\bhangt af\b|\bformele regeling\b/i;
+const hoofdletter = (z) => z.charAt(0).toUpperCase() + z.slice(1);
+
+/**
+ * De toelichting bij een regel zoals de bezoeker haar ziet. Met een nieuwe waarde (die "(verwacht)" of "(nog niet definitief)" al zegt)
+ * vervalt een toelichting die alleen de getallen van "Nu" en "Wordt" herhaalt; een voorbehoud blijft staan. "Verwacht:" aan het begin
+ * vervalt zodra de regel zelf "(verwacht)" draagt. Altijd een punt aan het eind, nooit een leeg "()".
+ */
+export function toelichtingVoor({ tekst, nieuwe_waarde, nu, bronsoort }) {
+  let t = String(tekst ?? "").trim();
+  if (!t) return "";
+  if (nieuwe_waarde) {
+    const bekend = new Set([...getallenIn(nieuwe_waarde), ...getallenIn(nu)]);
+    const nieuw = getallenIn(t).filter((g) => !bekend.has(g));
+    if (nieuw.length === 0) {
+      if (!VOORBEHOUD.test(t) || VOORBEHOUD.test(nieuwe_waarde)) return "";
+      const deel = t.split(/;\s+/).filter((d) => VOORBEHOUD.test(d));
+      t = deel.join("; ");
+    }
+    if (bronsoort === "secundair" || bronsoort === "raming") t = t.replace(/^Verwacht(?:, afgeleid)?:\s*/i, "");
+  }
+  t = hoofdletter(t.replace(/\s*\(\s*\)/g, "").trim());
+  return /[.!?]$|\(raming\)$/i.test(t) ? t : `${t}.`;
+}
+
+/** "per 1 januari 2027" in de nieuwe waarde valt weg als de ingangsdatum al in de kop van de regel staat. */
+export function zonderIngangsdatum(waarde, ingangsdatum) {
+  if (!waarde || !ingangsdatum) return waarde;
+  const [j, m, d] = ingangsdatum.split("-").map(Number);
+  const datum = `${d} ${MAAND_NL[m - 1]} ${j}`;
+  const re = new RegExp(`(?<=[^;:\\s])\\s+(?:per|vanaf|met ingang van|op)\\s+${datum}(?!\\s*(?:tot|t/m))`, "gi");
+  const clauseStart = new RegExp(`(?<=[;:]\\s)(?:per|vanaf|met ingang van)\\s+${datum}\\s+komt\\b`, "gi");
+  return waarde.replace(clauseStart, "er komt").replace(re, "").replace(/\s+([,.;:)])/g, "$1").replace(/\s{2,}/g, " ").trim();
+}
+
+/** Zin eindigt op een punt. */
+export const eindpunt = (z) => { const t = String(z ?? "").trim(); return t && !/[.!?]$/.test(t) ? `${t}.` : t; };
+
+/** Het deel van een tekst vóór de eerste ";" of (met max) de eerste komma of haak op het hoogste niveau, nooit midden in haakjes of aanhalingstekens. */
+function bovenNiveauKnippen(t, max) {
+  let diep = 0, inQ = null;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (inQ) { if (c === inQ && !/[A-Za-zÀ-ÿ]/.test(t[i + 1] ?? "")) inQ = null; continue; }
+    if ((c === "'" || c === '"') && (i === 0 || /[\s(]/.test(t[i - 1]))) { inQ = c; continue; }
+    if (c === "(") { if (diep === 0 && max && i >= 10 && t.length > max) return t.slice(0, i); diep++; continue; }
+    if (c === ")") { diep = Math.max(0, diep - 1); continue; }
+    if (diep === 0 && c === ";") return t.slice(0, i);
+    if (diep === 0 && max && t.length > max && c === "," && t[i + 1] === " " && i >= 10) return t.slice(0, i);
+  }
+  return t;
+}
+
+/** Naam van de bron op een zoekkaart: de eerste vindplaats, zonder datums van de bronpagina en kenmerken, nooit afgekapt midden in een woord. */
+export function bronNaamZoek(kenmerk) {
+  let t = zonderKenmerken(publiekeTekst(normaliseerKenmerk(kenmerk))).trim();
+  if (!t) return null;
+  t = t.replace(/\s*\(\s*bijgewerkt door de bron op [^)]*\)/gi, "").replace(/\s*,?\s*bijgewerkt door de bron op \d{1,2} [a-z]+ \d{4}/gi, "");
+  t = bovenNiveauKnippen(t.trim(), 100);
+  const naam = schoneBronNaam(t);
+  return naam.length >= 3 ? naam : null;
+}
+
+/** "(raming)" staat er alleen bij een bedrag; zonder bedrag in de zin valt het woord weg. */
+export function ramingOpruimen(tekst) {
+  const uit = String(tekst ?? "");
+  const onbekend = /nog niet (gepubliceerd|vastgesteld|bekend)|niet gepubliceerd|volgt/i.test(uit);
+  if (/\(raming[^)]*\)/i.test(uit) && (onbekend || !/\d[\d.,]*\s*(euro|%|procent)/i.test(uit))) return uit.replace(/\s*\(raming[^)]*\)/gi, "").replace(/\s+([,.;:])/g, "$1").trim();
+  return uit;
 }
