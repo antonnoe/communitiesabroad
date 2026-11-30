@@ -514,13 +514,14 @@ let mutatieOnveranderd = [];
   for (const p of uit.parameters) {
     const w = perParameter.get(p.id);
     if (!w) continue;
-    const waarde = (w.fase === "b" || w.fase === "c") && w.nieuwe_waarde ? w.nieuwe_waarde : null;
+    const waarde = w.nieuwe_waarde ?? null;
+    const extra = { definitief: w.fase === "b" || w.fase === "c", verwacht: w.bronsoort === "secundair" || w.bronsoort === "raming" };
     const bestaand = p.aangekondigd ?? null;
     if (bestaand) {
-      if (waarde && !bestaand.waarde) { bestaand.waarde = waarde; if (!bestaand.datum) bestaand.datum = w.ingangsdatum; aangevuld++; }
+      if (waarde && !bestaand.waarde) { bestaand.waarde = waarde; Object.assign(bestaand, extra); if (!bestaand.datum) bestaand.datum = w.ingangsdatum; aangevuld++; }
       else if (!("waarde" in bestaand)) bestaand.waarde = null;
     } else {
-      p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst, bron: w.bron_url, waarde, ongewijzigd: false };
+      p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst, bron: w.bron_url, waarde, ongewijzigd: false, ...(waarde ? extra : {}) };
       aangevuld++;
     }
   }

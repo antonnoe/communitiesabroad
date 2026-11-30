@@ -86,7 +86,7 @@ function kaart(p){
     vanaf='<div class="klein">Vanaf '+esc(datum(vp.geldig_van))+': <b>'+esc(vp.waarde_weergave)+'</b>'+(vb?' (bron: '+vb+(vp.verificatiedatum?', gecontroleerd op '+esc(datum(vp.verificatiedatum)):'')+')':'')+'</div>'}
   if(!p.volgende_periode&&p.aangekondigd&&p.aangekondigd.datum){var ak=p.aangekondigd;
     if(ak.ongewijzigd){vanaf='<div class="klein aankondiging"><span class="ongewijzigd-badge">Ongewijzigd</span> Blijft: <b>'+esc(p.waarde_weergave)+'</b> (ook per '+esc(datum(ak.datum))+')'+(ak.bron?' (<a href="'+esc(ak.bron)+'" target="_blank" rel="noopener">bron</a>)':'')+'</div>'}else
-    vanaf='<div class="klein aankondiging">'+(ak.waarde?'Vanaf '+esc(datum(ak.datum))+': <b>'+esc(ak.waarde)+'</b>':'Verandert per '+esc(datum(ak.datum))+', bedrag volgt')+(ak.bron?' (<a href="'+esc(ak.bron)+'" target="_blank" rel="noopener">bron</a>)':'')+'</div>'}
+    vanaf='<div class="klein aankondiging">'+(ak.waarde?'Vanaf '+esc(datum(ak.datum))+': <b>'+esc(ak.waarde)+'</b>'+(ak.verwacht?(ak.definitief?' (verwacht)':' (verwacht, nog niet definitief)'):(ak.definitief?'':' (nog niet definitief)')):'Verandert per '+esc(datum(ak.datum))+', bedrag volgt')+(ak.bron?' (<a href="'+esc(ak.bron)+'" target="_blank" rel="noopener">bron</a>)':'')+'</div>'}
   var meld='mailto:'+MAIL+'?subject='+encodeURIComponent('Peil: '+p.naam)+'&body='+encodeURIComponent('Bedrag: '+p.naam+'\nWaarde volgens Peil: '+p.waarde_weergave+'\nWat klopt er volgens u niet, en wat is uw bron?\n\n(kenmerk: '+p.id+')');
   var bronkop=bron.indexOf('<details')>-1?bron.slice(0,bron.indexOf('<details')):bron;
   var bronvol=bron.indexOf('<details')>-1?bron.slice(bron.indexOf('<details')):'';

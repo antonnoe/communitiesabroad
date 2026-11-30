@@ -116,6 +116,14 @@ test("peil-pagina-205: DPE, assurance-vie, VEFA, box 3 en de afbouwfactor staan 
 });
 test("peil-pagina-206: een nieuwe waarde bevat nooit een tekst als bedrag volgt of onbekend", () => {
   for (const w of alleRegels) if (w.nieuwe_waarde) assert.ok(!/bedrag volgt|onbekend|nog niet bekend/i.test(w.nieuwe_waarde), w.id);
+  // Op de zoekkaart: een aangekondigde regel met nieuwe waarde draagt of die definitief is en of ze verwacht is; zonder waarde geen "wordt".
+  for (const p of zoek.parameters) {
+    const a = p.aangekondigd;
+    if (!a || a.ongewijzigd) continue;
+    if (a.waarde) assert.ok(typeof a.definitief === "boolean" && typeof a.verwacht === "boolean", p.id);
+    const w = muts.wijzigingen.find((x) => x.parameter === p.id && x.nieuwe_waarde);
+    if (w && w.ingangsdatum === a.datum) assert.ok(a.waarde, `${p.id}: nieuwe waarde ontbreekt op de zoekkaart`);
+  }
 });
 test("peil-pagina-209: bewaking telt precies wat het label zegt", () => {
   const s = open.bewaking.samenvatting;

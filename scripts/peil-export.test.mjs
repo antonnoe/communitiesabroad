@@ -332,7 +332,8 @@ test("geen Franse controletekst zichtbaar in peil-zoek.json en de toolkaarten", 
 test("aangekondigd: alleen omschrijving, datum, waarde en een https-bron", () => {
   for (const p of data.parameters.filter((x) => x.aangekondigd)) {
     const a = p.aangekondigd;
-    assert.deepEqual(Object.keys(a).sort(), ["bron", "datum", "omschrijving", "ongewijzigd", "waarde"], p.id);
+    const basis = ["bron", "datum", "omschrijving", "ongewijzigd", "waarde"];
+    assert.deepEqual(Object.keys(a).sort(), a.waarde ? [...basis, "definitief", "verwacht"].sort() : basis, p.id);
     assert.ok(a.waarde === null || typeof a.waarde === "string", p.id);
     assert.ok(typeof a.omschrijving === "string" && a.omschrijving.length > 0, p.id);
     assert.ok(a.bron === null || a.bron.startsWith("https://"), p.id);
