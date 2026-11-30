@@ -37,6 +37,7 @@ export interface Mutatie {
   fase: "a" | "b" | "c";
   ingangsdatum: string | null;
   tekst: string;
+  nu?: string | null;
   vorige_waarde: string | null;
   nieuwe_waarde: string | null;
   bron_naam: string | null;

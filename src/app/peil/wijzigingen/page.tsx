@@ -22,7 +22,7 @@ interface Teksten extends MutatieTeksten {
   terug: string;
 }
 
-const lees = () => getContent<{ alleMutaties: Omit<Teksten, keyof MutatieTeksten>; mutaties: MutatieTeksten }>("peil");
+const lees = () => getContent<{ alleMutaties: Omit<Teksten, keyof MutatieTeksten>; mutaties: MutatieTeksten & { fasen: string; plf: string } }>("peil");
 
 export function generateMetadata(): Metadata {
   const t = lees().alleMutaties;
@@ -61,6 +61,13 @@ export default function PeilWijzigingenPage() {
               ? vul(t.tekst, { a: String(m.per_fase.a), b: String(m.per_fase.b), c: String(m.per_fase.c) })
               : t.geenGegevens}
           </p>
+        </div>
+      </section>
+
+      <section className="gutter">
+        <div className="in" style={{ paddingBlock: "16px 0" }}>
+          <p className="zacht klein-uitleg smal">{c.mutaties.fasen}</p>
+          <p className="zacht klein-uitleg smal">{c.mutaties.plf}</p>
         </div>
       </section>
 

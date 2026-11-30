@@ -22,7 +22,7 @@ input:focus{outline:3px solid rgba(128,0,0,.25);outline-offset:1px}
 .melden{margin-top:6px}
 .land{display:inline-block;margin-right:8px;padding:0 9px;font-size:.78rem;font-weight:700;line-height:1.7;letter-spacing:.03em;color:#5c0000;background:#f6eaea;border:1px solid #e3c4c4;border-radius:999px;vertical-align:1px}
 details.meer-over{margin-top:6px;font-size:.92rem}details.meer-over summary{cursor:pointer;color:#800000;font-weight:700;min-height:44px;display:flex;align-items:center}details.meer-over>div{display:grid;gap:4px}
-.kop{margin:16px 0 8px;font-size:.9rem;color:#666}
+.kop{margin:16px 0 8px;font-size:.9rem;color:#666}.legenda{margin:0 0 8px;font-size:.85rem;color:#555}.legenda[hidden]{display:none}.legenda .land{margin-right:4px}
 #res{margin-top:12px;display:grid;gap:12px}
 .kaart{border:1px solid #e3d8d8;border-radius:14px;padding:14px 16px;background:#fff}
 .rij{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
@@ -44,6 +44,7 @@ details.vind{margin-top:4px;font-size:.88rem;color:#555}details.vind summary{cur
   <input id="q" type="search" autocomplete="off" placeholder="Bijv. schenking, IFI, taxe foncière">
   <div class="filters" id="cat" role="group" aria-label="Onderwerp"></div>
   <div class="kop" id="kop"></div>
+  <div class="legenda" id="legenda" hidden><span class="land">FR</span> Franse regel &nbsp; <span class="land">NL</span> Nederlandse regel &nbsp; <span class="land">NL-FR</span> grensoverschrijdend</div>
   <div id="res" aria-live="polite"></div>
 </div>
 <script>
@@ -52,7 +53,7 @@ var CATS=[['Alles','Alle onderwerpen']].concat(['Inkomstenbelasting','Erven en s
 var cat='Alles',alle=false;
 var MAIL='info@communitiesabroad.com';
 var data=[],q=document.getElementById('q'),res=document.getElementById('res'),kop=document.getElementById('kop');
-var LAND={FR:'Frankrijk',NL:'Nederland',XB:'Nederland en Frankrijk'},LABEL={FR:'FR',NL:'NL',XB:'NL-FR'};
+var LAND={FR:'Frankrijk',NL:'Nederland',XB:'Nederland en Frankrijk'},LABEL={FR:'FR',NL:'NL',XB:'NL-FR'},LANDREGEL={FR:'Franse regel',NL:'Nederlandse regel',XB:'Grensoverschrijdende regel, Nederland en Frankrijk'};
 var MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -71,11 +72,11 @@ function kaart(p){
   }
   var geldt=gt+(gt&&land?', ':'')+esc(land);
   var bron='',vol=schoon(kk),kort=vol.split(';')[0].trim();
-  if(kort.length>90){kort=kort.slice(0,90);var sp=kort.lastIndexOf(' ');if(sp>50)kort=kort.slice(0,sp);kort=kort.replace(/[\s,.:;(]+$/,'')+'…'}
+  if(kort.length>90){var cut=/^(.{3,90}?)(?: \(|, )/.exec(kort);kort=cut?cut[1]:''}
   if(p.bron_url){var t=kort;if(!t){try{t=new URL(p.bron_url).hostname.replace(/^www\./,'')}catch(e){t=p.bron_url}}
     bron='<div class="klein">Bron: <a href="'+esc(p.bron_url)+'" target="_blank" rel="noopener">'+esc(t)+'</a></div>'}
   else if(kort){bron='<div class="klein">Bron: '+esc(kort)+'</div>'}
-  if(vol&&vol!==kort)bron+='<details class="vind"><summary>Volledige vindplaats</summary><div>'+esc(vol)+'</div></details>';
+  if(vol&&vol!==kort)bron+='<details class="vind"><summary>Volledige bronregel</summary><div>'+esc(vol)+'</div></details>';
   var gebruikt='';
   if(p.tools&&p.tools.length){gebruikt='<div class="klein">Tools die met dit bedrag rekenen: '+p.tools.map(function(t){return '<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.naam)+'</a>'}).join(', ')+'</div>'}
   var d=datum(p.verificatiedatum);
@@ -88,7 +89,7 @@ function kaart(p){
   var bronvol=bron.indexOf('<details')>-1?bron.slice(bron.indexOf('<details')):'';
   var bronkort=bronkop.replace(/^<div class="klein">/,'').replace(/<\/div>$/,'');
   var meer=(geldt?'<div class="klein">'+geldt+'</div>':'')+gebruikt+bronvol+'<div class="klein melden"><a href="'+esc(meld)+'">Klopt dit niet? Meld het</a></div>';
-  return '<article class="kaart"><div class="rij"><div class="naam"><span class="land" title="'+esc(land)+'">'+esc(LABEL[p.land]||p.land||'')+'</span>'+esc(p.naam)+'</div><div class="waarde">'+esc(p.waarde_weergave)+'</div></div>'+
+  return '<article class="kaart"><div class="rij"><div class="naam"><span class="land" role="img" aria-label="'+esc(LANDREGEL[p.land]||land)+'" title="'+esc(LANDREGEL[p.land]||land)+'">'+esc(LABEL[p.land]||p.land||'')+'</span>'+esc(p.naam)+'</div><div class="waarde">'+esc(p.waarde_weergave)+'</div></div>'+
    vanaf+'<div class="klein">'+bronkort+(bronkort&&d?' &middot; ':'')+(d?'Gecontroleerd op '+esc(d):'')+'</div>'+
    '<details class="meer-over"><summary>Meer over dit bedrag</summary><div>'+meer+'</div></details></article>';
 }
@@ -100,8 +101,7 @@ function voorbeelden(){
 function score1(p,t){
   var n=norm(p.naam),f=norm(p.naam_fr),i=norm(p.id),w=norm(p.trefwoorden);
   if(n.indexOf(t)===0)return 0;
-  if(new RegExp('(^|[^a-z0-9])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(n))return 1;
-  if(n.indexOf(t)>-1)return 2;
+  if(n.indexOf(t)>-1)return 1;
   if(f.indexOf(t)>-1)return 3;
   if(w.indexOf(t)>-1)return 4;
   if(i.indexOf(t)>-1)return 5;
@@ -120,18 +120,19 @@ function score(p,t){
   return -1;
 }
 // Nederlandse en Franse varianten: wie één van beide typt, vindt ook de ander.
-var SYN={schenking:['donation','don'],donation:['schenking','schenken'],schenken:['donation'],erfenis:['succession','erfrecht'],succession:['erfenis','erfbelasting'],
- inkomstenbelasting:['impot revenu','ir'],impot:['belasting'],belasting:['impot'],vermogensbelasting:['ifi'],ifi:['vermogensbelasting'],
- onroerendgoedbelasting:['taxe fonciere'],grondbelasting:['taxe fonciere'],woonbelasting:['taxe habitation'],pensioen:['retraite'],retraite:['pensioen'],
- huur:['loyer'],loyer:['huur'],notaris:['notaire'],notaire:['notaris'],btw:['tva'],tva:['btw'],meerwaarde:['plus value','plus-value'],plusvalue:['meerwaarde'],
- overdrachtsbelasting:['dmto','droits de mutation'],zorgverzekering:['mutuelle','assurance maladie'],mutuelle:['zorgverzekering'],ziektekosten:['assurance maladie','secu'],
- verzekering:['assurance'],assurance:['verzekering'],levensverzekering:['assurance vie'],huis:['maison','woning'],maison:['huis'],woning:['logement','huis'],
- energielabel:['dpe'],ondernemer:['entrepreneur'],starter:['acre'],bedrijf:['entreprise'],loon:['salaire'],salaris:['salaire']};
+var GROEPEN=[['schenking','schenken','schenkingen','donation','donations'],['erfenis','erven','nalatenschap','succession'],['inkomstenbelasting','impot revenu','impot sur revenu'],
+ ['belasting','impot','impots'],['vermogensbelasting','ifi'],['onroerendgoedbelasting','grondbelasting','taxe fonciere'],['woonbelasting','taxe habitation'],['pensioen','retraite'],
+ ['huur','loyer'],['notaris','notaire'],['btw','tva'],['meerwaarde','plus value','plus-value','plusvalue'],['overdrachtsbelasting','dmto','droits mutation'],
+ ['zorgverzekering','mutuelle','assurance maladie'],['ziektekosten','assurance maladie','secu'],['verzekering','assurance'],['levensverzekering','assurance vie'],
+ ['huis','maison','woning','logement'],['energielabel','dpe'],['ondernemer','entrepreneur'],['starter','acre'],['bedrijf','entreprise'],['loon','salaris','salaire']];
+// Symmetrisch: elk lid van een groep vindt alle andere leden (en dus dezelfde set bedragen).
+var SYN={};
+GROEPEN.forEach(function(g){g.forEach(function(w){var o=SYN[w]||(SYN[w]=[w]);g.forEach(function(x){if(o.indexOf(x)<0)o.push(x)})})});
 function zoekScore(p,w){
-  var best=score(p,w),alt=SYN[w]||[];
-  for(var a=0;a<alt.length;a++){var zin=alt[a].split(' '),som=0,ok=true;
+  var leden=SYN[w]||[w],best=-1;
+  for(var a=0;a<leden.length;a++){var zin=leden[a].split(' '),som=0,ok=true;
     for(var z=0;z<zin.length;z++){var x=score(p,zin[z]);if(x<0){ok=false;break}som+=x}
-    if(ok&&(best<0||som+1<best))best=som+1}
+    if(ok&&(best<0||som<best))best=som}
   return best;
 }
 function render(){
@@ -155,7 +156,7 @@ function render(){
       }
       if(s>=0)r.push([s,p]);
     });
-    r.sort(function(a,b){return a[0]-b[0]||(a[1].naam<b[1].naam?-1:1)});
+    r.sort(function(a,b){return a[0]-b[0]||a[1].naam.length-b[1].naam.length||(a[1].naam<b[1].naam?-1:1)});
     var tot=r.length;
     if(t&&!alle)r=r.slice(0,20);
     kop.textContent=tot?(tot>r.length?(r.length+' van '+tot+' getoond'):(tot+' gevonden')):'';
@@ -164,6 +165,7 @@ function render(){
     if(tot>r.length)html+='<button type="button" class="meer" id="meer">Toon alle '+tot+'</button>';
     if(r.length)html+='<div class="voet">Geen mailprogramma? Mail naar '+MAIL+'.</div>';
   }
+  document.getElementById('legenda').hidden=html.indexOf('class="kaart"')<0;
   res.innerHTML=html;
   var mb=document.getElementById('meer');if(mb)mb.onclick=function(){alle=true;render()};
   melden();

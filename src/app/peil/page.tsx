@@ -46,7 +46,7 @@ interface PeilTekst {
     toolsLabel: string;
     toolsUitleg: string;
   };
-  waarschuwer: { titel: string; tekst: string; aantalLabel: string; geenGegevens: string; bijgewerkt: string; bronBewaking: string };
+  waarschuwer: { titel: string; tekst: string; aantalLabel: string; geenGegevens: string; nul: string; bijgewerkt: string; bronBewaking: string };
   mutaties: {
     titel: string;
     tekst: string;
@@ -61,14 +61,20 @@ interface PeilTekst {
     faseB: string;
     faseC: string;
     datumOnbekend: string;
+    nu: string;
     wordt: string;
+    wordtOnbekend: string;
+    bronregel: string;
     bronOntbreekt: string;
+    toonVolledig: string;
+    ramingUitleg: string;
     bronLabel: string;
     controleEen: string;
     controleMeer: string;
     akkoord: string;
     geenControles: string;
     fasen: string;
+    plf: string;
   };
   open: {
     titel: string;
@@ -200,7 +206,7 @@ export default function PeilPage() {
               <li className="teller">
                 <b className="getal">{open.tellers.gecontroleerd}</b>
                 <span className="tl">{t.tellers.gecontroleerd}</span>
-                <span className="tu">{vul(t.tellers.gecontroleerdUitleg, { n: String(open.tellers.bedragen) })}</span>
+                <span className="tu">{vul(t.tellers.gecontroleerdUitleg, { n: String(open.tellers.bedragen), m: String(open.tellers.bedragen - open.tellers.gecontroleerd) })}</span>
               </li>
               <li className="teller">
                 <b className="getal">{leeftijd?.mediaan ?? "-"}</b>
@@ -211,9 +217,8 @@ export default function PeilPage() {
               </li>
               <li className="teller">
                 <b className="getal">{open.tellers.tools}</b>
-                <span className="tl">
-                  {t.tellers.tools} {t.tellers.toolsLabel}
-                </span>
+                <span className="tl">{t.tellers.tools}</span>
+                <span className="tu">{t.tellers.toolsLabel}</span>
                 <span className="tu">
                   <Link href={t.tools.knopHref}>{t.tellers.toolsUitleg}</Link>
                 </span>
@@ -236,6 +241,7 @@ export default function PeilPage() {
               <>
                 <b className="groot">{waarschuwer.aantal_raakt_bedrag}</b>
                 <span>{t.waarschuwer.aantalLabel}</span>
+                {waarschuwer.aantal_raakt_bedrag === 0 ? <span className="nul">{t.waarschuwer.nul}</span> : null}
                 {waarschuwer.bijgewerkt ? (
                   <span className="klein">
                     {vul(t.waarschuwer.bijgewerkt, { datum: datumLang(tijdstip(waarschuwer.bijgewerkt)?.datum ?? null) })}
@@ -276,6 +282,7 @@ export default function PeilPage() {
                 <p>{t.mutaties.leeg}</p>
               )}
               <p className="zacht klein-uitleg smal">{t.mutaties.fasen}</p>
+              <p className="zacht klein-uitleg smal">{t.mutaties.plf}</p>
               <Link className="naartool" href={t.mutaties.alleHref}>
                 {vul(t.mutaties.alle, { n: String(mutaties.aantal) })} &rarr;
               </Link>

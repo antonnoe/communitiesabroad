@@ -344,7 +344,7 @@ test("peil-mutaties.json: alleen openbare velden, fasen a, b of c, geen vervange
   const m = leesManifest("peil-mutaties.json");
   assert.ok(["ok", "geen_invoer"].includes(m.stand));
   assert.equal(m.aantal, m.wijzigingen.length);
-  const toegestaan = new Set(["id", "parameter", "naam", "fase", "ingangsdatum", "tekst", "vorige_waarde", "nieuwe_waarde", "bron_naam", "bron_url", "bronsoort", "vastgelegd_op", "controles", "akkoord", "corrigeert"]);
+  const toegestaan = new Set(["id", "parameter", "naam", "fase", "ingangsdatum", "tekst", "nu", "vorige_waarde", "nieuwe_waarde", "bron_naam", "bron_url", "bronsoort", "vastgelegd_op", "controles", "akkoord", "corrigeert"]);
   const vervangen = new Set(m.wijzigingen.map((w) => w.corrigeert).filter(Boolean));
   for (const w of m.wijzigingen) {
     for (const k of Object.keys(w)) assert.ok(toegestaan.has(k), `${w.id}: ${k}`);
@@ -366,4 +366,13 @@ test("peil-waarschuwer.json en peil-open.json: vaste vorm", () => {
   assert.ok(o.tellers.gecontroleerd <= o.tellers.bedragen);
   assert.ok(Number.isInteger(o.open.te_verifieren) && Number.isInteger(o.open.tool_wijkt_af));
   assert.ok(!/"(opmerkingen_intern|gebruikt_in|locatie|repo)"/.test(JSON.stringify([w, o, leesManifest("peil-mutaties.json")])));
+});
+
+test("geen procesnotities van de redactie in de vindplaatsen die een bezoeker ziet", () => {
+  const verboden = /DILA|LEGI_\d|\b403\b|proxyfout|onbereikbaar|JO-bestand|wijzigingsbestand|\bniet gelezen\b/i;
+  for (const p of data.parameters) assert.ok(!verboden.test(p.bron_kenmerk ?? ""), `${p.id}: ${p.bron_kenmerk}`);
+  for (const { k } of kaarten) {
+    for (const b of k.bedragen) assert.ok(!verboden.test((b.bron_kenmerk ?? "") + (b.bron_rest ?? "")), `${k.slug}: ${b.id}`);
+    for (const s of k.rekenstappen) assert.ok(!verboden.test(s.bron_kenmerk ?? ""), `${k.slug}: ${s.id}`);
+  }
 });

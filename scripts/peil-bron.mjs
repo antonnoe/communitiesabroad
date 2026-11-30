@@ -19,9 +19,39 @@ export function datumNl(iso) {
   return `${d} ${MAAND_NL[m - 1]} ${j}`;
 }
 
+// Procesnotities horen niet in de vindplaats die een bezoeker ziet: welke dump of API de redactie las, dat een site
+// niet bereikbaar was ("Légifrance gaf 403"), enzovoort. De vindplaats zelf (wet, artikel, fiche, Légifrance-kenmerk) blijft staan.
+// ÉÉN plek: normaliseerKenmerk roept dit aan, dus alle uitvoer van scripts/peil-export.mjs is schoon.
+const PROCES = /DILA|LEGI_\d|\b(?:gaf|geeft) 403\b|\b403\b|proxyfout|onbereikbaar|\bJO-bestand|dagbestand|wijzigingsbestanden|\bFreemium\b|niet nagerekend|\bnagelezen\b|\bversiecontrole\b|open data|\bLEGI\b(?!ARTI)|wijzigingsbestand/i;
+export function haalProcesnotitiesWeg(k) {
+  let t = String(k ?? "");
+  // "(genoemd, niet gelezen)" en "(niet gelezen)": procesnotitie van de redactie.
+  t = t.replace(/,?\s*(?:genoemd(?: in [A-Z0-9]+)?,\s*)?\bniet gelezen\b/gi, "").replace(/\s*\(\s*\)/g, "");
+  if (!PROCES.test(t)) return t;
+  // 1. Tussen haakjes: ", DILA LEGI" of ", Légifrance gaf 403" achter een kenmerk.
+  t = t.replace(/,\s*(?:gelezen in )?(?:het )?DILA[^,;()]*(?=\))/gi, "");
+  t = t.replace(/[,;]\s*Légifrance(?: \([^)]*\))? (?:gaf|geeft) 403[^,;()]*(?=\))/gi, "");
+  // 2. Per onderdeel (gescheiden door ";"): een onderdeel dat met een procesnotitie begint vervalt; bij een onderdeel
+  //    waarin de notitie achter een kenmerk staat, vervalt alles vanaf de komma voor de notitie.
+  const delen = t.split(/;\s*/).map((d) => {
+    if (!PROCES.test(d)) return d;
+    const m = PROCES.exec(d);
+    // begin van de notitie: de komma of haak voor het eerste procesbegrip, plus het werkwoord ervoor
+    let kop = d.slice(0, m.index);
+    kop = kop.replace(/[,(]?\s*(?:geldende tekst |zelf |bij keuring |gelezen |nagelezen |ook |alle |in |het |de |een |kopie van )*$/i, "");
+    kop = kop.replace(/[\s,:(]+$/, "");
+    if (/^\s*$/.test(kop) || /\bniet(?: gelezen\b.*)?\s*$/i.test(kop)) return "";
+    // haakjes weer sluiten
+    const open = (kop.match(/\(/g) ?? []).length - (kop.match(/\)/g) ?? []).length;
+    return kop + ")".repeat(Math.max(0, open));
+  });
+  t = delen.filter(Boolean).join("; ");
+  return t.replace(/\s+([,.;:])/g, "$1").replace(/([,;:])\s*([,;:.])/g, "$2").replace(/^[\s,;]+|[\s,;]+$/g, "");
+}
+
 // Zet "vérifié le 19 augustus 2026" en "bijgewerkt door de bron op 19 augustus 2026" (ook 01-06-2026 en modifié).
 export function normaliseerKenmerk(k) {
-  let t = String(k ?? "");
+  let t = haalProcesnotitiesWeg(k);
   t = t.replace(MARKERING, (m, d, mm, j) => {
     const iso = isoUit(d, mm, j);
     return iso ? `bijgewerkt door de bron op ${datumNl(iso)}` : m;

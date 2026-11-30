@@ -436,6 +436,7 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
     schrijfManifest("peil-mutaties.json", { stand: "geen_invoer", bijgewerkt: null, aantal: 0, per_fase: { a: 0, b: 0, c: 0 }, wijzigingen: [] });
   } else {
     const namen = new Map(register.parameters.map((p) => [p.id, p.naam_nl]));
+    const huidig = new Map(register.parameters.map((p) => [p.id, p.waarde_weergave]));
     const vervangen = new Set(regels.map((m) => m.corrigeert).filter(Boolean));
     const FASE = { a: 1, b: 2, c: 3 };
     const verste = new Map();
@@ -453,6 +454,8 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
         fase: m.fase,
         ingangsdatum: isoDatum(m.ingangsdatum),
         tekst: String(m.omschrijving ?? "").trim(),
+        // Huidige waarde in Peil (voor "Nu:"); de vorige waarde uit de mutatieregel blijft de terugval.
+        nu: huidig.get(m.parameter) ?? m.vorige_waarde_weergave ?? null,
         vorige_waarde: m.vorige_waarde_weergave ?? null,
         nieuwe_waarde: m.nieuwe_waarde_weergave ?? null,
         bron_naam: m.bron_naam ?? null,
@@ -472,24 +475,28 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
 }
 
 // De waarschuwer: aantal berichten dat een bedrag raakt in de afgelopen 7 dagen.
-// Eerste keus peil/waarschuwer.json (samenvatting); terugval op de kandidaten in peil/bewaking.json; anders "geen_invoer".
+// Echt formaat van peil/waarschuwer.json (Peil 1.18.7): samenvatting_openbaar = { periode, tot, dagen_gelezen,
+// berichten_gelezen, kandidaten, raken_een_bedrag, tekst } en meta.run. Eerste keus dat bestand; terugval op de kandidaten
+// in peil/bewaking.json (zolang waarschuwer.json ontbreekt); anders "geen_invoer".
 {
   const getal = (v) => (Number.isInteger(v) && v >= 0 ? v : null);
-  // Tolerant voor de precieze sleutelnaam: eerste getal in de samenvatting waarvan de naam "raak" bevat en 7 of zeven noemt.
-  const uitSamenvatting = (s) => {
-    if (!s || typeof s !== "object") return null;
-    for (const [k, v] of Object.entries(s)) if (/raak/i.test(k) && /(^|\D)7(\D|$)|zeven/i.test(k) && getal(v) !== null) return v;
-    for (const [k, v] of Object.entries(s)) if (/raak/i.test(k) && getal(v) !== null) return v;
-    return null;
-  };
   const w = leesJson([join(peilWortel, "peil", "waarschuwer.json")]);
   const b = leesJson([join(peilWortel, "peil", "bewaking.json")]);
-  let uit = { stand: "geen_invoer", bron: null, periode_dagen: 7, aantal_raakt_bedrag: null, bijgewerkt: null };
-  const uitW = w ? uitSamenvatting(w.samenvatting ?? w.meta?.samenvatting) : null;
-  if (w && uitW !== null) {
-    uit = { stand: "ok", bron: "waarschuwer", periode_dagen: 7, aantal_raakt_bedrag: uitW, bijgewerkt: isoTijd(w.meta?.run ?? w.meta?.bijgewerkt ?? w.bijgewerkt) };
+  let uit = { stand: "geen_invoer", bron: null, periode_dagen: 7, aantal_raakt_bedrag: null, berichten_gelezen: null, bijgewerkt: null };
+  const so = w?.samenvatting_openbaar;
+  if (so && getal(so.raken_een_bedrag) !== null) {
+    uit = {
+      stand: "ok",
+      bron: "waarschuwer",
+      periode_dagen: 7,
+      aantal_raakt_bedrag: so.raken_een_bedrag,
+      berichten_gelezen: getal(so.berichten_gelezen),
+      dagen_gelezen: getal(so.dagen_gelezen),
+      tot: isoDatum(so.tot),
+      bijgewerkt: isoTijd(w.meta?.run),
+    };
   } else if (b && Array.isArray(b.kandidaten)) {
-    uit = { stand: "ok", bron: "bewaking", periode_dagen: 7, aantal_raakt_bedrag: b.kandidaten.length, bijgewerkt: isoTijd(b.meta?.run) };
+    uit = { stand: "ok", bron: "bewaking", periode_dagen: 7, aantal_raakt_bedrag: b.kandidaten.length, berichten_gelezen: null, bijgewerkt: isoTijd(b.meta?.run) };
   }
   schrijfManifest("peil-waarschuwer.json", uit);
 }
