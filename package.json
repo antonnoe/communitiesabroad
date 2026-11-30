@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:peil": "node --test scripts/peil-export.test.mjs"
+    "test:peil": "node scripts/auditregister-bijwerken.mjs",
+    "prebuild": "npm run test:peil"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

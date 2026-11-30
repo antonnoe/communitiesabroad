@@ -1,0 +1,378 @@
+{
+  "versie": 1,
+  "beschrijving": "Acceptatiecriteria van de openbare Peil-pagina's. Elke regel verwijst naar een test die bij elke build draait (npm run test:peil); scripts/auditregister-bijwerken.mjs werkt status en gemeten_op bij. Visuele punten blijven ongetest tot een keurder ze bevestigt.",
+  "criteria": [
+    {
+      "id": "peil-pagina-101",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "\"Nog niet vastgesteld\" stond twee keer in één regel.",
+      "ernst": "misleidend",
+      "criterium": "Geen zichtbare tekst bevat \"nog niet vastgesteld\" meer dan eens.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-101: geen 'nog niet vastgesteld' twee keer in één regel"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-102",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "De pagina sprak van \"akkoord gegeven\" en van de opdrachtgever.",
+      "ernst": "cosmetisch",
+      "criterium": "Geen zichtbare tekst bevat \"akkoord gegeven\" of \"opdrachtgever\"; het woord is \"beheerder\".",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-102: geen interne termen akkoord gegeven of opdrachtgever in de pagina"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-103",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "Een bedrag dat ongewijzigd blijft kreeg op de zoekkaart een andere status dan in het mutatierapport.",
+      "ernst": "fout",
+      "criterium": "Ongewijzigd is in zoekkaart en mutatierapport dezelfde status, en een echte wijziging staat nooit als ongewijzigd.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-103: ongewijzigd is op de zoekkaart en in het mutatierapport dezelfde status"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-104",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "Het label nieuwsbron stond ook bij overheidsdomeinen en bij Service-public.",
+      "ernst": "misleidend",
+      "criterium": "Het label nieuwsbron staat alleen bij een bron buiten de overheidsdomeinen; bij Service-public nooit.",
+      "controle": {
+        "soort": "visueel",
+        "beschrijving": "Keurder bekijkt de wijzigingen met een secundaire bron op /peil/wijzigingen."
+      },
+      "status": "ongetest",
+      "gemeten_op": null
+    },
+    {
+      "id": "peil-pagina-105",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "De tellers op de pagina spraken elkaar tegen.",
+      "ernst": "fout",
+      "criterium": "De tellers in de kop zijn gelijk aan het aantal regels in de gegevens, en geen regel staat in twee blokken.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-105: tellers in de kop zijn gelijk aan het aantal in de gegevens"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-106",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "De statuschip toonde niet het tijdstip van de laatste bewakingsrun.",
+      "ernst": "misleidend",
+      "criterium": "De gegevens bevatten een geldig tijdstip van de laatste bewakingsrun voor de chip.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-106: de bewakingsrun heeft een tijdstip voor de statuschip"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-107",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "De opmaak week af van het goedgekeurde ontwerp (compacte regels, badgekleuren, afwijkingentabel, mobiele tabellen).",
+      "ernst": "cosmetisch",
+      "criterium": "De pagina komt op 1366 en 390 pixels overeen met het ontwerp.",
+      "controle": {
+        "soort": "visueel",
+        "beschrijving": "Keurder vergelijkt schermafbeeldingen met het ontwerp."
+      },
+      "status": "ongetest",
+      "gemeten_op": null
+    },
+    {
+      "id": "peil-pagina-108",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "Data, bedragen en artikelnummers braken af over twee regels; \"toon minder\" stond op een verkeerde plek.",
+      "ernst": "cosmetisch",
+      "criterium": "Datums, bedragen en artikelnummers breken niet af; \"toon minder\" staat onder de volledige tekst.",
+      "controle": {
+        "soort": "visueel",
+        "beschrijving": "Keurder kijkt op 390 pixels breed."
+      },
+      "status": "ongetest",
+      "gemeten_op": null
+    },
+    {
+      "id": "peil-pagina-109",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "Bij \"Rekenwijze nog in controle\" stond niet welke tool bedoeld werd.",
+      "ernst": "misleidend",
+      "criterium": "Bij elke melding \"Rekenwijze nog in controle\" staat de naam van de tool.",
+      "controle": {
+        "soort": "visueel",
+        "beschrijving": "Keurder bekijkt de toolkaarten en de lijst met tools."
+      },
+      "status": "ongetest",
+      "gemeten_op": null
+    },
+    {
+      "id": "peil-pagina-110",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "Het label van de waarschuwer zei altijd \"afgelopen N dagen\", ook bij één dag.",
+      "ernst": "cosmetisch",
+      "criterium": "De export bevat het aantal gelezen dagen, zodat de pagina \"vandaag\" of \"afgelopen N dagen\" kan zeggen.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-110: waarschuwer meldt het aantal dagen voor het label vandaag of afgelopen N dagen"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-111",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "De waarschuwer toonde 141 berichten terwijl Peil er 161 had.",
+      "ernst": "fout",
+      "criterium": "De waarschuwer-telling in de export is niet lager dan die van Peil zelf.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-111: de waarschuwer-telling in de export is gelijk aan die van Peil zelf"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-112",
+      "audit": "Herstelronde 1, eisenkeurder, 30-11-2026",
+      "bevinding": "Interne vaktaal stond in de zichtbare tekst.",
+      "ernst": "cosmetisch",
+      "criterium": "Geen interne termen zoals waakpunt, mogelijk_gewijzigd of promptKey in de zichtbare tekst.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-112: geen interne vaktaal in de zichtbare tekst"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-201",
+      "audit": "Keuring mutatielijst, 30-11-2026",
+      "bevinding": "Ingetrokken regels of de regels die ze corrigeren verschenen toch.",
+      "ernst": "fout",
+      "criterium": "Een regel met soort ingetrokken en de regel die hij corrigeert verschijnen nooit (test op de echte mutaties.json).",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-201: ingetrokken regels en de regels die ze corrigeren verschijnen nooit"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-202",
+      "audit": "Keuring mutatielijst, 30-11-2026",
+      "bevinding": "Regels met soort bevestigd_ongewijzigd landden bij de wijzigingen.",
+      "ernst": "fout",
+      "criterium": "Een regel met soort bevestigd_ongewijzigd staat altijd bij Ongewijzigd, ook als de weergave niet letterlijk gelijk is (test op de echte mutaties.json).",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-202: een regel met soort bevestigd_ongewijzigd staat altijd bij Ongewijzigd"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-203",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "\"Wordt\" bleef leeg terwijl een correctie een nieuwe waarde had.",
+      "ernst": "fout",
+      "criterium": "Een correctie met nieuwe_waarde_weergave vult \"Wordt\" (test op de echte mutaties.json).",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-203: een correctie met nieuwe_waarde_weergave vult 'Wordt'"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-204",
+      "audit": "Keuring mutatielijst, 30-11-2026",
+      "bevinding": "Een verwachte waarde uit een secundaire bron of raming zag eruit als een vaststelling.",
+      "ernst": "misleidend",
+      "criterium": "Regels met bronsoort secundair of raming dragen dat mee en tonen \"Wordt: <waarde> (verwacht)\".",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-204: bronsoort secundair of raming blijft bij de regel, voor de toevoeging verwacht"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-205",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "De zoekkaart toonde DPE, assurance-vie, VEFA, box 3 en de afbouwfactor niet als ongewijzigd, of ten onrechte ter beoordeling.",
+      "ernst": "fout",
+      "criterium": "Deze vijf bedragen staan op zoekkaart en mutatierapport als Ongewijzigd en niet bij \"ter beoordeling\".",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-205: DPE, assurance-vie, VEFA, box 3 en de afbouwfactor staan overal als ongewijzigd"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-206",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "\"(raming)\" of \"bedrag volgt\" stond bij een regel die wel een nieuwe waarde had.",
+      "ernst": "misleidend",
+      "criterium": "Een nieuwe waarde bevat nooit \"bedrag volgt\" of \"onbekend\".",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-206: een nieuwe waarde bevat nooit een tekst als bedrag volgt of onbekend"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-207",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "\"Wat er aankomt\" had afgekapte zinnen met \"…\" en onduidelijke badges.",
+      "ernst": "misleidend",
+      "criterium": "Elke regel heeft datum, naam en badge op één regel, daaronder één volledige korte zin zonder weglatingsteken; de badge staat op 390 pixels rechts.",
+      "controle": {
+        "soort": "visueel",
+        "beschrijving": "Keurder bekijkt /peil op 1366 en 390 pixels."
+      },
+      "status": "ongetest",
+      "gemeten_op": null
+    },
+    {
+      "id": "peil-pagina-208",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "De kop boven \"Wat er aankomt\" telde alleen de getoonde regels.",
+      "ernst": "misleidend",
+      "criterium": "De kop \"N wijzigingen tot en met <datum>\" telt alle wijzigingen tot die datum en verwijst naar alle wijzigingen.",
+      "controle": {
+        "soort": "visueel",
+        "beschrijving": "Keurder telt de wijzigingen op /peil/wijzigingen tot die datum."
+      },
+      "status": "ongetest",
+      "gemeten_op": null
+    },
+    {
+      "id": "peil-pagina-209",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "De tegels bij \"Bewaking vandaag\" telden iets anders dan hun label en weken af van bewaking.json.",
+      "ernst": "fout",
+      "criterium": "Het aantal \"naar de beheerder\" is gelijk aan de lijst \"Ter beoordeling\", elk met herkomst; kandidaten en waakpunten zijn gelijk aan bewaking.json.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-209: bewaking telt precies wat het label zegt"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-210",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "Datums stonden met afbrekend streepje in de tekst, bijvoorbeeld 26-08-2026.",
+      "ernst": "cosmetisch",
+      "criterium": "Geen zichtbare tekst bevat een datum met streepjes; datums staan als \"26 augustus 2026\".",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-210: geen datum met afbrekend streepje in de zichtbare tekst"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-211",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "Bronnamen eindigden op een open haakje of aanhalingsteken of op een losse leesteken.",
+      "ernst": "cosmetisch",
+      "criterium": "Haakjes en aanhalingstekens in bronnamen zijn gesloten en er staat geen losse leesteken aan het eind.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-211: bronnamen hebben geen open haakje of aanhalingsteken en geen losse leestekens aan het eind"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-212",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "De zoekfunctie bleef na een zoekopdracht 5068 pixels hoog met lege ruimte.",
+      "ernst": "misleidend",
+      "criterium": "De zoekkaart meet de echte inhoudshoogte en meldt ook een kleinere hoogte (geen scrollHeight van het venster).",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-212: de zoekkaart meet de echte inhoudshoogte, ook bij krimpen"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-213",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "De zin over de waarschuwer liep scheef (\"dat elke dag leest het nieuws\").",
+      "ernst": "cosmetisch",
+      "criterium": "De zin is correct Nederlands: \"elke dag het nieuws ... leest\".",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-213: de zin over de waarschuwer loopt goed"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-214",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "\"m2\", \"NOR\" en \"790 A bis\" stonden onverklaard in de openbare tekst.",
+      "ernst": "cosmetisch",
+      "criterium": "Geen \"m2\" (het is \"m²\"), geen NOR-nummer en geen \"790 A bis\" in de openbare tekst.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-214: m2, NOR en 790 A bis staan niet in de openbare tekst"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-215",
+      "audit": "Herstelronde 2, keurder openbare pagina, 30-11-2026",
+      "bevinding": "Bestandspaden braken af over twee regels.",
+      "ernst": "cosmetisch",
+      "criterium": "Bestandspaden hebben white-space: nowrap en geen overflow-wrap.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-215: bestandspaden breken niet af"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    }
+  ]
+}

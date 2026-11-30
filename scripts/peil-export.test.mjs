@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ontdubbelPerParameter, schoonOmschrijving, zegtOnveranderd } from "./peil-mutatie-tekst.mjs";
+import { ontdubbelPerParameter, publiekeTekst, schoonOmschrijving, zegtOnveranderd } from "./peil-mutatie-tekst.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -184,7 +184,7 @@ test("toolkaarten: kaartdata klopt met het register (peil-zoek.json en, indien a
     for (const b of vastgoed.bedragen) {
       const r = reg.find((x) => x.id === b.id);
       assert.equal(r.status, "vastgesteld");
-      assert.equal(r.waarde_weergave, b.waarde_weergave);
+      assert.equal(publiekeTekst(r.waarde_weergave), b.waarde_weergave);
     }
   }
 });
@@ -332,7 +332,7 @@ test("geen Franse controletekst zichtbaar in peil-zoek.json en de toolkaarten", 
 test("aangekondigd: alleen omschrijving, datum, waarde en een https-bron", () => {
   for (const p of data.parameters.filter((x) => x.aangekondigd)) {
     const a = p.aangekondigd;
-    assert.deepEqual(Object.keys(a).sort(), ["bron", "datum", "omschrijving", "waarde"], p.id);
+    assert.deepEqual(Object.keys(a).sort(), ["bron", "datum", "omschrijving", "ongewijzigd", "waarde"], p.id);
     assert.ok(a.waarde === null || typeof a.waarde === "string", p.id);
     assert.ok(typeof a.omschrijving === "string" && a.omschrijving.length > 0, p.id);
     assert.ok(a.bron === null || a.bron.startsWith("https://"), p.id);

@@ -12,6 +12,9 @@ export interface MutatieTeksten {
   nu: string;
   wordt: string;
   wordtOnbekend: string;
+  nogNietDefinitief: string;
+  verwacht: string;
+  verwachtNogNiet: string;
   bronregel: string;
   bronOntbreekt: string;
   toonVolledig: string;
@@ -37,6 +40,14 @@ export function eersteZin(tekst: string, max = 170): string {
 
 // Eén regel van het mutatierapport, opgemaakt als kaart. Hoofdtekst: de naam van het bedrag, de huidige en de nieuwe waarde.
 // Een regel die zelf zegt dat er niets verandert (ongewijzigd) toont de badge "Ongewijzigd" en "Blijft: <huidige waarde>".
+/** Toevoeging achter de nieuwe waarde: "(verwacht)" bij een secundaire bron of raming, "(nog niet definitief)" bij een aangekondigde wijziging. */
+export function wordtToevoeging(m: Mutatie, t: MutatieTeksten): string {
+  const verwacht = m.bronsoort === "secundair" || m.bronsoort === "raming";
+  if (verwacht && m.fase === "a") return t.verwachtNogNiet;
+  if (verwacht) return t.verwacht;
+  return m.fase === "a" ? t.nogNietDefinitief : "";
+}
+
 export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzigd = false }: { m: Mutatie; t: MutatieTeksten; metControles?: boolean; ongewijzigd?: boolean }) {
   const bevestigd = m.controles.filter((c) => c.uitkomst === "bevestigd").length;
   const fase = ongewijzigd ? t.ongewijzigd : { a: t.faseA, b: t.faseB, c: t.faseC }[m.fase];
@@ -65,6 +76,7 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
         {ongewijzigd ? null : (
           <p className="mut-waarde">
             {t.wordt} <b>{nietBreken(m.nieuwe_waarde ?? t.wordtOnbekend)}</b>
+            {m.nieuwe_waarde && wordtToevoeging(m, t) ? <span className="zacht"> {wordtToevoeging(m, t)}</span> : null}
           </p>
         )}
         {toelichting ? <p className="mut-toelichting">{toelichting}</p> : null}

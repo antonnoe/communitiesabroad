@@ -55,7 +55,10 @@ export interface PeilOpen {
       voorstel_b: number | null;
       geen: number | null;
       regels_toegevoegd: number | null;
-      ter_beoordeling: string[];
+      aantal_kandidaten?: number | null;
+      aantal_waakpunten?: number | null;
+      naar_beheerder?: number | null;
+      ter_beoordeling: { naam: string; herkomst: "nieuws" | "wijziging" }[];
     } | null;
     status?: BewakingFeiten;
   };

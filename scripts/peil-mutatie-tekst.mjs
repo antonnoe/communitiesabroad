@@ -48,7 +48,7 @@ export function schoonOmschrijving(invoer) {
     const goed = delen.filter((d) => !TECHNISCH.test(d)).map((d) => d.trim()).filter(Boolean);
     if (goed.length) over.push(goed.join("; ").replace(/[\s,;:]+$/, "") + ".");
   });
-  let uit = over.join(" ").replace(/\s+([,.;:])/g, "$1").replace(/\s{2,}/g, " ").trim();
+  let uit = publiekeTekst(over.join(" ")).replace(/\s+([,.;:])/g, "$1").replace(/\s{2,}/g, " ").trim();
   uit = uit.replace(/\.\./g, ".").replace(/^[\s,;:.]+/, "");
   if (eindigtOpRaming && uit && !/\(raming\)\s*\.?\s*$/i.test(uit)) uit = `${uit.replace(/\.$/, "")} (raming)`;
   return uit;
@@ -71,4 +71,44 @@ export function zegtOnveranderd(tekst, nieuweWaarde = null, huidigeWaarde = null
 export function ontdubbelPerParameter(lijst) {
   const metDatum = new Set(lijst.filter((m) => m.ingangsdatum).map((m) => m.parameter));
   return lijst.filter((m) => m.ingangsdatum || !metDatum.has(m.parameter));
+}
+
+// ---- Openbare tekst: datums als woorden, vakjargon eruit, haakjes gesloten ----
+const MAAND_NL = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+/** "26-08-2026" en "2026-08-26" worden "26 augustus 2026", zodat een datum niet op het streepje kan afbreken. */
+export function datumsNaarTekst(t) {
+  return String(t ?? "")
+    .replace(/\b(\d{1,2})[-/](\d{1,2})[-/]((?:19|20)\d{2})\b/g, (m, d, mm, j) => (+mm >= 1 && +mm <= 12 ? `${+d} ${MAAND_NL[+mm - 1]} ${j}` : m))
+    .replace(/\b(20\d{2})-(\d{2})-(\d{2})\b/g, (m, j, mm, d) => (+mm >= 1 && +mm <= 12 ? `${+d} ${MAAND_NL[+mm - 1]} ${j}` : m));
+}
+
+/** Een open haakje of aanhalingsteken wordt gesloten of afgekapt op een woordgrens, zonder losse leestekens. */
+export function netjesAfsluiten(invoer) {
+  let t = String(invoer ?? "").trim();
+  const opens = (t.match(/\(/g) ?? []).length - (t.match(/\)/g) ?? []).length;
+  if (opens > 0) {
+    const i = t.lastIndexOf("(");
+    const binnen = t.slice(i + 1).trim();
+    t = binnen.length >= 4 ? `${t}${")".repeat(opens)}` : t.slice(0, i);
+  }
+  const aanhaal = (t.match(/['‘"“]/g) ?? []).length;
+  if (aanhaal % 2 === 1) {
+    const i = Math.max(t.lastIndexOf("'"), t.lastIndexOf("‘"), t.lastIndexOf('"'), t.lastIndexOf("“"));
+    t = t.slice(0, i);
+  }
+  return t.replace(/[\s,;:…'‘"“(-]+$/, "").replace(/\s{2,}/g, " ").trim();
+}
+
+/** Alles wat een bezoeker niet hoeft te zien of niet kan lezen: NOR-nummers, artikelnummers van een vrijstelling, m2. */
+export function publiekeTekst(invoer) {
+  let t = datumsNaarTekst(invoer);
+  t = t
+    .replace(/,?\s*\bNOR\s+[A-Z0-9]{8,}\b,?/g, "")
+    .replace(/\s*\((?:art\.|artikel)\s*790 G\)/gi, "")
+    .replace(/\b790 G-plafond\b/g, "plafond voor geldschenkingen")
+    .replace(/\b(?:(?:art\.|artikel)\s*)?790 A bis\b/gi, "de vrijstelling voor giften voor nieuwbouw en energierenovatie")
+    .replace(/\bm2\b/g, "m²")
+    .replace(/\s+,/g, ",")
+    .replace(/\s{2,}/g, " ");
+  return t.trim();
 }

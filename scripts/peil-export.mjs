@@ -7,8 +7,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { trefwoordenVoor } from "./peil-trefwoorden.mjs";
 import { bronVelden, normaliseerKenmerk } from "./peil-bron.mjs";
-import { ontdubbelPerParameter, schoonOmschrijving, zegtOnveranderd } from "./peil-mutatie-tekst.mjs";
+import { datumsNaarTekst, netjesAfsluiten, ontdubbelPerParameter, publiekeTekst, schoonOmschrijving, zegtOnveranderd } from "./peil-mutatie-tekst.mjs";
 
+/** JSON voor publiek gebruik: "m2" wordt "m²". */
+const json = (o) => JSON.stringify(o).replace(/\bm2\b/g, "m²");
+const kenm = (k) => publiekeTekst(datumsNaarTekst(normaliseerKenmerk(k)));
 const bron = process.argv[2];
 if (!bron) {
   console.error("Gebruik: node scripts/peil-export.mjs /pad/naar/register.json [/pad/naar/tools.json]");
@@ -60,7 +63,7 @@ function volgendePeriode(p) {
     geldig_van: v.geldig_van,
     waarde_weergave: v.waarde_weergave,
     bron_url: v.bron_url ?? null,
-    bron_kenmerk: v.bron_kenmerk ? normaliseerKenmerk(v.bron_kenmerk) : null,
+    bron_kenmerk: v.bron_kenmerk ? kenm(v.bron_kenmerk) : null,
     verificatiedatum: v.verificatiedatum ?? null,
   };
 }
@@ -134,16 +137,16 @@ const parameters = register.parameters
   .map((p) => {
     const u = {
       id: p.id,
-      naam: p.naam_nl,
+      naam: publiekeTekst(p.naam_nl),
       ...(p.naam_fr ? { naam_fr: p.naam_fr } : {}),
-      waarde_weergave: p.waarde_weergave,
+      waarde_weergave: publiekeTekst(p.waarde_weergave),
       eenheid: p.eenheid ?? null,
       geldig_jaar: p.geldig_jaar ?? null,
       geldig_van: p.geldig_van ?? null,
       geldig_tot: p.geldig_tot ?? null,
       land: p.land,
       bron_url: p.bron_url ?? null,
-      bron_kenmerk: p.bron_kenmerk ? normaliseerKenmerk(p.bron_kenmerk) : null,
+      bron_kenmerk: p.bron_kenmerk ? kenm(p.bron_kenmerk) : null,
       verificatiedatum: p.verificatiedatum ?? null,
       ...(volgendePeriode(p) ? { volgende_periode: volgendePeriode(p) } : {}),
       // Aangekondigde wijziging (verhoogde aandacht, bijvoorbeeld een wetsvoorstel in debat).
@@ -167,9 +170,9 @@ const ramingen = register.parameters
   .filter((p) => p.status === "raming" && typeof p.toelichting_openbaar === "string" && p.toelichting_openbaar && !TIJDELIJK_UIT.has(p.id))
   .map((p) => ({
     id: p.id,
-    naam: p.naam_nl,
+    naam: publiekeTekst(p.naam_nl),
     ...(p.naam_fr ? { naam_fr: p.naam_fr } : {}),
-    waarde_weergave: p.waarde_weergave,
+    waarde_weergave: publiekeTekst(p.waarde_weergave),
     toelichting: p.toelichting_openbaar,
     land: p.land,
     categorie: categorieVoor(p.id),
@@ -178,7 +181,7 @@ const ramingen = register.parameters
   }));
 const uit = { stand, versiedatum, versie: register.meta?.versie ?? null, aantal: parameters.length, parameters, ramingen };
 const doel = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "manifest", "peil-zoek.json");
-writeFileSync(doel, JSON.stringify(uit) + "\n");
+writeFileSync(doel, json(uit) + "\n");
 console.log(`${parameters.length} parameters, stand ${stand}, geschreven naar ${doel}`);
 
 // ---- Tellerblok: public/manifest/peil-stand.json ----
@@ -197,7 +200,7 @@ const standUit = {
   rekenregels_vastgesteld: alleRekenregels.filter((r) => r.status === "vastgesteld").length,
 };
 const standDoel = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "manifest", "peil-stand.json");
-writeFileSync(standDoel, JSON.stringify(standUit) + "\n");
+writeFileSync(standDoel, json(standUit) + "\n");
 console.log(`peil-stand.json: ${standUit.totaal} parameters (${standUit.vastgesteld} vastgesteld, ${standUit.te_verifieren} te verifiëren, ${standUit.raming} raming, ${standUit.vervallen} vervallen), geschreven naar ${standDoel}`);
 
 // ---- Toolkaarten: public/manifest/tools/<peil_slug>.json en index.json ----
@@ -234,7 +237,7 @@ function aangekondigd(p) {
   if (!a || typeof a.omschrijving !== "string" || !a.omschrijving.trim()) return null;
   // Een aankondiging die zelf zegt dat er niets verandert, is geen aankondiging.
   if (zegtOnveranderd(a.omschrijving)) return null;
-  return { datum: a.datum ?? null, omschrijving: a.omschrijving.trim(), bron: typeof a.bron === "string" && a.bron.startsWith("https://") ? a.bron : null };
+  return { datum: a.datum ?? null, omschrijving: publiekeTekst(a.omschrijving.trim()), bron: typeof a.bron === "string" && a.bron.startsWith("https://") ? a.bron : null };
 }
 
 function veranderingTekst(p) {
@@ -289,7 +292,7 @@ function bouwKaart(slug, repos, openbaar) {
       naam_nl: r.naam_nl,
       omschrijving: r.omschrijving ?? "",
       volgorde: r.volgorde ?? "",
-      bron_kenmerk: r.bron_kenmerk ? normaliseerKenmerk(r.bron_kenmerk) : null,
+      bron_kenmerk: r.bron_kenmerk ? kenm(r.bron_kenmerk) : null,
       status,
       laatste_controle: r.verificatiedatum ?? null,
       volgende_controle: controleVan(r),
@@ -310,16 +313,16 @@ function bouwKaart(slug, repos, openbaar) {
     .sort((a, b) => eersteGebruik(a.p.id) - eersteGebruik(b.p.id) || a.i - b.i)
     .map(({ p }) => ({
       id: p.id,
-      naam: p.naam_nl,
+      naam: publiekeTekst(p.naam_nl),
       ...(p.naam_fr ? { naam_fr: p.naam_fr } : {}),
-      waarde_weergave: p.waarde_weergave,
+      waarde_weergave: publiekeTekst(p.waarde_weergave),
       eenheid: p.eenheid ?? null,
       land: p.land,
       bron_url: p.bron_url ?? null,
-      bron_kenmerk: p.bron_kenmerk ? normaliseerKenmerk(p.bron_kenmerk) : null,
+      bron_kenmerk: p.bron_kenmerk ? kenm(p.bron_kenmerk) : null,
       // Documentnaam voor de linktekst, de overige vindplaatsen en de datum waarop de bronpagina zelf is bijgewerkt.
-      bron_naam: bronVelden(p.bron_kenmerk).naam,
-      bron_rest: bronVelden(p.bron_kenmerk).rest,
+      bron_naam: bronVelden(p.bron_kenmerk).naam ? netjesAfsluiten(publiekeTekst(datumsNaarTekst(bronVelden(p.bron_kenmerk).naam))) : null,
+      bron_rest: publiekeTekst(datumsNaarTekst(bronVelden(p.bron_kenmerk).rest)),
       bron_bijgewerkt: bronVelden(p.bron_kenmerk).bijgewerkt,
       instantie: p.instantie ?? null,
       verificatiedatum: p.verificatiedatum ?? null,
@@ -342,7 +345,7 @@ function bouwKaart(slug, repos, openbaar) {
         : p.waarde_weergave;
       return {
         id: p.id,
-        naam: p.naam_nl,
+        naam: publiekeTekst(p.naam_nl),
         ...(p.naam_fr ? { naam_fr: p.naam_fr } : {}),
         bandbreedte,
         toelichting: p.toelichting_openbaar,
@@ -381,7 +384,7 @@ const toolsMap = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "
 rmSync(toolsMap, { recursive: true, force: true });
 mkdirSync(toolsMap, { recursive: true });
 const kaarten = [...perSlug].map(([slug, e]) => bouwKaart(slug, e.repos, e.openbaar)).sort((a, b) => a.naam.localeCompare(b.naam, "nl"));
-for (const k of kaarten) writeFileSync(join(toolsMap, `${k.slug}.json`), JSON.stringify(k) + "\n");
+for (const k of kaarten) writeFileSync(join(toolsMap, `${k.slug}.json`), json(k) + "\n");
 const index = {
   stand,
   versiedatum,
@@ -407,7 +410,7 @@ const index = {
     ],
   })),
 };
-writeFileSync(join(toolsMap, "index.json"), JSON.stringify(index) + "\n");
+writeFileSync(join(toolsMap, "index.json"), json(index) + "\n");
 for (const k of kaarten) console.log(`${k.slug}: ${k.aantal_bedragen} bedragen, ${k.rekenstappen.length} rekenstappen`);
 
 // ---- Open keuken: mutatierapport, waarschuwer en tellers voor /peil ----
@@ -423,7 +426,7 @@ const leesJson = (kandidaten) => {
 };
 const manifestMap = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "manifest");
 const schrijfManifest = (naam, inhoud) => {
-  writeFileSync(join(manifestMap, naam), JSON.stringify(inhoud) + "\n");
+  writeFileSync(join(manifestMap, naam), json(inhoud) + "\n");
   console.log(`${naam} geschreven (stand ${inhoud.stand ?? "onbekend"})`);
 };
 const MAX_DAGEN_METING = 8;
@@ -447,24 +450,25 @@ let mutatieOnveranderd = [];
     const FASE = { a: 1, b: 2, c: 3 };
     const verste = new Map();
     for (const m of regels) {
-      if (vervangen.has(m.id) || !FASE[m.fase]) continue;
+      if (vervangen.has(m.id) || !FASE[m.fase] || m.soort === "ingetrokken") continue;
       const sleutel = `${m.parameter}|${m.ingangsdatum ?? ""}`;
       const huidig = verste.get(sleutel);
       if (!huidig || FASE[m.fase] > FASE[huidig.fase] || (FASE[m.fase] === FASE[huidig.fase] && m.id > huidig.id)) verste.set(sleutel, m);
     }
+    const publiek = (v) => (v == null ? null : publiekeTekst(v));
     const alle = [...verste.values()].map((m) => ({
         id: m.id,
         parameter: m.parameter,
-        naam: namen.get(m.parameter) ?? m.parameter,
+        naam: publiekeTekst(namen.get(m.parameter) ?? m.parameter),
         fase: m.fase,
         ingangsdatum: isoDatum(m.ingangsdatum),
         // Alleen tekst voor een bezoeker: procesnotities, technische termen en Franse koppen zijn eruit gehaald.
         tekst: schoonOmschrijving(m.omschrijving),
         // Huidige waarde in Peil (voor "Nu:"); de vorige waarde uit de mutatieregel blijft de terugval.
-        nu: huidig.get(m.parameter) ?? m.vorige_waarde_weergave ?? null,
-        vorige_waarde: m.vorige_waarde_weergave ?? null,
-        nieuwe_waarde: m.nieuwe_waarde_weergave ?? null,
-        bron_naam: m.bron_naam ?? null,
+        nu: publiek(huidig.get(m.parameter) ?? m.vorige_waarde_weergave ?? null),
+        vorige_waarde: publiek(m.vorige_waarde_weergave ?? null),
+        nieuwe_waarde: publiek(m.nieuwe_waarde_weergave ?? null),
+        bron_naam: m.bron_naam ? netjesAfsluiten(publiekeTekst(m.bron_naam)) : null,
         bron_url: httpsOfNull(m.bron_url),
         bronsoort: m.bronsoort ?? null,
         vastgelegd_op: isoDatum(m.vastgelegd_op),
@@ -472,7 +476,8 @@ let mutatieOnveranderd = [];
         controles: (m.verificaties ?? []).map((v) => ({ datum: isoDatum(v.datum), uitkomst: String(v.uitkomst ?? "") })),
         akkoord: Boolean(m.akkoord_opdrachtgever),
         ...(m.corrigeert ? { corrigeert: m.corrigeert } : {}),
-        _onveranderd: zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave, huidig.get(m.parameter)),
+        // De soort uit Peil (bevestigd_ongewijzigd) gaat voor; de tekstherkenning is alleen de terugval voor regels zonder soort en zonder correctie.
+        _onveranderd: m.soort === "bevestigd_ongewijzigd" || (!m.soort && !m.corrigeert && zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave, huidig.get(m.parameter))),
       }));
     // Per parameter ontdubbelen (een regel zonder datum valt weg naast een regel met datum), daarna de regels die zelf
     // zeggen dat er niets verandert apart zetten als "bevestigd ongewijzigd".
@@ -501,9 +506,10 @@ let mutatieOnveranderd = [];
     if (!huidig || rang(w) > rang(huidig) || (rang(w) === rang(huidig) && w.ingangsdatum < huidig.ingangsdatum)) perParameter.set(w.parameter, w);
   }
   let aangevuld = 0;
-  const onveranderdeIds = new Set(mutatieOnveranderd.map((w) => w.parameter));
-  for (const p of uit.parameters) {
-    if (onveranderdeIds.has(p.id) && !perParameter.has(p.id)) delete p.aangekondigd;
+  // Ongewijzigd: dezelfde status als op /peil/wijzigingen ("Ongewijzigd", "Blijft: <huidige waarde>").
+  for (const w of mutatieOnveranderd) {
+    const p = uit.parameters.find((x) => x.id === w.parameter);
+    if (p && !perParameter.has(p.id)) { p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst || "Blijft ongewijzigd.", bron: w.bron_url, waarde: null, ongewijzigd: true }; aangevuld++; }
   }
   for (const p of uit.parameters) {
     const w = perParameter.get(p.id);
@@ -514,12 +520,12 @@ let mutatieOnveranderd = [];
       if (waarde && !bestaand.waarde) { bestaand.waarde = waarde; if (!bestaand.datum) bestaand.datum = w.ingangsdatum; aangevuld++; }
       else if (!("waarde" in bestaand)) bestaand.waarde = null;
     } else {
-      p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst, bron: w.bron_url, waarde };
+      p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst, bron: w.bron_url, waarde, ongewijzigd: false };
       aangevuld++;
     }
   }
-  for (const p of uit.parameters) if (p.aangekondigd && !("waarde" in p.aangekondigd)) p.aangekondigd.waarde = null;
-  writeFileSync(doel, JSON.stringify(uit) + "\n");
+  for (const p of uit.parameters) if (p.aangekondigd) { if (!("waarde" in p.aangekondigd)) p.aangekondigd.waarde = null; if (!("ongewijzigd" in p.aangekondigd)) p.aangekondigd.ongewijzigd = false; }
+  writeFileSync(doel, json(uit) + "\n");
   console.log(`peil-zoek.json: aangekondigd aangevuld bij ${aangevuld} parameters`);
 }
 
@@ -602,9 +608,16 @@ let mutatieOnveranderd = [];
 
   // Bewaking: samenvatting van de laatste run en de feiten voor de statuschip ("gelukt" of niet).
   const bs = bk?.meta?.samenvatting;
-  const waakNamen = [...new Set((bk?.waakpunten ?? []).map((x) => x.parameter))]
-    .map((id) => register.parameters.find((p) => p.id === id)?.naam_nl)
-    .filter(Boolean);
+  // Wat er naar de beheerder gaat: precies de kandidaten (nieuwsberichten) en waakpunten (bewaakte wijzigingen) met voorstel "opdrachtgever" in bewaking.json,
+  // zonder parameters waarvan de laatste regel inmiddels "ongewijzigd" is.
+  const ongewijzigdeParams = new Set(mutatieOnveranderd.map((w) => w.parameter));
+  const naamVan = (id) => publiekeTekst(register.parameters.find((p) => p.id === id)?.naam_nl ?? id);
+  const naarBeheerder = [
+    ...(bk?.kandidaten ?? []).filter((x) => x.voorstel === "opdrachtgever").map((x) => ({ naam: naamVan(x.parameter), parameter: x.parameter, herkomst: "nieuws" })),
+    ...(bk?.waakpunten ?? []).filter((x) => x.voorstel === "opdrachtgever").map((x) => ({ naam: naamVan(x.parameter), parameter: x.parameter, herkomst: "wijziging" })),
+  ].filter((x) => !ongewijzigdeParams.has(x.parameter))
+    .filter((x, i, a) => a.findIndex((y) => y.parameter === x.parameter && y.herkomst === x.herkomst) === i);
+  const waakNamen = naarBeheerder;
   const bewakingSamenvatting = bs
     ? {
         run: isoTijd(bk.meta.run),
@@ -615,7 +628,10 @@ let mutatieOnveranderd = [];
         voorstel_b: getalOfNull(bs.voorstel_b),
         geen: getalOfNull(bs.geen),
         regels_toegevoegd: getalOfNull(bs.regels_toegevoegd),
-        ter_beoordeling: waakNamen,
+        aantal_kandidaten: (bk?.kandidaten ?? []).length,
+        aantal_waakpunten: (bk?.waakpunten ?? []).length,
+        naar_beheerder: naarBeheerder.length,
+        ter_beoordeling: waakNamen.map(({ naam, herkomst }) => ({ naam, herkomst })),
       }
     : null;
   const bwState = state?.meta?.bronwacht ?? null;

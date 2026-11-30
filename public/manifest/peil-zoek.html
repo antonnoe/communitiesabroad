@@ -36,7 +36,7 @@ details.vind{margin-top:4px;font-size:.88rem;color:#555}details.vind summary{cur
 .leeg{padding:14px 16px;border-radius:14px;background:#f7f1f1}
 .leeg a{color:#800000;text-decoration:underline;display:inline-block;min-height:44px;line-height:44px}
 @media(max-width:480px){.rij{flex-direction:column;gap:2px}.waarde{text-align:left;max-width:100%}}
-</style>
+.ongewijzigd-badge{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:10px;background:#eceff3;color:#333;margin-right:4px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -85,6 +85,7 @@ function kaart(p){
     var vb=vp.bron_url?'<a href="'+esc(vp.bron_url)+'" target="_blank" rel="noopener">'+esc(vk||'bron')+'</a>':esc(vk);
     vanaf='<div class="klein">Vanaf '+esc(datum(vp.geldig_van))+': <b>'+esc(vp.waarde_weergave)+'</b>'+(vb?' (bron: '+vb+(vp.verificatiedatum?', gecontroleerd op '+esc(datum(vp.verificatiedatum)):'')+')':'')+'</div>'}
   if(!p.volgende_periode&&p.aangekondigd&&p.aangekondigd.datum){var ak=p.aangekondigd;
+    if(ak.ongewijzigd){vanaf='<div class="klein aankondiging"><span class="ongewijzigd-badge">Ongewijzigd</span> Blijft: <b>'+esc(p.waarde_weergave)+'</b> (ook per '+esc(datum(ak.datum))+')'+(ak.bron?' (<a href="'+esc(ak.bron)+'" target="_blank" rel="noopener">bron</a>)':'')+'</div>'}else
     vanaf='<div class="klein aankondiging">'+(ak.waarde?'Vanaf '+esc(datum(ak.datum))+': <b>'+esc(ak.waarde)+'</b>':'Verandert per '+esc(datum(ak.datum))+', bedrag volgt')+(ak.bron?' (<a href="'+esc(ak.bron)+'" target="_blank" rel="noopener">bron</a>)':'')+'</div>'}
   var meld='mailto:'+MAIL+'?subject='+encodeURIComponent('Peil: '+p.naam)+'&body='+encodeURIComponent('Bedrag: '+p.naam+'\nWaarde volgens Peil: '+p.waarde_weergave+'\nWat klopt er volgens u niet, en wat is uw bron?\n\n(kenmerk: '+p.id+')');
   var bronkop=bron.indexOf('<details')>-1?bron.slice(0,bron.indexOf('<details')):bron;
@@ -177,7 +178,7 @@ function knoppen(el,lijst,get,set){
   el.innerHTML=lijst.map(function(x){return '<button type="button" data-w="'+esc(x[0])+'" aria-pressed="'+(get()===x[0])+'">'+esc(x[1])+'</button>'}).join('');
   el.onclick=function(e){var b=e.target.closest('button');if(!b)return;set(b.getAttribute('data-w'));alle=false;knoppen(el,lijst,get,set);render()};
 }
-function melden(){try{window.parent.postMessage({type:'ca-hoogte',id:'peil-zoek',hoogte:document.documentElement.scrollHeight},'*')}catch(e){}}
+function melden(){try{window.parent.postMessage({type:'ca-hoogte',id:'peil-zoek',hoogte:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}}
 knoppen(catEl,CATS,function(){return cat},function(v){cat=v});
 q.addEventListener('input',function(){alle=false;if(cat!=='Alles'){cat='Alles';knoppen(catEl,CATS,function(){return cat},function(v){cat=v})}render()});
 if(window.ResizeObserver)new ResizeObserver(melden).observe(document.body);

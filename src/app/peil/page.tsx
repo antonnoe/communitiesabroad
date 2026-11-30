@@ -59,7 +59,7 @@ interface PeilTekst {
     titel: string; afwijkend: string; afwijkendUitleg: string; verouderd: string; verouderdUitleg: string; veranderd: string; veranderdUitleg: string;
     gaatVeranderen: string; gaatVeranderenUitleg: string; tabelKop: string; kolomWaarde: string; kolomGeraakt: string; kolomStatus: string; statusAfwijkend: string; geenAfwijkend: string; gemetenOp: string; nietGemeten: string;
   };
-  bewaking: { titel: string; tekst: string; kandidaten: string; waakpunten: string; regels: string; geen: string; terBeoordeling: string; geenGegevens: string };
+  bewaking: { titel: string; tekst: string; kandidaten: string; waakpunten: string; regels: string; geen: string; naarBeheerder: string; herkomstNieuws: string; herkomstWijziging: string; terBeoordeling: string; geenGegevens: string };
   termen: { titel: string; lijst: { term: string; uitleg: string }[] };
   route: { titel: string; werktNu: string; volgt: string; stap: string; stappen: { titel: string; nu: string; volgt: string }[] };
   bronnen: { titel: string; overig: string; voet: string };
@@ -82,6 +82,10 @@ interface PeilTekst {
     nu: string;
     wordt: string;
     wordtOnbekend: string;
+    nogNietDefinitief: string;
+    verwacht: string;
+    verwachtNogNiet: string;
+    eersteVan: string;
     bronregel: string;
     bronOntbreekt: string;
     toonVolledig: string;
@@ -188,6 +192,8 @@ export default function PeilPage() {
   const leeftijd = open ? controleLeeftijd(open.verificaties, vandaag) : null;
   const komend = mutaties && mutaties.stand === "ok" ? eerstvolgende(mutaties.wijzigingen, vandaag, 6) : [];
   const laatsteKomend = komend.length ? komend[komend.length - 1].ingangsdatum : null;
+  // De kop telt ALLE wijzigingen tot en met die laatste datum, niet alleen de getoonde regels.
+  const aantalKomend = mutaties && laatsteKomend ? mutaties.wijzigingen.filter((x) => x.ingangsdatum !== null && x.ingangsdatum >= vandaag && x.ingangsdatum <= laatsteKomend).length : 0;
   const p = t.partners;
   const k = getContent<{ rekenwijzeLabel: string; rekenwijzeUitleg: string }>("toolkaart");
   const inControle = index.tools.filter((x) => x.rekenwijze === "nog in controle").length;
@@ -359,7 +365,7 @@ export default function PeilPage() {
             <div className="dash-kop">
               <h2 id="peil-mutaties">{t.mutaties.titelKomend}</h2>
               {laatsteKomend ? (
-                <span className="dash-hint">{vul(t.mutaties.tot, { n: String(komend.length), datum: datumLang(laatsteKomend) })}</span>
+                <span className="dash-hint">{vul(t.mutaties.tot, { n: String(aantalKomend), datum: datumLang(laatsteKomend) })}</span>
               ) : null}
             </div>
             <p className="zacht smal">{t.mutaties.tekst}</p>
@@ -374,6 +380,7 @@ export default function PeilPage() {
                 ) : (
                   <p>{t.mutaties.leeg}</p>
                 )}
+                {aantalKomend > komend.length ? <p className="zacht klein-uitleg smal">{vul(t.mutaties.eersteVan, { n: String(komend.length) })}</p> : null}
                 <p className="zacht klein-uitleg smal">{t.mutaties.fasen}</p>
                 <p className="zacht klein-uitleg smal">{t.mutaties.plf}</p>
                 <Link className="naartool" href={t.mutaties.alleHref}>
@@ -388,17 +395,23 @@ export default function PeilPage() {
             <h2 id="peil-bewaking">{t.bewaking.titel}</h2>
             {bs ? (
               <div className="bewaking-paneel">
-                <p>{vul(t.bewaking.tekst, { k: String(bs.kandidaten ?? 0), w: String(bs.waakpunten ?? 0) })}</p>
+                <p>{vul(t.bewaking.tekst, { k: String(bs.aantal_kandidaten ?? bs.kandidaten ?? 0), w: String(bs.aantal_waakpunten ?? bs.waakpunten ?? 0), b: String(bs.ter_beoordeling.length) })}</p>
                 <div className="bewaking-tegels">
-                  <div className="minitegel minitegel-wit"><b>{bs.kandidaten ?? "-"}</b><span>{t.bewaking.kandidaten}</span></div>
-                  <div className="minitegel minitegel-wit"><b>{bs.waakpunten ?? "-"}</b><span>{t.bewaking.waakpunten}</span></div>
+                  <div className="minitegel minitegel-wit"><b>{bs.aantal_kandidaten ?? bs.kandidaten ?? "-"}</b><span>{t.bewaking.kandidaten}</span></div>
+                  <div className="minitegel minitegel-wit"><b>{bs.aantal_waakpunten ?? bs.waakpunten ?? "-"}</b><span>{t.bewaking.waakpunten}</span></div>
+                  <div className="minitegel minitegel-wit"><b>{bs.ter_beoordeling.length}</b><span>{t.bewaking.naarBeheerder}</span></div>
                   <div className="minitegel minitegel-wit"><b>{bs.regels_toegevoegd ?? "-"}</b><span>{t.bewaking.regels}</span></div>
-                  <div className="minitegel minitegel-wit"><b>{bs.geen ?? "-"}</b><span>{t.bewaking.geen}</span></div>
                 </div>
                 {bs.ter_beoordeling.length > 0 ? (
                   <div className="ter-beoordeling">
                     <span className="kleinkop">{t.bewaking.terBeoordeling}</span>
-                    <p>{bs.ter_beoordeling.join(", ")}</p>
+                    <ul className="ter-lijst">
+                      {bs.ter_beoordeling.map((x, i) => (
+                        <li key={`${x.naam}-${i}`}>
+                          {x.naam} <span className="zacht">({x.herkomst === "nieuws" ? t.bewaking.herkomstNieuws : t.bewaking.herkomstWijziging})</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 ) : null}
               </div>
