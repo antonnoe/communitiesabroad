@@ -9,6 +9,16 @@ interface Platform {
   url: string | null;
 }
 
+interface Uitgelicht {
+  id: string;
+  heading: string;
+  text: string;
+  note?: string;
+  cta: { label: string; href: string };
+  cta2?: { label: string; href: string };
+  screens: { src: string; alt: string }[];
+}
+
 interface Pijler {
   letter: string;
   heading: string;
@@ -31,6 +41,7 @@ interface HomeContent {
     intro: string;
     items: Platform[];
   };
+  uitgelicht: Uitgelicht[];
   samenhang: {
     heading: string;
     text: string;
@@ -78,6 +89,23 @@ const platformIcons: Record<string, React.ReactNode> = {
     </svg>
   ),
 };
+
+function Telefoon({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="w-[230px] shrink-0 rounded-[2.2rem] bg-gray-900 p-2 shadow-xl ring-1 ring-black/10 sm:w-[250px]">
+      <div className="overflow-hidden rounded-[1.7rem] bg-white">
+        <Image
+          src={src}
+          alt={alt}
+          width={780}
+          height={1688}
+          sizes="250px"
+          className="block h-auto w-full"
+        />
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const content = getContent<HomeContent>("home");
@@ -227,6 +255,82 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Uitgelicht: Infopoche, DossierFrankrijk, NederGids */}
+      {content.uitgelicht.map((blok, i) => {
+        const heeftTelefoon = blok.screens.length > 0;
+        const telefoonNr = content.uitgelicht.slice(0, i).filter((b) => b.screens.length > 0).length;
+        const omgekeerd = telefoonNr % 2 === 1;
+        return (
+          <section
+            key={blok.id}
+            id={blok.id}
+            className={i % 2 === 0 ? "bg-white py-16 lg:py-20" : "bg-primary/5 py-16 lg:py-20"}
+          >
+            <div
+              className={`mx-auto grid max-w-7xl items-center gap-x-12 gap-y-8 px-6 lg:px-8 ${
+                heeftTelefoon ? "lg:grid-cols-2" : "lg:grid-cols-1"
+              }`}
+            >
+              <h2
+                className={`text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl lg:col-start-1 ${
+                  heeftTelefoon ? "lg:hidden" : "mx-auto w-full max-w-3xl"
+                }`}
+              >
+                {blok.heading}
+              </h2>
+              {heeftTelefoon && (
+                <div
+                  className={`flex justify-center gap-4 sm:gap-6 ${
+                    blok.screens.length > 1 ? "flex-col items-center sm:flex-row sm:items-start sm:justify-center" : ""
+                  } ${omgekeerd ? "lg:order-2" : "lg:order-1"}`}
+                >
+                  {blok.screens.map((sc) => (
+                    <Telefoon key={sc.src} src={sc.src} alt={sc.alt} />
+                  ))}
+                </div>
+              )}
+              <div className={`${heeftTelefoon ? (omgekeerd ? "lg:order-1" : "lg:order-2") : "mx-auto max-w-3xl"}`}>
+                {heeftTelefoon && (
+                  <h2 className="hidden text-3xl font-bold tracking-tight text-gray-900 lg:block">
+                    {blok.heading}
+                  </h2>
+                )}
+                {blok.text.split("\n\n").map((paragraph, j) => (
+                  <p key={j} className="mt-4 text-lg leading-relaxed text-gray-700 first:mt-0 lg:first:mt-6">
+                    {paragraph}
+                  </p>
+                ))}
+                {blok.note && (
+                  <p className="mt-6 rounded-lg border border-primary/15 bg-white px-4 py-3 text-sm text-gray-700">
+                    {blok.note}
+                  </p>
+                )}
+                <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+                  <a
+                    href={blok.cta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg bg-primary px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary/85 hover:text-white"
+                  >
+                    {blok.cta.label}
+                  </a>
+                  {blok.cta2 && (
+                    <a
+                      href={blok.cta2.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-lg border-2 border-primary bg-white px-6 py-3 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
+                    >
+                      {blok.cta2.label}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })}
 
       {/* De samenhang */}
       <section className="bg-white py-20">

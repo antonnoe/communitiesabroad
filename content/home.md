@@ -43,15 +43,48 @@ platforms:
     - name: "DossierFrankrijk"
       subtitle: "Het persoonlijk dossier, met AI-assistent"
       description: "Uw eigen dossier voor het leven in Frankrijk: artikelen, notities, taken, deadlines, uitkomsten van tools en adviezen van Café Claude op één plek. De ingebouwde assistent licht uw dossier door, wijst op tegenstrijdigheden en waarschuwt als een item over tarieven of regels verouderd kan zijn. U activeert het dossier als abonnee van Infofrankrijk. Stopt uw abonnement, dan blijft uw dossier met alle inhoud toegankelijk; alleen toevoegen en de assistent zijn dan niet meer beschikbaar."
-      url: "https://www.dossierfrankrijk.nl"
+      url: "https://dossierfrankrijk.nl"
     - name: "NederGids"
       subtitle: "De dienstverlenergids"
-      description: "Een geodirectory voor Nederlandstalige professionals in Frankrijk. Notarissen, aannemers, fiscalisten, makelaars, zorgverleners en meer — vindbaar op regio en specialisme."
-      url: "https://www.nedergids.nl"
+      description: "Lokale gids op postcode voor hulpdiensten, overheden, Nederlandstalige dienstverleners, buren en verenigingen."
+      url: "https://nedergids.nl"
     - name: "Frankrijknieuws"
       subtitle: "De dagelijkse nieuwsbrief"
       description: "Elke ochtend een zorgvuldige selectie van nieuws uit en over Frankrijk, de nieuwste blogposts van Nederlanders.fr en verwijzingen naar artikelen op Infofrankrijk. Gratis."
       url: ~
+
+uitgelicht:
+  - id: "infopoche"
+    heading: "Infopoche, ons netwerk in uw broekzak"
+    text: "Nederlanders.fr, Infofrankrijk, Café Claude, de kalender en het nieuws in één app op je telefoon. Installeren op het beginscherm, geen account nodig om te lezen, je postcode blijft op je eigen toestel."
+    cta:
+      label: "Open Infopoche"
+      href: "https://infopoche.fr"
+    screens:
+      - src: "/beeld/screen-infopoche.webp"
+        alt: "Startscherm van Infopoche op een telefoon, met de rubrieken Forum, Infofrankrijk, Kalender en Nieuws"
+  - id: "dossierfrankrijk"
+    heading: "DossierFrankrijk, uw persoonlijk dossier voor het leven in Frankrijk"
+    text: "Artikelen, notities, taken, deadlines en toolresultaten over je eigen situatie op één plek. De assistent controleert op tegenstrijdigheden en waarschuwt bij mogelijk verouderde tarieven of regels.\n\nU activeert het dossier als abonnee van Infofrankrijk. Stopt uw abonnement, dan blijft uw dossier met alle inhoud toegankelijk; alleen toevoegen en de assistent zijn dan niet meer beschikbaar."
+    cta:
+      label: "Naar DossierFrankrijk"
+      href: "https://dossierfrankrijk.nl"
+    screens: []
+  - id: "nedergids"
+    heading: "NederGids, wat er in uw buurt is"
+    text: "Vul je postcode in en zie in één keer hulpdiensten en ziekenhuizen, overheden in je buurt, Nederlandstalige dienstverleners, Nederlandse buren en verenigingen, Mijn gemeente en de hygiënecontroles van restaurants."
+    note: "Bent u Nederlandstalig dienstverlener in Frankrijk? Vermeld uw bedrijf gratis."
+    cta:
+      label: "Zoek op postcode"
+      href: "https://nedergids.nl"
+    cta2:
+      label: "Plaats een vermelding"
+      href: "https://nedergids.nl/aanmelden"
+    screens:
+      - src: "/beeld/screen-nedergids-start.webp"
+        alt: "Startpagina van NederGids op een telefoon, met het zoekveld voor een postcode"
+      - src: "/beeld/screen-nedergids-zoek.webp"
+        alt: "Zoekresultaat van NederGids voor postcode 24100 (Bergerac), met spoednummers en ziekenhuizen"
 
 samenhang:
   heading: "De samenhang"

@@ -6,12 +6,14 @@ platforms:
     href: "https://www.nederlanders.fr"
   - name: "Infofrankrijk.com"
     href: "https://www.infofrankrijk.com"
+  - name: "Infopoche"
+    href: "https://infopoche.fr"
   - name: "Café Claude"
     href: "https://www.cafeclaude.fr"
   - name: "DossierFrankrijk"
-    href: "https://www.dossierfrankrijk.nl"
+    href: "https://dossierfrankrijk.nl"
   - name: "NederGids"
-    href: "https://www.nedergids.nl"
+    href: "https://nedergids.nl"
 
 paginas:
   - name: "Over ons"
