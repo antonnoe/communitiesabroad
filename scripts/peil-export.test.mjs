@@ -332,8 +332,8 @@ test("geen Franse controletekst zichtbaar in peil-zoek.json en de toolkaarten", 
 test("aangekondigd: alleen omschrijving, datum, waarde en een https-bron", () => {
   for (const p of data.parameters.filter((x) => x.aangekondigd)) {
     const a = p.aangekondigd;
-    const basis = ["bron", "datum", "omschrijving", "ongewijzigd", "status", "waarde"];
-    assert.deepEqual(Object.keys(a).sort(), a.waarde ? [...basis, "definitief", "verwacht"].sort() : basis, p.id);
+    const basis = ["bron", "datum", "omschrijving", "ongewijzigd", "status", "waarde", ...(a.datum_staat_vast ? ["datum_staat_vast"] : [])];
+    assert.deepEqual(Object.keys(a).sort(), a.waarde ? [...basis, "definitief", "verwacht"].sort() : [...basis].sort(), p.id);
     assert.ok(a.waarde === null || typeof a.waarde === "string", p.id);
     assert.ok(typeof a.omschrijving === "string" && a.omschrijving.length > 0, p.id);
     assert.ok(a.bron === null || a.bron.startsWith("https://"), p.id);
@@ -347,7 +347,7 @@ test("peil-mutaties.json: alleen openbare velden, fasen a, b of c, geen vervange
   const m = leesManifest("peil-mutaties.json");
   assert.ok(["ok", "geen_invoer"].includes(m.stand));
   assert.equal(m.aantal, m.wijzigingen.length);
-  const toegestaan = new Set(["id", "parameter", "naam", "fase", "ingangsdatum", "tekst", "nu", "vorige_waarde", "nieuwe_waarde", "bron_naam", "bron_url", "bronsoort", "vastgelegd_op", "controles", "akkoord", "corrigeert", "verwacht", "volgens_register", "toelichting", "bron_label", "status"]);
+  const toegestaan = new Set(["id", "parameter", "naam", "fase", "ingangsdatum", "tekst", "nu", "vorige_waarde", "nieuwe_waarde", "bron_naam", "bron_url", "bronsoort", "vastgelegd_op", "controles", "akkoord", "corrigeert", "verwacht", "volgens_register", "datum_staat_vast", "toelichting", "bron_label", "status"]);
   const vervangen = new Set(m.wijzigingen.map((w) => w.corrigeert).filter(Boolean));
   for (const w of m.wijzigingen) {
     for (const k of Object.keys(w)) assert.ok(toegestaan.has(k), `${w.id}: ${k}`);

@@ -13,7 +13,7 @@ export default function PeilAankomstRegel({ m, t, ongewijzigd = false, meer }: {
   const fase = ongewijzigd ? t.ongewijzigd : status;
   const zin = /[.;]/.test(status) && !ongewijzigd;
   return (
-    <li className="aank">
+    <li className={`aank${zin ? " aank-lang" : ""}`}>
       <span className="aank-datum">{m.ingangsdatum ? nietBreken(datumLang(m.ingangsdatum)) : t.datumOnbekend}</span>
       <b className="aank-naam">{m.naam}</b>
       <span className={`fase fase-${ongewijzigd || zin ? "0" : m.fase}`}>{fase}</span>

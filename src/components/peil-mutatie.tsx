@@ -76,7 +76,7 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
             </p>
           )
         ) : null}
-        {ongewijzigd ? null : (
+        {ongewijzigd || m.datum_staat_vast ? null : (
           <p className="mut-waarde">
             {t.wordt} <b>{nietBreken(m.nieuwe_waarde ?? (isDatumParameter(m.parameter) ? t.wordtOnbekendDatum : t.wordtOnbekend))}</b>
             {m.nieuwe_waarde && wordtToevoeging(m, t) ? <span className="zacht"> {wordtToevoeging(m, t)}</span> : null}

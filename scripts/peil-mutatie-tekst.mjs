@@ -265,3 +265,62 @@ export function zoekWaarde(waarde, ingangsdatum) {
   const deel = waarde.split(/;\s+/).find((d) => new RegExp(`vanaf ${jaar}\\b`).test(d));
   return deel ? deel.replace(new RegExp(`\\s*vanaf ${jaar}\\b`), "").replace(/\s+,/g, ",").trim() : waarde;
 }
+
+/**
+ * De bronnaam volgt het bronadres: een Staatscourant-adres heet "Staatscourant <jaar>, <nummer>", nooit "Staatsblad" of de naam van de website.
+ * Zonder adres of bij een ander adres blijft de naam zoals ze is.
+ */
+export function bronNaamVolgtAdres(naam, url) {
+  let u;
+  try { u = new URL(url ?? ""); } catch { return naam ?? null; }
+  const n = naam ?? null;
+  if (!/(^|\.)officielebekendmakingen\.nl$/.test(u.hostname)) return n;
+  const stcrt = /\/stcrt-(\d{4})-(\d+)\.html/i.exec(u.pathname);
+  if (stcrt && !/staatscourant/i.test(n ?? "")) return `Staatscourant ${stcrt[1]}, ${stcrt[2]}`;
+  const stb = /\/stb-(\d{4})-(\d+)\.html/i.exec(u.pathname);
+  if (stb && !/staatsblad\s+\d{4}/i.test(n ?? "")) return `Staatsblad ${stb[1]}, ${stb[2]}`;
+  if (/\/(kst|blg)-\d+/i.test(u.pathname) && /staatsblad/i.test(n ?? "")) return "Kamerstuk, Officiële bekendmakingen";
+  return n;
+}
+
+/** Hostnaam voor een bron die alleen een adres heeft (zonder naam in de mutatieregel). */
+export function bronNaamUitAdres(url) {
+  let h = "";
+  try { h = new URL(url ?? "").hostname.replace(/^www\./, ""); } catch { return null; }
+  if (/(^|\.)service-public\.(gouv\.)?fr$/.test(h)) return "Service-public (DILA)";
+  if (/(^|\.)legifrance\.gouv\.fr$/.test(h)) return "Journal officiel (Légifrance)";
+  if (/(^|\.)bofip\.impots\.gouv\.fr$/.test(h)) return "DGFiP";
+  if (/(^|\.)svb\.nl$/.test(h)) return "SVB";
+  return null;
+}
+
+/**
+ * Teksten die een bezoeker niet moet zien of die gelijkgetrokken moeten worden. Eén lijst, toegepast op de hele export;
+ * een regel die in Peil zelf beter kan staat in het eindrapport.
+ */
+const PUBLIEK_VERVANG = [
+  [/\s*\(leeftijden in de tekst in woorden\)/gi, ""],
+  [/\s*Per 25 oktober 2026 is nog geen regeling gevonden\./g, ""],
+  [/Verwacht: verhoogde aandacht, politieke discussie zonder besluit\./g, "Politieke discussie, nog geen voorstel."],
+  [/\s*De bron noemt de nieuwe drempels voor het jaar 2026\./g, ""],
+  [/wet van financiën (20\d\d)/gi, "loi de finances $1"],
+  [/gaat gelden voor PME en TPE/g, "gaat gelden voor PME en micro-entreprises"],
+  // Franchise medisch transport: de toelichting gaat over het vergoedingspercentage, niet over de franchise.
+  [/Verwacht: per 2027: PLFSS 2027 kondigt verlaging van de vergoeding voor sanitair vervoer aan \(thans 55 procent\); percentage nog niet bekend\./g, "Gaat over het vergoedingspercentage, niet over de franchise: PLFSS 2027 kondigt per 2027 een lagere vergoeding voor sanitair vervoer aan (thans 55 procent); het nieuwe percentage is nog niet bekend."],
+];
+export const publiekVervang = (t) => PUBLIEK_VERVANG.reduce((x, [re, door]) => x.replace(re, door), String(t));
+/** "%" in een parameternaam wordt "procent". */
+export const naamZonderProcent = (t) => String(t).replace(/(\d)\s*%/g, "$1 procent").replace(/%/g, "procent");
+
+const WOORD = (w) => w.toLowerCase().replace(/^[^a-z0-9à-ÿ]+|[^a-z0-9à-ÿ]+$/g, "");
+/** Zinnen van een toelichting die (bijna) volledig herhalen wat de kop, "Nu" of "Wordt" al zeggen, vallen weg. */
+export function zonderHerhaling(toelichting, ...bekend) {
+  const basis = new Set(bekend.join(" ").split(/\s+/).map(WOORD).filter(Boolean));
+  const zinnen = String(toelichting ?? "").split(/(?<=[.!?])\s+(?=[A-ZÉ])/);
+  const over = zinnen.filter((z) => {
+    const w = z.split(/\s+/).map(WOORD).filter((x) => x.length > 3 || /\d/.test(x));
+    if (w.length < 4) return true;
+    return w.filter((x) => basis.has(x)).length / w.length < 0.8;
+  });
+  return over.join(" ");
+}

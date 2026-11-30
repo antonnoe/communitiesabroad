@@ -96,7 +96,7 @@ mutaties:
   tot: "{n} wijzigingen tot en met {datum}"
   nieuwsbronUitleg: "geen officiële bron"
   ramingUitleg: "raming: verwachte waarde, nog niet wettelijk vastgesteld"
-  fasen: "Aangekondigd: de wijziging is voorgesteld of aangekondigd en nog niet definitief; het bedrag in Peil is niet aangepast. Vastgesteld: de wijziging is definitief en tweemaal gecontroleerd. In gebruik: Peil rekent nu met het nieuwe bedrag."
+  fasen: "Aangekondigd: de wijziging is voorgesteld of aangekondigd en nog niet definitief; het bedrag in Peil is niet aangepast. Vastgesteld in de officiële tekst: de wijziging staat in de Staatscourant of het Journal officiel en Peil controleert haar nog. Wettelijk vastgesteld volgens de toelichting: de bron zegt dat de wet is vastgesteld, maar Peil heeft de officiële tekst nog niet gelezen. Vastgesteld: de wijziging is definitief en tweemaal gecontroleerd. In gebruik: Peil rekent nu met het nieuwe bedrag."
   plf: "PLF is de Franse begrotingswet van het volgende jaar (projet de loi de finances) in behandeling: nog niet aangenomen. Een bedrag met de toevoeging raming is een verwachte waarde, nog niet wettelijk vastgesteld."
 alleMutaties:
   metaTitel: "Peil, alle wijzigingen met bron en controles"
@@ -104,7 +104,7 @@ alleMutaties:
   bovenregel: "wat er verandert"
   titel: "Alle {n} wijzigingen, met bron en controles"
   titelLeeg: "Alle wijzigingen"
-  tekst: "Aangekondigd: {a}. Vastgesteld: {b}. In gebruik: {c}. Ongewijzigd: {o}. Bij elke wijziging staat de bron en hoeveel controles de wijziging heeft doorstaan. Een gecorrigeerde regel toont alleen de geldende versie."
+  tekst: "Aangekondigd: {a}. Vastgesteld in de officiële tekst, controle door Peil loopt: {k}. Wettelijk vastgesteld volgens de toelichting, officiële tekst nog niet nagelezen: {w}. Vastgesteld: {b}. In gebruik: {c}. Ongewijzigd: {o}. Bij elke wijziging staat de bron en hoeveel controles de wijziging heeft doorstaan. Een gecorrigeerde regel toont alleen de geldende versie."
   ongewijzigdTitel: "Ongewijzigd"
   ongewijzigdTekst: "{n} regels die volgens Peil ongewijzigd blijven; bij {c} is dat door controles bevestigd. Ze tellen niet mee als wijziging."
   geenGegevens: "Nog geen gegevens."

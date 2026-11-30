@@ -806,6 +806,93 @@
       },
       "status": "gehaald",
       "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-601",
+      "audit": "Herstelronde 2 van de eindkeuring, 30-11-2026",
+      "bevinding": "Nominale premie: de zoekfunctie leidde een aankondiging af uit een volgende periode, /peil/wijzigingen toonde een raming.",
+      "ernst": "misleidend",
+      "criterium": "Voor elke parameter met een vastgestelde volgende periode tonen zoekfunctie en /peil/wijzigingen dezelfde status, waarde en datum uit dezelfde bron, en de ramingregel van die parameter staat er niet meer naast.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-601: zoekfunctie en wijzigingenpagina komen voor elke volgende periode uit dezelfde bron"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-602",
+      "audit": "Herstelronde 2 van de eindkeuring, 30-11-2026",
+      "bevinding": "Woonlandfactor: bronnaam volgde het bronadres niet; RSD en CVAE: status verkeerd verwoord; kop telde per interne fase.",
+      "ernst": "misleidend",
+      "criterium": "Een Staatscourant-adres heet Staatscourant jaar, nummer; RSD en CVAE tonen Wettelijk vastgesteld volgens de toelichting; de officiële tekst is nog niet nagelezen door Peil; de kop telt per getoonde badge.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-602: bronnaam volgt het bronadres, RSD en CVAE hebben de nieuwe status en de kop telt per badge"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-603",
+      "audit": "Herstelronde 2 van de eindkeuring, 30-11-2026",
+      "bevinding": "Klikvlakken kleiner dan 44 bij 44 pixels, en een inline-block op bronlinks liet Bron: los van de link afbreken.",
+      "ernst": "restpunt",
+      "criterium": "Tekstlinks hebben op 390 en 1366 pixels een klikvlak van minstens 44 bij 44 pixels via padding en negatieve marge, zonder de regelafstand te verstoren.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-603: klikvlakken op 390 en 1366 zonder de regelafstand te verstoren (browsermeting in peil-visueel)",
+        "aanvulling": "De test controleert de CSS; de meting in de browser (elementFromPoint) doet scripts/peil-visueel.mjs, lokaal te draaien met Chrome (zie criterium 606)."
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-604",
+      "audit": "Herstelronde 2 van de eindkeuring, 30-11-2026",
+      "bevinding": "Verouderde, onduidelijke of herhalende teksten in de export.",
+      "ernst": "restpunt",
+      "criterium": "De export bevat de zinnen over leeftijden, 25 oktober 2026 en de nieuwe drempels niet meer; Politieke discussie, nog geen voorstel.; loi de finances; procent in namen; franchise medisch transport benoemt het vergoedingspercentage; e-facturatie toont geen datum volgt maar de vaste datum met bronlink; een toelichting herhaalt Wordt niet.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-604: tekstopschoning in de export (leeftijden, verouderde zin, politieke discussie, drempels, loi de finances, procent, franchise, e-facturatie, herhaling)"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-605",
+      "audit": "Herstelronde 2 van de eindkeuring, 30-11-2026",
+      "bevinding": "Afbreking in n° 2026-671 en Staatscourant 2026, 37141; ongelijke regelhoogte en badge over de datum in Wat er aankomt.",
+      "ernst": "cosmetisch",
+      "criterium": "Geen afbreking in n° 2026-671 en Staatscourant 2026, 37141; datum, naam en zin hebben dezelfde regelhoogte; een lange statuszin staat op 390 op een eigen regel.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-605: geen afbreking in n° 2026-671 en Staatscourant 2026, 37141, gelijke regelhoogte en badge op eigen regel in Wat er aankomt",
+        "aanvulling": "De test controleert tekst en CSS; het uiterlijk is met schermafbeeldingen op 390 en 1366 bekeken."
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-606",
+      "audit": "Herstelronde 2 van de eindkeuring, 30-11-2026",
+      "bevinding": "Geen visuele regressietest voor bronlinks.",
+      "ernst": "restpunt",
+      "criterium": "Er is een script dat op 390 en 1366 pixels meet of Bron: en de bronlink op dezelfde regel beginnen en of elke link een klikvlak van 44 bij 44 pixels heeft, en dat faalt als dat niet zo is.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-606: visuele regressietest voor bronlinks en klikvlakken bestaat en is geldig (draait lokaal met Chrome)",
+        "aanvulling": "De test controleert dat scripts/peil-visueel.mjs bestaat en geldig is. Het script zelf draait niet in CI (Chrome en een bereikbare site nodig): PEIL_BASIS=https://communitiesabroad.com node scripts/peil-visueel.mjs. Bewezen dat het de inline-block-fout vangt."
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
     }
   ]
 }

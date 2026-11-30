@@ -5,6 +5,7 @@ import "../peil.css";
 import { getContent } from "@/lib/content";
 import PeilMutatieRegel, { type MutatieTeksten } from "@/components/peil-mutatie";
 import { getPeilMutaties, vandaagIso, type Mutatie } from "@/lib/peil-open";
+import { STATUS_OFFICIEEL, STATUS_WETTELIJK } from "../../../../scripts/peil-weergave.mjs";
 
 export const revalidate = 3600;
 
@@ -68,7 +69,7 @@ export default function PeilWijzigingenPage() {
           <h1 id="wijz-t1">{m && m.stand === "ok" ? vul(t.titel, { n: String(m.aantal) }) : t.titelLeeg}</h1>
           <p className="zacht smal">
             {m && m.stand === "ok"
-              ? vul(t.tekst, { a: String(m.per_fase.a), b: String(m.per_fase.b), c: String(m.per_fase.c), o: String(m.aantal_bevestigd_ongewijzigd ?? 0) })
+              ? vul(t.tekst, { a: String(m.per_status?.["Aangekondigd"] ?? 0), k: String(m.per_status?.[STATUS_OFFICIEEL] ?? 0), w: String(m.per_status?.[STATUS_WETTELIJK] ?? 0), b: String(m.per_status?.["Vastgesteld"] ?? 0), c: String(m.per_status?.["In gebruik"] ?? 0), o: String(m.aantal_bevestigd_ongewijzigd ?? 0) })
               : t.geenGegevens}
           </p>
         </div>

@@ -7,11 +7,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { trefwoordenVoor } from "./peil-trefwoorden.mjs";
 import { bronVelden, normaliseerKenmerk } from "./peil-bron.mjs";
-import { statusVan as regelStatus } from "./peil-weergave.mjs";
-import { bronLabelVoor, zoekWaarde, bronNaamZoek, datumsNaarTekst, eindpunt, ontdubbelPerParameter, publiekeTekst, ramingOpruimen, schoneBronNaam, schoonOmschrijving, toelichtingVoor, zegtOnveranderd, zonderIngangsdatum } from "./peil-mutatie-tekst.mjs";
+import { isDatumParameter, statusVan as regelStatus } from "./peil-weergave.mjs";
+import { bronNaamUitAdres, bronNaamVolgtAdres, naamZonderProcent, publiekVervang, zonderHerhaling, bronLabelVoor, zoekWaarde, bronNaamZoek, datumsNaarTekst, eindpunt, ontdubbelPerParameter, publiekeTekst, ramingOpruimen, schoneBronNaam, schoonOmschrijving, toelichtingVoor, zegtOnveranderd, zonderIngangsdatum } from "./peil-mutatie-tekst.mjs";
 
 /** JSON voor publiek gebruik: "m2" wordt "m²". */
-const json = (o) => JSON.stringify(o).replace(/(?<![A-Za-z0-9])m2(?!\d)/g, "m²");
+const json = (o) => publiekVervang(JSON.stringify(o, (k, v) => ((k === "naam" || k === "naam_nl") && typeof v === "string" ? naamZonderProcent(v) : v)).replace(/(?<![A-Za-z0-9])m2(?!\d)/g, "m²"));
 const exportDag = (process.env.PEIL_EXPORT_DATUM ?? new Date().toISOString()).slice(0, 10);
 const kenm = (k) => publiekeTekst(datumsNaarTekst(normaliseerKenmerk(k)), false);
 const bron = process.argv[2];
@@ -437,6 +437,8 @@ const schrijfManifest = (naam, inhoud) => {
 const MAX_DAGEN_METING = 8;
 const isoDatum = (s) => (typeof s === "string" && /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null);
 const isoTijd = (s) => (typeof s === "string" && !Number.isNaN(Date.parse(s)) ? new Date(s).toISOString() : null);
+const MAAND_LANG = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+const datumTekst = (iso) => { const [j, m, d] = String(iso).split("-").map(Number); return `${d} ${MAAND_LANG[m - 1]} ${j}`; };
 const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
 
 const ONGEWIJZIGD_SOORTEN = new Set(["bevestigd_ongewijzigd", "ongewijzigd_volgens_registertekst", "verwacht_ongewijzigd"]);
@@ -449,7 +451,10 @@ let mutatieOnveranderd = [];
 // en ingangsdatum telt alleen de verste fase (c boven b boven a), want fase a en b beschrijven dan dezelfde wijziging.
 {
   const bronMut = leesJson([join(dataMap, "mutaties.json"), join(peilWortel, "data", "mutaties.json")]);
-  const regels = Array.isArray(bronMut?.mutaties) ? bronMut.mutaties : null;
+  // Een ramingregel (parameter "<id>_raming") vervalt zodra de parameter zelf een vastgestelde volgende periode heeft:
+  // de pagina toont dan de vastgestelde waarde, uit dezelfde bron als de zoekfunctie.
+  const metVastePeriode = new Set(register.parameters.filter((p) => volgendePeriode(p)).map((p) => p.id));
+  const regels = Array.isArray(bronMut?.mutaties) ? bronMut.mutaties.filter((m) => !(String(m.parameter).endsWith("_raming") && metVastePeriode.has(String(m.parameter).replace(/_raming$/, "")))) : null;
   if (!regels) {
     schrijfManifest("peil-mutaties.json", { stand: "geen_invoer", bijgewerkt: null, aantal: 0, per_fase: { a: 0, b: 0, c: 0 }, wijzigingen: [] });
   } else {
@@ -469,7 +474,14 @@ let mutatieOnveranderd = [];
       const tekst = verwachtTekst(schoonOmschrijving(m.omschrijving), m.bronsoort).replace(/^(Verwacht(?:, afgeleid)?: )([A-ZÉ][a-zà-ÿ-])/, (x, a, b) => a + b.toLowerCase());
       const nu = publiek(huidig.get(m.parameter) ?? m.vorige_waarde_weergave ?? null);
       const nieuwe = zonderIngangsdatum(publiek(m.nieuwe_waarde_weergave ?? null), isoDatum(m.ingangsdatum));
-      const bronNaam = m.bron_naam ? schoneBronNaam(m.bron_naam) : null;
+      const par = register.parameters.find((x) => x.id === m.parameter);
+      // Zonder bronadres in de regel: het adres van de parameter zelf, met een naam die bij dat adres past.
+      const zonderAdres = !httpsOfNull(m.bron_url) && httpsOfNull(par?.bron_url);
+      const bronUrl = zonderAdres ? par.bron_url : httpsOfNull(m.bron_url);
+      const bronNaam = zonderAdres
+        ? (bronNaamUitAdres(par.bron_url) ?? bronNaamZoek(par.bron_kenmerk))
+        : bronNaamVolgtAdres(m.bron_naam ? schoneBronNaam(m.bron_naam) : null, bronUrl);
+      const datumVast = isDatumParameter(m.parameter) && !nieuwe && m.ingangsdatum && typeof nu === "string" && nu.includes(datumTekst(m.ingangsdatum));
       return {
         id: m.id,
         parameter: m.parameter,
@@ -479,15 +491,16 @@ let mutatieOnveranderd = [];
         // Alleen tekst voor een bezoeker: procesnotities, technische termen en Franse koppen zijn eruit gehaald.
         tekst,
         // Toelichting zoals de bezoeker haar ziet: zonder herhaling van "Nu" en "Wordt", zonder "Verwacht:" naast "(verwacht)", altijd met een punt.
-        toelichting: toelichtingVoor({ tekst, nieuwe_waarde: nieuwe, nu, bronsoort: m.bronsoort }),
+        toelichting: zonderHerhaling(toelichtingVoor({ tekst, nieuwe_waarde: nieuwe, nu, bronsoort: m.bronsoort }), namen.get(m.parameter) ?? "", nieuwe ?? "", nu ?? ""),
         // Huidige waarde in Peil (voor "Nu:"); de vorige waarde uit de mutatieregel blijft de terugval.
         nu,
         vorige_waarde: publiek(m.vorige_waarde_weergave ?? null),
         nieuwe_waarde: nieuwe,
         bron_naam: bronNaam,
-        bron_url: httpsOfNull(m.bron_url),
+        bron_url: bronUrl,
         bronsoort: m.bronsoort ?? null,
-        bron_label: bronLabelVoor(httpsOfNull(m.bron_url), bronNaam, m.bronsoort, tekst),
+        bron_label: bronLabelVoor(bronUrl, bronNaam, m.bronsoort, tekst),
+        ...(datumVast ? { datum_staat_vast: true } : {}),
         vastgelegd_op: isoDatum(m.vastgelegd_op),
         // Controles: alleen datum en uitkomst, geen citaten of namen van controleurs.
         controles: (m.verificaties ?? []).map((v) => ({ datum: isoDatum(v.datum), uitkomst: String(v.uitkomst ?? "") })),
@@ -500,6 +513,22 @@ let mutatieOnveranderd = [];
         _onveranderd: ONGEWIJZIGD_SOORTEN.has(m.soort) || (!m.soort && !m.corrigeert && zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave, huidig.get(m.parameter))),
       };
     });
+    // Eén bron voor "wat komt eraan": een vastgestelde volgende periode in het register (bijvoorbeeld uit de Staatscourant) die geen
+    // mutatieregel heeft, krijgt hier een regel. Zo tonen de zoekfunctie en /peil/wijzigingen dezelfde status, waarde en datum.
+    for (const p of register.parameters) {
+      const vp = volgendePeriode(p);
+      if (!vp || alle.some((w) => w.parameter === p.id && w.ingangsdatum === isoDatum(vp.geldig_van))) continue;
+      const bn = bronNaamVolgtAdres(bronNaamZoek(vp.bron_kenmerk), httpsOfNull(vp.bron_url));
+      const korteBron = /^Staatscourant \d{4}, \d+/.exec(vp.bron_kenmerk ?? "")?.[0] ?? bn;
+      const nieuweWaarde = publiek(vp.waarde_weergave);
+      const nuWaarde = publiek(p.waarde_weergave);
+      alle.push({
+        id: `reg.${p.id}.${vp.geldig_van}`, parameter: p.id, naam: publiekeTekst(p.naam_nl), fase: "a", ingangsdatum: isoDatum(vp.geldig_van),
+        tekst: `Vastgesteld volgens ${korteBron}.`, toelichting: "", nu: nuWaarde, vorige_waarde: nuWaarde, nieuwe_waarde: nieuweWaarde,
+        bron_naam: korteBron, bron_url: httpsOfNull(vp.bron_url), bronsoort: "primair", bron_label: null,
+        vastgelegd_op: isoDatum(vp.verificatiedatum), controles: [], akkoord: false, verwacht: false, _onveranderd: false,
+      });
+    }
     // Per parameter ontdubbelen (een regel zonder datum valt weg naast een regel met datum), daarna de regels die zelf
     // zeggen dat er niets verandert apart zetten als "bevestigd ongewijzigd".
     const gesorteerd = ontdubbelPerParameter(alle)
@@ -509,9 +538,12 @@ let mutatieOnveranderd = [];
     const bevestigd_ongewijzigd = gesorteerd.filter((w) => w._onveranderd).map(zonderIntern);
     const per_fase = { a: 0, b: 0, c: 0 };
     for (const w of wijzigingen) per_fase[w.fase]++;
+    // De kop telt per getoonde badge, niet per interne fase.
+    const per_status = {};
+    for (const w of wijzigingen) per_status[w.status] = (per_status[w.status] ?? 0) + 1;
     mutatieWijzigingen = wijzigingen;
     mutatieOnveranderd = bevestigd_ongewijzigd;
-    schrijfManifest("peil-mutaties.json", { stand: "ok", bijgewerkt: isoDatum(bronMut.meta?.bijgewerkt), aantal: wijzigingen.length, per_fase, aantal_bevestigd_ongewijzigd: bevestigd_ongewijzigd.length, wijzigingen, bevestigd_ongewijzigd });
+    schrijfManifest("peil-mutaties.json", { stand: "ok", bijgewerkt: isoDatum(bronMut.meta?.bijgewerkt), aantal: wijzigingen.length, per_fase, per_status, aantal_bevestigd_ongewijzigd: bevestigd_ongewijzigd.length, wijzigingen, bevestigd_ongewijzigd });
   }
 }
 
@@ -546,8 +578,10 @@ let mutatieOnveranderd = [];
         if (w.tekst && /\(raming\)/i.test(bestaand.omschrijving ?? "")) bestaand.omschrijving = w.tekst;
       }
       else if (!("waarde" in bestaand)) bestaand.waarde = null;
+      if (!bestaand.bron && w.bron_url) bestaand.bron = w.bron_url;
+      if (w.datum_staat_vast) bestaand.datum_staat_vast = true;
     } else {
-      p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst, bron: w.bron_url, waarde, ongewijzigd: false, status: w.status, ...(waarde ? extra : {}) };
+      p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst, bron: w.bron_url, waarde, ongewijzigd: false, status: w.status, ...(waarde ? extra : {}), ...(w.datum_staat_vast ? { datum_staat_vast: true } : {}) };
       aangevuld++;
     }
   }

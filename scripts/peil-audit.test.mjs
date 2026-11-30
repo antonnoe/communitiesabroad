@@ -310,7 +310,7 @@ test("peil-pagina-402: bronnamen zijn nooit afgekapt, hebben geen open haakje of
     }
   }
   // De gerenderde zoekkaarten tonen dezelfde namen.
-  for (const p of zoek.parameters.filter((x) => x.bron_url && x.bron_naam)) assert.ok(platTekst(htmlVanKaart(p)).replace(/\u00a0/g, " ").replace(/\s+/g, " ").includes(p.bron_naam.replace(/\s+/g, " ")), `zoekkaart ${p.id}`);
+  for (const p of zoek.parameters.filter((x) => x.bron_url && x.bron_naam)) assert.ok(platTekst(htmlVanKaart(p)).replace(/\u2060/g, "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").includes(p.bron_naam.replace(/\s+/g, " ")), `zoekkaart ${p.id}`);
 });
 
 test("peil-pagina-403: geen LEGIARTI-nummers of kenmerken, geen (niet vaststellend) in bronnamen, 'percentage nog niet bekend'", () => {
@@ -420,7 +420,7 @@ test("peil-pagina-408: het zoekframe heeft geen ondergrens van 520 pixels", () =
 // ---- Herstelronde 5 (eindkeuring): één status, geen tegenspraak, klikdoelen ----
 import { statusVan, isZinStatus, onbekendWoord } from "./peil-weergave.mjs";
 const regelsOnderParameter = (id) => alleRegels.filter((w) => w.parameter === id);
-const STATUSSEN = new Set(["Aangekondigd", "Vastgesteld", "In gebruik", "Bevestigd ongewijzigd", "Volgens Peil ongewijzigd.", "Volgens Peil ongewijzigd, bron nog niet gelezen.", "Vastgesteld in de officiële tekst; controle door Peil loopt.", "Wettelijke status nog niet vastgelegd."]);
+const STATUSSEN = new Set(["Aangekondigd", "Vastgesteld", "In gebruik", "Bevestigd ongewijzigd", "Volgens Peil ongewijzigd.", "Volgens Peil ongewijzigd, bron nog niet gelezen.", "Vastgesteld in de officiële tekst; controle door Peil loopt.", "Wettelijk vastgesteld volgens de toelichting; de officiële tekst is nog niet nagelezen door Peil."]);
 
 test("peil-pagina-501: de zoekfunctie en de wijzigingenpagina tonen dezelfde status uit dezelfde exportvelden", () => {
   let gezien = 0;
@@ -454,11 +454,11 @@ test("peil-pagina-502: ongewijzigd zonder controle toont op de zoekkaart Volgens
 test("peil-pagina-503: officieel vastgestelde regels en regels met een bestaande wet krijgen hun eigen status", () => {
   const st = (id) => alleRegels.find((w) => w.id === `m.2026.${id}`)?.status;
   assert.equal(st("0090"), "Vastgesteld in de officiële tekst; controle door Peil loopt.");
-  assert.equal(st("0157"), "Wettelijke status nog niet vastgelegd.");
+  assert.equal(st("0157"), "Wettelijk vastgesteld volgens de toelichting; de officiële tekst is nog niet nagelezen door Peil.");
   for (const w of alleRegels) {
     if (w.status.startsWith("Vastgesteld in de officiële")) assert.ok(w.bronsoort === "primair" && /officielebekendmakingen|legifrance/.test(w.bron_url), w.id);
-    if (w.status.startsWith("Wettelijke status")) assert.ok(w.bronsoort === "secundair" && /(loi de finances|wet van financiën) 20\d\d/i.test(w.tekst), w.id);
-    if (w.bronsoort === "secundair" && w.fase === "a" && !w.status.startsWith("Wettelijke") && !w.status.startsWith("Volgens") && !w.status.startsWith("Bevestigd")) assert.equal(w.status, "Aangekondigd", w.id);
+    if (w.status.startsWith("Wettelijk vastgesteld")) assert.ok(w.bronsoort === "secundair" && /(loi de finances|wet van financiën) 20\d\d/i.test(w.tekst), w.id);
+    if (w.bronsoort === "secundair" && w.fase === "a" && !w.status.startsWith("Wettelijk") && !w.status.startsWith("Volgens") && !w.status.startsWith("Bevestigd")) assert.equal(w.status, "Aangekondigd", w.id);
   }
 });
 
@@ -511,10 +511,11 @@ test("peil-pagina-509: op de zoekkaart breken datums en paginanummers niet af en
 });
 
 test("peil-pagina-510: klikdoelen zijn minstens 44 pixels", () => {
+  // Herstelronde 2: via padding en een negatieve marge op de link zelf (inline-block liet "Bron:" los van de link afbreken); gemeten in de browser door scripts/peil-visueel.mjs.
   const css = lees("src", "app", "peil", "peil.css");
-  assert.ok(/\.pl \.aank-zin a \{[^}]*min-height: 44px/.test(css));
-  assert.ok(/\.pl \.mut-bron a, \.pl \.naartool, \.pl \.tool-naam a, \.pl table a[^{]*\{[^}]*min-height: 44px/.test(css));
-  assert.ok(/\.klein a\{[^}]*padding:11px 0/.test(lees("public", "manifest", "peil-zoek.html")));
+  assert.ok(/a:not\(\.knop\):not\(\.naartool\)[^{]*\{[^}]*display: inline;[^}]*position: relative;[^}]*padding: 14px 12px; margin: 0 -12px/.test(css));
+  assert.ok(!/\.pl \.mut-bron a[^{]*\{[^}]*inline-flex/.test(css) && !/\.pl \.aank-zin a \{[^}]*inline-flex/.test(css));
+  assert.ok(/\.klein a\{[^}]*padding:14px 12px;margin:0 -12px;position:relative/.test(lees("public", "manifest", "peil-zoek.html")));
 });
 
 test("peil-pagina-511: 1 bron in plaats van 1 bronnen", () => {
@@ -536,6 +537,91 @@ test("peil-pagina-513: procent in plaats van %, kleine letter na Verwacht:, datu
   const datum = alleRegels.find((w) => w.parameter.includes("efact.datum") && !w.nieuwe_waarde);
   assert.ok(datum && onbekendWoord(datum, teksten4) === "datum volgt", "datum volgt");
   const kaart = htmlVanKaart(zoek.parameters.find((p) => p.id === "p.fr.efact.datum_uitgifteplicht_pme"));
-  assert.ok(/datum volgt/.test(kaart) && !/bedrag volgt/.test(kaart));
+  assert.ok(!/bedrag volgt/.test(kaart));
   assert.ok(!/Geen mailprogramma/.test(platTekst([...weergave.values()].join("")).replace(/<[^>]*hidden[^>]*>[^<]*/g, "")) || [...weergave.values()].every((h) => !/Geen mailprogramma/.test(h) || /id="mailvoet" hidden/.test(h)));
+});
+
+
+// ---- Herstelronde 2 (eindkeuring, 30-11-2026) ----
+import { execFileSync } from "node:child_process";
+import { naamZonderProcent, zonderHerhaling, bronNaamVolgtAdres } from "./peil-mutatie-tekst.mjs";
+import { nietBreken as nietBrekenGedeeld, STATUS_OFFICIEEL, STATUS_WETTELIJK } from "./peil-weergave.mjs";
+
+const ruweExport = ["peil-zoek.json", "peil-mutaties.json"].map((f) => lees("public", "manifest", f)).join("\n");
+
+test("peil-pagina-601: zoekfunctie en wijzigingenpagina komen voor elke volgende periode uit dezelfde bron", () => {
+  const metPeriode = zoek.parameters.filter((p) => p.volgende_periode);
+  assert.ok(metPeriode.length >= 2);
+  for (const p of metPeriode) {
+    const vp = p.volgende_periode;
+    const regel = alleRegels.find((w) => w.parameter === p.id && w.ingangsdatum === vp.geldig_van);
+    assert.ok(regel, `${p.id}: geen regel op /peil/wijzigingen`);
+    assert.ok(p.aangekondigd, `${p.id}: geen aangekondigd-blok in de zoekfunctie`);
+    assert.equal(p.aangekondigd.status, regel.status, p.id);
+    assert.ok(regel.nieuwe_waarde && regel.nieuwe_waarde.includes(String(vp.waarde_weergave).split(/;| \(/)[0].slice(0, 12)), `${p.id}: waarde ${regel.nieuwe_waarde}`);
+    if (/officielebekendmakingen/.test(vp.bron_url ?? "")) assert.equal(regel.status, STATUS_OFFICIEEL, p.id);
+    assert.ok(!alleRegels.some((w) => w.parameter === `${p.id}_raming`), `${p.id}: ramingregel staat nog naast de vastgestelde waarde`);
+  }
+  const np = zoek.parameters.find((p) => p.id === "p.nl.zorg.nominale_premie_gemiddeld");
+  assert.equal(np.aangekondigd.status, STATUS_OFFICIEEL);
+  assert.ok(/2\.029/.test(np.aangekondigd.waarde) && np.aangekondigd.datum === "2027-01-01");
+  assert.ok(platTekst(htmlVanKaart(np)).includes(STATUS_OFFICIEEL));
+});
+
+test("peil-pagina-602: bronnaam volgt het bronadres, RSD en CVAE hebben de nieuwe status en de kop telt per badge", () => {
+  assert.equal(bronNaamVolgtAdres("Officiële bekendmakingen (Staten-Generaal, Staatsblad)", "https://zoek.officielebekendmakingen.nl/stcrt-2026-37141.html"), "Staatscourant 2026, 37141");
+  for (const w of alleRegels) if (/\/stcrt-\d{4}-\d+/.test(w.bron_url ?? "")) assert.ok(/^Staatscourant \d{4}, \d+/.test(w.bron_naam), `${w.id}: ${w.bron_naam}`);
+  assert.equal(alleRegels.find((w) => w.id === "m.2026.0090").bron_naam, "Staatscourant 2026, 37141");
+  assert.equal(STATUS_WETTELIJK, "Wettelijk vastgesteld volgens de toelichting; de officiële tekst is nog niet nagelezen door Peil.");
+  assert.ok(alleRegels.filter((w) => w.status === STATUS_WETTELIJK).length >= 2);
+  assert.ok(!/Wettelijke status nog niet vastgelegd/.test(ruweExport + lees("scripts", "peil-weergave.mjs") + lees("content", "peil.md")));
+  const m = JSON.parse(lees("public", "manifest", "peil-mutaties.json"));
+  assert.equal(Object.values(m.per_status).reduce((a, b) => a + b, 0), m.aantal);
+  assert.ok(/\{k\}/.test(lees("content", "peil.md")) && /\{w\}/.test(lees("content", "peil.md")));
+  assert.ok(/per_status/.test(lees("src", "app", "peil", "wijzigingen", "page.tsx")));
+});
+
+test("peil-pagina-603: klikvlakken op 390 en 1366 zonder de regelafstand te verstoren (browsermeting in peil-visueel)", () => {
+  const css = lees("src", "app", "peil", "peil.css");
+  assert.ok(/\.pl :is\(p, li, td, th, dd, small, span, h3,[^)]*\) a:not\(\.knop\):not\(\.naartool\), \.pl a\.verder \{ display: inline; position: relative; padding: 14px 12px; margin: 0 -12px; \}/.test(css));
+  const h = lees("public", "manifest", "peil-zoek.html");
+  for (const kl of [".klein a", ".leeg a", ".voet a"]) assert.ok(new RegExp(`\\${kl.replace(".", ".")} ?\\{`.replace("\\.", "\\.")).test(h) || h.includes(kl.slice(1)), kl);
+  assert.ok(!/\.klein a\{[^}]*inline-block/.test(h));
+});
+
+test("peil-pagina-604: tekstopschoning in de export (leeftijden, verouderde zin, politieke discussie, drempels, loi de finances, procent, franchise, e-facturatie, herhaling)", () => {
+  for (const verboden of ["leeftijden in de tekst in woorden", "is nog geen regeling gevonden", "verhoogde aandacht, politieke discussie zonder besluit", "De bron noemt de nieuwe drempels voor het jaar 2026", "wet van financiën", "gelden voor PME en TPE"]) assert.ok(!ruweExport.includes(verboden), verboden);
+  assert.ok(alleRegels.some((w) => w.tekst.startsWith("Politieke discussie, nog geen voorstel.")));
+  assert.equal(naamZonderProcent("Sociale bijdragen (% van de omzet)"), "Sociale bijdragen (procent van de omzet)");
+  for (const p of zoek.parameters) assert.ok(!/%/.test(p.naam), p.naam);
+  for (const w of alleRegels) assert.ok(!/%/.test(w.naam), w.naam);
+  const fr = alleRegels.find((w) => w.parameter === "p.fr.secu.franchise_transport");
+  assert.ok(/vergoedingspercentage, niet over de franchise/.test(fr.toelichting), fr.toelichting);
+  const ef = alleRegels.find((w) => w.parameter === "p.fr.efact.datum_uitgifteplicht_pme");
+  assert.ok(ef.datum_staat_vast === true && !ef.nieuwe_waarde && /^https:/.test(ef.bron_url) && ef.bron_naam, "e-facturatie: datum staat vast, bronlink");
+  assert.ok(/micro-entreprises/.test(ef.toelichting) && /micro-entreprises/.test(ef.naam) && !/TPE/.test(`${ef.tekst} ${ef.toelichting}`));
+  const kaart = platTekst(htmlVanKaart(zoek.parameters.find((p) => p.id === "p.fr.efact.datum_uitgifteplicht_pme")));
+  assert.ok(!/datum volgt|bedrag volgt/.test(kaart) && /Per 1.september.2027/.test(kaart.replace(/\u00a0/g, ".")), kaart.slice(0, 200));
+  for (const w of alleRegels) assert.equal(zonderHerhaling(w.toelichting, w.naam, w.nieuwe_waarde ?? "", w.nu ?? ""), w.toelichting, `${w.id}: toelichting herhaalt Wordt`);
+  for (const par of ["p.nl.box3.heffingsvrij_partners", "p.nl.ib.tarieven_boven_aow"]) assert.equal(alleRegels.find((w) => w.parameter === par).toelichting, "", par);
+  const wordtUit = (w) => !w.datum_staat_vast;
+  assert.ok(alleRegels.filter((w) => !wordtUit(w)).every((w) => !w.nieuwe_waarde));
+});
+
+test("peil-pagina-605: geen afbreking in n° 2026-671 en Staatscourant 2026, 37141, gelijke regelhoogte en badge op eigen regel in Wat er aankomt", () => {
+  const t = nietBrekenGedeeld("Décret n° 2026-671 en Staatscourant 2026, 37141");
+  assert.ok(/n°\u00a02026-\u2060671/.test(t) && /Staatscourant\u00a02026,\u00a037141/.test(t), JSON.stringify(t));
+  const h = lees("public", "manifest", "peil-zoek.html");
+  assert.ok(/u00a0\$2,\\u00a0\$3/.test(h) && /u2060/.test(h));
+  const css = lees("src", "app", "peil", "peil.css");
+  for (const k of [".aank-datum", ".aank-naam", ".aank-zin"]) assert.ok(new RegExp(`\\${k} \\{[^}]*line-height: 1\\.5rem`).test(css), k);
+  assert.ok(/align-items: baseline/.test(css) && /\.pl \.aank-lang \{ grid-template-areas: "datum datum" "badge badge" "naam naam" "zin zin"/.test(css));
+  assert.ok(/aank-lang/.test(lees("src", "components", "peil-aankomst.tsx")));
+});
+
+test("peil-pagina-606: visuele regressietest voor bronlinks en klikvlakken bestaat en is geldig (draait lokaal met Chrome)", () => {
+  const pad = join(dirname(fileURLToPath(import.meta.url)), "peil-visueel.mjs");
+  execFileSync(process.execPath, ["--check", pad]);
+  const src = readFileSync(pad, "utf8");
+  assert.ok(/Bron:/.test(src) && /elementFromPoint/.test(src) && /390, 1366/.test(src) && /process\.exitCode = falen \? 1 : 0/.test(src));
 });

@@ -124,6 +124,7 @@ export interface Mutatie {
   corrigeert?: string;
   verwacht?: boolean;
   volgens_register?: boolean;
+  datum_staat_vast?: boolean;
   /** Toelichting zoals de bezoeker haar ziet (zonder herhaling van Nu en Wordt). Ontbreekt bij een oudere export: dan geldt tekst. */
   toelichting?: string;
   bron_label?: BronLabel | null;
@@ -136,6 +137,7 @@ export interface PeilMutaties {
   bijgewerkt: string | null;
   aantal: number;
   per_fase: { a: number; b: number; c: number };
+  per_status?: Record<string, number>;
   aantal_bevestigd_ongewijzigd?: number;
   wijzigingen: Mutatie[];
   bevestigd_ongewijzigd?: Mutatie[];

@@ -9,7 +9,9 @@ export function nietBreken(t) {
     .replace(new RegExp(`\\b(\\d{1,2}) (${MAANDEN}) (\\d{4})`, "gi"), "$1 $2 $3")
     .replace(/(\d[\d.,]*) (euro|procent|%|jaar|maanden|uur)(?!\w)/gi, "$1 $2")
     .replace(/\b(\d{2,4}) ([A-Z])\b/g, "$1 $2")
-    .replace(/\b(art\.|artikel|n°|nr\.|Stcrt\.) (\d)/gi, "$1 $2");
+    .replace(/\b(art\.|artikel|n°|nr\.|Stcrt\.) (\d)/gi, "$1 $2")
+    .replace(/\b(Staatscourant|Staatsblad) (\d{4}), (\d)/g, "$1 $2, $3")
+    .replace(/((?:n°|nr\.|Stcrt\.) \d{2,4})-(\d)/gi, "$1-\u2060$2");
 }
 
 /**
@@ -46,6 +48,8 @@ const hostVan = (u) => { try { return new URL(u ?? "").hostname.replace(/^www\./
  * De status van een regel, één functie voor /peil/wijzigingen én de zoekfunctie (de export schrijft haar in beide bestanden).
  * Alleen deze statussen bestaan; statussen die een zin zijn beginnen met een hoofdletter en eindigen op een punt.
  */
+export const STATUS_OFFICIEEL = "Vastgesteld in de officiële tekst; controle door Peil loopt.";
+export const STATUS_WETTELIJK = "Wettelijk vastgesteld volgens de toelichting; de officiële tekst is nog niet nagelezen door Peil.";
 export function statusVan(m, ongewijzigd = false) {
   if (ongewijzigd) {
     if (m.volgens_register) return "Volgens Peil ongewijzigd, bron nog niet gelezen.";
@@ -53,8 +57,8 @@ export function statusVan(m, ongewijzigd = false) {
   }
   if (m.fase === "b") return "Vastgesteld";
   if (m.fase === "c") return "In gebruik";
-  if (m.bronsoort === "primair" && m.nieuwe_waarde && OFFICIEEL_HOST.test(hostVan(m.bron_url))) return "Vastgesteld in de officiële tekst; controle door Peil loopt.";
-  if (m.bronsoort === "secundair" && /(loi de finances|wet van financiën) 20(?:1\d|2[0-5])\b/i.test(m.tekst ?? "")) return "Wettelijke status nog niet vastgelegd.";
+  if (m.bronsoort === "primair" && m.nieuwe_waarde && OFFICIEEL_HOST.test(hostVan(m.bron_url))) return STATUS_OFFICIEEL;
+  if (m.bronsoort === "secundair" && /(loi de finances|wet van financiën) 20(?:1\d|2[0-5])\b/i.test(m.tekst ?? "")) return STATUS_WETTELIJK;
   return "Aangekondigd";
 }
 /** Een status die geen badgewoord is maar een zin. */
@@ -81,6 +85,10 @@ export const toelichtingTekst = (m) => (typeof m.toelichting === "string" ? m.to
 /** Eén volledige korte zin voor de compacte regel van "Wat er aankomt". Nooit afgekapt met een weglatingsteken, altijd met een punt. */
 export function aankomstZin(m, t) {
   const toev = wordtToevoeging(m, t);
+  if (m.datum_staat_vast) {
+    const zin = eersteZin(ramingLabel(toelichtingTekst(m), t.ramingUitleg), 160);
+    return zin && !zin.endsWith("…") ? metPunt(zin) : `${t.nu} ${kortWaarde(m.nu ?? "")}.`;
+  }
   if (m.nieuwe_waarde) {
     const nieuw = kortWaarde(m.nieuwe_waarde);
     const nu = m.nu ? kortWaarde(m.nu) : null;

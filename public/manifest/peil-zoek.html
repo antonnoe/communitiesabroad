@@ -29,12 +29,12 @@ details.meer-over{margin-top:6px;font-size:.92rem}details.meer-over summary{curs
 .naam{font-weight:700;min-width:0;overflow-wrap:anywhere}
 .waarde{font-weight:700;color:#800000;text-align:right;max-width:55%;overflow-wrap:anywhere}
 .klein{font-size:.92rem;margin-top:4px;overflow-wrap:anywhere}
-.klein a{color:#800000;text-decoration:underline;padding:11px 0}
-.voet{margin-top:12px;font-size:.85rem;color:#666}.voet a{color:#800000}.voet[hidden]{display:none}
+.klein a{color:#800000;text-decoration:underline;padding:14px 12px;margin:0 -12px;position:relative}
+.voet{margin-top:12px;font-size:.85rem;color:#666}.voet a{color:#800000;padding:14px 12px;margin:0 -12px;position:relative}.voet[hidden]{display:none}
 .meer{margin-top:12px;font:inherit;min-height:48px;padding:8px 18px;color:#fff;background:#800000;border:2px solid #800000;border-radius:24px;cursor:pointer}
 details.vind{margin-top:4px;font-size:.88rem;color:#555}details.vind summary{cursor:pointer;color:#800000;min-height:44px;display:flex;align-items:center}details.vind div{overflow-wrap:anywhere}
 .leeg{padding:14px 16px;border-radius:14px;background:#f7f1f1}
-.leeg a{color:#800000;text-decoration:underline;display:inline-block;min-height:44px;line-height:44px}
+.leeg a{color:#800000;text-decoration:underline;padding:14px 12px;margin:0 -12px;position:relative}
 @media(max-width:480px){.rij{flex-direction:column;gap:2px}.waarde{text-align:left;max-width:100%}}
 .status-badge{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:10px;background:#fdf0dc;color:#8a4b00;margin-right:4px}
 .ongewijzigd-badge{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:10px;background:#eceff3;color:#333;margin-right:4px}</style>
@@ -58,7 +58,7 @@ var LAND={FR:'Frankrijk',NL:'Nederland',XB:'Nederland en Frankrijk'},LABEL={FR:'
 var MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 var MND_RE='januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december';
-function nb(s){return String(s).replace(new RegExp('\\b(\\d{1,2}) ('+MND_RE+') (\\d{4})','gi'),'$1\u00a0$2\u00a0$3').replace(/\b(p\.|pp\.|art\.|artikel|n°|nr\.|blz\.) ?(\d)/gi,'$1\u00a0$2').replace(/(\d[\d.,]*) (euro|procent|jaar|maanden)(?!\w)/gi,'$1\u00a0$2').replace(/\bp\.\u00a0(\d+) en p\./g,'p.\u00a0$1 en p.')}
+function nb(s){return String(s).replace(new RegExp('\\b(\\d{1,2}) ('+MND_RE+') (\\d{4})','gi'),'$1\u00a0$2\u00a0$3').replace(/\b(p\.|pp\.|art\.|artikel|n°|nr\.|blz\.) ?(\d)/gi,'$1\u00a0$2').replace(/(\d[\d.,]*) (euro|procent|jaar|maanden)(?!\w)/gi,'$1\u00a0$2').replace(/\bp\.\u00a0(\d+) en p\./g,'p.\u00a0$1 en p.').replace(/\b(Staatscourant|Staatsblad) (\d{4}), (\d)/g,'$1\u00a0$2,\u00a0$3').replace(/((?:n°|nr\.)\u00a0\d{2,4})-(\d)/gi,'$1-\u2060$2')}
 function en(s){return esc(nb(s))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function datum(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+' '+MND[+m[2]-1]+' '+m[1]:''}
@@ -92,7 +92,7 @@ function kaart(p){
   if(!p.volgende_periode&&ak0&&ak0.datum&&!(!ak0.waarde&&!ak0.ongewijzigd&&ak0.datum<vandaag())){var ak=ak0;
     var bl=ak.bron?' (<a href="'+esc(ak.bron)+'" target="_blank" rel="noopener">bron</a>)':'';
     if(ak.ongewijzigd){vanaf='<div class="klein aankondiging"><span class="ongewijzigd-badge">'+en(ak.status||'Ongewijzigd')+'</span> Geldt ook per '+en(datum(ak.datum))+bl+'</div>'}else
-    vanaf='<div class="klein aankondiging">'+(ak.waarde?'Vanaf '+en(datum(ak.datum))+': <b>'+en(ak.waarde)+'</b>'+(ak.verwacht?' (verwacht)':''):'Verandert per '+en(datum(ak.datum))+', '+(/(^|[._])datum([._]|$)/.test(p.id)?'datum':'bedrag')+' volgt')+stat(ak.status)+bl+'</div>'}
+    vanaf='<div class="klein aankondiging">'+(ak.waarde?'Vanaf '+en(datum(ak.datum))+': <b>'+en(ak.waarde)+'</b>'+(ak.verwacht?' (verwacht)':''):(ak.datum_staat_vast?'Per '+en(datum(ak.datum))+': '+en(String(ak.omschrijving||'').replace(/^Verwacht: /,'')):'Verandert per '+en(datum(ak.datum))+', '+(/(^|[._])datum([._]|$)/.test(p.id)?'datum':'bedrag')+' volgt'))+stat(ak.status)+bl+'</div>'}
   var meld='mailto:'+MAIL+'?subject='+encodeURIComponent('Peil: '+p.naam)+'&body='+encodeURIComponent('Bedrag: '+p.naam+'\nWaarde volgens Peil: '+p.waarde_weergave+'\nWat klopt er volgens u niet, en wat is uw bron?\n\n(kenmerk: '+p.id+')');
   var bronkop=bron.indexOf('<details')>-1?bron.slice(0,bron.indexOf('<details')):bron;
   var bronvol=bron.indexOf('<details')>-1?bron.slice(bron.indexOf('<details')):'';
