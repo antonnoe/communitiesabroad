@@ -423,6 +423,7 @@ const schrijfManifest = (naam, inhoud) => {
   writeFileSync(join(manifestMap, naam), JSON.stringify(inhoud) + "\n");
   console.log(`${naam} geschreven (stand ${inhoud.stand ?? "onbekend"})`);
 };
+const MAX_DAGEN_METING = 8;
 const isoDatum = (s) => (typeof s === "string" && /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null);
 const isoTijd = (s) => (typeof s === "string" && !Number.isNaN(Date.parse(s)) ? new Date(s).toISOString() : null);
 const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
@@ -510,8 +511,17 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
   const verificaties = {};
   for (const p of vast) { const d = isoDatum(p.verificatiedatum); if (d) verificaties[d] = (verificaties[d] ?? 0) + 1; }
   const state = leesJson([join(peilWortel, "peil", "state.json")]);
-  const afwijkendUitRegister = vast.filter((p) => (p.gebruikt_in ?? []).some((g) => g.afwijkend === true)).length;
-  const afwijkend = getalOfNull(state?.totalen?.afwijkend_tussen_tools) ?? afwijkendUitRegister;
+  // "Waar een tool afwijkt": alleen met een meetdatum en alleen als die meting jonger is dan 8 dagen. Peil's eigen openbare
+  // uitvoer laat dit getal weg; hier telt alleen wat de wekelijkse meting (peil/afwijking.json) heeft vastgesteld. Oudere of
+  // ontbrekende metingen geven null: de kaart toont dan "wordt opnieuw gemeten".
+  const afw = leesJson([join(peilWortel, "peil", "afwijking.json")]);
+  const meetdatum = isoDatum(afw?.meta?.gemeten_op);
+  const exportDag = (process.env.PEIL_EXPORT_DATUM ?? new Date().toISOString()).slice(0, 10);
+  const meetLeeftijd = meetdatum ? Math.floor((Date.parse(exportDag + "T00:00:00Z") - Date.parse(meetdatum + "T00:00:00Z")) / 86400000) : null;
+  const meetVers = meetLeeftijd !== null && meetLeeftijd >= 0 && meetLeeftijd < MAX_DAGEN_METING;
+  const afwijkend = meetVers
+    ? vast.filter((p) => (p.gebruikt_in ?? []).some((g) => g.afwijkend === true && isoDatum(g.gemeten_op) === meetdatum)).length
+    : null;
   const bw = leesJson([join(peilWortel, "peil", "bronwacht.json")]);
   const bk = leesJson([join(peilWortel, "peil", "bewaking.json")]);
   const tijden = [["bronwacht", isoTijd(bw?.meta?.run)], ["bewaking", isoTijd(bk?.meta?.run)]].filter(([, t]) => t).sort((x, y) => y[1].localeCompare(x[1]));
@@ -530,6 +540,7 @@ const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? 
     open: {
       te_verifieren: register.parameters.filter((p) => p.status === "te_verifieren").length,
       tool_wijkt_af: afwijkend,
+      tool_wijkt_af_gemeten_op: meetVers ? meetdatum : null,
       bron_state: state ? "state.json" : "register",
     },
     bewaking: { laatste_run: tijden[0]?.[1] ?? null, bron: tijden[0]?.[0] ?? null },

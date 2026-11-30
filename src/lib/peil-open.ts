@@ -21,7 +21,7 @@ export interface PeilOpen {
   peildatum: string | null;
   tellers: { bedragen: number; per_land: { FR: number; NL: number; XB: number }; gecontroleerd: number; tools: number };
   verificaties: Record<string, number>;
-  open: { te_verifieren: number; tool_wijkt_af: number; bron_state: string };
+  open: { te_verifieren: number; tool_wijkt_af: number | null; tool_wijkt_af_gemeten_op?: string | null; bron_state: string };
   bewaking: { laatste_run: string | null; bron: string | null };
 }
 

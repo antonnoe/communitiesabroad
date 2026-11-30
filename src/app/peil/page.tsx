@@ -83,6 +83,8 @@ interface PeilTekst {
     teVerifierenUitleg: string;
     toolWijkt: string;
     toolWijktUitleg: string;
+    toolWijktGemeten: string;
+    toolWijktOpnieuw: string;
     oud: string;
     oudUitleg: string;
     geenGegevens: string;
@@ -152,6 +154,10 @@ export default function PeilPage() {
   const waarschuwer = getPeilWaarschuwer();
   const bew = tijdstip(open?.bewaking.laatste_run ?? null);
   const leeftijd = open ? controleLeeftijd(open.verificaties, vandaag) : null;
+  // Het aantal afwijkingen staat er alleen met een meetdatum van minder dan 8 dagen geleden; anders "wordt opnieuw gemeten".
+  const meetDag = open?.open.tool_wijkt_af_gemeten_op ?? null;
+  const meetLeeftijd = meetDag ? Math.floor((Date.parse(String(vandaag).slice(0, 10) + "T00:00:00Z") - Date.parse(meetDag + "T00:00:00Z")) / 86400000) : null;
+  const toolWijktVers = open?.open.tool_wijkt_af != null && meetLeeftijd !== null && meetLeeftijd >= 0 && meetLeeftijd < 8;
   const komend = mutaties && mutaties.stand === "ok" ? eerstvolgende(mutaties.wijzigingen, vandaag, 6) : [];
   const datums = mutaties && mutaties.stand === "ok" ? perIngangsdatum(mutaties.wijzigingen, vandaag, 3) : [];
   const p = t.partners;
@@ -305,9 +311,19 @@ export default function PeilPage() {
                 <span className="tu">{t.open.teVerifierenUitleg}</span>
               </li>
               <li className="teller">
-                <b className="getal">{open.open.tool_wijkt_af}</b>
-                <span className="tl">{t.open.toolWijkt}</span>
-                <span className="tu">{t.open.toolWijktUitleg}</span>
+                {toolWijktVers ? (
+                  <>
+                    <b className="getal">{open.open.tool_wijkt_af}</b>
+                    <span className="tl">{t.open.toolWijkt}</span>
+                    <span className="tu">{t.open.toolWijktUitleg} {t.open.toolWijktGemeten.replace("{datum}", datumLang(open.open.tool_wijkt_af_gemeten_op ?? null))}</span>
+                  </>
+                ) : (
+                  <>
+                    <b className="getal">-</b>
+                    <span className="tl">{t.open.toolWijkt}</span>
+                    <span className="tu">{t.open.toolWijktOpnieuw}</span>
+                  </>
+                )}
               </li>
               <li className="teller">
                 <b className="getal">{leeftijd?.ouderDan90 ?? "-"}</b>

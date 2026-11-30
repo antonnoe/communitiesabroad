@@ -364,7 +364,14 @@ test("peil-waarschuwer.json en peil-open.json: vaste vorm", () => {
   assert.equal(o.tellers.per_land.FR + o.tellers.per_land.NL + o.tellers.per_land.XB, o.tellers.bedragen);
   assert.equal(o.tellers.bedragen, data.parameters.length);
   assert.ok(o.tellers.gecontroleerd <= o.tellers.bedragen);
-  assert.ok(Number.isInteger(o.open.te_verifieren) && Number.isInteger(o.open.tool_wijkt_af));
+  assert.ok(Number.isInteger(o.open.te_verifieren));
+  // Afwijkingen alleen met een meetdatum van minder dan 8 dagen geleden, anders null (de kaart toont "wordt opnieuw gemeten").
+  if (o.open.tool_wijkt_af === null) assert.equal(o.open.tool_wijkt_af_gemeten_op, null);
+  else {
+    assert.ok(Number.isInteger(o.open.tool_wijkt_af) && /^\d{4}-\d{2}-\d{2}$/.test(o.open.tool_wijkt_af_gemeten_op));
+    const dagen = (Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(o.open.tool_wijkt_af_gemeten_op)) / 86400000;
+    assert.ok(dagen >= 0 && dagen < 8, "meting ouder dan 8 dagen mag niet getoond worden");
+  }
   assert.ok(!/"(opmerkingen_intern|gebruikt_in|locatie|repo)"/.test(JSON.stringify([w, o, leesManifest("peil-mutaties.json")])));
 });
 

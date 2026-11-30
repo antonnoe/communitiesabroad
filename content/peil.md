@@ -78,6 +78,8 @@ open:
   teVerifierenUitleg: "Ze staan niet in de zoekresultaten, zolang bron en controle ontbreken."
   toolWijkt: "bedragen waarin een tool nog een andere waarde gebruikt dan Peil"
   toolWijktUitleg: "Geteld per bedrag, ook als het maar één tool betreft. Peil is de maatstaf: de tool wordt daarop aangepast."
+  toolWijktGemeten: "Gemeten op {datum}."
+  toolWijktOpnieuw: "Wordt opnieuw gemeten. Een telling zonder recente meting tonen we niet."
   oud: "bedragen langer dan 90 dagen niet gecontroleerd"
   oudUitleg: "Geteld vanaf de dag van de laatste controle."
   geenGegevens: "nog geen gegevens"
