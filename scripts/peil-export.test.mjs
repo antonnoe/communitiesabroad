@@ -405,6 +405,12 @@ test("schoonOmschrijving: echte teksten uit mutaties.json zonder interne taal", 
   assert.equal(schoonOmschrijving("Premies volgen in december; de sleuteltabel 2027 gaat uit van 36,23 procent (raming)"), "Premies volgen in december; de Sleuteltabel 2027, rekenhulp bij het Belastingplan gaat uit van 36,23 procent (raming)");
 });
 
+test("schoonOmschrijving: toelichting bij een correctie is een redactienotitie en valt weg", () => {
+  const uit = schoonOmschrijving("Verwacht: halfjaarlijkse aanpassing per 1 januari 2027; bedrag nog niet gepubliceerd (raming). Toelichting bij de correctie: svb.nl is geen vaststellende tekst, dus de bron blijft secundair en deze regel blijft een verwachting.");
+  assert.ok(!/toelichting bij de correctie|blijft een verwachting/i.test(uit), uit);
+  assert.match(uit, /halfjaarlijkse aanpassing/);
+});
+
 test("zegtOnveranderd: alleen regels die zelf zeggen dat niets verandert", () => {
   assert.equal(zegtOnveranderd("Tarief blijft 36 procent in 2027 (raming)"), true);
   assert.equal(zegtOnveranderd("Grens blijft 78.426 euro"), true);

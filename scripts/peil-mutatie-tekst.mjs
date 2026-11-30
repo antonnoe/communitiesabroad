@@ -36,7 +36,8 @@ function splitsZinnen(t) {
 export const SLEUTELTABEL_NAAM = "Sleuteltabel 2027, rekenhulp bij het Belastingplan";
 const SLEUTELTABEL_BRON = /(?:Fiscale )?sleuteltabel 2027(?: Prinsjesdag)?(?:\s*\(Kamerstuk[^()]*\))?/gi;
 export function schoonOmschrijving(invoer) {
-  const origineel = String(invoer ?? "").trim();
+  // "Toelichting bij de correctie: ..." is een redactionele notitie van de bewaking over een eerdere regel, geen mededeling aan de bezoeker.
+  const origineel = String(invoer ?? "").replace(/\s*Toelichting bij de correctie:[\s\S]*$/i, "").trim();
   if (!origineel) return "";
   const eindigtOpRaming = /\(raming\)\s*\.?\s*$/i.test(origineel);
   let t = haalProcesnotitiesWeg(origineel);
