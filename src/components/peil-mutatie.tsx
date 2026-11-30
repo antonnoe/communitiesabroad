@@ -8,6 +8,8 @@ export interface MutatieTeksten {
   faseC: string;
   ongewijzigd: string;
   blijft: string;
+  blijftVerwacht: string;
+  volgensRegister: string;
   datumOnbekend: string;
   nu: string;
   wordt: string;
@@ -56,6 +58,10 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
   const nu = m.nu ?? null;
   const nuLang = nu !== null && nu.length > KORT;
   const label = bronLabel(m.bron_url, m.bronsoort);
+  // Ongewijzigd: bij een secundaire bron of raming is het een verwachting ("Blijft naar verwachting"), nooit een feit.
+  const verwachtBlijft = m.bronsoort === "secundair" || m.bronsoort === "raming";
+  const blijftLabel = verwachtBlijft ? t.blijftVerwacht : t.blijft;
+  const volgensRegister = m.volgens_register === true;
   return (
     <li className="mut" id={m.id}>
       <div className="mut-wanneer">
@@ -66,10 +72,10 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
         <h3>{m.naam}</h3>
         {nu !== null ? (
           nuLang ? (
-            <PeilNu label={ongewijzigd ? t.blijft : t.nu} tekst={nietBreken(nu)} kort={nietBreken(nu.slice(0, KORT).replace(/\s+\S*$/, ""))} meer={t.toonVolledig} minder={t.toonMinder} />
+            <PeilNu label={ongewijzigd ? blijftLabel : t.nu} tekst={nietBreken(nu)} kort={nietBreken(nu.slice(0, KORT).replace(/\s+\S*$/, ""))} meer={t.toonVolledig} minder={t.toonMinder} />
           ) : (
             <p className="mut-waarde">
-              {ongewijzigd ? t.blijft : t.nu} <b>{nietBreken(nu)}</b>
+              {ongewijzigd ? blijftLabel : t.nu} <b>{nietBreken(nu)}</b>
             </p>
           )
         ) : null}
@@ -79,6 +85,7 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
             {m.nieuwe_waarde && wordtToevoeging(m, t) ? <span className="zacht"> {wordtToevoeging(m, t)}</span> : null}
           </p>
         )}
+        {ongewijzigd && volgensRegister ? <p className="mut-toelichting">{t.volgensRegister}</p> : null}
         {toelichting ? <p className="mut-toelichting">{toelichting}</p> : null}
         <p className="mut-bron">
           <span>{t.bronregel}</span>{" "}

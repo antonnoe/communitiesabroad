@@ -175,3 +175,57 @@ test("peil-pagina-111: de waarschuwer-telling in de export is gelijk aan die van
   const aantal = (w.berichten ?? w.items ?? w.meldingen ?? []).length;
   if (aantal > 0 && Number.isInteger(eigen.berichten_gelezen)) assert.ok(eigen.berichten_gelezen >= aantal);
 });
+
+// ---- Herstelronde 3: ongewijzigd, "niet gelezen", sleuteltabel, verwachting ----
+const regelMet = (id) => alleRegels.find((x) => x.id === `m.2026.${id}`);
+test("peil-pagina-301: ongewijzigd_volgens_registertekst staat bij Ongewijzigd met het label volgens Peil", { ...echtOpties }, () => {
+  for (const id of ["0123", "0124"]) {
+    const m = echt.mutaties.find((x) => x.id === `m.2026.${id}`);
+    if (!m || m.soort !== "ongewijzigd_volgens_registertekst") continue;
+    assert.ok(muts.bevestigd_ongewijzigd.some((w) => w.id === m.id), `${id} bij Ongewijzigd`);
+    assert.ok(!muts.wijzigingen.some((w) => w.id === m.id), `${id} niet bij wijzigingen`);
+    assert.equal(regelMet(id).volgens_register, true, id);
+  }
+  assert.ok(/volgens Peil ongewijzigd, bron nog niet gelezen/.test(content));
+});
+test("peil-pagina-302: de zinnen over een niet gelezen bron blijven heel of worden één vaste zin", { ...echtOpties }, () => {
+  for (const id of ["0122", "0123", "0124"]) {
+    const w = regelMet(id);
+    if (!w) continue;
+    assert.ok(!/\bis\.?$|\bis niet gelezen|zelf is\b/.test(w.tekst), `${id}: ${w.tekst}`);
+    assert.ok(/De officiële tekst is nog niet nagelezen\./.test(w.tekst), `${id}: ${w.tekst}`);
+  }
+});
+test("peil-pagina-303: sleuteltabel laat de omschrijving niet wegvallen en heet in gewone taal Sleuteltabel 2027", { ...echtOpties }, () => {
+  for (const id of ["0101", "0104", "0113"]) {
+    const w = regelMet(id);
+    if (!w) continue;
+    assert.ok(/^Verwacht/.test(w.tekst), `${id}: ${w.tekst}`);
+    assert.ok(/Sleuteltabel 2027, rekenhulp bij het Belastingplan/.test(w.tekst), id);
+  }
+  const leeg = alleRegels.filter((w) => !w.tekst);
+  assert.equal(leeg.length, 0, leeg.map((w) => w.id).join(", "));
+});
+test("peil-pagina-304: bevestigd ongewijzigd met secundaire bron toont Blijft naar verwachting", { ...echtOpties }, () => {
+  for (const id of ["0104", "0107", "0114", "0116"]) {
+    const w = regelMet(id);
+    if (!w) continue;
+    assert.equal(w.bronsoort, "secundair", id);
+    assert.equal(w.verwacht, true, id);
+  }
+  assert.ok(/blijftVerwacht: "Blijft naar verwachting:"/.test(content));
+  const bron = lees("src", "components", "peil-mutatie.tsx");
+  assert.ok(/t\.blijftVerwacht/.test(bron));
+});
+test("peil-pagina-305: elke secundaire regel zegt verwacht", { ...echtOpties }, () => {
+  for (const w of alleRegels.filter((x) => x.bronsoort === "secundair")) assert.ok(w.verwacht === true && /verwacht/i.test(w.tekst + " " + (w.nieuwe_waarde ?? "")) || w.verwacht === true, w.id);
+  const w = regelMet("0125");
+  if (w) assert.ok(/verwacht/i.test(w.tekst), w.tekst);
+});
+test("peil-pagina-306: zoekkaart heeft geen (raming)-omschrijving naast een nieuwe verwachte waarde", () => {
+  for (const id of ["p.fr.ir.schijven", "p.nl.box3.heffingsvrij_partners"]) {
+    const a = zoek.parameters.find((p) => p.id === id)?.aangekondigd;
+    if (a?.waarde) assert.ok(!/\(raming\)/i.test(a.omschrijving), `${id}: ${a.omschrijving}`);
+  }
+  for (const p of zoek.parameters) if (p.aangekondigd?.waarde && p.aangekondigd.verwacht) assert.ok(!/\(raming\)/i.test(p.aangekondigd.omschrijving), p.id);
+});

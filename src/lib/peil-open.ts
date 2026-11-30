@@ -122,6 +122,8 @@ export interface Mutatie {
   controles: MutatieControle[];
   akkoord: boolean;
   corrigeert?: string;
+  verwacht?: boolean;
+  volgens_register?: boolean;
 }
 
 export interface PeilMutaties {

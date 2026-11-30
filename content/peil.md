@@ -84,6 +84,8 @@ mutaties:
   nieuwsbericht: "nieuwsbericht overheid"
   ongewijzigd: "Ongewijzigd"
   blijft: "Blijft:"
+  blijftVerwacht: "Blijft naar verwachting:"
+  volgensRegister: "volgens Peil ongewijzigd, bron nog niet gelezen"
   meerOver: "Bron en controles"
   tot: "{n} wijzigingen tot en met {datum}"
   nieuwsbronUitleg: "geen officiële bron"

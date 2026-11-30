@@ -23,7 +23,20 @@ export function datumNl(iso) {
 // niet bereikbaar was ("Légifrance gaf 403"), enzovoort. De vindplaats zelf (wet, artikel, fiche, Légifrance-kenmerk) blijft staan.
 // ÉÉN plek: normaliseerKenmerk roept dit aan, dus alle uitvoer van scripts/peil-export.mjs is schoon.
 const PROCES = /DILA|LEGI_\d|\b(?:gaf|geeft) 403\b|\b403\b|proxyfout|onbereikbaar|\bJO-bestand|dagbestand|wijzigingsbestanden|\bFreemium\b|niet nagerekend|\bnagelezen\b|\bversiecontrole\b|open data|\bLEGI\b(?!ARTI)|wijzigingsbestand/i;
+// Zinnen als "De arrêté zelf is niet gelezen." mogen nooit worden afgekapt tot "De arrêté zelf is": ze worden als geheel
+// vervangen door één vaste zin, die de procesfilter hieronder met rust laat (ook bij een tweede aanroep).
+export const OFFICIELE_TEKST_ZIN = "De officiële tekst is nog niet nagelezen.";
+const NIET_GELEZEN_ZIN = /\bDe (?:arrêté|bron|tekst|wet|verordening|ordonnance)(?=[\s,])[^.;]{0,60}?\bis (?:nog )?niet gelezen\b\.?|\bDe officiële tekst is nog niet nagelezen\.?/gi;
+const PLAATS = "OFFICIELETEKSTPLAATSHOUDER";
 export function haalProcesnotitiesWeg(k) {
+  const invoer = String(k ?? "");
+  const heeft = new RegExp(NIET_GELEZEN_ZIN.source, "i").test(invoer);
+  if (!heeft) return haalProcesnotitiesWegBasis(invoer);
+  const schoon = haalProcesnotitiesWegBasis(invoer.replace(NIET_GELEZEN_ZIN, ` ${PLAATS} `));
+  const eruit = schoon.replace(new RegExp(`\\s*${PLAATS}\\s*`, "g"), " ").replace(/\s+([,.;:])/g, "$1").replace(/\s{2,}/g, " ").trim();
+  return `${eruit}${eruit && !/[.!?]$/.test(eruit) ? "." : ""} ${OFFICIELE_TEKST_ZIN}`.trim();
+}
+function haalProcesnotitiesWegBasis(k) {
   let t = String(k ?? "");
   // "(genoemd, niet gelezen)" en "(niet gelezen)": procesnotitie van de redactie.
   t = t.replace(/,?\s*(?:genoemd(?: in [A-Z0-9]+)?,\s*)?\bniet gelezen\b/gi, "").replace(/\s*\(\s*\)/g, "");

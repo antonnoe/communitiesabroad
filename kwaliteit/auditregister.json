@@ -373,6 +373,90 @@
       },
       "status": "gehaald",
       "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-301",
+      "audit": "Herstelronde 3, urgent herstel pages.yml, 30-11-2026",
+      "bevinding": "ongewijzigd_volgens_registertekst (0123, 0124) gold als wijziging of ontbrak bij Ongewijzigd.",
+      "ernst": "fout",
+      "criterium": "Soort ongewijzigd_volgens_registertekst staat bij Ongewijzigd met het label \"volgens Peil ongewijzigd, bron nog niet gelezen\".",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-301: ongewijzigd_volgens_registertekst staat bij Ongewijzigd met het label volgens Peil"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-302",
+      "audit": "Herstelronde 3, urgent herstel pages.yml, 30-11-2026",
+      "bevinding": "Zinnen als \"De arrêté zelf is niet gelezen\" werden afgekapt tot \"De arrêté zelf is\" (0122, 0123, 0124).",
+      "ernst": "misleidend",
+      "criterium": "Die zinnen blijven heel of worden als geheel \"De officiële tekst is nog niet nagelezen.\"",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-302: de zinnen over een niet gelezen bron blijven heel of worden één vaste zin"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-303",
+      "audit": "Herstelronde 3, urgent herstel pages.yml, 30-11-2026",
+      "bevinding": "Het woord sleuteltabel liet de hele omschrijving wegvallen (17 regels leeg, het woord Verwacht kwijt).",
+      "ernst": "fout",
+      "criterium": "Geen regel zonder tekst; de bron heet \"Sleuteltabel 2027, rekenhulp bij het Belastingplan\" en de regel begint met Verwacht.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-303: sleuteltabel laat de omschrijving niet wegvallen en heet in gewone taal Sleuteltabel 2027"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-304",
+      "audit": "Herstelronde 3, urgent herstel pages.yml, 30-11-2026",
+      "bevinding": "Bevestigd ongewijzigd met een secundaire bron of raming werd als feit getoond.",
+      "ernst": "misleidend",
+      "criterium": "Zulke regels tonen \"Blijft naar verwachting: <waarde>\".",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-304: bevestigd ongewijzigd met secundaire bron toont Blijft naar verwachting"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-305",
+      "audit": "Herstelronde 3, urgent herstel pages.yml, 30-11-2026",
+      "bevinding": "Een secundaire bron zonder het woord verwacht in de weergave (bijvoorbeeld 0125).",
+      "ernst": "misleidend",
+      "criterium": "Elke regel met bronsoort secundair toont altijd verwacht.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-305: elke secundaire regel zegt verwacht"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
+    },
+    {
+      "id": "peil-pagina-306",
+      "audit": "Herstelronde 3, urgent herstel pages.yml, 30-11-2026",
+      "bevinding": "De zoekkaart toonde een oude \"(raming)\"-omschrijving naast een nieuwe waarde (p.fr.ir.schijven, p.nl.box3.heffingsvrij_partners).",
+      "ernst": "misleidend",
+      "criterium": "Geen \"(raming)\" in de omschrijving naast een nieuwe verwachte waarde.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-audit.test.mjs",
+        "naam": "peil-pagina-306: zoekkaart heeft geen (raming)-omschrijving naast een nieuwe verwachte waarde"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-11-30"
     }
   ]
 }

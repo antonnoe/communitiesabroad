@@ -347,7 +347,7 @@ test("peil-mutaties.json: alleen openbare velden, fasen a, b of c, geen vervange
   const m = leesManifest("peil-mutaties.json");
   assert.ok(["ok", "geen_invoer"].includes(m.stand));
   assert.equal(m.aantal, m.wijzigingen.length);
-  const toegestaan = new Set(["id", "parameter", "naam", "fase", "ingangsdatum", "tekst", "nu", "vorige_waarde", "nieuwe_waarde", "bron_naam", "bron_url", "bronsoort", "vastgelegd_op", "controles", "akkoord", "corrigeert"]);
+  const toegestaan = new Set(["id", "parameter", "naam", "fase", "ingangsdatum", "tekst", "nu", "vorige_waarde", "nieuwe_waarde", "bron_naam", "bron_url", "bronsoort", "vastgelegd_op", "controles", "akkoord", "corrigeert", "verwacht", "volgens_register"]);
   const vervangen = new Set(m.wijzigingen.map((w) => w.corrigeert).filter(Boolean));
   for (const w of m.wijzigingen) {
     for (const k of Object.keys(w)) assert.ok(toegestaan.has(k), `${w.id}: ${k}`);
@@ -389,7 +389,7 @@ test("geen procesnotities van de redactie in de vindplaatsen die een bezoeker zi
 
 
 // ---- Mutatierapport voor bezoekers: geen interne taal, ontdubbeld, ongewijzigd apart ----
-const TECHNISCH = /waarde_json|\bnull\b|\bfase\s+[abc]\b|\bm\.20\d{2}\.\d{3,4}\b|verificatie|akkoord|ijkmoment|sleuteltabel|titel van het artikel gelezen|secundaire bron/i;
+const TECHNISCH = /waarde_json|\bnull\b|\bfase\s+[abc]\b|\bm\.20\d{2}\.\d{3,4}\b|verificatie|akkoord|ijkmoment|titel van het artikel gelezen|secundaire bron/i;
 
 test("schoonOmschrijving: echte teksten uit mutaties.json zonder interne taal", () => {
   assert.equal(
@@ -402,7 +402,7 @@ test("schoonOmschrijving: echte teksten uit mutaties.json zonder interne taal", 
   const pensioen = schoonOmschrijving("PLF 2027 artikel 3 (regering): plafond van 4.439 naar 3.000 euro (titel van het artikel gelezen, tekst en ingangsjaar niet). Senaat wil schrappen.");
   assert.equal(pensioen, "PLF 2027 artikel 3 (regering): plafond van 4.439 naar 3.000 euro. Senaat wil schrappen.");
   assert.equal(schoonOmschrijving("Barème 2026 met 2,1 procent geïndexeerd (PLF 2027 art. 2; cijfers via secundaire bron, nog niet geverifieerd) (raming)"), "Barème 2026 met 2,1 procent geïndexeerd (raming)");
-  assert.equal(schoonOmschrijving("Premies volgen in december; de sleuteltabel 2027 gaat uit van 36,23 procent (raming)"), "Premies volgen in december. (raming)".replace(". (raming)", " (raming)"));
+  assert.equal(schoonOmschrijving("Premies volgen in december; de sleuteltabel 2027 gaat uit van 36,23 procent (raming)"), "Premies volgen in december; de Sleuteltabel 2027, rekenhulp bij het Belastingplan gaat uit van 36,23 procent (raming)");
 });
 
 test("zegtOnveranderd: alleen regels die zelf zeggen dat niets verandert", () => {

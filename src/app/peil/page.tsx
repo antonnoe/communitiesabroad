@@ -95,6 +95,8 @@ interface PeilTekst {
     ramingUitleg: string;
     ongewijzigd: string;
     blijft: string;
+    blijftVerwacht: string;
+    volgensRegister: string;
     nieuwsbericht: string;
     meerOver: string;
     tot: string;

@@ -434,6 +434,9 @@ const isoDatum = (s) => (typeof s === "string" && /^\d{4}-\d{2}-\d{2}/.test(s) ?
 const isoTijd = (s) => (typeof s === "string" && !Number.isNaN(Date.parse(s)) ? new Date(s).toISOString() : null);
 const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
 
+const ONGEWIJZIGD_SOORTEN = new Set(["bevestigd_ongewijzigd", "ongewijzigd_volgens_registertekst", "verwacht_ongewijzigd"]);
+// Een regel met een secundaire bron of raming is een verwachting: de tekst zegt dat altijd, ook als de regel zelf het woord mist.
+const verwachtTekst = (t, bronsoort) => ((bronsoort === "secundair" || bronsoort === "raming") && t && !/verwacht/i.test(t) ? `Verwacht: ${t}` : t);
 let mutatieWijzigingen = [];
 let mutatieOnveranderd = [];
 // Mutatierapport (data/mutaties.json). Een correctie vervangt de regel waar zij naar verwijst; bij dezelfde parameter
@@ -463,7 +466,7 @@ let mutatieOnveranderd = [];
         fase: m.fase,
         ingangsdatum: isoDatum(m.ingangsdatum),
         // Alleen tekst voor een bezoeker: procesnotities, technische termen en Franse koppen zijn eruit gehaald.
-        tekst: schoonOmschrijving(m.omschrijving),
+        tekst: verwachtTekst(schoonOmschrijving(m.omschrijving), m.bronsoort),
         // Huidige waarde in Peil (voor "Nu:"); de vorige waarde uit de mutatieregel blijft de terugval.
         nu: publiek(huidig.get(m.parameter) ?? m.vorige_waarde_weergave ?? null),
         vorige_waarde: publiek(m.vorige_waarde_weergave ?? null),
@@ -477,7 +480,10 @@ let mutatieOnveranderd = [];
         akkoord: Boolean(m.akkoord_opdrachtgever),
         ...(m.corrigeert ? { corrigeert: m.corrigeert } : {}),
         // De soort uit Peil (bevestigd_ongewijzigd) gaat voor; de tekstherkenning is alleen de terugval voor regels zonder soort en zonder correctie.
-        _onveranderd: m.soort === "bevestigd_ongewijzigd" || (!m.soort && !m.corrigeert && zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave, huidig.get(m.parameter))),
+        // Ook "ongewijzigd volgens de registertekst" en "verwacht ongewijzigd" horen bij Ongewijzigd (zonder dat de bron is gelezen of als verwachting).
+        ...(m.soort === "ongewijzigd_volgens_registertekst" ? { volgens_register: true } : {}),
+        verwacht: m.bronsoort === "secundair" || m.bronsoort === "raming",
+        _onveranderd: ONGEWIJZIGD_SOORTEN.has(m.soort) || (!m.soort && !m.corrigeert && zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave, huidig.get(m.parameter))),
       }));
     // Per parameter ontdubbelen (een regel zonder datum valt weg naast een regel met datum), daarna de regels die zelf
     // zeggen dat er niets verandert apart zetten als "bevestigd ongewijzigd".
@@ -518,12 +524,21 @@ let mutatieOnveranderd = [];
     const extra = { definitief: w.fase === "b" || w.fase === "c", verwacht: w.bronsoort === "secundair" || w.bronsoort === "raming" };
     const bestaand = p.aangekondigd ?? null;
     if (bestaand) {
-      if (waarde && !bestaand.waarde) { bestaand.waarde = waarde; Object.assign(bestaand, extra); if (!bestaand.datum) bestaand.datum = w.ingangsdatum; aangevuld++; }
+      if (waarde && !bestaand.waarde) {
+        bestaand.waarde = waarde; Object.assign(bestaand, extra); if (!bestaand.datum) bestaand.datum = w.ingangsdatum; aangevuld++;
+        // Geen oude omschrijving (met "(raming)") naast de nieuwe waarde: de omschrijving van de regel zelf gaat voor.
+        if (w.tekst && /\(raming\)/i.test(bestaand.omschrijving ?? "")) bestaand.omschrijving = w.tekst;
+      }
       else if (!("waarde" in bestaand)) bestaand.waarde = null;
     } else {
       p.aangekondigd = { datum: w.ingangsdatum, omschrijving: w.tekst, bron: w.bron_url, waarde, ongewijzigd: false, ...(waarde ? extra : {}) };
       aangevuld++;
     }
+  }
+  // Een verwachte waarde draagt het label "verwacht" al zelf: "(raming)" in de omschrijving naast die waarde vervalt.
+  for (const p of uit.parameters) {
+    const a = p.aangekondigd;
+    if (a?.waarde && a.verwacht && /\(raming\)/i.test(a.omschrijving ?? "")) a.omschrijving = a.omschrijving.replace(/\s*\(raming\)/gi, "").trim();
   }
   for (const p of uit.parameters) if (p.aangekondigd) { if (!("waarde" in p.aangekondigd)) p.aangekondigd.waarde = null; if (!("ongewijzigd" in p.aangekondigd)) p.aangekondigd.ongewijzigd = false; }
   writeFileSync(doel, json(uit) + "\n");

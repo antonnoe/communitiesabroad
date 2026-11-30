@@ -4,7 +4,7 @@
 import { haalProcesnotitiesWeg } from "./peil-bron.mjs";
 
 // Technische termen: een zin of zinsdeel dat ze draagt is voor een bezoeker onbegrijpelijk of intern.
-const TECHNISCH = /waarde_json|\bnull\b|\bfase\s+[abc]\b|\bm\.20\d{2}\.\d{3,4}\b|verificatie|akkoord|ijkmoment|sleuteltabel|titel van het artikel gelezen|secundaire bron/i;
+const TECHNISCH = /waarde_json|\bnull\b|\bfase\s+[abc]\b|\bm\.20\d{2}\.\d{3,4}\b|verificatie|akkoord|ijkmoment|titel van het artikel gelezen|secundaire bron/i;
 
 const FR_WOORD = /\b(quelle|quel|quels|quelles|pour|à|compter|les|des|une|du|aux|sur|dans|avec|est|sont|le|la|du|au|par)\b/gi;
 const NL_WOORD = /\b(het|een|van|voor|naar|wordt|worden|is|en|met|tot|per|niet|ook|dat|die|bij|als)\b/gi;
@@ -32,11 +32,15 @@ function splitsZinnen(t) {
   return t.split(/(?<=[.?!])\s+(?=[A-ZÉÈÀ"“])/).map((z) => z.trim()).filter(Boolean);
 }
 
+// De bron heet voor een bezoeker "Sleuteltabel 2027, rekenhulp bij het Belastingplan", zonder Kamerstuk- en bijlagenummers.
+export const SLEUTELTABEL_NAAM = "Sleuteltabel 2027, rekenhulp bij het Belastingplan";
+const SLEUTELTABEL_BRON = /(?:Fiscale )?sleuteltabel 2027(?: Prinsjesdag)?(?:\s*\(Kamerstuk[^()]*\))?/gi;
 export function schoonOmschrijving(invoer) {
   const origineel = String(invoer ?? "").trim();
   if (!origineel) return "";
   const eindigtOpRaming = /\(raming\)\s*\.?\s*$/i.test(origineel);
   let t = haalProcesnotitiesWeg(origineel);
+  t = t.replace(SLEUTELTABEL_BRON, SLEUTELTABEL_NAAM);
   t = haalHaakjesWeg(t);
   const zinnen = splitsZinnen(t);
   const over = [];
