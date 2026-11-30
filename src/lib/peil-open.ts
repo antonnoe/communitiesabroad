@@ -48,6 +48,7 @@ export interface PeilOpen {
     bron: string | null;
     samenvatting?: {
       run: string | null;
+      kandidaten?: number | null;
       waakpunten: number | null;
       naar_opdrachtgever: number | null;
       voorstel_a: number | null;
@@ -206,13 +207,36 @@ export function perIngangsdatum(m: Mutatie[], vandaag: string, max: number): { d
 
 
 /**
- * "(raming)" in een toelichting: staat het aan het eind van de tekst, dan is het het label van de hele regel en wordt het
- * de uitleg; staat het midden in een zin, dan valt het woord weg (de fase en het label bij de regel zeggen het al).
+ * "(raming)" in een toelichting. De uitleg staat er alleen als de regel echt een geraamd bedrag noemt (een getal met euro of
+ * procent) en nergens zegt dat het bedrag nog niet bekend is; anders valt het woord weg. Staat "nog niet vastgesteld" al in de
+ * tekst, dan komt de uitleg niet nog een keer.
  */
 export function ramingLabel(tekst: string, uitleg: string): string {
-  const eind = /\s*\(raming\)\s*\.?\s*$/i;
-  const heeftEind = eind.test(tekst);
-  let t = tekst.replace(eind, "").replace(/\s*\(raming\)\s*/gi, " ").replace(/\s{2,}/g, " ").trim();
-  if (heeftEind) t = `${t.replace(/[.;,]$/, "")} (${uitleg})`;
+  const heeftRaming = /\(raming\)/i.test(tekst);
+  let t = tekst.replace(/\s*\(raming\)\s*/gi, " ").replace(/\s{2,}/g, " ").trim();
+  if (!heeftRaming) return t;
+  const noemtBedrag = /\d[\d.,]*\s*(euro|%|procent)/i.test(t);
+  const onbekend = /nog niet (gepubliceerd|vastgesteld|bekend)|blijft|blijven|verlengt|niet gepubliceerd|volgt/i.test(t);
+  if (noemtBedrag && !onbekend) t = `${t.replace(/[.;,]$/, "")} (${uitleg})`;
   return t;
+}
+
+const MAANDEN = "januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december";
+/** Vaste spaties in datums, bedragen en artikelnummers, zodat ze niet over twee regels breken. */
+export function nietBreken(t: string): string {
+  return t
+    .replace(new RegExp(`\\b(\\d{1,2}) (${MAANDEN}) (\\d{4})`, "gi"), "$1\u00a0$2\u00a0$3")
+    .replace(/(\d[\d.,]*) (euro|procent|%|jaar|maanden|uur)(?!\w)/gi, "$1\u00a0$2")
+    .replace(/\b(\d{2,4}) ([A-Z])\b/g, "$1\u00a0$2")
+    .replace(/\b(art\.|artikel|n°|nr\.|Stcrt\.) (\d)/gi, "$1\u00a0$2");
+}
+
+const OVERHEID = /(^|\.)(gouv\.fr|service-public\.fr|overheid\.nl|rijksoverheid\.nl|officielebekendmakingen\.nl|europa\.eu|legifrance\.gouv\.fr|belastingdienst\.nl|svb\.nl|uwv\.nl|hetcak\.nl|urssaf\.fr|ameli\.fr)$/;
+/** Label bij een secundaire bron: "nieuwsbron" buiten overheidsdomeinen, "nieuwsbericht overheid" op een overheidssite, nooit bij Service-public. */
+export function bronLabel(url: string | null, bronsoort: string | null): "nieuwsbron" | "nieuwsbericht" | null {
+  if (bronsoort !== "secundair") return null;
+  let host = "";
+  try { host = new URL(url ?? "").hostname.replace(/^www\./, ""); } catch { return "nieuwsbron"; }
+  if (/(^|\.)service-public\.(gouv\.)?fr$/.test(host)) return null;
+  return OVERHEID.test(host) ? "nieuwsbericht" : "nieuwsbron";
 }

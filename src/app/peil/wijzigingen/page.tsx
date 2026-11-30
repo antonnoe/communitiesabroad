@@ -29,8 +29,8 @@ const lees = () => getContent<{ alleMutaties: Teksten; mutaties: MutatieTeksten 
 // De teksten van de pagina (alleMutaties) en die van de regels (mutaties) hebben een eigen sleutel "titel" en "tekst":
 // de regels krijgen daarom alleen de velden die MutatieTeksten kent, de pagina houdt zijn eigen kop en samenvatting.
 function regelTeksten(c: ReturnType<typeof lees>): MutatieTeksten {
-  const { faseA, faseB, faseC, datumOnbekend, nu, wordt, wordtOnbekend, bronregel, bronOntbreekt, toonVolledig, toonMinder, nieuwsbron, nieuwsbronUitleg, ramingUitleg, controleEen, controleMeer, akkoord, geenControles } = c.mutaties;
-  return { faseA, faseB, faseC, datumOnbekend, nu, wordt, wordtOnbekend, bronregel, bronOntbreekt, toonVolledig, toonMinder, nieuwsbron, nieuwsbronUitleg, ramingUitleg, controleEen, controleMeer, akkoord, geenControles };
+  const { faseA, faseB, faseC, ongewijzigd, blijft, nieuwsbericht, datumOnbekend, nu, wordt, wordtOnbekend, bronregel, bronOntbreekt, toonVolledig, toonMinder, nieuwsbron, nieuwsbronUitleg, ramingUitleg, controleEen, controleMeer, akkoord, geenControles } = c.mutaties;
+  return { faseA, faseB, faseC, ongewijzigd, blijft, nieuwsbericht, datumOnbekend, nu, wordt, wordtOnbekend, bronregel, bronOntbreekt, toonVolledig, toonMinder, nieuwsbron, nieuwsbronUitleg, ramingUitleg, controleEen, controleMeer, akkoord, geenControles };
 }
 
 export function generateMetadata(): Metadata {
@@ -103,7 +103,7 @@ export default function PeilWijzigingenPage() {
             <p className="zacht smal">{vul(t.ongewijzigdTekst, { n: String(m.aantal_bevestigd_ongewijzigd ?? 0) })}</p>
             <ol className="muts">
               {(m.bevestigd_ongewijzigd ?? []).map((x) => (
-                <PeilMutatieRegel key={x.id} m={x} t={regel} metControles />
+                <PeilMutatieRegel key={x.id} m={x} t={regel} metControles ongewijzigd />
               ))}
             </ol>
           </div>

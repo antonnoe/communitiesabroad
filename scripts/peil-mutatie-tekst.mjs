@@ -54,14 +54,17 @@ export function schoonOmschrijving(invoer) {
   return uit;
 }
 
-// Een regel die zelf zegt dat er niets verandert, is geen wijziging maar een bevestiging.
-const NEGATIE = /\b(blijft|blijven|veranderen niet|wijzigen niet|wijzigt niet|hetzelfde tarief|ongewijzigd)\b/i;
-const VERANDERING = /\b(naar|verhoogt|verlaagt|voegt|alleen nog|afschaffing|verlengt|vervalt per|wordt)\b/i;
-export function zegtOnveranderd(tekst, nieuweWaarde = null) {
+// Een regel die zelf zegt dat er niets verandert, is geen wijziging maar een bevestiging. Ook als de regel naast "de bedragen
+// wijzigen niet" nog iets over voorwaarden of een label zegt: voor de bezoeker verandert het bedrag niet.
+const NEGATIE = /\b(blijft|blijven|veranderen niet|verandert niet|verandert niets|wijzigen niet|wijzigt niet|wijzigt niets|hetzelfde tarief|hetzelfde bedrag|ongewijzigd)\b/i;
+// Echte bedragswijziging: "naar <getal>", "verhoogt", "verlaagt", "afschaffing", "wordt <getal>".
+const VERANDERING = /\bnaar\s+[\d]|\b(verhoogt|verlaagt|afschaffing|wordt\s+\d)/i;
+export function zegtOnveranderd(tekst, nieuweWaarde = null, huidigeWaarde = null) {
   const t = String(tekst ?? "");
+  if (nieuweWaarde && huidigeWaarde && String(nieuweWaarde).trim() === String(huidigeWaarde).trim()) return true;
   if (!NEGATIE.test(t)) return false;
   if (nieuweWaarde) return false;
-  return !VERANDERING.test(t.replace(/\bhet artikel vervalt dus niet\b/i, ""));
+  return !VERANDERING.test(t);
 }
 
 // Ontdubbelen per parameter: een regel zonder ingangsdatum valt weg als dezelfde parameter een regel met datum heeft.

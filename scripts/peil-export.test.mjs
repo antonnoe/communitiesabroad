@@ -409,7 +409,10 @@ test("zegtOnveranderd: alleen regels die zelf zeggen dat niets verandert", () =>
   assert.equal(zegtOnveranderd("Grens blijft 78.426 euro"), true);
   assert.equal(zegtOnveranderd("Schijfgrens naar 162.795 euro, tarieven ongewijzigd"), false);
   assert.equal(zegtOnveranderd("Woningtarief van 8 naar 7 procent; 2 procent ongewijzigd"), false);
-  assert.equal(zegtOnveranderd("de gunstregeling geldt alleen nog als premies in geld worden betaald; de bedragen wijzigen niet"), false);
+  assert.equal(zegtOnveranderd("de gunstregeling geldt alleen nog als premies in geld worden betaald; de bedragen wijzigen niet"), true);
+  assert.equal(zegtOnveranderd("het PLF verlengt 790 A bis niet"), false);
+  assert.equal(zegtOnveranderd("Naar 400 euro", "400 euro", "400 euro"), true);
+  assert.equal(zegtOnveranderd("de grenzen veranderen niet"), true);
 });
 
 test("ontdubbelPerParameter: een regel zonder datum valt weg naast een regel met datum", () => {

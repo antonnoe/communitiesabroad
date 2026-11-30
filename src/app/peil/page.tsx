@@ -6,7 +6,7 @@ import { getContent } from "@/lib/content";
 import { datumLang, getPeilAantal, getToolIndex } from "@/lib/toolkaart";
 import PeilZoekFrame from "@/components/peil-zoek-frame";
 import KopieerBronregel from "@/components/kopieer-bronregel";
-import PeilMutatieRegel from "@/components/peil-mutatie";
+import PeilAankomstRegel from "@/components/peil-aankomst";
 import {
   bewakingNiveau,
   controleLeeftijd,
@@ -14,8 +14,7 @@ import {
   getPeilMutaties,
   getPeilOpen,
   getPeilWaarschuwer,
-  perIngangsdatum,
-  tijdstip,
+    tijdstip,
   vandaagIso,
 } from "@/lib/peil-open";
 
@@ -53,14 +52,15 @@ interface PeilTekst {
     toolsUitleg: string;
   };
   waarschuwer: {
-    titel: string; tekst: string; tip: string; bronnenOk: string; bronnenMislukt: string; aantalLabel: string; periode: string; dagEen: string; dagMeer: string;
+    titel: string; tekst: string; bronnenOk: string; bronnenMislukt: string; aantalLabel: string; periode: string; periodeEen: string;
     gelezenLabel: string; gatenLabel: string; geenGegevens: string; nul: string; bijgewerkt: string; bronBewaking: string;
   };
   signalen: {
     titel: string; afwijkend: string; afwijkendUitleg: string; verouderd: string; verouderdUitleg: string; veranderd: string; veranderdUitleg: string;
-    gaatVeranderen: string; gaatVeranderenUitleg: string; tabelKop: string; kolomWaarde: string; kolomGeraakt: string; geenAfwijkend: string; gemetenOp: string; nietGemeten: string;
+    gaatVeranderen: string; gaatVeranderenUitleg: string; tabelKop: string; kolomWaarde: string; kolomGeraakt: string; kolomStatus: string; statusAfwijkend: string; geenAfwijkend: string; gemetenOp: string; nietGemeten: string;
   };
-  bewaking: { titel: string; tekst: string; naarOpdrachtgever: string; voorstelA: string; voorstelB: string; geen: string; terBeoordeling: string; geenGegevens: string };
+  bewaking: { titel: string; tekst: string; kandidaten: string; waakpunten: string; regels: string; geen: string; terBeoordeling: string; geenGegevens: string };
+  termen: { titel: string; lijst: { term: string; uitleg: string }[] };
   route: { titel: string; werktNu: string; volgt: string; stap: string; stappen: { titel: string; nu: string; volgt: string }[] };
   bronnen: { titel: string; overig: string; voet: string };
   voet: { stand: string };
@@ -89,6 +89,11 @@ interface PeilTekst {
     nieuwsbron: string;
     nieuwsbronUitleg: string;
     ramingUitleg: string;
+    ongewijzigd: string;
+    blijft: string;
+    nieuwsbericht: string;
+    meerOver: string;
+    tot: string;
     bronLabel: string;
     controleEen: string;
     controleMeer: string;
@@ -122,6 +127,7 @@ interface PeilTekst {
     kolomTool: string;
     kolomWaarden: string;
     kolomBijwerken: string;
+    rekenwijzeNamen: string;
     automatisch: string;
     handmatig: string;
     zonderKaart: string;
@@ -181,7 +187,7 @@ export default function PeilPage() {
   const waarschuwer = getPeilWaarschuwer();
   const leeftijd = open ? controleLeeftijd(open.verificaties, vandaag) : null;
   const komend = mutaties && mutaties.stand === "ok" ? eerstvolgende(mutaties.wijzigingen, vandaag, 6) : [];
-  const datums = mutaties && mutaties.stand === "ok" ? perIngangsdatum(mutaties.wijzigingen, vandaag, 3) : [];
+  const laatsteKomend = komend.length ? komend[komend.length - 1].ingangsdatum : null;
   const p = t.partners;
   const k = getContent<{ rekenwijzeLabel: string; rekenwijzeUitleg: string }>("toolkaart");
   const inControle = index.tools.filter((x) => x.rekenwijze === "nog in controle").length;
@@ -189,8 +195,7 @@ export default function PeilPage() {
   const nu = new Date();
   const status = open?.bewaking.status;
   const niv = bewakingNiveau(status, nu);
-  const oudsteRun = status?.bronwacht_run && status?.bewaking_run ? (status.bronwacht_run < status.bewaking_run ? status.bronwacht_run : status.bewaking_run) : null;
-  const bew = tijdstip(oudsteRun);
+  const bew = tijdstip(status?.bewaking_run ?? null);
   const chipTekst =
     niv.niveau === "groen"
       ? bew
@@ -212,7 +217,8 @@ export default function PeilPage() {
       ].sort((x, y) => y.aantal - x.aantal || x.naam.localeCompare(y.naam, "nl"))
     : [];
   const bronMax = Math.max(1, ...(open?.bronnen?.lijst ?? []).map((x) => x.aantal), open?.bronnen?.overig ?? 0);
-  const standDatum = datumLang(index.stand);
+  const standDatum = datumLang(open?.peildatum ?? index.stand);
+  const rekenNamen = index.tools.filter((x) => x.rekenwijze === "nog in controle").map((x) => x.naam).join(", ");
 
   return (
     <div className="tk pl">
@@ -310,7 +316,6 @@ export default function PeilPage() {
               <div className="waarschuwer-links">
                 <p>{t.waarschuwer.tekst}</p>
                 <ul className="bronchips">
-                  <li className="bronchip">{t.waarschuwer.tip}</li>
                   {(ws?.bronnen ?? []).map((b) => (
                     <li key={b.naam} className={b.gelukt ? "bronchip" : "bronchip bronchip-mis"} title={b.gelukt ? t.waarschuwer.bronnenOk : t.waarschuwer.bronnenMislukt}>
                       {b.naam}
@@ -326,7 +331,7 @@ export default function PeilPage() {
                       <b>{ws.aantal_raakt_bedrag}</b>
                       <span>
                         {t.waarschuwer.aantalLabel}
-                        {wDagen ? `, ${vul(t.waarschuwer.periode, { n: String(wDagen), dagen: wDagen === 1 ? t.waarschuwer.dagEen : t.waarschuwer.dagMeer })}` : ""}
+                        {wDagen ? `, ${wDagen === 1 ? t.waarschuwer.periodeEen : vul(t.waarschuwer.periode, { n: String(wDagen) })}` : ""}
                       </span>
                     </div>
                     <div className="minitegel">
@@ -353,19 +358,17 @@ export default function PeilPage() {
           <div className="dash-breed">
             <div className="dash-kop">
               <h2 id="peil-mutaties">{t.mutaties.titelKomend}</h2>
-              {datums[0] ? (
-                <span className="dash-hint">
-                  {vul(t.mutaties.perDatum, { wijzigingen: datums[0].aantal === 1 ? t.mutaties.een : t.mutaties.meer, datum: datumLang(datums[0].datum) }).replace(/^/, `${datums[0].aantal} `)}
-                </span>
+              {laatsteKomend ? (
+                <span className="dash-hint">{vul(t.mutaties.tot, { n: String(komend.length), datum: datumLang(laatsteKomend) })}</span>
               ) : null}
             </div>
             <p className="zacht smal">{t.mutaties.tekst}</p>
             {mutaties && mutaties.stand === "ok" ? (
               <>
                 {komend.length > 0 ? (
-                  <ol className="muts">
+                  <ol className="aankomst">
                     {komend.map((m) => (
-                      <PeilMutatieRegel key={m.id} m={m} t={t.mutaties} />
+                      <PeilAankomstRegel key={m.id} m={m} t={t.mutaties} meer={t.mutaties.meerOver} />
                     ))}
                   </ol>
                 ) : (
@@ -385,11 +388,11 @@ export default function PeilPage() {
             <h2 id="peil-bewaking">{t.bewaking.titel}</h2>
             {bs ? (
               <div className="bewaking-paneel">
-                <p>{vul(t.bewaking.tekst, { n: String(bs.waakpunten ?? 0) })}</p>
+                <p>{vul(t.bewaking.tekst, { k: String(bs.kandidaten ?? 0), w: String(bs.waakpunten ?? 0) })}</p>
                 <div className="bewaking-tegels">
-                  <div className="minitegel minitegel-wit"><b>{bs.naar_opdrachtgever ?? "-"}</b><span>{t.bewaking.naarOpdrachtgever}</span></div>
-                  <div className="minitegel minitegel-wit"><b>{bs.voorstel_a ?? "-"}</b><span>{t.bewaking.voorstelA}</span></div>
-                  <div className="minitegel minitegel-wit"><b>{bs.voorstel_b ?? "-"}</b><span>{t.bewaking.voorstelB}</span></div>
+                  <div className="minitegel minitegel-wit"><b>{bs.kandidaten ?? "-"}</b><span>{t.bewaking.kandidaten}</span></div>
+                  <div className="minitegel minitegel-wit"><b>{bs.waakpunten ?? "-"}</b><span>{t.bewaking.waakpunten}</span></div>
+                  <div className="minitegel minitegel-wit"><b>{bs.regels_toegevoegd ?? "-"}</b><span>{t.bewaking.regels}</span></div>
                   <div className="minitegel minitegel-wit"><b>{bs.geen ?? "-"}</b><span>{t.bewaking.geen}</span></div>
                 </div>
                 {bs.ter_beoordeling.length > 0 ? (
@@ -437,12 +440,13 @@ export default function PeilPage() {
           )}
           {af ? (
             <div className="tabelwrap">
-              <table className="dash-tabel">
+              <table className="dash-tabel stapel">
                 <caption className="verborgen">{t.signalen.tabelKop}</caption>
                 <thead>
                   <tr>
                     <th scope="col">{t.signalen.tabelKop}</th>
                     <th scope="col">{t.signalen.kolomGeraakt}</th>
+                    <th scope="col">{t.signalen.kolomStatus}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -450,11 +454,12 @@ export default function PeilPage() {
                     af.lijst.map((r) => (
                       <tr key={r.naam}>
                         <th scope="row">{r.naam}</th>
-                        <td>{r.tools.join(", ")}</td>
+                        <td data-label={t.signalen.kolomGeraakt}>{r.tools.join(", ")}</td>
+                        <td data-label={t.signalen.kolomStatus}>{t.signalen.statusAfwijkend}</td>
                       </tr>
                     ))
                   ) : (
-                    <tr><td colSpan={2}>{t.signalen.geenAfwijkend}</td></tr>
+                    <tr><td colSpan={3}>{t.signalen.geenAfwijkend}</td></tr>
                   )}
                 </tbody>
               </table>
@@ -506,7 +511,7 @@ export default function PeilPage() {
             <p className="zacht smal">{t.tools.tekst}</p>
             {toolsLijst.length > 0 ? (
               <div className="tabelwrap">
-                <table className="dash-tabel">
+                <table className="dash-tabel stapel">
                   <thead>
                     <tr>
                       <th scope="col">{t.tools.kolomTool}</th>
@@ -520,8 +525,8 @@ export default function PeilPage() {
                         <th scope="row">
                           {x.slug ? <Link href={`/manifest/tool/${x.slug}`}>{x.naam}</Link> : <>{x.naam} <span className="zacht">({t.tools.zonderKaart})</span></>}
                         </th>
-                        <td>{x.aantal}</td>
-                        <td>{x.automatisch ? vul(t.tools.automatisch, { datum: x.datum ? datumLang(x.datum) : "-" }) : t.tools.handmatig}</td>
+                        <td data-label={t.tools.kolomWaarden}>{x.aantal}</td>
+                        <td data-label={t.tools.kolomBijwerken}>{x.automatisch ? vul(t.tools.automatisch, { datum: x.datum ? datumLang(x.datum) : "-" }) : t.tools.handmatig}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -532,7 +537,7 @@ export default function PeilPage() {
               <div className="rwuitleg">
                 <span className="label">{k.rekenwijzeLabel}</span>
                 <p>{k.rekenwijzeUitleg}</p>
-                <p>{vul(t.tools.rekenwijzeAantal, { n: String(inControle), m: String(index.tools.length) })}</p>
+                <p>{vul(t.tools.rekenwijzeAantal, { n: String(inControle), m: String(index.tools.length) })} {vul(t.tools.rekenwijzeNamen, { namen: rekenNamen })}</p>
               </div>
             ) : null}
             <Link className="naartool" href={t.tools.knopHref}>
@@ -553,6 +558,20 @@ export default function PeilPage() {
             ) : null}
             <p className="zacht klein-uitleg">{t.bronnen.voet}</p>
           </aside>
+        </div>
+      </section>
+
+      <section className="gutter dash-sectie" aria-labelledby="peil-termen">
+        <div className="in">
+          <h2 id="peil-termen">{t.termen.titel}</h2>
+          <dl className="termen">
+            {t.termen.lijst.map((x) => (
+              <div key={x.term}>
+                <dt>{x.term}</dt>
+                <dd>{x.uitleg}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -633,7 +652,7 @@ export default function PeilPage() {
             </div>
           </div>
           <p className="voorbehoud smal">{p.voorbehoud}</p>
-          <p className="voorbehoud smal">{vul(t.voet.stand, { stand: standDatum, versie: waarden.versie })}</p>
+          <p className="voorbehoud smal">{vul(t.voet.stand, { stand: standDatum, versie: waarden.versie, versiedatum: waarden.versiedatum })}</p>
         </div>
       </section>
     </div>

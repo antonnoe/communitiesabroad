@@ -232,6 +232,8 @@ const BIJ_WET = /bij wet\b|wetswijziging/i;
 function aangekondigd(p) {
   const a = p.aangekondigde_wijziging;
   if (!a || typeof a.omschrijving !== "string" || !a.omschrijving.trim()) return null;
+  // Een aankondiging die zelf zegt dat er niets verandert, is geen aankondiging.
+  if (zegtOnveranderd(a.omschrijving)) return null;
   return { datum: a.datum ?? null, omschrijving: a.omschrijving.trim(), bron: typeof a.bron === "string" && a.bron.startsWith("https://") ? a.bron : null };
 }
 
@@ -430,6 +432,7 @@ const isoTijd = (s) => (typeof s === "string" && !Number.isNaN(Date.parse(s)) ? 
 const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
 
 let mutatieWijzigingen = [];
+let mutatieOnveranderd = [];
 // Mutatierapport (data/mutaties.json). Een correctie vervangt de regel waar zij naar verwijst; bij dezelfde parameter
 // en ingangsdatum telt alleen de verste fase (c boven b boven a), want fase a en b beschrijven dan dezelfde wijziging.
 {
@@ -469,7 +472,7 @@ let mutatieWijzigingen = [];
         controles: (m.verificaties ?? []).map((v) => ({ datum: isoDatum(v.datum), uitkomst: String(v.uitkomst ?? "") })),
         akkoord: Boolean(m.akkoord_opdrachtgever),
         ...(m.corrigeert ? { corrigeert: m.corrigeert } : {}),
-        _onveranderd: zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave),
+        _onveranderd: zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave, huidig.get(m.parameter)),
       }));
     // Per parameter ontdubbelen (een regel zonder datum valt weg naast een regel met datum), daarna de regels die zelf
     // zeggen dat er niets verandert apart zetten als "bevestigd ongewijzigd".
@@ -481,6 +484,7 @@ let mutatieWijzigingen = [];
     const per_fase = { a: 0, b: 0, c: 0 };
     for (const w of wijzigingen) per_fase[w.fase]++;
     mutatieWijzigingen = wijzigingen;
+    mutatieOnveranderd = bevestigd_ongewijzigd;
     schrijfManifest("peil-mutaties.json", { stand: "ok", bijgewerkt: isoDatum(bronMut.meta?.bijgewerkt), aantal: wijzigingen.length, per_fase, aantal_bevestigd_ongewijzigd: bevestigd_ongewijzigd.length, wijzigingen, bevestigd_ongewijzigd });
   }
 }
@@ -497,6 +501,10 @@ let mutatieWijzigingen = [];
     if (!huidig || rang(w) > rang(huidig) || (rang(w) === rang(huidig) && w.ingangsdatum < huidig.ingangsdatum)) perParameter.set(w.parameter, w);
   }
   let aangevuld = 0;
+  const onveranderdeIds = new Set(mutatieOnveranderd.map((w) => w.parameter));
+  for (const p of uit.parameters) {
+    if (onveranderdeIds.has(p.id) && !perParameter.has(p.id)) delete p.aangekondigd;
+  }
   for (const p of uit.parameters) {
     const w = perParameter.get(p.id);
     if (!w) continue;
@@ -600,6 +608,7 @@ let mutatieWijzigingen = [];
   const bewakingSamenvatting = bs
     ? {
         run: isoTijd(bk.meta.run),
+        kandidaten: getalOfNull(bs.kandidaten),
         waakpunten: getalOfNull(bs.waakpunten),
         naar_opdrachtgever: getalOfNull(bs.naar_opdrachtgever),
         voorstel_a: getalOfNull(bs.voorstel_a),
