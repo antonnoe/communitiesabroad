@@ -36,6 +36,7 @@ details.vind{margin-top:4px;font-size:.88rem;color:#555}details.vind summary{cur
 .leeg{padding:14px 16px;border-radius:14px;background:#f7f1f1}
 .leeg a{color:#800000;text-decoration:underline;padding:14px 12px;margin:0 -12px;position:relative}
 @media(max-width:480px){.rij{flex-direction:column;gap:2px}.waarde{text-align:left;max-width:100%}}
+body.zonderveld label[for=q],body.zonderveld #q{display:none}
 .status-badge{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:10px;background:#fdf0dc;color:#8a4b00;margin-right:4px}
 .ongewijzigd-badge{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:10px;background:#eceff3;color:#333;margin-right:4px}</style>
 </head>
@@ -190,6 +191,10 @@ knoppen(catEl,CATS,function(){return cat},function(v){cat=v});
 q.addEventListener('input',function(){alle=false;if(cat!=='Alles'){cat='Alles';knoppen(catEl,CATS,function(){return cat},function(v){cat=v})}render()});
 if(window.ResizeObserver)new ResizeObserver(melden).observe(document.body);
 window.addEventListener('load',melden);
+var qs=(typeof location!=='undefined'&&location.search)||'',qm=/[?&]q=([^&]*)/.exec(qs);
+if(/[?&]zonderveld=1/.test(qs))document.body.className='zonderveld';
+if(qm){try{q.value=decodeURIComponent(qm[1].replace(/\+/g,' '))}catch(e){}}
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='ca-zoek'&&typeof d.q==='string'&&e.source===window.parent){q.value=d.q;alle=false;if(cat!=='Alles'){cat='Alles';knoppen(catEl,CATS,function(){return cat},function(v){cat=v})}render()}});
 fetch('peil-zoek.json').then(function(r){return r.json()}).then(function(j){data=j.parameters||[];render()})
  .catch(function(){res.innerHTML='<div class="leeg">De bedragen konden niet worden geladen. Probeer het later opnieuw.</div>';melden()});
 melden();

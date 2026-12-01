@@ -486,3 +486,47 @@ test("peil-waarschuwer.json: dagen_gelezen aanwezig voor het label", () => {
   const w = leesManifest("peil-waarschuwer.json");
   if (w.stand === "ok" && w.bron === "waarschuwer") assert.ok(Number.isInteger(w.dagen_gelezen) && w.dagen_gelezen >= 1);
 });
+
+// ---- Wervingspagina: public/manifest/peil-werving.json ----
+const werving = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "public", "manifest", "peil-werving.json"), "utf8"));
+const pstand = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "public", "manifest", "peil-stand.json"), "utf8"));
+
+test("werving: tellingen kloppen met peil-stand.json en de noemer laat vervallen waarden weg", () => {
+  assert.equal(werving.stand, "ok");
+  assert.equal(werving.parameters.totaal, pstand.totaal);
+  assert.equal(werving.parameters.vastgesteld, pstand.vastgesteld);
+  assert.equal(werving.parameters.noemer, pstand.totaal - pstand.vervallen);
+  assert.equal(werving.parameters.aangekondigd, pstand.raming);
+  assert.equal(werving.parameters.in_controle, pstand.te_verifieren);
+  assert.equal(werving.grondslagen.totaal, pstand.rekenregels_totaal);
+  assert.equal(werving.grondslagen.vastgesteld, pstand.rekenregels_vastgesteld);
+  assert.equal(werving.vastgesteld, werving.parameters.vastgesteld + werving.grondslagen.vastgesteld);
+  assert.equal(werving.totaal, werving.parameters.noemer + werving.grondslagen.noemer);
+  assert.equal(werving.parameters.percentage, Math.round((werving.parameters.vastgesteld / werving.parameters.noemer) * 100));
+});
+
+test("werving: de domeinen tellen op tot de noemers", () => {
+  assert.ok(werving.domeinen.length > 0);
+  assert.equal(werving.domeinen.reduce((n, d) => n + d.parameters, 0), werving.parameters.noemer);
+  assert.equal(werving.domeinen.reduce((n, d) => n + d.grondslagen, 0), werving.grondslagen.noemer);
+});
+
+test("werving: hoogstens vier wijzigingskaarten, nooit het régime simplifié, alleen fase b of c of de aangewezen fase a-regel", () => {
+  assert.ok(werving.wijzigingen.length <= 4);
+  const mut = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "public", "manifest", "peil-mutaties.json"), "utf8")).wijzigingen;
+  for (const k of werving.wijzigingen) {
+    const m = mut.find((x) => x.id === k.id);
+    assert.ok(m, `${k.id} staat niet in het mutatierapport`);
+    assert.notEqual(m.parameter, "p.fr.tva.regime_drempels");
+    assert.equal(m.bronsoort, "primair");
+    assert.ok(["b", "c"].includes(m.fase) || k.id === "m.2026.0176", `${k.id}: fase ${m.fase}`);
+    assert.ok(k.ingangsdatum >= werving.peildatum);
+    assert.ok(!(k.status === "twee_controleurs" && m.controles.filter((c) => c.uitkomst === "bevestigd").length < 2));
+  }
+});
+
+test("werving: geen interne velden", () => {
+  const TOEGESTAAN = new Set(["stand", "versie", "peildatum", "laatste_bronwacht", "parameters", "grondslagen", "totaal", "vastgesteld", "vastgesteld_met_bron", "bron_percentage", "bronpaginas", "wetsartikelen", "wetteksten", "controleurs", "tools", "wijzigingen_gevolgd", "domeinen", "wijzigingen"]);
+  for (const k of Object.keys(werving)) assert.ok(TOEGESTAAN.has(k), k);
+  assert.ok(!/repo|token|gebruikt_in|opmerkingen_intern/.test(JSON.stringify(werving)));
+});

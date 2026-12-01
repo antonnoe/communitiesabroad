@@ -156,7 +156,8 @@ test("peil-pagina-212: de zoekkaart meet de echte inhoudshoogte, ook bij krimpen
 });
 test("peil-pagina-213: de zin over de waarschuwer loopt goed", () => {
   assert.ok(!/elke dag leest het/i.test(content));
-  assert.ok(/elke dag het nieuws van de Franse en Nederlandse overheid leest/.test(content));
+  // Sinds de wervingspagina (1-12-2026) staat de waarschuwer niet meer op /peil; noemt de tekst hem ooit weer, dan met de goede zin.
+  assert.ok(!/waarschuwer/i.test(content) || /elke dag het nieuws van de Franse en Nederlandse overheid leest/.test(content));
 });
 test("peil-pagina-214: m2, NOR en 790 A bis staan niet in de openbare tekst", () => {
   for (const t of [...zichtbaar, content]) assert.ok(!/\bm2\b|\bNOR\b|790 A bis/.test(t), t.slice(0, 80));
@@ -519,8 +520,8 @@ test("peil-pagina-510: klikdoelen zijn minstens 44 pixels", () => {
 });
 
 test("peil-pagina-511: 1 bron in plaats van 1 bronnen", () => {
-  assert.equal(teksten4 && matter(lees("content", "peil.md")).data.waarschuwer.gatenLabelEen, "bron vandaag niet bereikt");
-  assert.ok(/wMislukt === 1 \? t\.waarschuwer\.gatenLabelEen/.test(lees("src", "app", "peil", "page.tsx")));
+  // De waarschuwerregel staat sinds de wervingspagina (1-12-2026) niet meer op /peil; de tekst bevat nergens "1 bronnen".
+  assert.ok(!/\b1 bronnen\b/.test(lees("content", "peil.md")) && !/\b1 bronnen\b/.test(lees("src", "app", "peil", "page.tsx")));
 });
 
 test("peil-pagina-512: Wat er aankomt zet de naam op 390 pixels over de volle breedte onder datum en badge", () => {

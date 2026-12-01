@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { trefwoordenVoor } from "./peil-trefwoorden.mjs";
 import { bronVelden, normaliseerKenmerk } from "./peil-bron.mjs";
-import { isDatumParameter, statusVan as regelStatus } from "./peil-weergave.mjs";
+import { eersteZin, isDatumParameter, statusVan as regelStatus } from "./peil-weergave.mjs";
 import { bronNaamUitAdres, bronNaamVolgtAdres, naamZonderProcent, publiekVervang, zonderHerhaling, bronLabelVoor, zoekWaarde, bronNaamZoek, datumsNaarTekst, eindpunt, ontdubbelPerParameter, publiekeTekst, ramingOpruimen, schoneBronNaam, schoonOmschrijving, toelichtingVoor, zegtOnveranderd, zonderIngangsdatum } from "./peil-mutatie-tekst.mjs";
 
 /** JSON voor publiek gebruik: "m2" wordt "m²". */
@@ -779,5 +779,141 @@ let mutatieOnveranderd = [];
     tools: { lijst: toolsOverzicht, signaalroute },
     bewaking: { laatste_run: tijden[0]?.[1] ?? null, bron: tijden[0]?.[0] ?? null, samenvatting: bewakingSamenvatting, status: bewakingStatus },
   });
+}
+// ---- Wervingspagina: public/manifest/peil-werving.json (alleen tellingen en vier wijzigingskaarten voor /peil) ----
+// Elk getal op /peil komt hieruit; de pagina bevat zelf geen cijfers. Ontbreekt een invoerbestand, dan is het betreffende
+// onderdeel null en toont de pagina dat onderdeel niet (geen verzonnen getal, geen fout).
+// De vier wijzigingskaarten volgen één vaste regel (besluit opdrachtgever 1-12-2026):
+//  1. Alleen regels uit de mutatielijst zonder correctie erboven (de lijst is al ontdubbeld), met een primaire bron en een
+//     ingangsdatum op of na de peildatum. Nooit de regel over het régime simplifié (p.fr.tva.regime_drempels): die is in onderzoek.
+//  2. Eerst de regels in fase b of c, op ingangsdatum (vroegste eerst), tot vier.
+//  3. Blijven er plaatsen over, dan worden die aangevuld met de regels uit WERVING_FASE_A_TOEGESTAAN (fase a met primaire bron,
+//     door de opdrachtgever aangewezen). Status per kaart volgt de echte fase.
+const WERVING_UITGEZONDERD = new Set(["p.fr.tva.regime_drempels"]);
+const WERVING_FASE_A_TOEGESTAAN = new Map([
+  // Redactionele titel: de parameter heet "Vergoeding kinesitherapie en medicatie", de wijziging gaat alleen over geneesmiddelen met een matig of zwak effect.
+  ["m.2026.0176", { naam: "Eigen bijdrage voor geneesmiddelen met een matig of zwak effect" }],
+]);
+const WERVING_MAX_KAARTEN = 4;
+const werving = {};
+{
+  const getal = (v) => (Number.isInteger(v) && v >= 0 ? v : null);
+  const bw = leesJson([join(peilWortel, "peil", "bronwacht.json")]);
+  const bws = bw?.samenvatting ?? null;
+  const legIndex = leesJson([join(peilWortel, "docs", "bronnen", "legifrance", "index.json")]);
+  const domeinenBron = leesJson([join(dataMap, "assurance", "domeinen.json"), join(peilWortel, "data", "assurance", "domeinen.json")]);
+  const mutatiesRuw = leesJson([join(dataMap, "mutaties.json"), join(peilWortel, "data", "mutaties.json")]);
+
+  const vastP = register.parameters.filter((p) => p.status === "vastgesteld");
+  const vastR = alleRekenregels.filter((r) => r.status === "vastgesteld");
+  const procent = (deel, geheel) => (geheel > 0 ? Math.round((deel / geheel) * 100) : null);
+  const telMeter = (lijst, vastgesteld) => {
+    const noemer = lijst.filter((x) => x.status !== "vervallen").length;
+    return {
+      totaal: lijst.length,
+      noemer,
+      vastgesteld,
+      aangekondigd: lijst.filter((x) => x.status === "raming").length,
+      in_controle: lijst.filter((x) => x.status === "te_verifieren").length,
+      percentage: procent(vastgesteld, noemer),
+    };
+  };
+  // Officiële bron met controledatum: een https-adres (of bronkenmerk) én een verificatiedatum.
+  const metBron = (x) => Boolean(isoDatum(x.verificatiedatum) && ((typeof x.bron_url === "string" && x.bron_url.startsWith("https://")) || x.bron_kenmerk));
+  const vastMetBron = vastP.filter(metBron).length + vastR.filter(metBron).length;
+
+  // Domeinen: elke regelingcode hoort bij precies één domein (data/assurance/domeinen.json); land volgt uit de waarden zelf.
+  let domeinen = null;
+  if (Array.isArray(domeinenBron?.domeinen)) {
+    const kaart = new Map();
+    for (const d of domeinenBron.domeinen) for (const c of d.regelingcodes ?? []) kaart.set(c, d.id);
+    domeinen = domeinenBron.domeinen.map((d) => {
+      const p = register.parameters.filter((x) => x.status !== "vervallen" && kaart.get(x.regeling?.code) === d.id);
+      const r = alleRekenregels.filter((x) => x.status !== "vervallen" && kaart.get(x.regeling?.code) === d.id);
+      const landen = [...new Set([...p, ...r].map((x) => x.land))].filter((l) => ["FR", "NL", "XB"].includes(l)).sort((a, b) => ["FR", "NL", "XB"].indexOf(a) - ["FR", "NL", "XB"].indexOf(b));
+      return { id: d.id, naam: publiekeTekst(d.naam), landen, parameters: p.length, grondslagen: r.length };
+    });
+  }
+
+  // Tools: het aantal aangesloten repo's komt uit het register zelf; de namen komen uit de toolkaarten.
+  const aangesloten = Array.isArray(register.meta?.aangesloten_repos) ? register.meta.aangesloten_repos.length : null;
+
+  // Controleurs per wijziging: het laagste aantal verschillende, bevestigende controleurs bij een vastgestelde wijziging (fase b of c) zonder correctie erboven.
+  let controleurs = null;
+  if (Array.isArray(mutatiesRuw?.mutaties)) {
+    const sleutel = (door) => { const m = String(door ?? "").match(/\(([^)]+)\)\s*$/); return (m ? m[1] : String(door ?? "")).trim().toLowerCase(); };
+    const vervangen = new Set(mutatiesRuw.mutaties.map((m) => m.corrigeert).filter(Boolean));
+    const aantallen = mutatiesRuw.mutaties
+      .filter((m) => (m.fase === "b" || m.fase === "c") && !vervangen.has(m.id) && m.soort !== "ingetrokken")
+      .map((m) => new Set((m.verificaties ?? []).filter((v) => v.uitkomst === "bevestigd").map((v) => sleutel(v.door))).size);
+    controleurs = aantallen.length ? Math.min(...aantallen) : null;
+  }
+
+  // Wijzigingskaarten.
+  const FASE_RANG = { c: 0, b: 1 };
+  const kandidaten = (mutatieWijzigingen ?? []).filter((w) => !WERVING_UITGEZONDERD.has(w.parameter) && w.ingangsdatum && w.ingangsdatum >= stand && w.bronsoort === "primair" && !w.verwacht);
+  const opDatum = (a, b) => a.ingangsdatum.localeCompare(b.ingangsdatum) || a.id.localeCompare(b.id);
+  const vast = kandidaten.filter((w) => w.fase in FASE_RANG).sort(opDatum).slice(0, WERVING_MAX_KAARTEN);
+  const aanvulling = kandidaten.filter((w) => w.fase === "a" && WERVING_FASE_A_TOEGESTAAN.has(w.id)).sort(opDatum).slice(0, WERVING_MAX_KAARTEN - vast.length);
+  const zonderJaar = (t) => (t == null ? null : String(t).replace(/\s*\((?:19|20)\d{2}\)\s*$/, "").trim());
+  const kortWaarde = (oud, nieuw) => {
+    let o = zonderJaar(oud), n = zonderJaar(nieuw);
+    if (o && n && o.includes(";") && !n.includes(";")) o = o.split(";")[0].trim();
+    return { oud: o, nieuw: n };
+  };
+  // Alleen voor de aangewezen fase a-regel over geneesmiddelen: de bandbreedtes staan letterlijk in de tekst van de regel.
+  const bandbreedtes = (tekst) => {
+    const m = /matig effect gaat de bandbreedte van (\d+ tot \d+) naar (\d+ tot \d+) procent, bij een zwak effect van (\d+ tot \d+) naar (\d+ tot \d+) procent/.exec(String(tekst));
+    return m ? { oud: `matig effect ${m[1]} procent, zwak effect ${m[3]} procent`, nieuw: `matig effect ${m[2]} procent, zwak effect ${m[4]} procent` } : null;
+  };
+  const kortBron = (w) => {
+    const besluit = /\b(?:Décret|Arrêté|Loi|Ordonnance)\s+n°\s*[\w-]+\s+van\s+\d{1,2}\s+\p{L}+\s+\d{4}/iu.exec(w.tekst ?? "");
+    if (besluit) return besluit[0].charAt(0).toUpperCase() + besluit[0].slice(1);
+    return String(w.bron_naam ?? "").replace(/\s+portant\b.*$/, "").replace(/\s*\(.*$/, "").trim() || null;
+  };
+  const kaarten4 = [...vast, ...aanvulling].sort(opDatum).map((w) => {
+    const extra = WERVING_FASE_A_TOEGESTAAN.get(w.id);
+    const band = w.fase === "a" ? bandbreedtes(w.tekst) : null;
+    const waarden = band ?? kortWaarde(w.vorige_waarde ?? w.nu, w.nieuwe_waarde);
+    const bevestigd = (w.controles ?? []).filter((c) => c.uitkomst === "bevestigd").length;
+    const status = w.fase === "c" ? "doorgevoerd" : w.fase === "b" ? (bevestigd >= 2 ? "twee_controleurs" : "vastgesteld") : "gepubliceerd";
+    const heeftWaarden = Boolean(waarden.oud && waarden.nieuw);
+    return {
+      id: w.id,
+      land: String(w.parameter).split(".")[1]?.toUpperCase() ?? null,
+      ingangsdatum: w.ingangsdatum,
+      vastgelegd_op: w.vastgelegd_op,
+      naam: band && extra?.naam ? extra.naam : w.naam,
+      oud: heeftWaarden ? waarden.oud : null,
+      nieuw: heeftWaarden ? waarden.nieuw : null,
+      uitleg: heeftWaarden ? null : eersteZin(w.toelichting || w.tekst || "", 200),
+      status,
+      bron_naam: kortBron(w),
+      bron_url: w.bron_url ?? null,
+    };
+  });
+
+  Object.assign(werving, {
+    stand: "ok",
+    versie: register.meta?.versie ?? null,
+    peildatum: register.meta?.peildatum ?? null,
+    laatste_bronwacht: isoDatum(bw?.meta?.run),
+    // Vervallen waarden zijn historie en tellen niet mee in de noemer. Aangekondigd = status raming, in controle = status te_verifieren.
+    parameters: telMeter(register.parameters, vastP.length),
+    grondslagen: telMeter(alleRekenregels, vastR.length),
+    totaal: telMeter(register.parameters, 0).noemer + telMeter(alleRekenregels, 0).noemer,
+    vastgesteld: vastP.length + vastR.length,
+    vastgesteld_met_bron: vastMetBron,
+    bron_percentage: procent(vastMetBron, vastP.length + vastR.length),
+    bronpaginas: bws ? getal(bws.pagina_s) : null,
+    wetsartikelen: bws ? getal(bws.legiarti_ankers) : null,
+    wetteksten: legIndex?.teksten && typeof legIndex.teksten === "object" ? Object.values(legIndex.teksten).filter((t) => t?.status === "opgehaald").length : null,
+    controleurs,
+    tools: { aantal: aangesloten, voorbeelden: kaarten.map((k) => ({ slug: k.slug, naam: k.naam })) },
+    wijzigingen_gevolgd: mutatieWijzigingen ? mutatieWijzigingen.length : null,
+    domeinen,
+    wijzigingen: kaarten4,
+  });
+  schrijfManifest("peil-werving.json", werving);
 }
 function getalOfNull(v) { return Number.isInteger(v) && v >= 0 ? v : null; }
