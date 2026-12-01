@@ -134,7 +134,7 @@ uitgelicht:
       - "Feestdagen, schoolvakanties en naamdagen"
     cta:
       label: "Open de kalender"
-      href: "https://kalender-frankrijk.vercel.app"
+      href: "https://www.nederlanders.fr/page/kalender-frankrijk"
     foot: "Een uitgave van Communities Abroad"
     screens:
       - src: "/beeld/screen-kalender.webp"
