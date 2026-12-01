@@ -1,8 +1,8 @@
 ---
 metadata:
-  title: "Peil: elk vastgesteld bedrag met een controleerbare bron"
-  description: "Peil is het register van financiële parameters en berekeningsgrondslagen van Nederland en Frankrijk. Elk vastgesteld bedrag heeft een officiële bron en een controledatum, en de bronwacht loopt de bronpagina’s elke nacht na."
-  descriptionRegelmatig: "Peil is het register van financiële parameters en berekeningsgrondslagen van Nederland en Frankrijk. Elk vastgesteld bedrag heeft een officiële bron en een controledatum, en de bronwacht loopt de bronpagina’s regelmatig na."
+  title: "Peil: elke vastgestelde waarde met een controleerbare bron"
+  description: "Peil is het register van financiële parameters en berekeningsgrondslagen van Nederland en Frankrijk. Elke vastgestelde waarde heeft een officiële bron en een controledatum, en de bronwacht loopt de bronpagina’s elke nacht na."
+  descriptionRegelmatig: "Peil is het register van financiële parameters en berekeningsgrondslagen van Nederland en Frankrijk. Elke vastgestelde waarde heeft een officiële bron en een controledatum, en de bronwacht loopt de bronpagina’s regelmatig na."
 werving:
   kruimel:
     huis: "communitiesabroad.com"
@@ -13,7 +13,7 @@ werving:
     zoekKnopAria: "Zoeken in Peil"
   kop:
     bovenregel: "Peil, het parameterregister NL-FR"
-    titel: "Elk vastgesteld bedrag met een controleerbare bron."
+    titel: "Elke vastgestelde waarde met een controleerbare bron."
     nacht: "Elke nacht nagelopen."
     regelmatig: "Regelmatig nagelopen."
     intro: "Peil is het register waarmee de tools van Communities Abroad en Infofrankrijk rekenen: de financiële parameters en berekeningsgrondslagen van Nederland en Frankrijk, zoals belastingtarieven, drempels, vergoedingen en termijnen. Elke vastgestelde waarde komt uit een officiële tekst en draagt de datum waarop wij die controleerden."
