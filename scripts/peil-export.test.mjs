@@ -572,3 +572,13 @@ test("werving: in controle is gesplitst en de delen tellen op", () => {
   for (const m of [werving.parameters, werving.grondslagen]) assert.equal(m.bron_gezocht + m.marktprijs, m.in_controle);
   assert.equal(typeof werving.bronwacht_nachtelijk, "boolean");
 });
+
+test("werving: een door Peil ingevoerde waarde (fase c) staat bovenaan met de juiste status", () => {
+  const smic = werving.wijzigingen.find((k) => k.id === "m.2026.0177");
+  assert.ok(smic, "SMIC (fase c) ontbreekt");
+  assert.equal(werving.wijzigingen[0].id, "m.2026.0177");
+  assert.equal(smic.status, "doorgevoerd_twee");
+  assert.equal(smic.oud, "12,31 euro bruto per uur");
+  assert.equal(smic.nieuw, "12,51 euro bruto per uur");
+  assert.ok(werving.wijzigingen.length <= 4);
+});

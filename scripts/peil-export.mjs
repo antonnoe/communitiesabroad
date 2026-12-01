@@ -511,10 +511,11 @@ let mutatieOnveranderd = [];
         akkoord: Boolean(m.akkoord_opdrachtgever),
         ...(m.corrigeert ? { corrigeert: m.corrigeert } : {}),
         // De soort uit Peil (bevestigd_ongewijzigd) gaat voor; de tekstherkenning is alleen de terugval voor regels zonder soort en zonder correctie.
+        // Een fase c (door Peil ingevoerd) is nooit "ongewijzigd": de huidige waarde is dan juist gelijk aan de nieuwe.
         // Ook "ongewijzigd volgens de registertekst" en "verwacht ongewijzigd" horen bij Ongewijzigd (zonder dat de bron is gelezen of als verwachting).
         ...(m.soort === "ongewijzigd_volgens_registertekst" ? { volgens_register: true } : {}),
         verwacht: m.bronsoort === "secundair" || m.bronsoort === "raming",
-        _onveranderd: ONGEWIJZIGD_SOORTEN.has(m.soort) || (!m.soort && !m.corrigeert && zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave, huidig.get(m.parameter))),
+        _onveranderd: ONGEWIJZIGD_SOORTEN.has(m.soort) || (!m.soort && !m.corrigeert && m.fase !== "c" && zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave, huidig.get(m.parameter))),
       };
     });
     // Eén bron voor "wat komt eraan": een vastgestelde volgende periode in het register (bijvoorbeeld uit de Staatscourant) die geen
@@ -854,12 +855,20 @@ const werving = {};
   const FASE_RANG = { c: 0, b: 1 };
   const kandidaten = (mutatieWijzigingen ?? []).filter((w) => w.ingangsdatum && w.ingangsdatum >= stand && w.bronsoort === "primair" && !w.verwacht);
   const opDatum = (a, b) => a.ingangsdatum.localeCompare(b.ingangsdatum) || a.id.localeCompare(b.id);
-  const vast = kandidaten.filter((w) => w.fase in FASE_RANG).sort(opDatum).slice(0, WERVING_MAX_KAARTEN);
-  const aanvulling = kandidaten.filter((w) => w.fase === "a" && WERVING_FASE_A_TOEGESTAAN.has(w.id)).sort(opDatum).slice(0, WERVING_MAX_KAARTEN - vast.length);
+  // Fase c (door Peil zelf ingevoerd) eerst, de meest recente bovenaan; daarna fase b op ingangsdatum. Blijft er plaats over, dan fase a: valt er een kaart af, dan de oudste fase a.
+  const vastgelegdAflopend = (a, b) => String(b.vastgelegd_op ?? "").localeCompare(String(a.vastgelegd_op ?? "")) || b.id.localeCompare(a.id);
+  const faseC = kandidaten.filter((w) => w.fase === "c").sort(vastgelegdAflopend);
+  const faseB = kandidaten.filter((w) => w.fase === "b").sort(opDatum);
+  const vast = [...faseC, ...faseB].slice(0, WERVING_MAX_KAARTEN);
+  const aanvulling = kandidaten.filter((w) => w.fase === "a" && WERVING_FASE_A_TOEGESTAAN.has(w.id)).sort(vastgelegdAflopend).slice(0, WERVING_MAX_KAARTEN - vast.length);
+  // Twee controleurs bij een fase c: de bijbehorende fase b (zelfde parameter en ingangsdatum, niet vervangen) én de fase c rusten elk op twee verschillende model-id's.
+  const vervangenRuw = new Set((mutatiesRuw?.mutaties ?? []).map((m) => m.corrigeert).filter(Boolean));
+  const bTweeControleurs = (w) => (mutatiesRuw?.mutaties ?? []).some((m) => m.fase === "b" && m.parameter === w.parameter && m.ingangsdatum === w.ingangsdatum && !vervangenRuw.has(m.id) && m.soort !== "ingetrokken" && aantalControleurs(m.verificaties) >= VEREIST_AANTAL_CONTROLEURS);
   const zonderJaar = (t) => (t == null ? null : String(t).replace(/\s*\((?:19|20)\d{2}\)\s*$/, "").trim());
   const kortWaarde = (oud, nieuw) => {
     let o = zonderJaar(oud), n = zonderJaar(nieuw);
     if (o && n && o.includes(";") && !n.includes(";")) o = o.split(";")[0].trim();
+    else if (o && n && o.includes(";") && n.includes(";")) { o = o.split(";")[0].trim(); n = n.split(";")[0].trim(); }
     return { oud: o, nieuw: n };
   };
   // Alleen voor de aangewezen fase a-regel over geneesmiddelen: de bandbreedtes staan letterlijk in de tekst van de regel.
@@ -872,12 +881,12 @@ const werving = {};
     if (besluit) return besluit[0].charAt(0).toUpperCase() + besluit[0].slice(1);
     return String(w.bron_naam ?? "").replace(/\s+portant\b.*$/, "").replace(/\s*\(.*$/, "").trim() || null;
   };
-  const kaarten4 = [...vast, ...aanvulling].sort(opDatum).map((w) => {
+  const kaarten4 = [...faseC.filter((w) => vast.includes(w)), ...[...vast.filter((w) => w.fase !== "c"), ...aanvulling].sort(opDatum)].map((w) => {
     const extra = WERVING_FASE_A_TOEGESTAAN.get(w.id);
     const band = w.fase === "a" ? bandbreedtes(w.tekst) : null;
     const waarden = band ?? kortWaarde(w.vorige_waarde ?? w.nu, w.nieuwe_waarde);
     // Tel per verschillend model-id, niet per rol of per verificatie; een akkoord van de opdrachtgever telt niet (peil-controleurs.mjs).
-    const status = w.fase === "c" ? "doorgevoerd" : w.fase === "b" ? (w.controleurs >= VEREIST_AANTAL_CONTROLEURS ? "twee_controleurs" : "vastgesteld") : (extra?.status ?? "gepubliceerd");
+    const status = w.fase === "c" ? (w.controleurs >= VEREIST_AANTAL_CONTROLEURS && bTweeControleurs(w) ? "doorgevoerd_twee" : "doorgevoerd") : w.fase === "b" ? (w.controleurs >= VEREIST_AANTAL_CONTROLEURS ? "twee_controleurs" : "vastgesteld") : (extra?.status ?? "gepubliceerd");
     const heeftWaarden = Boolean(waarden.oud && waarden.nieuw) && !extra?.alleenUitleg;
     return {
       id: w.id,

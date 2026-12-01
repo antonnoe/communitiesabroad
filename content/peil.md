@@ -100,7 +100,8 @@ werving:
     status:
       twee_controleurs: "Vastgesteld, door twee controleurs bevestigd"
       vastgesteld: "Vastgesteld in de officiële tekst"
-      doorgevoerd: "Vastgesteld en in Peil doorgevoerd"
+      doorgevoerd_twee: "Ingevoerd door Peil, door twee controleurs bevestigd"
+      doorgevoerd: "Ingevoerd in Peil"
       gepubliceerd: "Gepubliceerd; het precieze percentage volgt"
     naregel:
       kop: "Ook nagelezen:"
