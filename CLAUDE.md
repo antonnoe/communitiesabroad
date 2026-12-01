@@ -21,7 +21,7 @@ Corporate website voor communitiesabroad.com.
 
 ```
 content/              # Markdown content (YAML frontmatter)
-├── home.md           # Homepage content
+├── home.md           # Homepage content (incl. 'uitgelicht': blokken met telefoonkader, screens met optionele live-iframe)
 ├── diensten.md       # Diensten pagina content
 ├── over-ons.md       # Over Ons pagina content
 ├── contact.md        # Contact pagina content
@@ -56,6 +56,7 @@ src/
 │   ├── legal.ts      # Leest de juridische HTML-documenten uit content/legal/
 │   └── toolkaart.ts  # Leest de toolkaart-data uit public/manifest/
 public/
+├── beeld/            # Afbeeldingen (peil-kop, screen-*.webp: schermafbeeldingen 390x844 @2x voor de telefoonkaders)
 ├── logo/             # Logo's en pictogrammen
 ├── manifest/         # Peil-data (peil-zoek.json, tools/*.json), peil-zoek.html en kennispiramide.html (door Infofrankrijk in een iframe getoond)
 └── manifest.webmanifest
