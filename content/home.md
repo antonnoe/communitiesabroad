@@ -138,9 +138,9 @@ uitgelicht:
     foot: "Een uitgave van Communities Abroad"
     screens:
       - src: "/beeld/screen-kalender.webp"
-        live: "https://kalender-frankrijk.vercel.app"
+        live: "https://kalender-frankrijk.vercel.app/kalender"
         title: "Kalender Frankrijk"
-        alt: "Kalender Frankrijk op een telefoon, met rubrieken om in uw agenda op te nemen"
+        alt: "Kalender Frankrijk op een telefoon: maandoverzicht met de data van deze maand en de items van vandaag"
   - id: "cafeclaude"
     eyebrow: "Eerste antwoord gratis"
     heading: "Café Claude, Franse regels in helder Nederlands"
