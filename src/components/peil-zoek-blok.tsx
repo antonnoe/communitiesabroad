@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PeilZoekFrame from "@/components/peil-zoek-frame";
 
 interface Props {
@@ -17,6 +17,15 @@ export default function PeilZoekBlok({ label, placeholder, knop, uitleg, frameTi
   const [invoer, setInvoer] = useState("");
   const [start, setStart] = useState<string | null>(null);
   const term = invoer.trim();
+  const [teller, setTeller] = useState(0);
+  const resultaten = useRef<HTMLDivElement>(null);
+
+  // Na een zoekopdracht (Enter of de knop) soepel naar het begin van de resultaten; zonder beweging bij prefers-reduced-motion.
+  useEffect(() => {
+    if (teller === 0 || !resultaten.current) return;
+    const rustig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultaten.current.scrollIntoView({ behavior: rustig ? "auto" : "smooth", block: "start" });
+  }, [teller]);
 
   function zoek(waarde: string) {
     const t = waarde.trim();
@@ -30,6 +39,7 @@ export default function PeilZoekBlok({ label, placeholder, knop, uitleg, frameTi
         onSubmit={(e) => {
           e.preventDefault();
           zoek(invoer);
+          if (invoer.trim()) setTeller((n) => n + 1);
         }}
       >
         <label htmlFor="zoekveld" className="p">{label}</label>
@@ -51,7 +61,9 @@ export default function PeilZoekBlok({ label, placeholder, knop, uitleg, frameTi
       </form>
       <p>{uitleg}</p>
       {start !== null && (
-        <PeilZoekFrame src={`/manifest/peil-zoek.html?zonderveld=1&q=${encodeURIComponent(start)}`} titel={frameTitel} zoek={term} />
+        <div ref={resultaten} style={{ scrollMarginTop: 16 }}>
+          <PeilZoekFrame src={`/manifest/peil-zoek.html?zonderveld=1&q=${encodeURIComponent(start)}`} titel={frameTitel} zoek={term} />
+        </div>
       )}
     </>
   );

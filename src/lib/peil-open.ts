@@ -120,6 +120,8 @@ export interface Mutatie {
   bronsoort: string | null;
   vastgelegd_op: string | null;
   controles: MutatieControle[];
+  /** Aantal verschillende model-id's dat de wijziging bevestigde (een akkoord van de opdrachtgever telt niet). */
+  controleurs?: number;
   akkoord: boolean;
   corrigeert?: string;
   verwacht?: boolean;

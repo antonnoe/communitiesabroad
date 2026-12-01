@@ -6,7 +6,7 @@ secties:
   - heading: "Peil zorgt dat het klopt"
     paragrafen:
       - "Een juist bedrag is niet genoeg, er moet ook goed mee gerekend worden. Met exacte parameters kun je een volledig foute berekening maken. Daarom controleren wij drie dingen: de financiële parameters (tegen de officiële bron), de berekeningsgrondslagen (tegen de wet) en de tool zelf (met voorbeelden die wij met de hand hebben nagerekend en daarna door de tool hebben laten rekenen)."
-      - "Alles staat in één register, Peil. Elke parameter en elke grondslag heeft een officiële bron, de datum van de laatste controle en de datum van de volgende. Om de twee maanden kijken wij of de bronnen zijn gewijzigd; in december worden de Nederlandse bedragen bijgewerkt, in april de Franse."
+      - "Alles staat in één register, Peil. Elke parameter en elke grondslag heeft een officiële bron, de datum van de laatste controle en de datum van de volgende. De bronwacht leest de bronpagina’s dagelijks. Daarnaast zijn er twee ijkmomenten: half december voor de Nederlandse bedragen en half april voor de Franse."
       - "Uw eigen situatie kan afwijken van onze voorbeelden. Een tool is een goede eerste berekening, geen advies."
     link:
       label: "Zo controleren wij elk cijfer"

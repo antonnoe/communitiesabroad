@@ -455,7 +455,9 @@ test("peil-pagina-502: ongewijzigd zonder controle toont op de zoekkaart Volgens
 test("peil-pagina-503: officieel vastgestelde regels en regels met een bestaande wet krijgen hun eigen status", () => {
   const st = (id) => alleRegels.find((w) => w.id === `m.2026.${id}`)?.status;
   assert.equal(st("0090"), "Vastgesteld in de officiële tekst; controle door Peil loopt.");
-  assert.equal(st("0157"), "Wettelijk vastgesteld volgens de toelichting; de officiële tekst is nog niet nagelezen door Peil.");
+  // m.2026.0157 (régime simplifié) is op 1-12-2026 gecorrigeerd door m.2026.0178 met een primaire bron en valt daarom niet meer onder deze status.
+  assert.equal(st("0157"), undefined);
+  assert.equal(st("0178"), "Vastgesteld in de officiële tekst; controle door Peil loopt.");
   for (const w of alleRegels) {
     if (w.status.startsWith("Vastgesteld in de officiële")) assert.ok(w.bronsoort === "primair" && /officielebekendmakingen|legifrance/.test(w.bron_url), w.id);
     if (w.status.startsWith("Wettelijk vastgesteld")) assert.ok(w.bronsoort === "secundair" && /(loi de finances|wet van financiën) 20\d\d/i.test(w.tekst), w.id);
@@ -578,7 +580,7 @@ test("peil-pagina-602: bronnaam volgt het bronadres, RSD en CVAE hebben de nieuw
   for (const w of alleRegels) if (/\/stcrt-\d{4}-\d+/.test(w.bron_url ?? "")) assert.ok(/^Staatscourant \d{4}, \d+/.test(w.bron_naam), `${w.id}: ${w.bron_naam}`);
   assert.equal(alleRegels.find((w) => w.id === "m.2026.0090").bron_naam, "Staatscourant 2026, 37141");
   assert.equal(STATUS_WETTELIJK, "Wettelijk vastgesteld volgens de toelichting; de officiële tekst is nog niet nagelezen door Peil.");
-  assert.ok(alleRegels.filter((w) => w.status === STATUS_WETTELIJK).length >= 2);
+  assert.ok(alleRegels.filter((w) => w.status === STATUS_WETTELIJK).length >= 1);
   assert.ok(!/Wettelijke status nog niet vastgelegd/.test(ruweExport + lees("scripts", "peil-weergave.mjs") + lees("content", "peil.md")));
   const m = JSON.parse(lees("public", "manifest", "peil-mutaties.json"));
   assert.equal(Object.values(m.per_status).reduce((a, b) => a + b, 0), m.aantal);

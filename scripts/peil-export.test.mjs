@@ -34,7 +34,8 @@ test("elk tools-item heeft alleen naam en url (https)", () => {
 });
 
 test("geen interne woorden in de uitvoer", () => {
-  assert.ok(!/afwijk/i.test(tekst));
+  // "afwijkend boekjaar" staat letterlijk in de officiële regel over het régime simplifié; het interne veld "afwijkend" mag er niet in.
+  assert.ok(!/afwijk/i.test(tekst.replace(/afwijkend boekjaar/gi, "")));
   assert.ok(!/gebruikt_in/i.test(tekst));
 });
 
@@ -347,7 +348,7 @@ test("peil-mutaties.json: alleen openbare velden, fasen a, b of c, geen vervange
   const m = leesManifest("peil-mutaties.json");
   assert.ok(["ok", "geen_invoer"].includes(m.stand));
   assert.equal(m.aantal, m.wijzigingen.length);
-  const toegestaan = new Set(["id", "parameter", "naam", "fase", "ingangsdatum", "tekst", "nu", "vorige_waarde", "nieuwe_waarde", "bron_naam", "bron_url", "bronsoort", "vastgelegd_op", "controles", "akkoord", "corrigeert", "verwacht", "volgens_register", "datum_staat_vast", "toelichting", "bron_label", "status"]);
+  const toegestaan = new Set(["id", "parameter", "naam", "fase", "ingangsdatum", "tekst", "nu", "vorige_waarde", "nieuwe_waarde", "bron_naam", "bron_url", "bronsoort", "vastgelegd_op", "controles", "controleurs", "akkoord", "corrigeert", "verwacht", "volgens_register", "datum_staat_vast", "toelichting", "bron_label", "status"]);
   const vervangen = new Set(m.wijzigingen.map((w) => w.corrigeert).filter(Boolean));
   for (const w of m.wijzigingen) {
     for (const k of Object.keys(w)) assert.ok(toegestaan.has(k), `${w.id}: ${k}`);
@@ -511,22 +512,63 @@ test("werving: de domeinen tellen op tot de noemers", () => {
   assert.equal(werving.domeinen.reduce((n, d) => n + d.grondslagen, 0), werving.grondslagen.noemer);
 });
 
-test("werving: hoogstens vier wijzigingskaarten, nooit het régime simplifié, alleen fase b of c of de aangewezen fase a-regel", () => {
+test("werving: hoogstens vier wijzigingskaarten, alleen fase b of c of een aangewezen fase a-regel", () => {
   assert.ok(werving.wijzigingen.length <= 4);
   const mut = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "public", "manifest", "peil-mutaties.json"), "utf8")).wijzigingen;
   for (const k of werving.wijzigingen) {
     const m = mut.find((x) => x.id === k.id);
     assert.ok(m, `${k.id} staat niet in het mutatierapport`);
-    assert.notEqual(m.parameter, "p.fr.tva.regime_drempels");
     assert.equal(m.bronsoort, "primair");
-    assert.ok(["b", "c"].includes(m.fase) || k.id === "m.2026.0176", `${k.id}: fase ${m.fase}`);
+    assert.ok(["b", "c"].includes(m.fase) || ["m.2026.0176", "m.2026.0178"].includes(k.id), `${k.id}: fase ${m.fase}`);
     assert.ok(k.ingangsdatum >= werving.peildatum);
-    assert.ok(!(k.status === "twee_controleurs" && m.controles.filter((c) => c.uitkomst === "bevestigd").length < 2));
+    assert.ok(!(k.status === "twee_controleurs" && m.controleurs < 2));
   }
 });
 
 test("werving: geen interne velden", () => {
-  const TOEGESTAAN = new Set(["stand", "versie", "peildatum", "laatste_bronwacht", "parameters", "grondslagen", "totaal", "vastgesteld", "vastgesteld_met_bron", "bron_percentage", "bronpaginas", "wetsartikelen", "wetteksten", "controleurs", "tools", "wijzigingen_gevolgd", "domeinen", "wijzigingen"]);
+  const TOEGESTAAN = new Set(["stand", "versie", "peildatum", "laatste_bronwacht", "bronwacht_nachtelijk", "parameters", "grondslagen", "totaal", "vastgesteld", "vastgesteld_met_bron", "bron_percentage", "bronpaginas", "wetsartikelen", "wetteksten", "controleurs", "tools", "wijzigingen_gevolgd", "domeinen", "wijzigingen"]);
   for (const k of Object.keys(werving)) assert.ok(TOEGESTAAN.has(k), k);
   assert.ok(!/repo|token|gebruikt_in|opmerkingen_intern/.test(JSON.stringify(werving)));
+});
+
+// ---- Controleurs: tellen per verschillend model-id, niet per rol ----
+import { modelId, aantalControleurs, VEREIST_AANTAL_CONTROLEURS } from "./peil-controleurs.mjs";
+const bev = (door) => ({ door, uitkomst: "bevestigd" });
+
+test("controleurs: het model-id wordt uit beide notaties gehaald", () => {
+  assert.equal(modelId("claude-opus-5-5 (regisseur)"), "claude-opus-5-5");
+  assert.equal(modelId("auditor-2 (claude-opus-5-5)"), "claude-opus-5-5");
+  assert.equal(modelId("controleur (claude-fable-5-2)"), "claude-fable-5-2");
+});
+
+test("controleurs: twee rollen met hetzelfde model-id tellen als één controleur (m.2026.0055)", () => {
+  const mut = JSON.parse(readFileSync(join(dirname(pad), "peil-mutaties.json"), "utf8")).wijzigingen;
+  const m55 = mut.find((x) => x.id === "m.2026.0055");
+  assert.equal(aantalControleurs([bev("claude-opus-5-5 (regisseur)"), bev("claude-opus-5-5 (onafhankelijke keurder)")]), 1);
+  assert.equal(m55.controleurs, 1);
+  assert.equal(m55.controles.length, 2);
+  assert.equal(m55.status, "Vastgesteld");
+  const kaart = werving.wijzigingen.find((k) => k.id === "m.2026.0055");
+  assert.ok(kaart);
+  assert.equal(kaart.status, "vastgesteld");
+});
+
+test("controleurs: twee verschillende model-id's tellen als twee; een akkoord of afwijking telt niet", () => {
+  assert.equal(aantalControleurs([bev("claude-opus-5-5 (regisseur)"), bev("auditor-1 (claude-sonnet-5-5)")]), 2);
+  assert.equal(aantalControleurs([bev("claude-opus-5-5 (regisseur)"), { door: "claude-sonnet-5-5 (x)", uitkomst: "afwijkend" }]), 1);
+  assert.equal(aantalControleurs([]), 0);
+  assert.equal(VEREIST_AANTAL_CONTROLEURS, 2);
+  assert.equal(werving.controleurs, VEREIST_AANTAL_CONTROLEURS);
+});
+
+test("werving: kaarten met twee_controleurs hebben echt twee model-id's; het régime simplifié is een gewone kaart of valt weg zonder iets te verdringen", () => {
+  const mut = JSON.parse(readFileSync(join(dirname(pad), "peil-mutaties.json"), "utf8")).wijzigingen;
+  for (const k of werving.wijzigingen) if (k.status === "twee_controleurs") assert.ok(mut.find((x) => x.id === k.id).controleurs >= 2, k.id);
+  assert.ok(mut.some((x) => x.parameter === "p.fr.tva.regime_drempels"), "de gecorrigeerde regel staat in het mutatierapport");
+  assert.ok(werving.wijzigingen.length <= 4);
+});
+
+test("werving: in controle is gesplitst en de delen tellen op", () => {
+  for (const m of [werving.parameters, werving.grondslagen]) assert.equal(m.bron_gezocht + m.marktprijs, m.in_controle);
+  assert.equal(typeof werving.bronwacht_nachtelijk, "boolean");
 });

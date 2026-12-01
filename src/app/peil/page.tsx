@@ -8,10 +8,10 @@ import { nietBreken } from "@/lib/peil-open";
 
 // Wervingspagina van Peil. Alle getallen komen uit public/manifest/peil-werving.json (scripts/peil-export.mjs), alle teksten uit content/peil.md.
 interface Tekst {
-  metadata: { title: string; description: string };
+  metadata: { title: string; description: string; descriptionRegelmatig: string };
   werving: {
-    kruimel: { huis: string; huisHref: string; nu: string; aria: string; zoekKnop: string };
-    kop: { bovenregel: string; titel: string; intro: string; versie: string; stand: string; bronwacht: string };
+    kruimel: { huis: string; huisHref: string; nu: string; aria: string; zoekKnop: string; zoekKnopAria: string };
+    kop: { bovenregel: string; titel: string; nacht: string; regelmatig: string; intro: string; versie: string; stand: string; bronwacht: string };
     meters: {
       vastgesteld: string;
       parameters: MeterTekst;
@@ -19,14 +19,13 @@ interface Tekst {
       totaal: { titel: string; sub: string };
       vastgesteldTegel: { titel: string; sub: string };
       domeinenTegel: { titel: string; sub: string };
-      uitleg: string;
       voet: string;
     };
-    zelfreinigend: { titel: string; tekst: string };
-    bewijs: { titel: string; intro: string; tegels: { icoon: string; getal: string; titel: string; tekst: string; tekstDeels?: string }[] };
+    zelfreinigend: { titel: string; tekst: string; titelRegelmatig: string; tekstRegelmatig: string };
+    bewijs: { titel: string; intro: string; tegels: { icoon: string; getal: string; titel: string; tekst: string; tekstDeels?: string; titelRegelmatig?: string; tekstRegelmatig?: string }[] };
     wijzigingen: {
       titel: string; intro: string; gaatIn: string; sinds: string; was: string; wordt: string; bron: string;
-      land: Record<string, string>; status: Record<string, string>;
+      land: Record<string, string>; status: Record<string, string>; titels: Record<string, string>;
       naregel: { kop: string; tekst: string }; alle: string; alleHref: string;
     };
     domeinen: {
@@ -42,13 +41,14 @@ interface Tekst {
     voet: { regel: string; zoeken: string; werken: string; werkenHref: string };
   };
 }
-interface MeterTekst { titel: string; aria: string; regel1: string; regel2: string }
+interface MeterTekst { titel: string; aria: string; regel1: string; regel2: string; regel2ZonderMarkt: string; uitleg: string; uitlegZonderMarkt: string }
 
 export const dynamic = "force-static";
 
 export function generateMetadata(): Metadata {
   const t = getContent<Tekst>("peil").metadata;
-  return { title: t.title, description: t.description, alternates: { canonical: "/peil" } };
+  const nacht = getPeilWerving()?.bronwacht_nachtelijk === true;
+  return { title: t.title, description: nacht ? t.description : t.descriptionRegelmatig, alternates: { canonical: "/peil" } };
 }
 
 const vul = (tekst: string, w: Record<string, string | number | null | undefined>) =>
@@ -88,7 +88,8 @@ function Icoon({ naam }: { naam: string }) {
 function Meter({ m, t, kleur, label }: { m: WervingMeter; t: MeterTekst; kleur: string; label: string }) {
   const p = m.percentage ?? 0;
   const lengte = ((p / 100) * Math.PI * 100).toFixed(2);
-  const w = { p, vast: nl(m.vastgesteld), aangekondigd: nl(m.aangekondigd), controle: nl(m.in_controle) };
+  const w = { p, vast: nl(m.vastgesteld), aangekondigd: nl(m.aangekondigd), controle: nl(m.in_controle), gezocht: nl(m.bron_gezocht), markt: nl(m.marktprijs) };
+  const metMarkt = m.marktprijs > 0;
   return (
     <div className="pw-meter">
       <div className="pw-boog">
@@ -101,13 +102,15 @@ function Meter({ m, t, kleur, label }: { m: WervingMeter; t: MeterTekst; kleur: 
       <div>
         <h2 className="p">{t.titel}</h2>
         <p className="tab eerste">{vul(t.regel1, w)}</p>
-        <p className="tab">{vul(t.regel2, w)}</p>
+        <p className="tab">{vul(metMarkt ? t.regel2 : t.regel2ZonderMarkt, w)}</p>
+        <p className="pw-meteruitleg">{metMarkt ? t.uitleg : t.uitlegZonderMarkt}</p>
       </div>
     </div>
   );
 }
 
 function Wijziging({ k, t }: { k: WervingKaart; t: Tekst["werving"]["wijzigingen"] }) {
+  const titel = vul(t.titels[k.parameter] ?? k.naam, { jaar: k.ingangsdatum.slice(0, 4) });
   const goed = k.status !== "gepubliceerd";
   return (
     <article className="pw-kaart">
@@ -115,7 +118,7 @@ function Wijziging({ k, t }: { k: WervingKaart; t: Tekst["werving"]["wijzigingen
         <div><span className="klein">{vul(t.gaatIn, { land: t.land[k.land ?? ""] ?? "" })}</span><span className="p tab datum">{datumKort(k.ingangsdatum)}</span></div>
         <div><span className="klein">{t.sinds}</span><span className="tab sinds">{datumKort(k.vastgelegd_op)}</span></div>
       </div>
-      <h3 className="p">{k.naam}</h3>
+      <h3 className="p">{titel}</h3>
       {k.oud && k.nieuw ? (
         <div className="wasrij"><span className="k">{t.was}</span><span>{nietBreken(k.oud)}</span><span className="k">{t.wordt}</span><span className="w">{nietBreken(k.nieuw)}</span></div>
       ) : (
@@ -149,6 +152,7 @@ export default function PeilPage() {
     : [];
   const tegels = c.bewijs.tegels.filter((t) => ok && !(t.icoon === "mensen" && w.controleurs === null) && !(t.icoon === "klok" && (w.bronpaginas === null || w.wetsartikelen === null)) && !(t.icoon === "wet" && w.wetteksten === null));
   const volledig = ok && w.bron_percentage === 100;
+  const nacht = ok && w.bronwacht_nachtelijk === true;
 
   return (
     <div className="pw">
@@ -157,9 +161,9 @@ export default function PeilPage() {
           <nav aria-label={c.kruimel.aria}>
             <Link href={c.kruimel.huisHref}>{c.kruimel.huis}</Link> <span aria-hidden="true">/</span> <span aria-current="page" style={{ color: "#1d2430", fontWeight: 700 }}>{c.kruimel.nu}</span>
           </nav>
-          <a href="#zoeken" className="pw-knop rand" style={{ padding: "0 16px" }}>
+          <a href="#zoeken" className="pw-knop rand pw-zoekknop" aria-label={c.kruimel.zoekKnopAria}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-            {c.kruimel.zoekKnop}
+            <span className="pw-zoekknoptekst">{c.kruimel.zoekKnop}</span>
           </a>
         </div>
       </div>
@@ -168,7 +172,7 @@ export default function PeilPage() {
           <div className="pw-hero-top">
             <div className="pw-hero-tekst">
               <p className="pw-oog">{c.kop.bovenregel}</p>
-              <h1 id="titel" className="p">{c.kop.titel}</h1>
+              <h1 id="titel" className="p">{c.kop.titel} {nacht ? c.kop.nacht : c.kop.regelmatig}</h1>
               <p className="pw-intro">{c.kop.intro}</p>
             </div>
             {ok && (
@@ -191,7 +195,6 @@ export default function PeilPage() {
                 <div className="pw-getal"><span className="p tab groot">{nl(w.vastgesteld)}</span><span className="t">{c.meters.vastgesteldTegel.titel}</span><span className="s">{c.meters.vastgesteldTegel.sub}</span></div>
                 {w.domeinen && <div className="pw-getal"><span className="p tab groot">{nl(w.domeinen.length)}</span><span className="t">{c.meters.domeinenTegel.titel}</span><span className="s">{c.meters.domeinenTegel.sub}</span></div>}
               </div>
-              <p className="pw-uitleg">{c.meters.uitleg}</p>
               <p className="pw-uitleg">{c.meters.voet}</p>
             </div>
           )}
@@ -199,8 +202,8 @@ export default function PeilPage() {
 
         <section aria-labelledby="zelf-kop">
           <div className="pw-kaart pw-band">
-            <h2 id="zelf-kop">{c.zelfreinigend.titel}</h2>
-            <p>{c.zelfreinigend.tekst}</p>
+            <h2 id="zelf-kop">{nacht ? c.zelfreinigend.titel : c.zelfreinigend.titelRegelmatig}</h2>
+            <p>{nacht ? c.zelfreinigend.tekst : c.zelfreinigend.tekstRegelmatig}</p>
           </div>
         </section>
 
@@ -212,14 +215,16 @@ export default function PeilPage() {
             </div>
             <div className="pw-bewijs">
               {tegels.map((t) => {
-                const waarden = { percentage: w.bron_percentage, vast: nl(w.vastgesteld), metBron: nl(w.vastgesteld_met_bron), bronpaginas: w.bronpaginas !== null ? nl(w.bronpaginas) : "", wetsartikelen: w.wetsartikelen !== null ? nl(w.wetsartikelen) : "", wetteksten: w.wetteksten !== null ? nl(w.wetteksten) : "", controleurs: w.controleurs };
-                const tekst = t.icoon === "bron" && !volledig && t.tekstDeels ? t.tekstDeels : t.tekst;
-                const getal = t.icoon === "bron" && !volledig ? `${w.bron_percentage}%` : t.getal;
+                const waarden = { percentage: w.bron_percentage, vast: nl(w.vastgesteld), metBron: nl(w.vastgesteld_met_bron), bronpaginas: w.bronpaginas !== null ? nl(w.bronpaginas) : "", wetsartikelen: w.wetsartikelen !== null ? nl(w.wetsartikelen) : "", wetteksten: w.wetteksten !== null ? nl(w.wetteksten) : "", controleurs: w.controleurs, metBronGetal: w.vastgesteld_met_bron };
+                const basis = t.icoon === "bron" && !volledig && t.tekstDeels ? t.tekstDeels : t.tekst;
+                const tekst = !nacht && t.tekstRegelmatig ? t.tekstRegelmatig : basis;
+                const titel = !nacht && t.titelRegelmatig ? t.titelRegelmatig : t.titel;
+                const getal = t.getal;
                 return (
                   <article key={t.icoon} className="pw-kaart">
                     <Icoon naam={t.icoon} />
                     {getal && <span className="p tab getal">{vul(getal, waarden)}</span>}
-                    <h3 className="p">{t.titel}</h3>
+                    <h3 className="p">{titel}</h3>
                     <p>{vul(tekst, waarden)}</p>
                   </article>
                 );

@@ -48,7 +48,7 @@ rekenwijze:
   volgendeStap: "volgende controle"
 zoWerkenWij:
   kop: "Zo werken wij"
-  tekst: "Elk bedrag controleren wij half april (Franse bedragen) en half december (Nederlandse bedragen en CAK). Daarnaast kijken wij elke twee maanden automatisch of de bronnen veranderd zijn."
+  tekst: "Elk bedrag controleren wij half april (Franse bedragen) en half december (Nederlandse bedragen en CAK). Daarnaast leest de bronwacht de bronpagina’s dagelijks, om te zien of ze veranderd zijn."
   linkLabel: "Lees ons manifest"
   linkHref: "https://infofrankrijk.com/ons-manifest-hoe-wij-werken/"
 melding:

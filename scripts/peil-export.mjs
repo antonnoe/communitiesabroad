@@ -7,6 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { trefwoordenVoor } from "./peil-trefwoorden.mjs";
 import { bronVelden, normaliseerKenmerk } from "./peil-bron.mjs";
+import { aantalControleurs, VEREIST_AANTAL_CONTROLEURS } from "./peil-controleurs.mjs";
 import { eersteZin, isDatumParameter, statusVan as regelStatus } from "./peil-weergave.mjs";
 import { bronNaamUitAdres, bronNaamVolgtAdres, naamZonderProcent, publiekVervang, zonderHerhaling, bronLabelVoor, zoekWaarde, bronNaamZoek, datumsNaarTekst, eindpunt, ontdubbelPerParameter, publiekeTekst, ramingOpruimen, schoneBronNaam, schoonOmschrijving, toelichtingVoor, zegtOnveranderd, zonderIngangsdatum } from "./peil-mutatie-tekst.mjs";
 
@@ -441,6 +442,7 @@ const MAAND_LANG = ["januari", "februari", "maart", "april", "mei", "juni", "jul
 const datumTekst = (iso) => { const [j, m, d] = String(iso).split("-").map(Number); return `${d} ${MAAND_LANG[m - 1]} ${j}`; };
 const httpsOfNull = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
 
+
 const ONGEWIJZIGD_SOORTEN = new Set(["bevestigd_ongewijzigd", "ongewijzigd_volgens_registertekst", "verwacht_ongewijzigd"]);
 // Een regel met een secundaire bron of raming is een verwachting: de tekst zegt dat altijd, ook als de regel zelf het woord mist.
 const kleinBegin = (t) => (/^[A-ZÉ][a-zà-ÿ-]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t);
@@ -504,6 +506,8 @@ let mutatieOnveranderd = [];
         vastgelegd_op: isoDatum(m.vastgelegd_op),
         // Controles: alleen datum en uitkomst, geen citaten of namen van controleurs.
         controles: (m.verificaties ?? []).map((v) => ({ datum: isoDatum(v.datum), uitkomst: String(v.uitkomst ?? "") })),
+        // Aantal verschillende model-id's dat de wijziging bevestigde (geen namen); een akkoord van de opdrachtgever telt niet.
+        controleurs: aantalControleurs(m.verificaties),
         akkoord: Boolean(m.akkoord_opdrachtgever),
         ...(m.corrigeert ? { corrigeert: m.corrigeert } : {}),
         // De soort uit Peil (bevestigd_ongewijzigd) gaat voor; de tekstherkenning is alleen de terugval voor regels zonder soort en zonder correctie.
@@ -785,16 +789,18 @@ let mutatieOnveranderd = [];
 // onderdeel null en toont de pagina dat onderdeel niet (geen verzonnen getal, geen fout).
 // De vier wijzigingskaarten volgen één vaste regel (besluit opdrachtgever 1-12-2026):
 //  1. Alleen regels uit de mutatielijst zonder correctie erboven (de lijst is al ontdubbeld), met een primaire bron en een
-//     ingangsdatum op of na de peildatum. Nooit de regel over het régime simplifié (p.fr.tva.regime_drempels): die is in onderzoek.
+//     ingangsdatum op of na de peildatum.
 //  2. Eerst de regels in fase b of c, op ingangsdatum (vroegste eerst), tot vier.
 //  3. Blijven er plaatsen over, dan worden die aangevuld met de regels uit WERVING_FASE_A_TOEGESTAAN (fase a met primaire bron,
 //     door de opdrachtgever aangewezen). Status per kaart volgt de echte fase.
-const WERVING_UITGEZONDERD = new Set(["p.fr.tva.regime_drempels"]);
 const WERVING_FASE_A_TOEGESTAAN = new Map([
   // Redactionele titel: de parameter heet "Vergoeding kinesitherapie en medicatie", de wijziging gaat alleen over geneesmiddelen met een matig of zwak effect.
   ["m.2026.0176", { naam: "Eigen bijdrage voor geneesmiddelen met een matig of zwak effect" }],
+  // Régime simplifié btw vervalt per 1-1-2027 (loi 2025-127 art. 38 VI, primair; onderzoek afgerond 1-12-2026). De tekst is te lang voor was en wordt: alleen de uitleg, en de status volgt de officiële tekst.
+  ["m.2026.0178", { alleenUitleg: true, status: "vastgesteld" }],
 ]);
 const WERVING_MAX_KAARTEN = 4;
+const MARKTKLASSEN = new Set(["marktindex", "indicatief", "contractueel"]);
 const werving = {};
 {
   const getal = (v) => (Number.isInteger(v) && v >= 0 ? v : null);
@@ -815,6 +821,9 @@ const werving = {};
       vastgesteld,
       aangekondigd: lijst.filter((x) => x.status === "raming").length,
       in_controle: lijst.filter((x) => x.status === "te_verifieren").length,
+      // In controle gesplitst: geen overheidsbedrag (marktprijs: klasse marktindex, indicatief of contractueel) tegenover bron wordt gezocht (de rest, ook overheid_vastgesteld).
+      bron_gezocht: lijst.filter((x) => x.status === "te_verifieren" && !MARKTKLASSEN.has(x.variabiliteitsklasse)).length,
+      marktprijs: lijst.filter((x) => x.status === "te_verifieren" && MARKTKLASSEN.has(x.variabiliteitsklasse)).length,
       percentage: procent(vastgesteld, noemer),
     };
   };
@@ -838,20 +847,12 @@ const werving = {};
   // Tools: het aantal aangesloten repo's komt uit het register zelf; de namen komen uit de toolkaarten.
   const aangesloten = Array.isArray(register.meta?.aangesloten_repos) ? register.meta.aangesloten_repos.length : null;
 
-  // Controleurs per wijziging: het laagste aantal verschillende, bevestigende controleurs bij een vastgestelde wijziging (fase b of c) zonder correctie erboven.
-  let controleurs = null;
-  if (Array.isArray(mutatiesRuw?.mutaties)) {
-    const sleutel = (door) => { const m = String(door ?? "").match(/\(([^)]+)\)\s*$/); return (m ? m[1] : String(door ?? "")).trim().toLowerCase(); };
-    const vervangen = new Set(mutatiesRuw.mutaties.map((m) => m.corrigeert).filter(Boolean));
-    const aantallen = mutatiesRuw.mutaties
-      .filter((m) => (m.fase === "b" || m.fase === "c") && !vervangen.has(m.id) && m.soort !== "ingetrokken")
-      .map((m) => new Set((m.verificaties ?? []).filter((v) => v.uitkomst === "bevestigd").map((v) => sleutel(v.door))).size);
-    controleurs = aantallen.length ? Math.min(...aantallen) : null;
-  }
+  // Controleurs per nieuwe waarde: de regel zelf (vast getal, niet afgeleid uit bestaande mutatieregels), zie scripts/peil-controleurs.mjs.
+  const controleurs = VEREIST_AANTAL_CONTROLEURS;
 
   // Wijzigingskaarten.
   const FASE_RANG = { c: 0, b: 1 };
-  const kandidaten = (mutatieWijzigingen ?? []).filter((w) => !WERVING_UITGEZONDERD.has(w.parameter) && w.ingangsdatum && w.ingangsdatum >= stand && w.bronsoort === "primair" && !w.verwacht);
+  const kandidaten = (mutatieWijzigingen ?? []).filter((w) => w.ingangsdatum && w.ingangsdatum >= stand && w.bronsoort === "primair" && !w.verwacht);
   const opDatum = (a, b) => a.ingangsdatum.localeCompare(b.ingangsdatum) || a.id.localeCompare(b.id);
   const vast = kandidaten.filter((w) => w.fase in FASE_RANG).sort(opDatum).slice(0, WERVING_MAX_KAARTEN);
   const aanvulling = kandidaten.filter((w) => w.fase === "a" && WERVING_FASE_A_TOEGESTAAN.has(w.id)).sort(opDatum).slice(0, WERVING_MAX_KAARTEN - vast.length);
@@ -875,18 +876,19 @@ const werving = {};
     const extra = WERVING_FASE_A_TOEGESTAAN.get(w.id);
     const band = w.fase === "a" ? bandbreedtes(w.tekst) : null;
     const waarden = band ?? kortWaarde(w.vorige_waarde ?? w.nu, w.nieuwe_waarde);
-    const bevestigd = (w.controles ?? []).filter((c) => c.uitkomst === "bevestigd").length;
-    const status = w.fase === "c" ? "doorgevoerd" : w.fase === "b" ? (bevestigd >= 2 ? "twee_controleurs" : "vastgesteld") : "gepubliceerd";
-    const heeftWaarden = Boolean(waarden.oud && waarden.nieuw);
+    // Tel per verschillend model-id, niet per rol of per verificatie; een akkoord van de opdrachtgever telt niet (peil-controleurs.mjs).
+    const status = w.fase === "c" ? "doorgevoerd" : w.fase === "b" ? (w.controleurs >= VEREIST_AANTAL_CONTROLEURS ? "twee_controleurs" : "vastgesteld") : (extra?.status ?? "gepubliceerd");
+    const heeftWaarden = Boolean(waarden.oud && waarden.nieuw) && !extra?.alleenUitleg;
     return {
       id: w.id,
+      parameter: w.parameter,
       land: String(w.parameter).split(".")[1]?.toUpperCase() ?? null,
       ingangsdatum: w.ingangsdatum,
       vastgelegd_op: w.vastgelegd_op,
       naam: band && extra?.naam ? extra.naam : w.naam,
       oud: heeftWaarden ? waarden.oud : null,
       nieuw: heeftWaarden ? waarden.nieuw : null,
-      uitleg: heeftWaarden ? null : eersteZin(w.toelichting || w.tekst || "", 200),
+      uitleg: heeftWaarden ? null : eersteZin(w.toelichting || w.tekst || "", 200).replace(/^Verwacht(?:, afgeleid)?:\s*(\p{L})/u, (x, a) => a.toUpperCase()),
       status,
       bron_naam: kortBron(w),
       bron_url: w.bron_url ?? null,
@@ -898,6 +900,8 @@ const werving = {};
     versie: register.meta?.versie ?? null,
     peildatum: register.meta?.peildatum ?? null,
     laatste_bronwacht: isoDatum(bw?.meta?.run),
+    // "Elke nacht nagelopen" mag alleen als de laatste bronwachtrun hooguit 2 dagen voor de exportdag ligt (exportdag zelf: PEIL_EXPORT_DATUM of vandaag).
+    bronwacht_nachtelijk: (() => { const d = isoDatum(bw?.meta?.run); if (!d) return false; const dagen = (Date.parse(exportDag) - Date.parse(d)) / 86400000; return dagen >= 0 && dagen <= 2; })(),
     // Vervallen waarden zijn historie en tellen niet mee in de noemer. Aangekondigd = status raming, in controle = status te_verifieren.
     parameters: telMeter(register.parameters, vastP.length),
     grondslagen: telMeter(alleRekenregels, vastR.length),

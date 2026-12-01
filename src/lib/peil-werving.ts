@@ -8,11 +8,14 @@ export interface WervingMeter {
   vastgesteld: number;
   aangekondigd: number;
   in_controle: number;
+  bron_gezocht: number;
+  marktprijs: number;
   percentage: number | null;
 }
 
 export interface WervingKaart {
   id: string;
+  parameter: string;
   land: string | null;
   ingangsdatum: string;
   vastgelegd_op: string | null;
@@ -30,6 +33,7 @@ export interface Werving {
   versie: string | null;
   peildatum: string | null;
   laatste_bronwacht: string | null;
+  bronwacht_nachtelijk: boolean;
   parameters: WervingMeter;
   grondslagen: WervingMeter;
   totaal: number;

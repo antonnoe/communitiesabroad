@@ -33,6 +33,8 @@ export interface MutatieTeksten {
   ramingUitleg: string;
   controleEen: string;
   controleMeer: string;
+  controleTwee: string;
+  controleOnder: string;
   akkoord: string;
   geenControles: string;
 }
@@ -101,7 +103,9 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
         {metControles ? (
           <p className="mut-controle">
             {bevestigd > 0
-              ? `${ongewijzigd ? `${t.ongewijzigdBevestigd}: ` : ""}${bevestigd} ${bevestigd === 1 ? t.controleEen : t.controleMeer}${m.akkoord ? `, ${t.akkoord}` : ""}`
+              ? ongewijzigd
+                ? `${t.ongewijzigdBevestigd}: ${bevestigd} ${bevestigd === 1 ? t.controleEen : t.controleMeer}${m.akkoord ? `, ${t.akkoord}` : ""}`
+                : `${(m.controleurs ?? 0) >= 2 ? t.controleTwee : t.controleOnder}${m.akkoord ? `, ${t.akkoord}` : ""}`
               : ongewijzigd ? (volgensRegister ? t.volgensRegister : t.volgensPeil) : t.geenControles}
           </p>
         ) : null}
