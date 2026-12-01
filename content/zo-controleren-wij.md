@@ -93,7 +93,7 @@ ritme:
       tekst: "IJkmoment Nederland: tarieven en bedragen voor het nieuwe jaar."
 zelf:
   titel: "Zelf nakijken"
-  tekst: "Wat wij meten, staat open. Een bedrag nakijken gaat in drie stappen: zoek het in Peil, open de bron die erbij staat en vergelijk het bedrag met wat daar staat."
+  tekst: "Wat wij meten, staat open. Een parameter nakijken gaat in drie stappen: zoek hem in Peil, open de bron die erbij staat en vergelijk de waarde met wat daar staat."
   knoppen:
     - label: "Zoek een bedrag in Peil"
       href: "/peil#zoek"
