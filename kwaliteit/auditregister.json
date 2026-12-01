@@ -177,7 +177,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-201: ingetrokken regels en de regels die ze corrigeren verschijnen nooit"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-12-01"
     },
     {
@@ -191,7 +191,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-202: een regel met soort bevestigd_ongewijzigd staat altijd bij Ongewijzigd"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-12-01"
     },
     {
@@ -205,7 +205,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-203: een correctie met nieuwe_waarde_weergave vult 'Wordt'"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-12-01"
     },
     {
@@ -219,7 +219,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-204: bronsoort secundair of raming blijft bij de regel, voor de toevoeging verwacht"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-12-01"
     },
     {
@@ -385,7 +385,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-301: ongewijzigd_volgens_registertekst staat bij Ongewijzigd met het label volgens Peil"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-12-01"
     },
     {
@@ -399,7 +399,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-302: de zinnen over een niet gelezen bron blijven heel of worden één vaste zin"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-12-01"
     },
     {
@@ -413,7 +413,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-303: sleuteltabel laat de omschrijving niet wegvallen en heet in gewone taal Sleuteltabel 2027"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-12-01"
     },
     {
@@ -427,7 +427,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-304: bevestigd ongewijzigd met secundaire bron toont Blijft naar verwachting"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-12-01"
     },
     {
@@ -441,7 +441,7 @@
         "bestand": "scripts/peil-audit.test.mjs",
         "naam": "peil-pagina-305: elke secundaire regel zegt verwacht"
       },
-      "status": "ongetest",
+      "status": "gehaald",
       "gemeten_op": "2026-12-01"
     },
     {
