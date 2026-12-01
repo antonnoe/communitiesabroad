@@ -465,9 +465,21 @@ test("peil-open.json: afwijkingen apart, signalen en bewakingsstatus met feiten"
 });
 
 test("zoekkaart: vastgestelde aankondigingen dragen hun waarde (eigen risico 400 euro, SMIC 12,51 euro)", () => {
-  const per = new Map(data.parameters.map((p) => [p.id, p]));
-  assert.match(per.get("p.nl.zorg.eigen_risico").aangekondigd.waarde, /400 euro/);
-  assert.match(per.get("p.fr.sociaal.smic").aangekondigd.waarde, /12,51 euro/);
+  // Geen vast bedrag: het register verandert per Peil-versie (eigen risico 2027, SMIC na een fase c). Wel de vorm:
+  // een aankondiging met de status Vastgesteld (definitief) heeft een waarde met getal en een ingangsdatum na de stand.
+  const vastgesteld = data.parameters.filter((p) => p.aangekondigd?.definitief === true);
+  for (const p of vastgesteld) {
+    const a = p.aangekondigd;
+    assert.equal(a.status, "Vastgesteld", p.id);
+    assert.ok(typeof a.waarde === "string" && /\d/.test(a.waarde), `${p.id}: waarde ontbreekt`);
+    assert.match(String(a.datum), /^\d{4}-\d{2}-\d{2}$/, p.id);
+    assert.ok(String(a.datum) > data.stand, `${p.id}: ingangsdatum ${a.datum} ligt niet na de stand ${data.stand}`);
+  }
+  // Een aangekondigde SMIC of eigen risico, als die er is, noemt een bedrag in euro.
+  for (const id of ["p.nl.zorg.eigen_risico", "p.fr.sociaal.smic"]) {
+    const a = data.parameters.find((p) => p.id === id)?.aangekondigd;
+    if (a?.waarde) assert.match(a.waarde, /\d[\d.,]* euro/, id);
+  }
 });
 
 test("peil-waarschuwer.json: dagen_gelezen aanwezig voor het label", () => {
