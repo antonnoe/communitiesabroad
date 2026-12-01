@@ -1,7 +1,7 @@
 ---
 metadata:
   title: "Peil, gecontroleerde cijfers"
-  description: "Zoek een bedrag, tarief, drempel of wetsartikel voor Nederlanders in Frankrijk. Bij elk bedrag ziet u de officiële bron en de datum van controle. Overnemen mag met bronvermelding (CC BY 4.0)."
+  description: "Zoek een bedrag, tarief, drempel of wetsartikel voor Nederlanders in Frankrijk. Bij elk bedrag ziet u de officiële bron en de datum van controle. De openbare selectie mag u overnemen met bronvermelding (CC BY 4.0)."
 kop:
   beeld: "/beeld/peil-kop.webp"
   bovenregel: "Peil, gecontroleerde cijfers"
@@ -232,7 +232,7 @@ partners:
   gekopieerd: "Gekopieerd"
   terugval: "Tekst geselecteerd, kopieer hem nu"
   licentieTitel: "Licentie"
-  licentie: "De gegevens staan onder CC BY 4.0: overnemen en bewerken mag, ook zakelijk, als u de bron noemt."
+  licentie: "De openbare selectie die u hier ziet staat onder CC BY 4.0: overnemen en bewerken mag, ook zakelijk, als u de bron noemt. Het volledige register van Communities Abroad is privé en valt niet onder deze licentie."
   licentieLink: "Lees de licentie"
   licentieHref: "https://creativecommons.org/licenses/by/4.0/deed.nl"
   apiTitel: "Bestanden"
