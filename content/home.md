@@ -55,36 +55,109 @@ platforms:
 
 uitgelicht:
   - id: "infopoche"
+    eyebrow: "Gratis, geen account"
     heading: "Infopoche, ons netwerk in uw broekzak"
-    text: "Nederlanders.fr, Infofrankrijk, Café Claude, de kalender en het nieuws in één app op je telefoon. Installeren op het beginscherm, geen account nodig om te lezen, je postcode blijft op je eigen toestel."
+    text: "Nederlanders.fr, Infofrankrijk, Café Claude, de kalender en het nieuws in één app op je telefoon."
+    checks:
+      - "Installeren op het beginscherm"
+      - "Geen account nodig om te lezen"
+      - "Je postcode blijft op je eigen toestel"
     cta:
       label: "Open Infopoche"
       href: "https://infopoche.fr"
+    foot: "infopoche.fr"
     screens:
       - src: "/beeld/screen-infopoche.webp"
         alt: "Startscherm van Infopoche op een telefoon, met de rubrieken Forum, Infofrankrijk, Kalender en Nieuws"
   - id: "dossierfrankrijk"
+    eyebrow: "Bij uw abonnement op Infofrankrijk"
     heading: "DossierFrankrijk, uw persoonlijk dossier voor het leven in Frankrijk"
-    text: "Artikelen, notities, taken, deadlines en toolresultaten over je eigen situatie op één plek. De assistent controleert op tegenstrijdigheden en waarschuwt bij mogelijk verouderde tarieven of regels.\n\nU activeert het dossier als abonnee van Infofrankrijk. Stopt uw abonnement, dan blijft uw dossier met alle inhoud toegankelijk; alleen toevoegen en de assistent zijn dan niet meer beschikbaar."
+    text: "Artikelen, notities, taken, deadlines en toolresultaten over je eigen situatie op één plek."
+    checks:
+      - "De assistent controleert op tegenstrijdigheden"
+      - "Waarschuwt bij mogelijk verouderde tarieven of regels"
+      - "U activeert het dossier als abonnee van Infofrankrijk. Stopt uw abonnement, dan blijft uw dossier met alle inhoud toegankelijk; alleen toevoegen en de assistent zijn dan niet meer beschikbaar."
     cta:
       label: "Naar DossierFrankrijk"
       href: "https://dossierfrankrijk.nl"
     screens: []
   - id: "nedergids"
+    eyebrow: "Gratis, op postcode"
     heading: "NederGids, wat er in uw buurt is"
-    text: "Vul je postcode in en zie in één keer hulpdiensten en ziekenhuizen, overheden in je buurt, Nederlandstalige dienstverleners, Nederlandse buren en verenigingen, Mijn gemeente en de hygiënecontroles van restaurants."
-    note: "Bent u Nederlandstalig dienstverlener in Frankrijk? Vermeld uw bedrijf gratis."
+    text: "Vul je postcode in en zie in één keer wat er bij jou in de buurt is."
+    checks:
+      - "Hulpdiensten en ziekenhuizen"
+      - "Overheden in je buurt"
+      - "Nederlandstalige dienstverleners"
+      - "Nederlandse buren en verenigingen"
+      - "Mijn gemeente en de hygiënecontroles van restaurants"
     cta:
       label: "Zoek op postcode"
       href: "https://nedergids.nl"
     cta2:
       label: "Plaats een vermelding"
       href: "https://nedergids.nl/aanmelden"
+    foot: "Bent u Nederlandstalig dienstverlener in Frankrijk? Vermeld uw bedrijf gratis."
     screens:
       - src: "/beeld/screen-nedergids-start.webp"
+        live: "https://nedergids.nl"
+        title: "NederGids, startpagina"
         alt: "Startpagina van NederGids op een telefoon, met het zoekveld voor een postcode"
       - src: "/beeld/screen-nedergids-zoek.webp"
+        live: "https://nedergids.nl/zoek?postcode=24100"
+        title: "NederGids, resultaat voor postcode 24100"
         alt: "Zoekresultaat van NederGids voor postcode 24100 (Bergerac), met spoednummers en ziekenhuizen"
+  - id: "nieuws"
+    eyebrow: "Elke dag bijgewerkt"
+    heading: "Nieuws uit en over Frankrijk, voor Nederlandstaligen"
+    text: "Wat er verandert in belastingen, uitkeringen en kosten, en wat uw portemonnee raakt."
+    checks:
+      - "Wat verandert er voor u"
+      - "Laatste nieuws"
+      - "Raakt uw portemonnee"
+    cta:
+      label: "Naar het nieuws"
+      href: "https://nieuws.infofrankrijk.com"
+    foot: "nieuws.infofrankrijk.com"
+    screens:
+      - src: "/beeld/screen-nieuws.webp"
+        live: "https://nieuws.infofrankrijk.com"
+        title: "Nieuws van Infofrankrijk"
+        alt: "Nieuwspagina van Infofrankrijk op een telefoon, met het laatste nieuws"
+  - id: "kalender"
+    eyebrow: "Alle data die ertoe doen"
+    heading: "Kalender Frankrijk"
+    text: "Belastingen, uitkeringen, feestdagen, schoolvakanties, seizoen en verenigingen, op één plek."
+    checks:
+      - "Neem een rubriek op in uw eigen agenda"
+      - "Fiscale kalender, uitkeringen en pensioenen"
+      - "Feestdagen, schoolvakanties en naamdagen"
+    cta:
+      label: "Open de kalender"
+      href: "https://kalender-frankrijk.vercel.app"
+    foot: "Een uitgave van Communities Abroad"
+    screens:
+      - src: "/beeld/screen-kalender.webp"
+        live: "https://kalender-frankrijk.vercel.app"
+        title: "Kalender Frankrijk"
+        alt: "Kalender Frankrijk op een telefoon, met rubrieken om in uw agenda op te nemen"
+  - id: "cafeclaude"
+    eyebrow: "Eerste antwoord gratis"
+    heading: "Café Claude, Franse regels in helder Nederlands"
+    text: "Klik op uw situatie en krijg een antwoord dat is gecontroleerd op officiële Franse bronnen, met de score erbij."
+    checks:
+      - "Gecontroleerd antwoord beschikbaar"
+      - "Bronvermelding bij elk antwoord"
+      - "Vooraf gecontroleerde antwoorden"
+    cta:
+      label: "Open Café Claude"
+      href: "https://www.cafeclaude.fr"
+    foot: "cafeclaude.fr"
+    screens:
+      - src: "/beeld/screen-cafeclaude.webp"
+        live: "https://www.cafeclaude.fr"
+        title: "Café Claude"
+        alt: "Café Claude op een telefoon, met de kop Franse regels in helder Nederlands"
 
 samenhang:
   heading: "De samenhang"

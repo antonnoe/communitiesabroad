@@ -9,14 +9,23 @@ interface Platform {
   url: string | null;
 }
 
+interface Scherm {
+  src: string;
+  alt: string;
+  live?: string;
+  title?: string;
+}
+
 interface Uitgelicht {
   id: string;
+  eyebrow: string;
   heading: string;
   text: string;
-  note?: string;
+  checks: string[];
+  foot?: string;
   cta: { label: string; href: string };
   cta2?: { label: string; href: string };
-  screens: { src: string; alt: string }[];
+  screens: Scherm[];
 }
 
 interface Pijler {
@@ -67,6 +76,11 @@ const platformIcons: Record<string, React.ReactNode> = {
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
     </svg>
   ),
+  Infopoche: (
+    <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+    </svg>
+  ),
   "Café Claude": (
     <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
@@ -90,18 +104,33 @@ const platformIcons: Record<string, React.ReactNode> = {
   ),
 };
 
-function Telefoon({ src, alt }: { src: string; alt: string }) {
+function Telefoon({ scherm, dubbel }: { scherm: Scherm; dubbel: boolean }) {
   return (
-    <div className="w-[230px] shrink-0 rounded-[2.2rem] bg-gray-900 p-2 shadow-xl ring-1 ring-black/10 sm:w-[250px]">
-      <div className="overflow-hidden rounded-[1.7rem] bg-white">
+    <div
+      className={`shrink-0 rounded-[2.2rem] border-[8px] border-[#2b2b2b] bg-[#2b2b2b] shadow-xl ${
+        dubbel ? "[--s:0.6] max-[480px]:[--s:0.64]" : "[--s:0.8] max-[480px]:[--s:0.64]"
+      }`}
+    >
+      <div className="relative h-[calc(844px*var(--s))] w-[calc(390px*var(--s))] overflow-hidden rounded-[1.7rem] bg-white">
         <Image
-          src={src}
-          alt={alt}
+          src={scherm.src}
+          alt={scherm.alt}
           width={780}
           height={1688}
-          sizes="250px"
-          className="block h-auto w-full"
+          sizes="320px"
+          className="absolute inset-0 h-full w-full object-cover"
         />
+        {scherm.live && (
+          <iframe
+            src={scherm.live}
+            title={scherm.title ?? scherm.alt}
+            loading="lazy"
+            width={390}
+            height={844}
+            className="absolute left-0 top-0 max-w-none origin-top-left border-0"
+            style={{ transform: "scale(var(--s))" }}
+          />
+        )}
       </div>
     </div>
   );
@@ -256,81 +285,86 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Uitgelicht: Infopoche, DossierFrankrijk, NederGids */}
-      {content.uitgelicht.map((blok, i) => {
-        const heeftTelefoon = blok.screens.length > 0;
-        const telefoonNr = content.uitgelicht.slice(0, i).filter((b) => b.screens.length > 0).length;
-        const omgekeerd = telefoonNr % 2 === 1;
-        return (
-          <section
-            key={blok.id}
-            id={blok.id}
-            className={i % 2 === 0 ? "bg-white py-16 lg:py-20" : "bg-primary/5 py-16 lg:py-20"}
-          >
-            <div
-              className={`mx-auto grid max-w-7xl items-center gap-x-12 gap-y-8 px-6 lg:px-8 ${
-                heeftTelefoon ? "lg:grid-cols-2" : "lg:grid-cols-1"
-              }`}
-            >
-              <h2
-                className={`text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl lg:col-start-1 ${
-                  heeftTelefoon ? "lg:hidden" : "mx-auto w-full max-w-3xl"
+      {/* Uitgelicht: Infopoche, DossierFrankrijk, NederGids, Nieuws, Kalender, Café Claude */}
+      <section className="bg-primary/5 pb-20">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 lg:px-8">
+          {content.uitgelicht.map((blok, i) => {
+            const heeftTelefoon = blok.screens.length > 0;
+            const dubbel = blok.screens.length > 1;
+            const telefoonNr = content.uitgelicht.slice(0, i).filter((b) => b.screens.length > 0).length;
+            const omgekeerd = heeftTelefoon && telefoonNr % 2 === 1;
+            const tekstKolom = omgekeerd ? "lg:col-start-2" : "lg:col-start-1";
+            const grid = !heeftTelefoon
+              ? ""
+              : dubbel
+                ? omgekeerd
+                  ? "lg:grid-cols-[auto_minmax(0,1fr)]"
+                  : "lg:grid-cols-[minmax(0,1fr)_auto]"
+                : "lg:grid-cols-2";
+            return (
+              <article
+                key={blok.id}
+                id={blok.id}
+                className={`grid grid-cols-1 gap-x-12 gap-y-6 rounded-2xl border border-primary/10 bg-white p-6 sm:p-8 lg:p-10 ${
+                  heeftTelefoon ? `lg:grid-rows-[1fr_auto_auto_1fr] ${grid}` : ""
                 }`}
               >
-                {blok.heading}
-              </h2>
-              {heeftTelefoon && (
-                <div
-                  className={`flex justify-center gap-4 sm:gap-6 ${
-                    blok.screens.length > 1 ? "flex-col items-center sm:flex-row sm:items-start sm:justify-center" : ""
-                  } ${omgekeerd ? "lg:order-2" : "lg:order-1"}`}
-                >
-                  {blok.screens.map((sc) => (
-                    <Telefoon key={sc.src} src={sc.src} alt={sc.alt} />
-                  ))}
-                </div>
-              )}
-              <div className={`${heeftTelefoon ? (omgekeerd ? "lg:order-1" : "lg:order-2") : "mx-auto max-w-3xl"}`}>
-                {heeftTelefoon && (
-                  <h2 className="hidden text-3xl font-bold tracking-tight text-gray-900 lg:block">
+                <div className={heeftTelefoon ? `${tekstKolom} lg:row-start-2` : "max-w-3xl"}>
+                  <p className="text-xs font-bold uppercase tracking-widest text-primary">{blok.eyebrow}</p>
+                  <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
                     {blok.heading}
                   </h2>
-                )}
-                {blok.text.split("\n\n").map((paragraph, j) => (
-                  <p key={j} className="mt-4 text-lg leading-relaxed text-gray-700 first:mt-0 lg:first:mt-6">
-                    {paragraph}
-                  </p>
-                ))}
-                {blok.note && (
-                  <p className="mt-6 rounded-lg border border-primary/15 bg-white px-4 py-3 text-sm text-gray-700">
-                    {blok.note}
-                  </p>
-                )}
-                <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                  <a
-                    href={blok.cta.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg bg-primary px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary/85 hover:text-white"
+                </div>
+                {heeftTelefoon && (
+                  <div
+                    className={`flex flex-wrap items-start justify-center gap-4 lg:row-span-4 lg:row-start-1 lg:self-center ${
+                      omgekeerd ? "lg:col-start-1" : "lg:col-start-2"
+                    }`}
                   >
-                    {blok.cta.label}
-                  </a>
-                  {blok.cta2 && (
+                    {blok.screens.map((sc) => (
+                      <Telefoon key={sc.src} scherm={sc} dubbel={dubbel} />
+                    ))}
+                  </div>
+                )}
+                <div className={heeftTelefoon ? `${tekstKolom} lg:row-start-3` : "max-w-3xl"}>
+                  <p className="text-lg leading-relaxed text-gray-700">{blok.text}</p>
+                  <ul className="mt-4 space-y-1">
+                    {blok.checks.map((c) => (
+                      <li key={c} className="flex gap-3 text-base leading-relaxed text-gray-800">
+                        <svg className="mt-1.5 h-4 w-4 shrink-0 text-green-700" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        <span>{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                     <a
-                      href={blok.cta2.href}
+                      href={blok.cta.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-lg border-2 border-primary bg-white px-6 py-3 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
+                      className="rounded-lg bg-primary px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary/85 hover:text-white"
                     >
-                      {blok.cta2.label}
+                      {blok.cta.label}
                     </a>
-                  )}
+                    {blok.cta2 && (
+                      <a
+                        href={blok.cta2.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg border-2 border-primary bg-white px-6 py-3 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
+                      >
+                        {blok.cta2.label}
+                      </a>
+                    )}
+                  </div>
+                  {blok.foot && <p className="mt-4 text-sm text-gray-500">{blok.foot}</p>}
                 </div>
-              </div>
-            </div>
-          </section>
-        );
-      })}
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
       {/* De samenhang */}
       <section className="bg-white py-20">
