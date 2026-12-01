@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/lib/content";
+import TelefoonScherm from "@/components/telefoon-scherm";
 
 interface Platform {
   name: string;
@@ -112,25 +113,7 @@ function Telefoon({ scherm, dubbel }: { scherm: Scherm; dubbel: boolean }) {
       }`}
     >
       <div className="relative h-[calc(844px*var(--s))] w-[calc(390px*var(--s))] overflow-hidden rounded-[1.7rem] bg-white">
-        <Image
-          src={scherm.src}
-          alt={scherm.alt}
-          width={780}
-          height={1688}
-          sizes="320px"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        {scherm.live && (
-          <iframe
-            src={scherm.live}
-            title={scherm.title ?? scherm.alt}
-            loading="lazy"
-            width={390}
-            height={844}
-            className="absolute left-0 top-0 max-w-none origin-top-left border-0"
-            style={{ transform: "scale(var(--s))" }}
-          />
-        )}
+        <TelefoonScherm src={scherm.src} alt={scherm.alt} live={scherm.live} title={scherm.title} />
       </div>
     </div>
   );
