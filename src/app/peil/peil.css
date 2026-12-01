@@ -284,3 +284,14 @@
 /* Klikvlak van minstens 44 bij 44 pixels voor tekstlinks, zonder de regelafstand te raken: de padding van een inline-element telt mee
    voor het klikken maar niet voor de regelhoogte, en de negatieve marge neemt de zijpadding weer weg. Gemeten door scripts/peil-visueel.mjs. */
 .pl :is(p, li, td, th, dd, small, span, h3, .bovenregel, .tool-naam, .termen, .kpis) a:not(.knop):not(.naartool), .pl a.verder { display: inline; position: relative; padding: 14px 12px; margin: 0 -12px; }
+
+/* Pagina /peil/wijzigingen (klasse wp): alle tekst minstens 16 pixels, ook op 390 pixels breed. */
+.pl.wp, .pl.wp :is(p, li, b, span, a, summary, dd, dt, small, h3) { font-size: max(1rem, 16px); }
+.pl.wp .bovenregel { font-size: max(1rem, 16px); }
+.pl.wp .fase { font-size: max(1rem, 16px); }
+.pl.wp .mut-bron, .pl.wp .mut-toelichting, .pl.wp .mut-controle, .pl.wp .nieuwsbron-regel, .pl.wp .mut-waarde, .pl.wp .klein-uitleg, .pl.wp .mut-wanneer { font-size: max(1rem, 16px) !important; }
+.pl.wp .nieuwsbron, .pl.wp details.mut-nu .mut-meer, .pl.wp .mut-meer { font-size: max(1rem, 16px); }
+.pl.wp details.legenda { border: 1px solid var(--lijn); border-radius: 12px; background: var(--vlak); padding: 0 16px; max-width: 62ch; }
+.pl.wp details.legenda summary { cursor: pointer; font-weight: 700; color: var(--merk); min-height: 44px; display: flex; align-items: center; }
+.pl.wp details.legenda ul { margin: 0 0 8px; padding-left: 1.1rem; display: grid; gap: 6px; }
+.pl.wp details.legenda p { padding-bottom: 12px; }

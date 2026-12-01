@@ -59,7 +59,7 @@ var LAND={FR:'Frankrijk',NL:'Nederland',XB:'Nederland en Frankrijk'},LABEL={FR:'
 var MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 var MND_RE='januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december';
-function nb(s){return String(s).replace(new RegExp('\\b(\\d{1,2}) ('+MND_RE+') (\\d{4})','gi'),'$1\u00a0$2\u00a0$3').replace(/\b(p\.|pp\.|art\.|artikel|n°|nr\.|blz\.) ?(\d)/gi,'$1\u00a0$2').replace(/(\d[\d.,]*) (euro|procent|jaar|maanden)(?!\w)/gi,'$1\u00a0$2').replace(/\bp\.\u00a0(\d+) en p\./g,'p.\u00a0$1 en p.').replace(/\b(Staatscourant|Staatsblad) (\d{4}), (\d)/g,'$1\u00a0$2,\u00a0$3').replace(/((?:n°|nr\.)\u00a0\d{2,4})-(\d)/gi,'$1-\u2060$2')}
+function nb(s){return String(s).replace(new RegExp('\\b(\\d{1,2}) ('+MND_RE+') (\\d{4})','gi'),'$1\u00a0$2\u00a0$3').replace(/\b(p\.|pp\.|art\.|artikel|n°|nr\.|blz\.) ?(\d)/gi,'$1\u00a0$2').replace(/(\d[\d.,]*) (euro|procent|jaar|maanden)(?!\w)/gi,'$1\u00a0$2').replace(/\bp\.\u00a0(\d+) en p\./g,'p.\u00a0$1 en p.').replace(/\b(Staatscourant|Staatsblad) (\d{4}), (\d)/g,'$1\u00a0$2,\u00a0$3').replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g,'')}
 function en(s){return esc(nb(s))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function datum(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+' '+MND[+m[2]-1]+' '+m[1]:''}
@@ -84,23 +84,30 @@ function kaart(p){
   if(vol&&vol!==kort)bron+='<details class="vind"><summary>Volledige bronregel</summary><div>'+en(vol)+'</div></details>';
   var gebruikt='';
   if(p.tools&&p.tools.length){gebruikt='<div class="klein">Tools die met dit bedrag rekenen: '+p.tools.map(function(t){return '<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.naam)+'</a>'}).join(', ')+'</div>'}
-  var d=datum(p.verificatiedatum);
+  var d=datum(p.verificatiedatum),nl=datum(p.bron_nagelopen);
+  var nagelopen=nl?'<div class="klein">Bron laatst nagelopen op&nbsp;'+en(nl)+'</div>':(p.bron_niet_gelezen?'<div class="klein">Bron nog niet nagelopen: '+en(p.bron_niet_gelezen)+'.</div>':'');
   var vanaf='',ak0=p.aangekondigd||null;
-  var stat=function(st){return st?' <span class="status-badge">'+en(st)+'</span>':''};
+  // Eén statuslabel per resultaat, in gewone taal: geen losse (voorlopig) of (verwacht) naast de status.
+  var stat=function(a){if(!a||!a.status)return '';var st=a.status;
+    if(st==='Aangekondigd')st=a.waarde?'Aangekondigd, nog niet definitief':'Aangekondigd';
+    else if(st.indexOf('Vastgesteld in de offici')===0)st='Vastgesteld in de officiële tekst, Peil controleert nog';
+    else if(st.indexOf('Wettelijk vastgesteld')===0)st='Wettelijk vastgesteld, officiële tekst nog niet nagelezen';
+    return ' <span class="status-badge">'+en(st)+'</span>'};
+  var zv=function(w){return String(w||'').replace(/\s*\(voorlopig\)\s*$/i,'')};
   if(p.volgende_periode){var vp=p.volgende_periode,vk=schoon(vp.bron_kenmerk||''),vkm=/^[^()]*(\([^)]*\))?/.exec(vk);vk=(vkm?vkm[0]:vk).trim();
     var vb=vp.bron_url?'<a href="'+esc(vp.bron_url)+'" target="_blank" rel="noopener">'+en(vk||'bron')+'</a>':en(vk);
-    vanaf='<div class="klein">Vanaf '+en(datum(vp.geldig_van))+': <b>'+en(vp.waarde_weergave)+'</b>'+stat(ak0&&ak0.status)+(vb?' (bron: '+vb+(vp.verificatiedatum?',&nbsp;gecontroleerd op '+en(datum(vp.verificatiedatum)):'')+')':'')+'</div>'}
+    vanaf='<div class="klein">Vanaf '+en(datum(vp.geldig_van))+': <b>'+en(vp.waarde_weergave)+'</b>'+stat(ak0)+(vb?' (bron: '+vb+(vp.verificatiedatum?',&nbsp;gecontroleerd op '+en(datum(vp.verificatiedatum)):'')+')':'')+'</div>'}
   if(!p.volgende_periode&&ak0&&ak0.datum&&!(!ak0.waarde&&!ak0.ongewijzigd&&ak0.datum<vandaag())){var ak=ak0;
     var bl=ak.bron?' (<a href="'+esc(ak.bron)+'" target="_blank" rel="noopener">bron</a>)':'';
     if(ak.ongewijzigd){vanaf='<div class="klein aankondiging"><span class="ongewijzigd-badge">'+en(ak.status||'Ongewijzigd')+'</span> Geldt ook per '+en(datum(ak.datum))+bl+'</div>'}else
-    vanaf='<div class="klein aankondiging">'+(ak.waarde?'Vanaf '+en(datum(ak.datum))+': <b>'+en(ak.waarde)+'</b>'+(ak.verwacht?' (verwacht)':''):(ak.datum_staat_vast?'Per '+en(datum(ak.datum))+': '+en(String(ak.omschrijving||'').replace(/^Verwacht: /,'')):'Verandert per '+en(datum(ak.datum))+', '+(/(^|[._])datum([._]|$)/.test(p.id)?'datum':'bedrag')+' volgt'))+stat(ak.status)+bl+'</div>'}
+    vanaf='<div class="klein aankondiging">'+(ak.waarde?'Vanaf '+en(datum(ak.datum))+': <b>'+en(zv(ak.waarde))+'</b>':(ak.datum_staat_vast?'Per '+en(datum(ak.datum))+': '+en(String(ak.omschrijving||'').replace(/^Verwacht: /,'')):'Verandert per '+en(datum(ak.datum))+', '+(/(^|[._])datum([._]|$)/.test(p.id)?'datum':'bedrag')+' volgt'))+stat(ak)+bl+'</div>'}
   var meld='mailto:'+MAIL+'?subject='+encodeURIComponent('Peil: '+p.naam)+'&body='+encodeURIComponent('Bedrag: '+p.naam+'\nWaarde volgens Peil: '+p.waarde_weergave+'\nWat klopt er volgens u niet, en wat is uw bron?\n\n(kenmerk: '+p.id+')');
   var bronkop=bron.indexOf('<details')>-1?bron.slice(0,bron.indexOf('<details')):bron;
   var bronvol=bron.indexOf('<details')>-1?bron.slice(bron.indexOf('<details')):'';
   var bronkort=bronkop.replace(/^<div class="klein">/,'').replace(/<\/div>$/,'');
   var meer=(geldt?'<div class="klein">'+geldt+'</div>':'')+gebruikt+bronvol+'<div class="klein melden"><a href="'+esc(meld)+'">Klopt dit niet? Meld het</a></div>';
   return '<article class="kaart"><div class="rij"><div class="naam"><span class="land" role="img" aria-label="'+esc(LANDREGEL[p.land]||land)+'" title="'+esc(LANDREGEL[p.land]||land)+'">'+esc(LABEL[p.land]||p.land||'')+'</span>'+en(p.naam)+'</div><div class="waarde">'+en(p.waarde_weergave)+'</div></div>'+
-   vanaf+'<div class="klein">'+bronkort+(bronkort&&d?'&nbsp;&middot; ':'')+(d?'Gecontroleerd&nbsp;op '+en(d):'')+'</div>'+
+   vanaf+(bronkort?'<div class="klein">'+bronkort+'</div>':'')+(d?'<div class="klein">Waarde vastgesteld op&nbsp;'+en(d)+'</div>':'')+nagelopen+
    '<details class="meer-over"><summary>Meer over dit bedrag</summary><div>'+meer+'</div></details></article>';
 }
 function voorbeelden(){
@@ -143,6 +150,8 @@ function zoekScore(p,w){
   for(var a=0;a<leden.length;a++){var zin=leden[a].split(' '),som=0,ok=true;
     for(var z=0;z<zin.length;z++){var x=score(p,zin[z]);if(x<0){ok=false;break}som+=x}
     if(ok&&(best<0||som<best))best=som}
+  // Wie naar de taxe foncière zoekt, ziet de taxe de publicité foncière (een registratiebelasting bij nieuwbouw) pas daarna.
+  if(best>=0&&norm(p.naam).indexOf('publicite fonciere')>-1&&norm(q.value).indexOf('publicite')<0)best+=20;
   return best;
 }
 function render(){

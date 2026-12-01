@@ -2,14 +2,18 @@
 heading: "Hoe wij werken"
 intro: "Wij gebruiken AI, maar vertrouwen haar niet blind. Daarom hebben wij waarborgen gebouwd voor wat onze tools uitrekenen en wat onze sites laten zien, en houdt een mens toezicht op het forum."
 
+bronwacht:
+  nacht: "elke nacht"
+  regelmatig: "regelmatig"
+
 secties:
   - heading: "Peil zorgt dat het klopt"
     paragrafen:
       - "Een juist bedrag is niet genoeg, er moet ook goed mee gerekend worden. Met exacte parameters kun je een volledig foute berekening maken. Daarom controleren wij drie dingen: de financiële parameters (tegen de officiële bron), de berekeningsgrondslagen (tegen de wet) en de tool zelf (met voorbeelden die wij met de hand hebben nagerekend en daarna door de tool hebben laten rekenen)."
-      - "Alles staat in één register, Peil. Elke parameter en elke grondslag heeft een officiële bron, de datum van de laatste controle en de datum van de volgende. De bronwacht leest de bronpagina’s dagelijks. Daarnaast zijn er twee ijkmomenten: half december voor de Nederlandse bedragen en half april voor de Franse."
+      - "Alles staat in één register, Peil. Elke vastgestelde parameter en grondslag heeft een officiële bron en de datum van de laatste controle. De bronwacht leest de bronpagina’s {bronwacht}. Daarnaast zijn er twee ijkmomenten: half december voor de Nederlandse bedragen en half april voor de Franse."
       - "Uw eigen situatie kan afwijken van onze voorbeelden. Een tool is een goede eerste berekening, geen advies."
     link:
-      label: "Zo controleren wij elk cijfer"
+      label: "Zo controleren wij de cijfers"
       href: "/zo-controleren-wij"
   - heading: "Cockpit zorgt dat het werkt"
     paragrafen:
@@ -44,7 +48,7 @@ samenvatting:
   heading: "Samengevat"
   items:
     - kop: "Peil zorgt dat het klopt."
-      tekst: "Alle financiële parameters en berekeningsgrondslagen in onze tools komen uit één register, elk met een officiële bron en de datum van de laatste periodieke controle. Op de toolkaarten ziet u per tool wat is gecontroleerd en wanneer de volgende controle is."
+      tekst: "Alle vastgestelde financiële parameters en berekeningsgrondslagen in onze tools komen uit één register, elk met een officiële bron en de datum van de laatste controle. Op de toolkaarten ziet u per tool wat is gecontroleerd en wanneer de volgende controle is."
     - kop: "Cockpit zorgt dat het werkt."
       tekst: "Hij bewaakt of onze sites, tools en koppelingen draaien, en waarschuwt voordat er iets uitvalt."
     - kop: "Uw dossier blijft actueel."

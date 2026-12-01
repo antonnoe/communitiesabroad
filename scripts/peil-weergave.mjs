@@ -11,7 +11,7 @@ export function nietBreken(t) {
     .replace(/\b(\d{2,4}) ([A-Z])\b/g, "$1 $2")
     .replace(/\b(art\.|artikel|n°|nr\.|Stcrt\.) (\d)/gi, "$1 $2")
     .replace(/\b(Staatscourant|Staatsblad) (\d{4}), (\d)/g, "$1 $2, $3")
-    .replace(/((?:n°|nr\.|Stcrt\.) \d{2,4})-(\d)/gi, "$1-\u2060$2");
+    .replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "");
 }
 
 /**

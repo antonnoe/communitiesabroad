@@ -35,6 +35,9 @@ export interface MutatieTeksten {
   controleMeer: string;
   controleTwee: string;
   controleOnder: string;
+  vastgesteldEenAkkoord: string;
+  was: string;
+  nuKlein: string;
   akkoord: string;
   geenControles: string;
 }
@@ -47,7 +50,11 @@ export const eersteZin: (tekst: string, max?: number) => string = eersteZinGedee
 /** Toevoeging achter de nieuwe waarde: "(verwacht)" bij een secundaire bron of raming, "(nog niet definitief)" bij een aangekondigde wijziging; niets naast "(voorlopig)". */
 export const wordtToevoeging: (m: Mutatie, t: MutatieTeksten) => string = wordtToevoegingGedeeld;
 
-export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzigd = false, zonderDatum = false }: { m: Mutatie; t: MutatieTeksten; metControles?: boolean; ongewijzigd?: boolean; zonderDatum?: boolean }) {
+export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzigd = false, zonderDatum = false, titels }: { m: Mutatie; t: MutatieTeksten; metControles?: boolean; ongewijzigd?: boolean; zonderDatum?: boolean; titels?: Record<string, string> }) {
+  // Titel uit de titelmap van content/peil.md (bijvoorbeeld AOW "per partner" in gewone taal), anders de naam uit de export.
+  const naam = (titels?.[m.parameter] ?? m.naam).replace("{jaar}", (m.ingangsdatum ?? "").slice(0, 4));
+  // Een wijziging die is ingegaan en door Peil is ingevoerd (fase c): "Was <oud>, nu <nieuw>" in plaats van twee keer dezelfde waarde.
+  const ingegaan = !ongewijzigd && m.fase === "c" && Boolean(m.nieuwe_waarde);
   const bevestigd = m.controles.filter((c) => c.uitkomst === "bevestigd").length;
   const status: string = m.status ?? statusVan(m, ongewijzigd);
   const fase = ongewijzigd ? t.ongewijzigd : status;
@@ -68,8 +75,12 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
         <span className={`fase ${faseKlasse}${!ongewijzigd && /[.;]/.test(status) ? " fase-zin" : ""}`}>{fase}</span>
       </div>
       <div className="mut-tekst">
-        <h3>{m.naam}</h3>
-        {nu !== null ? (
+        <h3>{naam}</h3>
+        {ingegaan ? (
+          <p className="mut-waarde">
+            {m.vorige_waarde ? <>{t.was} <b>{nietBreken(m.vorige_waarde)}</b>, {t.nuKlein} </> : <>{t.nu} </>}<b>{nietBreken(m.nieuwe_waarde ?? "")}</b>
+          </p>
+        ) : nu !== null ? (
           nuLang ? (
             <PeilNu label={ongewijzigd ? blijftLabel : t.nu} tekst={nietBreken(nu)} kort={nietBreken(nu.slice(0, KORT).replace(/\s+\S*$/, ""))} meer={t.toonVolledig} minder={t.toonMinder} />
           ) : (
@@ -78,7 +89,7 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
             </p>
           )
         ) : null}
-        {ongewijzigd || m.datum_staat_vast ? null : (
+        {ongewijzigd || ingegaan || m.datum_staat_vast ? null : (
           <p className="mut-waarde">
             {t.wordt} <b>{nietBreken(m.nieuwe_waarde ?? (isDatumParameter(m.parameter) ? t.wordtOnbekendDatum : t.wordtOnbekend))}</b>
             {m.nieuwe_waarde && wordtToevoeging(m, t) ? <span className="zacht"> {wordtToevoeging(m, t)}</span> : null}
@@ -105,8 +116,10 @@ export default function PeilMutatieRegel({ m, t, metControles = false, ongewijzi
             {bevestigd > 0
               ? ongewijzigd
                 ? `${t.ongewijzigdBevestigd}: ${bevestigd} ${bevestigd === 1 ? t.controleEen : t.controleMeer}${m.akkoord ? `, ${t.akkoord}` : ""}`
-                : `${(m.controleurs ?? 0) >= 2 ? t.controleTwee : t.controleOnder}${m.akkoord ? `, ${t.akkoord}` : ""}`
-              : ongewijzigd ? (volgensRegister ? t.volgensRegister : t.volgensPeil) : t.geenControles}
+                : m.fase === "b" && (m.controleurs ?? 0) < 2 && m.akkoord
+                  ? t.vastgesteldEenAkkoord
+                  : `${(m.controleurs ?? 0) >= 2 ? t.controleTwee : t.controleOnder}${m.akkoord ? `, ${t.akkoord}` : ""}`
+              : ongewijzigd ? (volgensRegister ? (m.bron_niet_gelezen ? `${t.volgensRegister.replace(/\.$/, "")}: ${m.bron_niet_gelezen}.` : t.volgensRegister) : t.volgensPeil) : t.geenControles}
           </p>
         ) : null}
       </div>

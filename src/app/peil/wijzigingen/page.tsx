@@ -25,13 +25,13 @@ interface Teksten {
   ongewijzigdTekst: string;
 }
 
-const lees = () => getContent<{ alleMutaties: Teksten; mutaties: MutatieTeksten & { fasen: string; plf: string } }>("peil");
+const lees = () => getContent<{ alleMutaties: Teksten & { legendaTitel: string }; mutaties: MutatieTeksten & { fasen: string; plf: string }; werving: { wijzigingen: { titels: Record<string, string> } } }>("peil");
 
 // De teksten van de pagina (alleMutaties) en die van de regels (mutaties) hebben een eigen sleutel "titel" en "tekst":
 // de regels krijgen daarom alleen de velden die MutatieTeksten kent, de pagina houdt zijn eigen kop en samenvatting.
 function regelTeksten(c: ReturnType<typeof lees>): MutatieTeksten {
-  const { faseA, faseB, faseC, ongewijzigd, blijft, blijftVerwacht, volgensRegister, nieuwsbericht, wetsvoorstel, begrotingsstuk, volgensPeil, ongewijzigdBevestigd, datumOnbekend, nu, wordt, wordtOnbekend, wordtOnbekendDatum, nogNietDefinitief, verwacht, verwachtNogNiet, bronregel, bronOntbreekt, toonVolledig, toonMinder, nieuwsbron, nieuwsbronUitleg, ramingUitleg, controleEen, controleMeer, controleTwee, controleOnder, akkoord, geenControles } = c.mutaties;
-  return { faseA, faseB, faseC, ongewijzigd, blijft, blijftVerwacht, volgensRegister, nieuwsbericht, wetsvoorstel, begrotingsstuk, volgensPeil, ongewijzigdBevestigd, datumOnbekend, nu, wordt, wordtOnbekend, wordtOnbekendDatum, nogNietDefinitief, verwacht, verwachtNogNiet, bronregel, bronOntbreekt, toonVolledig, toonMinder, nieuwsbron, nieuwsbronUitleg, ramingUitleg, controleEen, controleMeer, controleTwee, controleOnder, akkoord, geenControles };
+  const { was, nuKlein, vastgesteldEenAkkoord, faseA, faseB, faseC, ongewijzigd, blijft, blijftVerwacht, volgensRegister, nieuwsbericht, wetsvoorstel, begrotingsstuk, volgensPeil, ongewijzigdBevestigd, datumOnbekend, nu, wordt, wordtOnbekend, wordtOnbekendDatum, nogNietDefinitief, verwacht, verwachtNogNiet, bronregel, bronOntbreekt, toonVolledig, toonMinder, nieuwsbron, nieuwsbronUitleg, ramingUitleg, controleEen, controleMeer, controleTwee, controleOnder, akkoord, geenControles } = c.mutaties;
+  return { was, nuKlein, vastgesteldEenAkkoord, faseA, faseB, faseC, ongewijzigd, blijft, blijftVerwacht, volgensRegister, nieuwsbericht, wetsvoorstel, begrotingsstuk, volgensPeil, ongewijzigdBevestigd, datumOnbekend, nu, wordt, wordtOnbekend, wordtOnbekendDatum, nogNietDefinitief, verwacht, verwachtNogNiet, bronregel, bronOntbreekt, toonVolledig, toonMinder, nieuwsbron, nieuwsbronUitleg, ramingUitleg, controleEen, controleMeer, controleTwee, controleOnder, akkoord, geenControles };
 }
 
 export function generateMetadata(): Metadata {
@@ -46,6 +46,7 @@ function vul(tekst: string, waarden: Record<string, string>): string {
 export default function PeilWijzigingenPage() {
   const c = lees();
   const t = c.alleMutaties;
+  const titels = c.werving.wijzigingen.titels;
   const regel = regelTeksten(c);
   const m = getPeilMutaties();
   const vandaag = vandaagIso();
@@ -60,7 +61,7 @@ export default function PeilWijzigingenPage() {
   ];
 
   return (
-    <div className="tk pl">
+    <div className="tk pl wp">
       <section className="zoekkop gutter" aria-labelledby="wijz-t1">
         <div className="in">
           <p className="bovenregel">
@@ -77,8 +78,13 @@ export default function PeilWijzigingenPage() {
 
       <section className="gutter">
         <div className="in" style={{ paddingBlock: "16px 0" }}>
-          <p className="zacht klein-uitleg smal">{c.mutaties.fasen}</p>
-          <p className="zacht klein-uitleg smal">{c.mutaties.plf}</p>
+          <details className="legenda">
+            <summary>{t.legendaTitel}</summary>
+            <ul className="zacht">
+              {c.mutaties.fasen.split(/(?<=\.)\s+(?=[A-ZÉ])/).map((z) => <li key={z}>{z}</li>)}
+            </ul>
+            <p className="zacht smal">{c.mutaties.plf}</p>
+          </details>
         </div>
       </section>
 
@@ -89,7 +95,7 @@ export default function PeilWijzigingenPage() {
               <h2 id={`wijz-${sleutel}`}>{kop}</h2>
               <ol className="muts">
                 {items.map((x) => (
-                  <PeilMutatieRegel key={x.id} m={x} t={regel} metControles zonderDatum={sleutel === "open"} />
+                  <PeilMutatieRegel key={x.id} m={x} t={regel} metControles zonderDatum={sleutel === "open"} titels={titels} />
                 ))}
               </ol>
             </div>
@@ -104,7 +110,7 @@ export default function PeilWijzigingenPage() {
             <p className="zacht smal">{vul(t.ongewijzigdTekst, { n: String(m.aantal_bevestigd_ongewijzigd ?? 0), c: String((m.bevestigd_ongewijzigd ?? []).filter((x) => x.controles.some((c) => c.uitkomst === "bevestigd")).length) })}</p>
             <ol className="muts">
               {(m.bevestigd_ongewijzigd ?? []).map((x) => (
-                <PeilMutatieRegel key={x.id} m={x} t={regel} metControles ongewijzigd />
+                <PeilMutatieRegel key={x.id} m={x} t={regel} metControles ongewijzigd titels={titels} />
               ))}
             </ol>
           </div>

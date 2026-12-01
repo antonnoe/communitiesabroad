@@ -126,6 +126,8 @@ export interface Mutatie {
   corrigeert?: string;
   verwacht?: boolean;
   volgens_register?: boolean;
+  /** Korte reden waarom de bronwacht de bron nog niet las (alleen bij "volgens Peil ongewijzigd, bron nog niet gelezen"). */
+  bron_niet_gelezen?: string | null;
   datum_staat_vast?: boolean;
   /** Toelichting zoals de bezoeker haar ziet (zonder herhaling van Nu en Wordt). Ontbreekt bij een oudere export: dan geldt tekst. */
   toelichting?: string;

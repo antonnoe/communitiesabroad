@@ -34,6 +34,7 @@ interface Tekst {
     };
     zoeken: {
       titel: string; intro: string; label: string; placeholder: string; knop: string; uitleg: string; frameTitel: string;
+      leeswijzer: { termen: string[]; tekst: string; linkTekst: string; href: string };
       tools: { titel: string; voor: string; sterk: string; na: string; voorkeur: string[]; en: string; knop: string; href: string };
       abonnement: { titel: string; tekst: string; knop: string; href: string };
     };
@@ -277,7 +278,7 @@ export default function PeilPage() {
             <p className="pw-lead">{c.zoeken.intro}</p>
           </div>
           <div className="pw-kaart pw-zoek">
-            <PeilZoekBlok label={c.zoeken.label} placeholder={c.zoeken.placeholder} knop={c.zoeken.knop} uitleg={c.zoeken.uitleg} frameTitel={c.zoeken.frameTitel} />
+            <PeilZoekBlok label={c.zoeken.label} placeholder={c.zoeken.placeholder} knop={c.zoeken.knop} uitleg={c.zoeken.uitleg} frameTitel={c.zoeken.frameTitel} leeswijzer={c.zoeken.leeswijzer} />
           </div>
           <div className="pw-route">
             {ok && w.tools.aantal !== null && (

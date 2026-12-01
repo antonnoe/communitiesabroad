@@ -13,7 +13,7 @@ const data = JSON.parse(tekst);
 const TOEGESTAAN = new Set([
   "id", "naam", "naam_fr", "waarde_weergave", "eenheid", "geldig_jaar", "geldig_van", "geldig_tot",
   "land", "bron_url", "bron_kenmerk", "verificatiedatum", "volgende_periode", "aangekondigd", "trefwoorden", "categorie", "tools",
-  "status", "volgende_controle", "bron_naam",
+  "status", "volgende_controle", "bron_naam", "bron_nagelopen", "bron_niet_gelezen",
 ]);
 
 test("geen sleutels buiten de vaste lijst openbare velden", () => {
@@ -550,7 +550,8 @@ test("controleurs: twee rollen met hetzelfde model-id tellen als één controleu
   assert.equal(m55.status, "Vastgesteld");
   const kaart = werving.wijzigingen.find((k) => k.id === "m.2026.0055");
   assert.ok(kaart);
-  assert.equal(kaart.status, "vastgesteld");
+  // Eén AI-controle en het akkoord van de beheerder: een eigen status (herstelronde 2, 1-12-2026), nooit "door twee controles bevestigd".
+  assert.equal(kaart.status, "een_controle_akkoord");
 });
 
 test("controleurs: twee verschillende model-id's tellen als twee; een akkoord of afwijking telt niet", () => {

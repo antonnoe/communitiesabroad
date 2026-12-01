@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getContent } from "@/lib/content";
+import { getPeilWerving } from "@/lib/peil-werving";
 
 export const metadata: Metadata = {
   title: "Hoe wij werken",
@@ -17,6 +18,7 @@ interface Sectie {
 interface HoeWijWerkenContent {
   heading: string;
   intro: string;
+  bronwacht: { nacht: string; regelmatig: string };
   secties: Sectie[];
   samenvatting: { heading: string; items: { kop: string; tekst: string }[] };
 }
@@ -38,6 +40,9 @@ function Knop({ href, label }: { href: string; label: string }) {
 
 export default function HoeWijWerkenPage() {
   const content = getContent<HoeWijWerkenContent>("hoe-wij-werken");
+  // "Elke nacht" alleen als de bronwacht dat de laatste drie geplande runs aantoonbaar deed (zelfde voorwaarde als op /peil, uit de export).
+  const bronwacht = getPeilWerving()?.bronwacht_nachtelijk === true ? content.bronwacht.nacht : content.bronwacht.regelmatig;
+  const vul = (t: string) => t.replace("{bronwacht}", bronwacht);
 
   return (
     <>
@@ -58,7 +63,7 @@ export default function HoeWijWerkenPage() {
               <div className="mt-6 space-y-5">
                 {s.paragrafen.map((p, j) => (
                   <p key={j} className="text-lg leading-relaxed text-gray-700">
-                    {p}
+                    {vul(p)}
                   </p>
                 ))}
               </div>
@@ -75,7 +80,7 @@ export default function HoeWijWerkenPage() {
             <ul className="mt-6 space-y-4">
               {content.samenvatting.items.map((it) => (
                 <li key={it.kop} className="text-lg leading-relaxed text-gray-700">
-                  <strong className="text-primary">{it.kop}</strong> {it.tekst}
+                  <strong className="text-primary">{it.kop}</strong> {vul(it.tekst)}
                 </li>
               ))}
             </ul>

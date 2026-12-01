@@ -893,6 +893,118 @@
       },
       "status": "gehaald",
       "gemeten_op": "2026-12-01"
+    },
+    {
+      "id": "peil-pagina-701",
+      "audit": "Herstelronde 2 (laatste), 1-12-2026",
+      "bevinding": "Elke nacht nagelopen stond er zonder dat dit was aangetoond.",
+      "ernst": "misleidend",
+      "criterium": "Elke nacht staat er alleen als de laatste drie geplande bronwachtruns achter elkaar zijn geslaagd en de laatste hooguit 2 dagen oud is; handmatige runs tellen niet.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-herstel2.test.mjs",
+        "naam": "herstel2-01: elke nacht alleen na drie geslaagde geplande runs op rij, de laatste hooguit 2 dagen oud; handmatige runs tellen niet"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-12-01"
+    },
+    {
+      "id": "peil-pagina-702",
+      "audit": "Herstelronde 2 (laatste), 1-12-2026",
+      "bevinding": "Bij de zoekresultaten ontbrak de datum waarop de bron is nagelopen.",
+      "ernst": "misleidend",
+      "criterium": "De export geeft per waarde de datum van de laatste lezing door de bronwacht, of een korte reden als de bron nooit gelezen is.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-herstel2.test.mjs",
+        "naam": "herstel2-02: bronwachtinfo geeft de dag van de laatste lezing of een korte reden, anders niets"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-12-01"
+    },
+    {
+      "id": "peil-pagina-703",
+      "audit": "Herstelronde 2 (laatste), 1-12-2026",
+      "bevinding": "Een onzichtbaar teken stond in n° 2026-1082.",
+      "ernst": "misleidend",
+      "criterium": "Geen zichtbare tekst of exportbestand bevat zero-width tekens of zachte afbreekstreepjes.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-herstel2.test.mjs",
+        "naam": "herstel2-03: geen onzichtbare tekens in de bronweergave en niet in n° 2026-1082"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-12-01"
+    },
+    {
+      "id": "peil-pagina-704",
+      "audit": "Herstelronde 2 (laatste), 1-12-2026",
+      "bevinding": "Teksten claimden meer dan aangetoond (controleurs, vastgesteld, alle bronpagina's).",
+      "ernst": "misleidend",
+      "criterium": "De teksten noemen AI-controles, de definitie van Vastgesteld, de bronwachttegel en de bewering over de ingangsdatum zoals afgesproken.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-herstel2.test.mjs",
+        "naam": "herstel2-04: teksten van /peil en /peil/wijzigingen: AI-controles, vastgesteld, bronwachttegel, overclaims"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-12-01"
+    },
+    {
+      "id": "peil-pagina-705",
+      "audit": "Herstelronde 2 (laatste), 1-12-2026",
+      "bevinding": "/hoe-wij-werken beweerde dagelijks lezen en officiële bron voor elke parameter.",
+      "ernst": "misleidend",
+      "criterium": "De pagina zegt elke nacht alleen via dezelfde voorwaarde als /peil en spreekt alleen over vastgestelde parameters.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-herstel2.test.mjs",
+        "naam": "herstel2-05: /hoe-wij-werken zegt dagelijks of elke nacht alleen via de voorwaarde, en claimt niet meer dan vaststaat"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-12-01"
+    },
+    {
+      "id": "peil-pagina-706",
+      "audit": "Herstelronde 2 (laatste), 1-12-2026",
+      "bevinding": "De zoekkaart toonde één datum en een stapel statusmarkeringen.",
+      "ernst": "misleidend",
+      "criterium": "De zoekkaart toont twee datums, één statuslabel in gewone taal en rangschikt de taxe de publicité foncière lager.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-herstel2.test.mjs",
+        "naam": "herstel2-06: zoekkaart toont twee datums, één statuslabel en geen (verwacht) of (voorlopig); publicité foncière staat lager"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-12-01"
+    },
+    {
+      "id": "peil-pagina-707",
+      "audit": "Herstelronde 2 (laatste), 1-12-2026",
+      "bevinding": "Na zoeken scrolde de pagina soepel en verdween het zoekveld onder de kop.",
+      "ernst": "misleidend",
+      "criterium": "Na zoeken wordt direct gescrold met de hoogte van de vaste kop als afstand; de leeswijzer voor de taxe foncière komt uit content.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-herstel2.test.mjs",
+        "naam": "herstel2-07: na zoeken direct scrollen met offset onder de vaste kop; taxe foncière-leeswijzer uit content"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-12-01"
+    },
+    {
+      "id": "peil-pagina-708",
+      "audit": "Herstelronde 2 (laatste), 1-12-2026",
+      "bevinding": "/peil/wijzigingen was lastig te lezen op 390 pixels.",
+      "ernst": "misleidend",
+      "criterium": "De statuslegenda is inklapbaar en dicht, een ingegane wijziging toont Was en nu, en alle tekst is minstens 16 pixels.",
+      "controle": {
+        "soort": "test",
+        "bestand": "scripts/peil-herstel2.test.mjs",
+        "naam": "herstel2-08: /peil/wijzigingen: legenda inklapbaar en dicht, Was en nu bij een ingegane wijziging, tekst minstens 16 pixels"
+      },
+      "status": "gehaald",
+      "gemeten_op": "2026-12-01"
     }
   ]
 }

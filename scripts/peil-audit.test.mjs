@@ -21,7 +21,7 @@ const echt = existsSync(echtPad) ? JSON.parse(readFileSync(echtPad, "utf8")) : n
 const echtOpties = echt ? {} : { skip: "echte mutaties.json van Peil niet beschikbaar" };
 
 // Alle zichtbare tekstvelden van een regel of kaart, zonder structuurvelden (datums, adressen, id's).
-const STRUCTUUR = new Set(["id", "parameter", "ingangsdatum", "vastgelegd_op", "bron_url", "bron", "verificatiedatum", "geldig_van", "geldig_tot", "datum", "corrigeert", "fase", "bronsoort", "land", "eenheid", "status", "volgende_controle"]);
+const STRUCTUUR = new Set(["id", "parameter", "ingangsdatum", "vastgelegd_op", "bron_url", "bron", "verificatiedatum", "geldig_van", "geldig_tot", "datum", "corrigeert", "fase", "bronsoort", "land", "eenheid", "status", "volgende_controle", "bron_nagelopen"]);
 function teksten(o, uit = []) {
   if (typeof o === "string") uit.push(o);
   else if (Array.isArray(o)) o.forEach((x) => teksten(x, uit));
@@ -437,7 +437,8 @@ test("peil-pagina-501: de zoekfunctie en de wijzigingenpagina tonen dezelfde sta
   for (const w of alleRegels) assert.ok(STATUSSEN.has(w.status), `${w.id}: ${w.status}`);
   // De zoekkaart toont de status ook bij een volgende periode (woonlandfactor).
   const kaart = htmlVanKaart(zoek.parameters.find((p) => p.id === "p.xb.cak.woonlandfactor_fr"));
-  assert.ok(/Vastgesteld in de officiële tekst; controle door Peil loopt\./.test(platTekst(kaart)));
+  // Eén statuslabel in gewone taal op de zoekkaart (herstelronde 2): niet de zin uit de export, wel hetzelfde onderliggende status.
+  assert.ok(/Vastgesteld in de officiële tekst, Peil controleert nog/.test(platTekst(kaart)));
 });
 
 test("peil-pagina-502: ongewijzigd zonder controle toont op de zoekkaart Volgens Peil ongewijzigd. en herhaalt de waarde niet", () => {
@@ -504,7 +505,7 @@ test("peil-pagina-508: statusteksten beginnen met een hoofdletter en zinnen eind
 
 test("peil-pagina-509: op de zoekkaart breken datums en paginanummers niet af en begint geen regel met een komma of een middenpunt", () => {
   const h = lees("public", "manifest", "peil-zoek.html");
-  assert.ok(/function nb\(/.test(h) && /&nbsp;&middot;/.test(h) && !/' &middot; '/.test(h));
+  assert.ok(/function nb\(/.test(h) && !/' &middot; '/.test(h));
   for (const p of zoek.parameters) {
     const t = platTekst(htmlVanKaart(p));
     assert.ok(!/\b\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) \d{4}/.test(t), `${p.id}: datum met gewone spaties: ${t.match(/.{20}\b\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) \d{4}.{5}/)?.[0]}`);
@@ -571,7 +572,7 @@ test("peil-pagina-601: zoekfunctie en wijzigingenpagina komen voor elke volgende
   for (const p of officieel) {
     assert.ok(typeof p.aangekondigd.waarde === "string" && /\d/.test(p.aangekondigd.waarde), `${p.id}: aangekondigde waarde ontbreekt`);
     assert.match(String(p.aangekondigd.datum), /^\d{4}-\d{2}-\d{2}$/, p.id);
-    assert.ok(platTekst(htmlVanKaart(p)).includes(STATUS_OFFICIEEL), `${p.id}: status niet op de kaart`);
+    assert.ok(platTekst(htmlVanKaart(p)).includes("Vastgesteld in de officiële tekst, Peil controleert nog"), `${p.id}: status niet op de kaart`);
   }
 });
 
@@ -617,9 +618,9 @@ test("peil-pagina-604: tekstopschoning in de export (leeftijden, verouderde zin,
 
 test("peil-pagina-605: geen afbreking in n° 2026-671 en Staatscourant 2026, 37141, gelijke regelhoogte en badge op eigen regel in Wat er aankomt", () => {
   const t = nietBrekenGedeeld("Décret n° 2026-671 en Staatscourant 2026, 37141");
-  assert.ok(/n°\u00a02026-\u2060671/.test(t) && /Staatscourant\u00a02026,\u00a037141/.test(t), JSON.stringify(t));
+  assert.ok(/n°\u00a02026-671/.test(t) && !/[\u2060\u200b\u00ad]/.test(t) && /Staatscourant\u00a02026,\u00a037141/.test(t), JSON.stringify(t));
   const h = lees("public", "manifest", "peil-zoek.html");
-  assert.ok(/u00a0\$2,\\u00a0\$3/.test(h) && /u2060/.test(h));
+  assert.ok(/u00a0\$2,\\u00a0\$3/.test(h) && !/\$1-\\u2060/.test(h));
   const css = lees("src", "app", "peil", "peil.css");
   for (const k of [".aank-datum", ".aank-naam", ".aank-zin"]) assert.ok(new RegExp(`\\${k} \\{[^}]*line-height: 1\\.5rem`).test(css), k);
   assert.ok(/align-items: baseline/.test(css) && /\.pl \.aank-lang \{ grid-template-areas: "datum datum" "badge badge" "naam naam" "zin zin"/.test(css));

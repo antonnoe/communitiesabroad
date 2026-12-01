@@ -8,11 +8,12 @@ import { fileURLToPath } from "node:url";
 import { trefwoordenVoor } from "./peil-trefwoorden.mjs";
 import { bronVelden, normaliseerKenmerk } from "./peil-bron.mjs";
 import { aantalControleurs, VEREIST_AANTAL_CONTROLEURS } from "./peil-controleurs.mjs";
+import { bronwachtInfo, nachtelijkGeslaagd, zonderOnzichtbaar } from "./peil-bronwacht.mjs";
 import { eersteZin, isDatumParameter, statusVan as regelStatus } from "./peil-weergave.mjs";
 import { bronNaamUitAdres, bronNaamVolgtAdres, naamZonderProcent, publiekVervang, zonderHerhaling, bronLabelVoor, zoekWaarde, bronNaamZoek, datumsNaarTekst, eindpunt, ontdubbelPerParameter, publiekeTekst, ramingOpruimen, schoneBronNaam, schoonOmschrijving, toelichtingVoor, zegtOnveranderd, zonderIngangsdatum } from "./peil-mutatie-tekst.mjs";
 
 /** JSON voor publiek gebruik: "m2" wordt "m²". */
-const json = (o) => publiekVervang(JSON.stringify(o, (k, v) => ((k === "naam" || k === "naam_nl") && typeof v === "string" ? naamZonderProcent(v) : v)).replace(/(?<![A-Za-z0-9])m2(?!\d)/g, "m²"));
+const json = (o) => zonderOnzichtbaar(publiekVervang(JSON.stringify(o, (k, v) => ((k === "naam" || k === "naam_nl") && typeof v === "string" ? naamZonderProcent(v) : v)).replace(/(?<![A-Za-z0-9])m2(?!\d)/g, "m²")));
 const exportDag = (process.env.PEIL_EXPORT_DATUM ?? new Date().toISOString()).slice(0, 10);
 const kenm = (k) => publiekeTekst(datumsNaarTekst(normaliseerKenmerk(k)), false);
 const bron = process.argv[2];
@@ -21,6 +22,8 @@ if (!bron) {
   process.exit(1);
 }
 const register = JSON.parse(readFileSync(bron, "utf8"));
+// Bronwacht van Peil (peil/bronwacht.json, twee mappen boven data/): voor de datum waarop een bronpagina voor het laatst is nagelopen.
+const bronwachtVroeg = (() => { try { return JSON.parse(readFileSync(join(dirname(bron), "..", "..", "peil", "bronwacht.json"), "utf8")); } catch { return null; } })();
 const toolsBron = process.argv[3] ?? join(dirname(bron), "tools.json");
 const toolsBestand = JSON.parse(readFileSync(toolsBron, "utf8"));
 // Koppelregel (repo-namen case-insensitief): een tool hoort bij een parameter als (a) minstens één gebruikt_in-regel
@@ -152,6 +155,9 @@ const parameters = register.parameters
       bron_kenmerk: p.bron_kenmerk ? kenm(p.bron_kenmerk) : null,
       bron_naam: bronNaamZoek(p.bron_kenmerk),
       verificatiedatum: p.verificatiedatum ?? null,
+      // Twee datums per resultaat: de waarde is vastgesteld op verificatiedatum; de bronpagina is voor het laatst nagelopen op bron_nagelopen
+      // (de bronwacht; alleen als bekend). Las de bronwacht de pagina nooit, dan staat er een korte reden in bron_niet_gelezen.
+      ...(() => { const i = bronwachtInfo(bronwachtVroeg?.bronnen, p.bron_url, p.id); return { bron_nagelopen: i.nagelopen, ...(i.nagelopen ? {} : { bron_niet_gelezen: i.reden }) }; })(),
       ...(volgendePeriode(p) ? { volgende_periode: volgendePeriode(p) } : {}),
       // Aangekondigde wijziging (verhoogde aandacht, bijvoorbeeld een wetsvoorstel in debat).
       // Geen nieuwe waarde: wie de parameter raadpleegt, hoort dat er iets speelt en wat het is.
@@ -513,7 +519,7 @@ let mutatieOnveranderd = [];
         // De soort uit Peil (bevestigd_ongewijzigd) gaat voor; de tekstherkenning is alleen de terugval voor regels zonder soort en zonder correctie.
         // Een fase c (door Peil ingevoerd) is nooit "ongewijzigd": de huidige waarde is dan juist gelijk aan de nieuwe.
         // Ook "ongewijzigd volgens de registertekst" en "verwacht ongewijzigd" horen bij Ongewijzigd (zonder dat de bron is gelezen of als verwachting).
-        ...(m.soort === "ongewijzigd_volgens_registertekst" ? { volgens_register: true } : {}),
+        ...(m.soort === "ongewijzigd_volgens_registertekst" ? { volgens_register: true, bron_niet_gelezen: bronwachtInfo(bronwachtVroeg?.bronnen, bronUrl, m.parameter).reden } : {}),
         verwacht: m.bronsoort === "secundair" || m.bronsoort === "raming",
         _onveranderd: ONGEWIJZIGD_SOORTEN.has(m.soort) || (!m.soort && !m.corrigeert && m.fase !== "c" && zegtOnveranderd(m.omschrijving, m.nieuwe_waarde_weergave, huidig.get(m.parameter))),
       };
@@ -886,7 +892,7 @@ const werving = {};
     const band = w.fase === "a" ? bandbreedtes(w.tekst) : null;
     const waarden = band ?? kortWaarde(w.vorige_waarde ?? w.nu, w.nieuwe_waarde);
     // Tel per verschillend model-id, niet per rol of per verificatie; een akkoord van de opdrachtgever telt niet (peil-controleurs.mjs).
-    const status = w.fase === "c" ? (w.controleurs >= VEREIST_AANTAL_CONTROLEURS && bTweeControleurs(w) ? "doorgevoerd_twee" : "doorgevoerd") : w.fase === "b" ? (w.controleurs >= VEREIST_AANTAL_CONTROLEURS ? "twee_controleurs" : "vastgesteld") : (extra?.status ?? "gepubliceerd");
+    const status = w.fase === "c" ? (w.controleurs >= VEREIST_AANTAL_CONTROLEURS && bTweeControleurs(w) ? "doorgevoerd_twee" : "doorgevoerd") : w.fase === "b" ? (w.controleurs >= VEREIST_AANTAL_CONTROLEURS ? "twee_controleurs" : w.controleurs === 1 && w.akkoord ? "een_controle_akkoord" : "vastgesteld") : (extra?.status ?? "gepubliceerd");
     const heeftWaarden = Boolean(waarden.oud && waarden.nieuw) && !extra?.alleenUitleg;
     return {
       id: w.id,
@@ -909,8 +915,9 @@ const werving = {};
     versie: register.meta?.versie ?? null,
     peildatum: register.meta?.peildatum ?? null,
     laatste_bronwacht: isoDatum(bw?.meta?.run),
-    // "Elke nacht nagelopen" mag alleen als de laatste bronwachtrun hooguit 2 dagen voor de exportdag ligt (exportdag zelf: PEIL_EXPORT_DATUM of vandaag).
-    bronwacht_nachtelijk: (() => { const d = isoDatum(bw?.meta?.run); if (!d) return false; const dagen = (Date.parse(exportDag) - Date.parse(d)) / 86400000; return dagen >= 0 && dagen <= 2; })(),
+    // "Elke nacht nagelopen" mag alleen als de laatste drie geplande bronwachtruns achter elkaar geslaagd zijn (handmatige runs tellen niet)
+    // en de laatste hooguit 2 dagen voor de exportdag ligt (scripts/peil-bronwacht.mjs, reeks door Peil bijgehouden in peil/bronwacht.json).
+    bronwacht_nachtelijk: nachtelijkGeslaagd(bw?.meta?.reeks, exportDag),
     // Vervallen waarden zijn historie en tellen niet mee in de noemer. Aangekondigd = status raming, in controle = status te_verifieren.
     parameters: telMeter(register.parameters, vastP.length),
     grondslagen: telMeter(alleRekenregels, vastR.length),

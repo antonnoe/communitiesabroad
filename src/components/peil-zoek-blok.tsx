@@ -9,22 +9,28 @@ interface Props {
   knop: string;
   uitleg: string;
   frameTitel: string;
+  /** Korte leeswijzer boven de resultaten bij zoektermen die een van de genoemde stukken bevatten (zonder accenten, kleine letters). */
+  leeswijzer?: { termen: string[]; tekst: string; linkTekst: string; href: string };
 }
 
 // Zoekveld van /peil. De zoekresultaten komen uit dezelfde zoekfunctie als overal (public/manifest/peil-zoek.html),
 // zonder eigen veld in het frame: het frame krijgt de zoekterm via de adresbalk en daarna via postMessage.
-export default function PeilZoekBlok({ label, placeholder, knop, uitleg, frameTitel }: Props) {
+export default function PeilZoekBlok({ label, placeholder, knop, uitleg, frameTitel, leeswijzer }: Props) {
   const [invoer, setInvoer] = useState("");
   const [start, setStart] = useState<string | null>(null);
   const term = invoer.trim();
   const [teller, setTeller] = useState(0);
-  const resultaten = useRef<HTMLDivElement>(null);
+  const kaart = useRef<HTMLFormElement>(null);
+  const normaal = term.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const toonWijzer = Boolean(leeswijzer && leeswijzer.termen.some((t) => normaal.includes(t)));
 
-  // Na een zoekopdracht (Enter of de knop) soepel naar het begin van de resultaten; zonder beweging bij prefers-reduced-motion.
+  // Na een zoekopdracht (Enter of de knop) direct naar het zoekveld, zonder soepele beweging, met de hoogte van de vaste kop als afstand:
+  // zoekveld en "N gevonden" blijven zichtbaar onder de kop.
   useEffect(() => {
-    if (teller === 0 || !resultaten.current) return;
-    const rustig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    resultaten.current.scrollIntoView({ behavior: rustig ? "auto" : "smooth", block: "start" });
+    if (teller === 0 || !kaart.current) return;
+    const kop = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    const boven = kaart.current.getBoundingClientRect().top + window.scrollY - kop - 12;
+    window.scrollTo({ top: Math.max(0, boven), behavior: "auto" });
   }, [teller]);
 
   function zoek(waarde: string) {
@@ -35,6 +41,7 @@ export default function PeilZoekBlok({ label, placeholder, knop, uitleg, frameTi
   return (
     <>
       <form
+        ref={kaart}
         role="search"
         onSubmit={(e) => {
           e.preventDefault();
@@ -61,7 +68,10 @@ export default function PeilZoekBlok({ label, placeholder, knop, uitleg, frameTi
       </form>
       <p>{uitleg}</p>
       {start !== null && (
-        <div ref={resultaten} style={{ scrollMarginTop: 16 }}>
+        <div>
+          {toonWijzer && leeswijzer && (
+            <p className="pw-wijzer" role="note">{leeswijzer.tekst} <a href={leeswijzer.href} target="_blank" rel="noopener noreferrer">{leeswijzer.linkTekst}</a></p>
+          )}
           <PeilZoekFrame src={`/manifest/peil-zoek.html?zonderveld=1&q=${encodeURIComponent(start)}`} titel={frameTitel} zoek={term} />
         </div>
       )}
