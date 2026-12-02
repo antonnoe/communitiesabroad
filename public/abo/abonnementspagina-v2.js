@@ -51,3 +51,23 @@
     io.observe(root.querySelector('.rij'));
   }
 })();
+
+/* Veelgestelde vragen: harmonica */
+(function () {
+  var lijst = document.getElementById('ifh-faq');
+  if (!lijst) return;
+  var items = lijst.querySelectorAll('.fqi');
+  for (var i = 0; i < items.length; i++) {
+    (function (it) {
+      var b = it.querySelector('.fqb');
+      b.addEventListener('click', function () {
+        var was = it.classList.contains('open');
+        for (var j = 0; j < items.length; j++) {
+          items[j].classList.remove('open');
+          items[j].querySelector('.fqb').setAttribute('aria-expanded', 'false');
+        }
+        if (!was) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+      });
+    })(items[i]);
+  }
+})();
