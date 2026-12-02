@@ -421,6 +421,8 @@ test("peil-pagina-408: het zoekframe heeft geen ondergrens van 520 pixels", () =
 // ---- Herstelronde 5 (eindkeuring): één status, geen tegenspraak, klikdoelen ----
 import { statusVan, isZinStatus, onbekendWoord } from "./peil-weergave.mjs";
 const regelsOnderParameter = (id) => alleRegels.filter((w) => w.parameter === id);
+// Een regel uit de Staatscourant heeft de officiële status, of "Vastgesteld" zodra er een fase b met twee controles onder ligt; nooit zwakker.
+const STATUS_SINDS_OFFICIEEL = new Set(["Vastgesteld in de officiële tekst; controle door Peil loopt.", "Vastgesteld", "In gebruik"]);
 const STATUSSEN = new Set(["Aangekondigd", "Vastgesteld", "In gebruik", "Bevestigd ongewijzigd", "Volgens Peil ongewijzigd.", "Volgens Peil ongewijzigd, bron nog niet gelezen.", "Vastgesteld in de officiële tekst; controle door Peil loopt.", "Wettelijk vastgesteld volgens de toelichting; de officiële tekst is nog niet nagelezen door Peil."]);
 
 test("peil-pagina-501: de zoekfunctie en de wijzigingenpagina tonen dezelfde status uit dezelfde exportvelden", () => {
@@ -438,7 +440,10 @@ test("peil-pagina-501: de zoekfunctie en de wijzigingenpagina tonen dezelfde sta
   // De zoekkaart toont de status ook bij een volgende periode (woonlandfactor).
   const kaart = htmlVanKaart(zoek.parameters.find((p) => p.id === "p.xb.cak.woonlandfactor_fr"));
   // Eén statuslabel in gewone taal op de zoekkaart (herstelronde 2): niet de zin uit de export, wel hetzelfde onderliggende status.
-  assert.ok(/Vastgesteld in de officiële tekst, Peil controleert nog/.test(platTekst(kaart)));
+  // Tijdbestendig (2-12-2026): zodra er een fase b is, is de status "Vastgesteld"; daarvoor de officiële status.
+  const wlf = zoek.parameters.find((p) => p.id === "p.xb.cak.woonlandfactor_fr").aangekondigd.status;
+  assert.ok(STATUS_SINDS_OFFICIEEL.has(wlf), wlf);
+  assert.ok(platTekst(kaart).includes(wlf === STATUS_OFFICIEEL ? "Vastgesteld in de officiële tekst, Peil controleert nog" : wlf), wlf);
 });
 
 test("peil-pagina-502: ongewijzigd zonder controle toont op de zoekkaart Volgens Peil ongewijzigd. en herhaalt de waarde niet", () => {
@@ -455,7 +460,10 @@ test("peil-pagina-502: ongewijzigd zonder controle toont op de zoekkaart Volgens
 
 test("peil-pagina-503: officieel vastgestelde regels en regels met een bestaande wet krijgen hun eigen status", () => {
   const st = (id) => alleRegels.find((w) => w.id === `m.2026.${id}`)?.status;
-  assert.equal(st("0090"), "Vastgesteld in de officiële tekst; controle door Peil loopt.");
+  // m.2026.0090 (woonlandfactor 2027, fase a) houdt de officiële status tot een fase b haar opvolgt; daarna staat de regel met fase b als "Vastgesteld" op de pagina (2-12-2026, m.2026.0192).
+  const wlfRegel = alleRegels.find((w) => w.parameter === "p.xb.cak.woonlandfactor_fr" && w.ingangsdatum === "2027-01-01");
+  assert.ok(wlfRegel && STATUS_SINDS_OFFICIEEL.has(wlfRegel.status), wlfRegel?.status);
+  if (st("0090") !== undefined) assert.equal(st("0090"), STATUS_OFFICIEEL);
   // m.2026.0157 (régime simplifié) is op 1-12-2026 gecorrigeerd door m.2026.0178 met een primaire bron en valt daarom niet meer onder deze status.
   assert.equal(st("0157"), undefined);
   assert.equal(st("0178"), "Vastgesteld in de officiële tekst; controle door Peil loopt.");
@@ -564,7 +572,7 @@ test("peil-pagina-601: zoekfunctie en wijzigingenpagina komen voor elke volgende
     assert.ok(p.aangekondigd, `${p.id}: geen aangekondigd-blok in de zoekfunctie`);
     assert.equal(p.aangekondigd.status, regel.status, p.id);
     assert.ok(regel.nieuwe_waarde && regel.nieuwe_waarde.includes(String(vp.waarde_weergave).split(/;| \(/)[0].slice(0, 12)), `${p.id}: waarde ${regel.nieuwe_waarde}`);
-    if (/officielebekendmakingen/.test(vp.bron_url ?? "")) assert.equal(regel.status, STATUS_OFFICIEEL, p.id);
+    if (/officielebekendmakingen/.test(vp.bron_url ?? "")) assert.ok(STATUS_SINDS_OFFICIEEL.has(regel.status), `${p.id}: ${regel.status}`);
     assert.ok(!alleRegels.some((w) => w.parameter === `${p.id}_raming`), `${p.id}: ramingregel staat nog naast de vastgestelde waarde`);
   }
   // Elke aankondiging met de officiële status draagt een waarde en een ingangsdatum en toont die status op de kaart.
@@ -579,7 +587,7 @@ test("peil-pagina-601: zoekfunctie en wijzigingenpagina komen voor elke volgende
 test("peil-pagina-602: bronnaam volgt het bronadres, RSD en CVAE hebben de nieuwe status en de kop telt per badge", () => {
   assert.equal(bronNaamVolgtAdres("Officiële bekendmakingen (Staten-Generaal, Staatsblad)", "https://zoek.officielebekendmakingen.nl/stcrt-2026-37141.html"), "Staatscourant 2026, 37141");
   for (const w of alleRegels) if (/\/stcrt-\d{4}-\d+/.test(w.bron_url ?? "")) assert.ok(/^Staatscourant \d{4}, \d+/.test(w.bron_naam), `${w.id}: ${w.bron_naam}`);
-  assert.equal(alleRegels.find((w) => w.id === "m.2026.0090").bron_naam, "Staatscourant 2026, 37141");
+  assert.ok(alleRegels.find((w) => w.parameter === "p.xb.cak.woonlandfactor_fr" && w.ingangsdatum === "2027-01-01").bron_naam.startsWith("Staatscourant 2026, 37141"));
   assert.equal(STATUS_WETTELIJK, "Wettelijk vastgesteld volgens de toelichting; de officiële tekst is nog niet nagelezen door Peil.");
   assert.ok(alleRegels.filter((w) => w.status === STATUS_WETTELIJK).length >= 1);
   assert.ok(!/Wettelijke status nog niet vastgelegd/.test(ruweExport + lees("scripts", "peil-weergave.mjs") + lees("content", "peil.md")));
