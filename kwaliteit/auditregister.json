@@ -14,7 +14,7 @@
         "naam": "peil-pagina-101: geen 'nog niet vastgesteld' twee keer in één regel"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-102",
@@ -28,7 +28,7 @@
         "naam": "peil-pagina-102: geen interne termen akkoord gegeven of opdrachtgever in de pagina"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-103",
@@ -42,7 +42,7 @@
         "naam": "peil-pagina-103: ongewijzigd is op de zoekkaart en in het mutatierapport dezelfde status"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-104",
@@ -69,7 +69,7 @@
         "naam": "peil-pagina-105: tellers in de kop zijn gelijk aan het aantal in de gegevens"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-106",
@@ -83,7 +83,7 @@
         "naam": "peil-pagina-106: de bewakingsrun heeft een tijdstip voor de statuschip"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-107",
@@ -136,7 +136,7 @@
         "naam": "peil-pagina-110: waarschuwer meldt het aantal dagen voor het label vandaag of afgelopen N dagen"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-111",
@@ -150,7 +150,7 @@
         "naam": "peil-pagina-111: de waarschuwer-telling in de export is gelijk aan die van Peil zelf"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-112",
@@ -164,7 +164,7 @@
         "naam": "peil-pagina-112: geen interne vaktaal in de zichtbare tekst"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-201",
@@ -234,7 +234,7 @@
         "naam": "peil-pagina-205: DPE, assurance-vie, VEFA, box 3 en de afbouwfactor staan overal als ongewijzigd"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-206",
@@ -248,7 +248,7 @@
         "naam": "peil-pagina-206: een nieuwe waarde bevat nooit een tekst als bedrag volgt of onbekend"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-207",
@@ -288,7 +288,7 @@
         "naam": "peil-pagina-209: bewaking telt precies wat het label zegt"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-210",
@@ -302,7 +302,7 @@
         "naam": "peil-pagina-210: geen datum met afbrekend streepje in de zichtbare tekst"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-211",
@@ -316,7 +316,7 @@
         "naam": "peil-pagina-211: bronnamen hebben geen open haakje of aanhalingsteken en geen losse leestekens aan het eind"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-212",
@@ -330,7 +330,7 @@
         "naam": "peil-pagina-212: de zoekkaart meet de echte inhoudshoogte, ook bij krimpen"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-213",
@@ -344,7 +344,7 @@
         "naam": "peil-pagina-213: de zin over de waarschuwer loopt goed"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-214",
@@ -358,7 +358,7 @@
         "naam": "peil-pagina-214: m2, NOR en 790 A bis staan niet in de openbare tekst"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-215",
@@ -372,7 +372,7 @@
         "naam": "peil-pagina-215: bestandspaden breken niet af"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-301",
@@ -456,7 +456,7 @@
         "naam": "peil-pagina-306: zoekkaart heeft geen (raming)-omschrijving naast een nieuwe verwachte waarde"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-401",
@@ -470,7 +470,7 @@
         "naam": "peil-pagina-401: bronlabels kloppen: wetsvoorstel, begrotingsstuk, nieuwsbericht overheid en nieuwsbron"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-402",
@@ -484,7 +484,7 @@
         "naam": "peil-pagina-402: bronnamen zijn nooit afgekapt, hebben geen open haakje of aanhalingsteken en geen leeg ()"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-403",
@@ -498,7 +498,7 @@
         "naam": "peil-pagina-403: geen LEGIARTI-nummers of kenmerken, geen (niet vaststellend) in bronnamen, 'percentage nog niet bekend'"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-404",
@@ -512,7 +512,7 @@
         "naam": "peil-pagina-404: geen dubbele boodschap in een regel"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-405",
@@ -526,7 +526,7 @@
         "naam": "peil-pagina-405: een aankondiging met een ingangsdatum in het verleden staat niet als toekomstige wijziging"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-406",
@@ -540,7 +540,7 @@
         "naam": "peil-pagina-406: Bevestigd ongewijzigd alleen bij regels met een controle, anders volgens Peil ongewijzigd"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-407",
@@ -567,7 +567,7 @@
         "naam": "peil-pagina-408: het zoekframe heeft geen ondergrens van 520 pixels"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-409",
@@ -581,7 +581,7 @@
         "naam": "peil-pagina-409: eenheden staan als kWh/m².jaar en W/m²K, nooit als m2"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-410",
@@ -595,7 +595,7 @@
         "naam": "peil-pagina-410: zinnen in toelichting en korte zin eindigen op een punt"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-411",
@@ -609,7 +609,7 @@
         "naam": "peil-pagina-411: Datum nog niet bekend staat niet dubbel in de groep Ingangsdatum nog niet bekend"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-412",
@@ -623,7 +623,7 @@
         "naam": "peil-pagina-412: belastingjaar 2026, niet belastingjaren 2026"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-501",
@@ -637,7 +637,7 @@
         "naam": "peil-pagina-501: de zoekfunctie en de wijzigingenpagina tonen dezelfde status uit dezelfde exportvelden"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-502",
@@ -651,7 +651,7 @@
         "naam": "peil-pagina-502: ongewijzigd zonder controle toont op de zoekkaart Volgens Peil ongewijzigd. en herhaalt de waarde niet"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-503",
@@ -665,7 +665,7 @@
         "naam": "peil-pagina-503: officieel vastgestelde regels en regels met een bestaande wet krijgen hun eigen status"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-504",
@@ -679,7 +679,7 @@
         "naam": "peil-pagina-504: de zin over wetsvoorstel 36943 staat als aparte regel zonder tegenspraak"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-505",
@@ -693,7 +693,7 @@
         "naam": "peil-pagina-505: AOW-leeftijd op de zoekkaart toont geen tegenspraak"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-506",
@@ -707,7 +707,7 @@
         "naam": "peil-pagina-506: per regel maximaal één statuszin"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-507",
@@ -721,7 +721,7 @@
         "naam": "peil-pagina-507: geen registertekst in zichtbare tekst"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-508",
@@ -735,7 +735,7 @@
         "naam": "peil-pagina-508: statusteksten beginnen met een hoofdletter en zinnen eindigen op een punt"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-509",
@@ -749,7 +749,7 @@
         "naam": "peil-pagina-509: op de zoekkaart breken datums en paginanummers niet af en begint geen regel met een komma of een middenpunt"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-510",
@@ -763,7 +763,7 @@
         "naam": "peil-pagina-510: klikdoelen zijn minstens 44 pixels"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-511",
@@ -777,7 +777,7 @@
         "naam": "peil-pagina-511: 1 bron in plaats van 1 bronnen"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-512",
@@ -791,7 +791,7 @@
         "naam": "peil-pagina-512: Wat er aankomt zet de naam op 390 pixels over de volle breedte onder datum en badge"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-513",
@@ -805,7 +805,7 @@
         "naam": "peil-pagina-513: procent in plaats van %, kleine letter na Verwacht:, datum volgt, mailregel pas na melden"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-601",
@@ -819,7 +819,7 @@
         "naam": "peil-pagina-601: zoekfunctie en wijzigingenpagina komen voor elke volgende periode uit dezelfde bron"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-602",
@@ -833,7 +833,7 @@
         "naam": "peil-pagina-602: bronnaam volgt het bronadres, RSD en CVAE hebben de nieuwe status en de kop telt per badge"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-603",
@@ -848,7 +848,7 @@
         "aanvulling": "De test controleert de CSS; de meting in de browser (elementFromPoint) doet scripts/peil-visueel.mjs, lokaal te draaien met Chrome (zie criterium 606)."
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-604",
@@ -862,7 +862,7 @@
         "naam": "peil-pagina-604: tekstopschoning in de export (leeftijden, verouderde zin, politieke discussie, drempels, loi de finances, procent, franchise, e-facturatie, herhaling)"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-605",
@@ -877,7 +877,7 @@
         "aanvulling": "De test controleert tekst en CSS; het uiterlijk is met schermafbeeldingen op 390 en 1366 bekeken."
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-606",
@@ -892,7 +892,7 @@
         "aanvulling": "De test controleert dat scripts/peil-visueel.mjs bestaat en geldig is. Het script zelf draait niet in CI (Chrome en een bereikbare site nodig): PEIL_BASIS=https://communitiesabroad.com node scripts/peil-visueel.mjs. Bewezen dat het de inline-block-fout vangt."
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-701",
@@ -906,7 +906,7 @@
         "naam": "herstel2-01: elke nacht alleen na drie geslaagde geplande runs op rij, de laatste hooguit 2 dagen oud; handmatige runs tellen niet"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-702",
@@ -920,7 +920,7 @@
         "naam": "herstel2-02: bronwachtinfo geeft de dag van de laatste lezing of een korte reden, anders niets"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-703",
@@ -934,7 +934,7 @@
         "naam": "herstel2-03: geen onzichtbare tekens in de bronweergave en niet in n° 2026-1082"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-704",
@@ -948,7 +948,7 @@
         "naam": "herstel2-04: teksten van /peil en /peil/wijzigingen: AI-controles, vastgesteld, bronwachttegel, overclaims"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-705",
@@ -962,7 +962,7 @@
         "naam": "herstel2-05: /hoe-wij-werken zegt dagelijks of elke nacht alleen via de voorwaarde, en claimt niet meer dan vaststaat"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-706",
@@ -976,7 +976,7 @@
         "naam": "herstel2-06: zoekkaart toont twee datums, één statuslabel en geen (verwacht) of (voorlopig); publicité foncière staat lager"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-707",
@@ -990,7 +990,7 @@
         "naam": "herstel2-07: na zoeken direct scrollen met offset onder de vaste kop; taxe foncière-leeswijzer uit content"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     },
     {
       "id": "peil-pagina-708",
@@ -1004,7 +1004,7 @@
         "naam": "herstel2-08: /peil/wijzigingen: legenda inklapbaar en dicht, Was en nu bij een ingegane wijziging, tekst minstens 16 pixels"
       },
       "status": "gehaald",
-      "gemeten_op": "2026-12-02"
+      "gemeten_op": "2026-12-04"
     }
   ]
 }
