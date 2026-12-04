@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import "./globals.css";
@@ -68,6 +69,8 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col antialiased">
+        <div id="canet-slot" style={{ minHeight: 66 }} />
+        <Script src="https://nlfr-menu.vercel.app/canet.js" strategy="afterInteractive" />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
