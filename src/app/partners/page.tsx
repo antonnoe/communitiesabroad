@@ -137,7 +137,7 @@ export default function PartnersPage() {
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl">
-            <h2 className="text-3xl font-bold tracking-tight text-gray-900">
+            <h2 className="text-2xl sm:text-3xl break-words font-bold tracking-tight text-gray-900">
               {content.mogelijkheden.heading}
             </h2>
             <p className="mt-4 text-lg text-gray-600">

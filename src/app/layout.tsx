@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     ],
   },
   manifest: "/manifest.webmanifest",
+  alternates: { canonical: "./" },
   openGraph: {
     title: "Communities Abroad",
     description:
