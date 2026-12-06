@@ -1,6 +1,6 @@
 {
   "meta": {
-    "run": "2026-12-05T04:27:02.883Z",
+    "run": "2026-12-06T04:26:49.558Z",
     "droog": false,
     "samenvatting": {
       "kandidaten": 7,
@@ -35,17 +35,17 @@
           "ingangsdatum": "2027-01-01",
           "citaat": "C’est l’article 38 de la loi de finances 2025 qui supprime, à compter du 1 er janvier 2027, le régime simplifié d’imposition (RSI) en matière de TVA.",
           "citaat_klopt": true,
-          "toelichting": "De tekst meldt dat het btw-régime simplifié per 1 januari 2027 wordt afgeschaft (art. 38 loi de finances 2025), dus de drempels vervallen, maar er staat geen nieuwe drempelwaarde en geen publicatie met nummer en datum in de tekst, dus ik kan geen fase b onderbouwen."
+          "toelichting": "De tekst meldt dat het btw-régime simplifié per 1 januari 2027 vervalt, volgens artikel 38 van de loi de finances 2025, maar noemt geen nieuwe drempelwaarde en geen publicatie met nummer en datum, dus ik kan fase b niet met een citaat onderbouwen."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "Régime simplifié (RSI) voor de btw afgeschaft vanaf 1 januari 2027; de drempels vervallen en de betrokken ondernemingen ",
+          "nieuwe_waarde": "Het régime simplifié voor de btw wordt per 1 januari 2027 afgeschaft (behalve voor landbouwers), waarmee de RSD-drempels",
           "ingangsdatum": "2027-01-01",
           "citaat": "C’est l’article 38 de la loi de finances 2025 qui supprime, à compter du 1 er janvier 2027, le régime simplifié d’imposition (RSI) en matière de TVA.",
           "citaat_klopt": true,
-          "toelichting": "De tekst meldt dat artikel 38 van de loi de finances 2025 het régime simplifié per 1 januari 2027 afschaft, dus de wijziging lijkt vastgesteld, maar ik oordeel 'a' omdat het citaat geen nieuwe drempelwaarde met eenheid bevat (de genoemde 1 M€ en 1,1 M€ gelden voor de keuze tussen kwartaal- en maanda"
+          "toelichting": "De afschaffing berust op artikel 38 van de loi de finances 2025 en heeft een ingangsdatum, maar de tekst noemt geen nummer of publicatiedatum in de Journal officiel en geen nieuw drempelbedrag voor deze parameter (de 1M€/1,1 M€ betreft de periodiciteit binnen het réel normal), zodat fase \"b\" volgens"
         }
       ]
     }
@@ -82,50 +82,50 @@
       "reden": "HTTP 403"
     },
     {
-      "mutatie": "m.2026.0027",
-      "naam": "Heffingsvrij vermogen box 3, alleenstaand",
+      "mutatie": "m.2026.0035",
+      "naam": "Algemene heffingskorting, maximum",
       "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
     },
     {
-      "mutatie": "m.2026.0028",
-      "naam": "Heffingsvrij vermogen box 3, partners",
+      "mutatie": "m.2026.0036",
+      "naam": "Alleenstaande ouderenkorting",
       "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
     },
     {
-      "mutatie": "m.2026.0029",
-      "naam": "Forfaitair rendement box 3, overige bezittingen (beleggingen en onroerend goed)",
-      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-1270843.pdf",
-      "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/kst-1270843.html: HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0030",
-      "naam": "Tarief box 3",
+      "mutatie": "m.2026.0038",
+      "naam": "Arbeidskorting, maximum",
       "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
     },
     {
-      "mutatie": "m.2026.0031",
-      "naam": "Tarieven erfbelasting",
+      "mutatie": "m.2026.0039",
+      "naam": "Eigenwoningforfait",
       "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
     },
     {
-      "mutatie": "m.2026.0032",
-      "naam": "Maximaal aftrektarief hypotheekrente",
+      "mutatie": "m.2026.0040",
+      "naam": "Grens eerste schijf box 1",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-37022-2.html",
+      "reden": "HTTP 403"
+    },
+    {
+      "mutatie": "m.2026.0041",
+      "naam": "Grens tweede schijf box 1",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-37022-2.html",
+      "reden": "HTTP 403"
+    },
+    {
+      "mutatie": "m.2026.0042",
+      "naam": "Startpunt afbouw algemene heffingskorting",
       "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
     },
     {
-      "mutatie": "m.2026.0033",
-      "naam": "Afbouwfactor arbeidskorting",
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
-      "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0034",
-      "naam": "Startpunt afbouw arbeidskorting",
+      "mutatie": "m.2026.0043",
+      "naam": "MKB-winstvrijstelling",
       "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
     }
