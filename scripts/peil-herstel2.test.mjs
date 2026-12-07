@@ -58,7 +58,7 @@ test("herstel2-04: teksten van /peil en /peil/wijzigingen: AI-controles, vastges
   assert.ok(c.includes("zodra de officiële tekst er is, meestal vóór de ingangsdatum") && !c.includes("ruim vóór de ingangsdatum"));
   assert.ok(c.includes("Vastgesteld, één AI-controle en goedgekeurd door de beheerder"));
   assert.ok(c.includes("Taxe foncière") || c.includes("taxe foncière"));
-  assert.ok(c.includes("Het tarief van de taxe foncière verschilt per gemeente. Uw bedrag staat op uw aanslag en in uw persoonlijke omgeving op impots.gouv.fr. Peil toont de landelijke grondslagen."));
+  assert.ok(c.includes("Het tarief van de taxe foncière verschilt per gemeente. Je bedrag staat op je aanslag en in je persoonlijke omgeving op impots.gouv.fr. Peil toont de landelijke grondslagen."));
   // De regelmatig-varianten bestaan naast de nachtelijke.
   assert.ok(/descriptionRegelmatig:/.test(c) && /tekstRegelmatig:/.test(c) && /titelRegelmatig:/.test(c));
 });

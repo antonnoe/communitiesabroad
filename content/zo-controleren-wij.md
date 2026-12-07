@@ -29,7 +29,7 @@ stroom:
   dubbel: "2×"
   dubbelTekst: "gecontroleerd"
   ritmeRegel: "↻ Bronpagina’s dagelijks gelezen · ijkmomenten half april (Frankrijk) en half december (Nederland)"
-  voorUKop: "Voor u:"
+  voorUKop: "Voor jou:"
   voorU: "elke tool en elk antwoord rekent met dezelfde gecontroleerde cijfers"
   bedragen: "bedragen"
   cafeNaam: "Café Claude"
@@ -62,7 +62,7 @@ heenTerug:
       tekst: "dat wordt een signaal voor Peil. Peil wijzigt nooit zelf een waarde; een mens beslist na controle bij de bron."
 onderAntwoord:
   bovenregel: "Onder elk antwoord"
-  titel: "U kunt het tot in detail controleren"
+  titel: "Je kunt het tot in detail controleren"
   tekst: "Onder elk antwoord van Café Claude staan vier lagen:"
   lagen:
     - kop: "Inhoud"

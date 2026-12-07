@@ -47,7 +47,7 @@ cijfers:
 
 aanpak:
   heading: "De werkwijze"
-  text: "Eerste contact loopt via e-mail. In een oriënterend gesprek bespreken we uw doelstelling, doelgroep, tijdlijn en budget. Op basis daarvan wordt een voorstel op maat opgesteld. Voor strategische samenwerkingen of eventuele due-diligence-trajecten zijn aanvullende gegevens op aanvraag beschikbaar onder geheimhouding."
+  text: "Eerste contact loopt via e-mail. In een oriënterend gesprek bespreken we je doelstelling, doelgroep, tijdlijn en budget. Op basis daarvan wordt een voorstel op maat opgesteld. Voor strategische samenwerkingen of eventuele due-diligence-trajecten zijn aanvullende gegevens op aanvraag beschikbaar onder geheimhouding."
 
 contact:
   heading: "Neem contact op"

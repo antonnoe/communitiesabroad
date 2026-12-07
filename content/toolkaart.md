@@ -1,6 +1,6 @@
 ---
 bovenregel: "Toolkaart, wat er gecontroleerd is"
-controleZin: "Per bedrag ziet u wanneer het voor het laatst is gecontroleerd en wanneer de volgende controle is."
+controleZin: "Per bedrag zie je wanneer het voor het laatst is gecontroleerd en wanneer de volgende controle is."
 naarTool: "Naar de tool"
 tegels:
   bedragen: "bedragen gecontroleerd bij de officiële bron"
@@ -53,17 +53,17 @@ zoWerkenWij:
   linkHref: "https://infofrankrijk.com/ons-manifest-hoe-wij-werken/"
 melding:
   kop: "Klopt er iets niet?"
-  tekst: "Ziet u een bedrag dat niet meer klopt, of een bron die verdwenen is? Laat het ons weten, dan kijken wij het na."
+  tekst: "Zie je een bedrag dat niet meer klopt, of een bron die verdwenen is? Laat het ons weten, dan kijken wij het na."
   knop: "Meld het"
   label: "Wat klopt er niet?"
   hulp: "Vul hier geen naam, e-mailadres of andere persoonlijke gegevens in. Wij vragen die niet en bewaren ze niet bewust."
   verstuur: "Verstuur melding"
   bezig: "Bezig met versturen"
-  gelukt: "Dank u. Wij controleren dit bij de officiële bron."
+  gelukt: "Dank je. Wij controleren dit bij de officiële bron."
   mislukt: "Versturen lukte niet, probeer het later opnieuw."
-  teLang: "Uw melding is te lang (maximaal 1000 tekens)."
+  teLang: "Je melding is te lang (maximaal 1000 tekens)."
   leeg: "Vul in wat er niet klopt."
-disclaimer: "Deze kaart en de tool zijn bedoeld om u wegwijs te maken, niet als persoonlijk advies. Aan de uitkomst kunt u geen rechten ontlenen."
+disclaimer: "Deze kaart en de tool zijn bedoeld om je wegwijs te maken, niet als persoonlijk advies. Aan de uitkomst kun je geen rechten ontlenen."
 overzicht:
   titel: "Toolkaarten"
   beschrijving: "Per tool van Communities Abroad: welke bedragen wij hebben gecontroleerd, bij welke officiële bron, en hoe de tool rekent."

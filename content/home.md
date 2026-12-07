@@ -34,7 +34,7 @@ platforms:
       url: "https://www.infofrankrijk.com"
     - name: "Infopoche"
       subtitle: "De mobiele app"
-      description: "Ons netwerk in uw broekzak. Infofrankrijk, Nederlanders.fr, Café Claude, DossierFrankrijk, Klussen in Frankrijk en alle tools in één app op uw telefoon, met nieuws en hulp per regio. Gratis, zonder account."
+      description: "Ons netwerk in je broekzak. Infofrankrijk, Nederlanders.fr, Café Claude, DossierFrankrijk, Klussen in Frankrijk en alle tools in één app op je telefoon, met nieuws en hulp per regio. Gratis, zonder account."
       url: "https://infopoche.fr"
     - name: "Café Claude"
       subtitle: "De AI-assistent"
@@ -42,7 +42,7 @@ platforms:
       url: "https://www.cafeclaude.fr"
     - name: "DossierFrankrijk"
       subtitle: "Het persoonlijk dossier, met AI-assistent"
-      description: "Uw eigen dossier voor het leven in Frankrijk: artikelen, notities, taken, deadlines, uitkomsten van tools en adviezen van Café Claude op één plek. De ingebouwde assistent licht uw dossier door, wijst op tegenstrijdigheden en waarschuwt als een item over tarieven of regels verouderd kan zijn. U activeert het dossier als abonnee van Infofrankrijk. Stopt uw abonnement, dan blijft uw dossier met alle inhoud toegankelijk; alleen toevoegen en de assistent zijn dan niet meer beschikbaar."
+      description: "Je eigen dossier voor het leven in Frankrijk: artikelen, notities, taken, deadlines, uitkomsten van tools en adviezen van Café Claude op één plek. De ingebouwde assistent licht je dossier door, wijst op tegenstrijdigheden en waarschuwt als een item over tarieven of regels verouderd kan zijn. Je activeert het dossier als abonnee van Infofrankrijk. Stopt je abonnement, dan blijft je dossier met alle inhoud toegankelijk; alleen toevoegen en de assistent zijn dan niet meer beschikbaar."
       url: "https://dossierfrankrijk.nl"
     - name: "NederGids"
       subtitle: "De dienstverlenergids"
@@ -56,7 +56,7 @@ platforms:
 uitgelicht:
   - id: "infopoche"
     eyebrow: "Gratis, geen account"
-    heading: "Infopoche, ons netwerk in uw broekzak"
+    heading: "Infopoche, ons netwerk in je broekzak"
     text: "Nederlanders.fr, Infofrankrijk, Café Claude, de kalender en het nieuws in één app op je telefoon."
     checks:
       - "Installeren op het beginscherm"
@@ -70,20 +70,20 @@ uitgelicht:
       - src: "/beeld/screen-infopoche.webp"
         alt: "Startscherm van Infopoche op een telefoon, met de rubrieken Forum, Infofrankrijk, Kalender en Nieuws"
   - id: "dossierfrankrijk"
-    eyebrow: "Bij uw abonnement op Infofrankrijk"
-    heading: "DossierFrankrijk, uw persoonlijk dossier voor het leven in Frankrijk"
+    eyebrow: "Bij je abonnement op Infofrankrijk"
+    heading: "DossierFrankrijk, je persoonlijke dossier voor het leven in Frankrijk"
     text: "Artikelen, notities, taken, deadlines en toolresultaten over je eigen situatie op één plek."
     checks:
       - "De assistent controleert op tegenstrijdigheden"
       - "Waarschuwt bij mogelijk verouderde tarieven of regels"
-      - "U activeert het dossier als abonnee van Infofrankrijk. Stopt uw abonnement, dan blijft uw dossier met alle inhoud toegankelijk; alleen toevoegen en de assistent zijn dan niet meer beschikbaar."
+      - "Je activeert het dossier als abonnee van Infofrankrijk. Stopt je abonnement, dan blijft je dossier met alle inhoud toegankelijk; alleen toevoegen en de assistent zijn dan niet meer beschikbaar."
     cta:
       label: "Naar DossierFrankrijk"
       href: "https://dossierfrankrijk.nl"
     screens: []
   - id: "nedergids"
     eyebrow: "Gratis, op postcode"
-    heading: "NederGids, wat er in uw buurt is"
+    heading: "NederGids, wat er in je buurt is"
     text: "Vul je postcode in en zie in één keer wat er bij jou in de buurt is."
     checks:
       - "Hulpdiensten en ziekenhuizen"
@@ -97,7 +97,7 @@ uitgelicht:
     cta2:
       label: "Plaats een vermelding"
       href: "https://nedergids.nl/aanmelden"
-    foot: "Bent u Nederlandstalig dienstverlener in Frankrijk? Vermeld uw bedrijf gratis."
+    foot: "Ben je Nederlandstalig dienstverlener in Frankrijk? Vermeld je bedrijf gratis."
     screens:
       - src: "/beeld/screen-nedergids-start.webp"
         live: "https://nedergids.nl"
@@ -110,11 +110,11 @@ uitgelicht:
   - id: "nieuws"
     eyebrow: "Elke dag bijgewerkt"
     heading: "Nieuws uit en over Frankrijk, voor Nederlandstaligen"
-    text: "Wat er verandert in belastingen, uitkeringen en kosten, en wat uw portemonnee raakt."
+    text: "Wat er verandert in belastingen, uitkeringen en kosten, en wat je portemonnee raakt."
     checks:
-      - "Wat verandert er voor u"
+      - "Wat verandert er voor jou"
       - "Laatste nieuws"
-      - "Raakt uw portemonnee"
+      - "Raakt je portemonnee"
     cta:
       label: "Naar het nieuws"
       href: "https://nieuws.infofrankrijk.com"
@@ -129,7 +129,7 @@ uitgelicht:
     heading: "Kalender Frankrijk"
     text: "Belastingen, uitkeringen, feestdagen, schoolvakanties, seizoen en verenigingen, op één plek."
     checks:
-      - "Neem een rubriek op in uw eigen agenda"
+      - "Neem een rubriek op in je eigen agenda"
       - "Fiscale kalender, uitkeringen en pensioenen"
       - "Feestdagen, schoolvakanties en naamdagen"
     cta:
@@ -144,7 +144,7 @@ uitgelicht:
   - id: "cafeclaude"
     eyebrow: "Eerste antwoord gratis"
     heading: "Café Claude, Franse regels in helder Nederlands"
-    text: "Klik op uw situatie en krijg een antwoord dat is gecontroleerd op officiële Franse bronnen, met de score erbij."
+    text: "Klik op je situatie en krijg een antwoord dat is gecontroleerd op officiële Franse bronnen, met de score erbij."
     checks:
       - "Gecontroleerd antwoord beschikbaar"
       - "Bronvermelding bij elk antwoord"

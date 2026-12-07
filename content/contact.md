@@ -1,6 +1,6 @@
 ---
 heading: "Contact"
-intro: "Voor vragen over de platforms, samenwerkingsmogelijkheden of algemene informatie kunt u via onderstaande kanalen contact opnemen."
+intro: "Voor vragen over de platforms, samenwerkingsmogelijkheden of algemene informatie kun je via onderstaande kanalen contact opnemen."
 
 algemeen:
   heading: "Algemeen contact"

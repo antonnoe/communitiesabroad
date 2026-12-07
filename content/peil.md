@@ -55,7 +55,7 @@ werving:
     tekstRegelmatig: "Peil leest de bronpagina's regelmatig opnieuw, voor zover ze leesbaar zijn. Verandert er iets, dan wordt dat gesignaleerd en na controle bijgewerkt. Verhuist een pagina, dan volgt Peil vanzelf. Wat nog ontbreekt staat per onderwerp op een lijst en wordt gericht aangevuld. Zo wordt Peil steeds completer."
   bewijs:
     titel: "Zo weten wij dat het klopt"
-    intro: "Een getal is pas bruikbaar als u kunt zien waar het vandaan komt. Daarom rust Peil op {n} gewoonten."
+    intro: "Een getal is pas bruikbaar als je kunt zien waar het vandaan komt. Daarom rust Peil op {n} gewoonten."
     tegels:
       - icoon: "bron"
         getal: "{metBron}"
@@ -107,12 +107,12 @@ werving:
       gepubliceerd: "Gepubliceerd; het precieze percentage volgt"
     naregel:
       kop: "Ook nagelezen:"
-      tekst: "sinds 1 januari 2026 heeft u voor de aangifte van de Nederlandse erfbelasting ten minste twintig maanden na het overlijden, in plaats van acht; de inspecteur stelt de termijn vast (Successiewet, artikel 45). Dit is een termijn uit de wet, geen waarde in Peil."
+      tekst: "sinds 1 januari 2026 heb je voor de aangifte van de Nederlandse erfbelasting ten minste twintig maanden na het overlijden, in plaats van acht; de inspecteur stelt de termijn vast (Successiewet, artikel 45). Dit is een termijn uit de wet, geen waarde in Peil."
     alle: "Alle wijzigingen met bron en controles"
     alleHref: "/peil/wijzigingen"
   domeinen:
     titel: "{n} kennisdomeinen"
-    intro: "Peil is ingedeeld naar de onderwerpen waar u als Nederlander of Vlaming in Frankrijk, of als eigenaar van een tweede huis, mee te maken krijgt."
+    intro: "Peil is ingedeeld naar de onderwerpen waar je als Nederlander of Vlaming in Frankrijk, of als eigenaar van een tweede huis, mee te maken krijgt."
     voorop: "vastgoed"
     parameters: "parameters"
     parameter: "parameter"
@@ -139,7 +139,7 @@ werving:
       administratie: "Onder meer paspoort en ID-kaart aanvragen vanuit Frankrijk, de herroepingstermijn en de aangifte van een overlijden."
   zoeken:
     titel: "Zelf zoeken, zelf rekenen"
-    intro: "Peil staat niet op zichzelf. U zoekt er een waarde in op, u rekent ermee in de tools, en u leest de achtergrond op Infofrankrijk."
+    intro: "Peil staat niet op zichzelf. Je zoekt er een waarde in op, je rekent ermee in de tools, en je leest de achtergrond op Infofrankrijk."
     label: "Zoek een waarde in Peil"
     placeholder: "taxe foncière, AOW, SMIC"
     knop: "Zoeken"
@@ -147,7 +147,7 @@ werving:
     frameTitel: "Zoekresultaten in Peil"
     leeswijzer:
       termen: ["fonciere"]
-      tekst: "Het tarief van de taxe foncière verschilt per gemeente. Uw bedrag staat op uw aanslag en in uw persoonlijke omgeving op impots.gouv.fr. Peil toont de landelijke grondslagen."
+      tekst: "Het tarief van de taxe foncière verschilt per gemeente. Je bedrag staat op je aanslag en in je persoonlijke omgeving op impots.gouv.fr. Peil toont de landelijke grondslagen."
       linkTekst: "Lees meer over de taxe foncière op Infofrankrijk"
       href: "https://infofrankrijk.com/?s=taxe+fonci%C3%A8re"
     tools:
@@ -161,7 +161,7 @@ werving:
       href: "/manifest/tools"
     abonnement:
       titel: "Abonnement op Infofrankrijk"
-      tekst: "Op Infofrankrijk leest u wat deze bedragen voor uw situatie betekenen. Abonnees kunnen daarnaast doorvragen bij Café Claude. Met een abonnement steunt u ook het werk achter Peil."
+      tekst: "Op Infofrankrijk lees je wat deze bedragen voor je situatie betekenen. Abonnees kunnen daarnaast doorvragen bij Café Claude. Met een abonnement steun je ook het werk achter Peil."
       knop: "Bekijk het abonnement"
       href: "https://infofrankrijk.com/abonnement/"
   telwoorden: ["nul", "een", "twee", "drie", "vier", "vijf", "zes", "zeven", "acht", "negen", "tien", "elf", "twaalf", "dertien", "veertien", "vijftien", "zestien", "zeventien", "achttien", "negentien", "twintig"]

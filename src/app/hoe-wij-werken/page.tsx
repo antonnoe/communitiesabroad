@@ -18,6 +18,7 @@ interface Sectie {
 interface HoeWijWerkenContent {
   heading: string;
   intro: string;
+  dorp?: { heading: string; tekst: string; label: string };
   bronwacht: { nacht: string; regelmatig: string };
   secties: Sectie[];
   samenvatting: { heading: string; items: { kop: string; tekst: string }[] };
@@ -54,6 +55,20 @@ export default function HoeWijWerkenPage() {
           </div>
         </div>
       </section>
+
+      {content.dorp ? (
+        <section className="bg-[#f3efec] py-12">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl">
+              <h2 className="text-3xl font-bold tracking-tight text-gray-900">{content.dorp.heading}</h2>
+              <p className="mt-4 text-lg leading-relaxed text-gray-700">{content.dorp.tekst}</p>
+            </div>
+          </div>
+          <div className="mx-auto mt-8 max-w-[1440px]">
+            <iframe src="/dorp/index.html" title={content.dorp.label} className="block w-full border-0 h-[504px] md:h-auto md:aspect-[1440/840]" loading="lazy" />
+          </div>
+        </section>
+      ) : null}
 
       {content.secties.map((s, i) => (
         <section key={s.heading} className={i % 2 === 0 ? "bg-white py-16" : "bg-primary/5 py-16"}>
