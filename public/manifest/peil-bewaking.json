@@ -1,15 +1,15 @@
 {
   "meta": {
-    "run": "2026-12-06T04:26:49.558Z",
+    "run": "2026-12-07T04:29:54.919Z",
     "droog": false,
     "samenvatting": {
-      "kandidaten": 7,
+      "kandidaten": 1,
       "waakpunten": 8,
       "voorstel_b": 0,
       "voorstel_a": 0,
-      "naar_opdrachtgever": 1,
-      "geen": 1,
-      "niet_opgehaald": 13,
+      "naar_opdrachtgever": 5,
+      "geen": 3,
+      "niet_opgehaald": 1,
       "niet_beoordeeld": 0,
       "regels_toegevoegd": 0,
       "fase_a": 0,
@@ -20,11 +20,71 @@
   },
   "besluiten": [
     {
-      "mutatie": null,
-      "parameter": "p.fr.tva.regime_drempels",
-      "naam": "Btw, drempels van het régime simplifié (RSD)",
+      "mutatie": "m.2026.0044",
+      "parameter": "p.nl.ib.ouderenkorting",
+      "naam": "Ouderenkorting",
       "titel": null,
-      "bron_url": "https://entreprendre.service-public.gouv.fr/actualites/A19171",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": "Afbouwpunt ouderenkorting € 46.577 € 1.000 -46",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel 2027 noemt wel andere niveaus voor 2027 (ouderenkorting € 1.993, afbouwpunt € 46.577, afbouwpercentage 15%), maar het is een indicatieve tabel met budgettaire effecten en geen wijzigingsbesluit of voorstel met ingangsdatum."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "1.993 euro, verminderd met 15 procent van het verzamelinkomen boven 46.577 euro",
+          "ingangsdatum": null,
+          "citaat": "Ouderenkorting € 1.993 € 100 -196",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel noemt als 'Niveau 2027' een ouderenkorting van € 1.993 met afbouwpunt € 46.577 (afwijkend van het register), maar is slechts een budgettaire indicatietabel zonder vastgestelde wettekst of ingangsdatum."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0045",
+      "parameter": "p.nl.ib.premie_volksverzekeringen",
+      "naam": "Premiepercentages volksverzekeringen",
+      "titel": null,
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De sleuteltabel 2027 geeft alleen budgettaire effecten van hypothetische maatregelen en noemt geen premiepercentages voor AOW, Anw of Wlz, dus er is geen wijziging van deze parameter."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De sleuteltabel noemt geen afzonderlijke premiepercentages voor AOW, Anw en Wlz; wel een gecombineerd tarief eerste schijf van 36,23% en een premiegrens van € 39.247 als niveau 2027, maar dat zijn budgettaire rekenniveaus en geen aangekondigde of vastgestelde wijziging van deze parameter."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0046",
+      "parameter": "p.nl.ib.tarieven_boven_aow",
+      "naam": "Tarieven box 1 boven de AOW-leeftijd",
+      "titel": null,
+      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-37022-2.html",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
@@ -32,20 +92,80 @@
           "model": "claude-sonnet-5-5",
           "fase": "a",
           "nieuwe_waarde": null,
-          "ingangsdatum": "2027-01-01",
-          "citaat": "C’est l’article 38 de la loi de finances 2025 qui supprime, à compter du 1 er janvier 2027, le régime simplifié d’imposition (RSI) en matière de TVA.",
+          "ingangsdatum": null,
+          "citaat": "€ 41.637 – 8,58% € 41.637 € 78.426 € 3.572 38,16% € 78.426 – € 17.610 49,50%",
           "citaat_klopt": true,
-          "toelichting": "De tekst meldt dat het btw-régime simplifié per 1 januari 2027 vervalt, volgens artikel 38 van de loi de finances 2025, maar noemt geen nieuwe drempelwaarde en geen publicatie met nummer en datum, dus ik kan fase b niet met een citaat onderbouwen."
+          "toelichting": "Het Belastingplan 2027 is een voorstel van wet (Kamerstuk 37022, nr. 2) dat nieuwe tarieventabellen voorstelt, waarvan de tweede waarschijnlijk art. 2.10a (AOW-leeftijd) betreft, maar het is nog niet vastgesteld en de kop van die tabel ontbreekt in de tekst."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "Het régime simplifié voor de btw wordt per 1 januari 2027 afgeschaft (behalve voor landbouwers), waarmee de RSD-drempels",
-          "ingangsdatum": "2027-01-01",
-          "citaat": "C’est l’article 38 de la loi de finances 2025 qui supprime, à compter du 1 er janvier 2027, le régime simplifié d’imposition (RSI) en matière de TVA.",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": "– € 41.637 – 8,58% € 41.637 € 78.426 € 3.572 38,16% € 78.426 – € 17.610 49,50%",
           "citaat_klopt": true,
-          "toelichting": "De afschaffing berust op artikel 38 van de loi de finances 2025 en heeft een ingangsdatum, maar de tekst noemt geen nummer of publicatiedatum in de Journal officiel en geen nieuw drempelbedrag voor deze parameter (de 1M€/1,1 M€ betreft de periodiciteit binnen het réel normal), zodat fase \"b\" volgens"
+          "toelichting": "Het wetsvoorstel Belastingplan 2027 (Kamerstuk 37022, nr. 2) stelt een nieuwe tabel voor, vermoedelijk voor artikel 2.10a (grens € 41.637, 8,58% zonder premies volksverzekeringen); het is nog niet vastgesteld en de kop van onderdeel B ontbreekt in de opgehaalde tekst, zodat de koppeling aan deze par"
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0047",
+      "parameter": "p.nl.ib.tarieven_onder_aow",
+      "naam": "Tarieven box 1 onder de AOW-leeftijd",
+      "titel": null,
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": "Tarief tweede schijf 38,16% 1%-punt 1086",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel geeft voor 2027 een tweede-schijftarief van 38,16% (nu 37,56%) en een gecombineerd eerste-schijftarief van 36,23%, maar dat is een budgettaire indicatie zonder vastgestelde regel of ingangsdatum, en het gecombineerde tarief is niet specifiek voor onder de AOW-leeftijd."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "36,23 procent eerste schijf (gecombineerd), 38,16 procent tweede schijf tot 78.426 euro, 49,50 procent toptarief; grens ",
+          "ingangsdatum": null,
+          "citaat": "Tarief eerste schijf (gecombineerd) 36,23% 1%-punt 3947\nTarief tweede schijf 38,16% 1%-punt 1086\nToptarief 49,50% 1%-punt 557",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel (versie september 2026) noemt voor 2027 andere niveaus dan het register, maar alleen als rekenbasis voor budgettaire effecten en niet als vastgestelde wetswijziging met ingangsdatum, dus hooguit een verwachte wijziging."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0048",
+      "parameter": "p.nl.ovb.tarieven",
+      "naam": "Tarieven overdrachtsbelasting",
+      "titel": null,
+      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-37022-2.html",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "7 procent voor woningen die geen hoofdverblijf van de koper worden (nu 8 procent)",
+          "ingangsdatum": null,
+          "citaat": "In artikel 14, tweede en zevende lid, wordt «8 percent» vervangen door «7 percent».",
+          "citaat_klopt": true,
+          "toelichting": "Deze tekst is een Kamerstuk met een wetsvoorstel dat in de Wet op belastingen van rechtsverkeer het 8-procenttarief voor woningen verlaagt naar 7 procent. Het is nog niet vastgesteld en de tekst noemt geen ingangsdatum."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "7 procent voor woningen die geen hoofdverblijf van de koper worden (overige tarieven ongewijzigd)",
+          "ingangsdatum": null,
+          "citaat": "In artikel 14, tweede en zevende lid, wordt «8 percent» vervangen door «7 percent».",
+          "citaat_klopt": true,
+          "toelichting": "Het wetsvoorstel (Kamerstuk 37022, nr. 2) verlaagt het tarief in artikel 14 van de Wet op belastingen van rechtsverkeer van 8 naar 7 procent; dat dit het tarief voor woningen zonder hoofdverblijf is, staat niet letterlijk in de tekst, en het fragment noemt geen ingangsdatum en is nog niet vastgestel"
         }
       ]
     }
@@ -56,78 +176,6 @@
       "naam": "SMIC, wettelijk minimumloon",
       "bron_url": null,
       "reden": "pagina wordt met JavaScript opgebouwd, de tekst staat niet in de HTML"
-    },
-    {
-      "mutatie": null,
-      "naam": "Nederlandse ID-kaart aanvragen in Frankrijk (18 jaar en ouder)",
-      "bron_url": null,
-      "reden": "HTTP 403"
-    },
-    {
-      "mutatie": null,
-      "naam": "Nederlandse ID-kaart aanvragen bij een grensgemeente of Schiphol (18 jaar en ouder)",
-      "bron_url": null,
-      "reden": "HTTP 403"
-    },
-    {
-      "mutatie": null,
-      "naam": "Nederlandse ID-kaart aanvragen in Frankrijk (18 jaar en ouder)",
-      "bron_url": null,
-      "reden": "HTTP 403"
-    },
-    {
-      "mutatie": null,
-      "naam": "Nederlandse ID-kaart aanvragen bij een grensgemeente of Schiphol (18 jaar en ouder)",
-      "bron_url": null,
-      "reden": "HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0035",
-      "naam": "Algemene heffingskorting, maximum",
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
-      "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0036",
-      "naam": "Alleenstaande ouderenkorting",
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
-      "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0038",
-      "naam": "Arbeidskorting, maximum",
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
-      "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0039",
-      "naam": "Eigenwoningforfait",
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
-      "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0040",
-      "naam": "Grens eerste schijf box 1",
-      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-37022-2.html",
-      "reden": "HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0041",
-      "naam": "Grens tweede schijf box 1",
-      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-37022-2.html",
-      "reden": "HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0042",
-      "naam": "Startpunt afbouw algemene heffingskorting",
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
-      "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0043",
-      "naam": "MKB-winstvrijstelling",
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
-      "reden": "HTTP 403; ook https://zoek.officielebekendmakingen.nl/blg-1271616.html: HTTP 403"
     }
   ]
 }
