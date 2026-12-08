@@ -98,6 +98,13 @@ html,body{margin:0;height:100%;background:#e9e3dd;font-family:Mulish,system-ui,s
 .md img{display:block;width:100%;border-radius:12px;margin-bottom:12px}
 .md h3{color:#800000}
 .pt{display:flex;gap:12px;padding:8px 0;font:700 21px/1.35 Mulish}.pt i{flex:none;width:12px;height:12px;margin-top:8px;border-radius:6px;background:#d4af37}
+.b-cta{background:#fff;border-color:#800000}
+.b-cta h2{color:#800000}
+.cta{display:flex;flex-direction:column;gap:14px;width:440px;margin-top:24px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:76px;padding:12px 20px;border-radius:18px;font:800 26px Mulish;text-decoration:none;border:3px solid #800000;color:#800000;background:#fff}
+.cta a.hoofd{background:#800000;color:#fff}
+.cta small{display:block;margin-top:2px;font:600 17px Mulish;opacity:.85}
+.cta span{display:flex;flex-direction:column;align-items:center}
 .onder{position:absolute;left:0;right:0;bottom:0;height:112px;background:#fff;border-top:1px solid rgba(0,0,0,.08);padding:14px 18px 12px;display:flex;flex-direction:column}
 .stap{font:800 11.5px Mulish;letter-spacing:.12em;text-transform:uppercase;color:#800000}
 .titel{margin:3px 0 0;font:700 19px Poppins,system-ui,sans-serif;line-height:1.25}
@@ -210,6 +217,15 @@ html,body{margin:0;height:100%;background:#e9e3dd;font-family:Mulish,system-ui,s
           <div class="pt"><i></i>Een AI-assistent die met je meekijkt</div>
         </div>
       </section>
+      <section class="band b-cta" data-b="560" id="cta">
+        <h2>En nu jij</h2>
+        <p class="reg">Alles uit deze route staat voor je klaar.</p>
+        <div class="cta">
+          <a class="hoofd" href="https://infofrankrijk.com/abonnement/"><span>Word abonnee<small>van Infofrankrijk.com</small></span></a>
+          <a href="https://infopoche.fr/"><span>Open InfoPoche<small>alles op je telefoon</small></span></a>
+          <a href="https://www.nederlanders.fr/main/authorization/signUp"><span>Word lid<small>van Nederlanders.fr, gratis</small></span></a>
+        </div>
+      </section>
     </div>
   </div>
   <div class="rand l" aria-hidden="true">&#8249;</div><div class="rand r" aria-hidden="true">&#8250;</div>
@@ -269,9 +285,10 @@ var STAPPEN=[
  {z:1,b:5,el:'draad',stap:'Een draadje',titel:'Vraag en antwoord',regel:'Leden helpen elkaar met wat ze zelf hebben meegemaakt.'},
  {z:2,b:6,el:6,stap:'DossierFrankrijk.nl',titel:'Mijn dossier',regel:'Alles wat jij nodig hebt, op één plek.'},
  {z:1,b:6,el:'mijndossier',stap:'Mijn dossier',titel:'Vers, geordend, van jou',regel:'Een signaal als iets verandert, eigen mappen en een AI-assistent.'},
- {z:3,b:-1,eind:1,stap:'Het hele proces',titel:'Van bron tot Mijn dossier',regel:'Communities Abroad, van officiële bron tot jouw dossier.'}
+ {z:3,b:-1,eind:1,stap:'Het hele proces',titel:'Van bron tot Mijn dossier',regel:'Communities Abroad, van officiële bron tot jouw dossier.'},
+ {z:2,b:7,el:7,stap:'Tot slot',titel:'En nu jij',regel:'Word abonnee, open InfoPoche of word lid van het forum.'}
 ];
-function letters(){var n=0;STAPPEN.forEach(function(s){if(s.z!==3){s.letter=String.fromCharCode(97+n)+'. ';n++}else s.letter=''})}
+function letters(){var n=0;STAPPEN.forEach(function(s){if(s.z!==3&&s.b!==7){s.letter=String.fromCharCode(97+n)+'. ';n++}else s.letter=''})}
 letters();
 var i=0,timer=null,loopt=true,vrij=null,stap=document.getElementById('stap'),titel=document.getElementById('titel'),regel=document.getElementById('regel'),hint=document.getElementById('hint');
 var aanraak=matchMedia('(pointer:coarse)').matches;
@@ -297,7 +314,7 @@ function toon(){
   if(s.z===3)toonOverzicht(-1,false);else camera();
   plan();
 }
-function plan(){clearTimeout(timer);if(loopt)timer=setTimeout(function(){i=(i+1)%STAPPEN.length;toon()},5600);}
+function plan(){clearTimeout(timer);if(loopt&&i<STAPPEN.length-1)timer=setTimeout(function(){i++;toon()},5600);}
 function stop(){if(loopt){loopt=false;clearTimeout(timer);}hint.classList.add('weg');}
 function bandInBeeld(){var k=overzichtK(),mid=(B.clientHeight/2-vrij.ty)/k,best=0,af=1e9;bands.forEach(function(b,n){var d=Math.abs(b.offsetTop+b.offsetHeight/2-mid);if(d<af){af=d;best=n}});return best;}
 function ga(d){
@@ -328,6 +345,7 @@ B.addEventListener('touchmove',function(e){
   if(vrij&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>6){sleep=true;stop();vrij.ty=t0.ty+dy;camera(true);}
 },{passive:false});
 B.addEventListener('touchend',function(e){
+  if(e.target.closest&&e.target.closest('a')){t0=null;return;}
   if(!t0){if(!e.touches.length)pin=null;return;}
   var t=e.changedTouches[0],dx=t.clientX-t0.x,dy=t.clientY-t0.y,kort=Date.now()-t0.tijd<500;t0=null;
   if(sleep){sleep=false;return;}
@@ -337,7 +355,7 @@ B.addEventListener('touchend',function(e){
 });
 B.addEventListener('gesturestart',function(e){e.preventDefault()});
 // muis en toetsen
-B.addEventListener('click',function(e){if(aanraak)return;var r=B.getBoundingClientRect();ga(e.clientX-r.left<r.width/3?-1:1);});
+B.addEventListener('click',function(e){if(aanraak||e.target.closest('a'))return;var r=B.getBoundingClientRect();ga(e.clientX-r.left<r.width/3?-1:1);});
 B.addEventListener('wheel',function(e){e.preventDefault();if(vrij){stop();vrij.ty-=e.deltaY;camera(true);}},{passive:false});
 addEventListener('keydown',function(e){if(e.key==='ArrowRight')ga(1);else if(e.key==='ArrowLeft')ga(-1);else if(e.key==='ArrowUp')zoomIn();else if(e.key==='ArrowDown')zoomUit();});
 setTimeout(function(){hint.classList.add('weg')},9000);
