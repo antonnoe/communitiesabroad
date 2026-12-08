@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DorpFrame from "@/components/dorp-frame";
 import { getContent } from "@/lib/content";
 import { getPeilWerving } from "@/lib/peil-werving";
 
@@ -65,7 +66,7 @@ export default function HoeWijWerkenPage() {
             </div>
           </div>
           <div className="mx-auto mt-8 max-w-[1440px]">
-            <iframe src="/dorp/index.html" title={content.dorp.label} className="block w-full border-0 h-[504px] md:h-auto md:aspect-[1440/840]" loading="lazy" />
+            <DorpFrame title={content.dorp.label} />
           </div>
         </section>
       ) : null}

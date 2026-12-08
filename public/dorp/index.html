@@ -38,11 +38,18 @@ html,body{margin:0;background:#f3efec;overflow:hidden}
 .klik:hover,.klik:focus-visible{outline-color:#d4af37 !important;background:rgba(212,175,55,.12)}
 #hint{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:20px;background:#800000;color:#fff;font:700 14px Mulish,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2);pointer-events:none;transition:opacity .6s}
 #hint i{width:12px;height:12px;border-radius:6px;background:#d4af37;display:inline-block}
-body.mobiel{overflow:hidden}
-body.mobiel #rol{overflow-x:auto;-webkit-overflow-scrolling:touch}
+html.staand,body.staand{overflow:auto}
+#staand{display:none;padding:56px 0 16px}
+body.staand #rol{display:none}
+body.staand #staand{display:block}
+.venster{position:relative;overflow:hidden;margin:0 auto;border-radius:14px;background:#f8f2ea;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.venster>.vbinnen{position:absolute;left:0;top:0;width:1440px;height:960px;transform-origin:0 0}
+.pijl{display:block;margin:0 auto;width:4px;height:34px}
+.staand-voet{margin:14px 16px 0;font:italic 400 13px/1.5 Mulish,system-ui,sans-serif;color:#6b4a40}
 @media (prefers-reduced-motion:reduce){.klik.gebouw::after{animation:none}}
 </style></head><body>
 <div id="hint"><i></i><span>Klik op een gebouw</span></div>
+<div id="staand" aria-label="Het dorp, van de Franse bronnen tot Le dossier"></div>
 <div id="rol"><div id="schaal"><div style="width: 1440px; height: 960px; box-sizing: border-box; position: relative; overflow: hidden; background: linear-gradient(#f8f2ea 0%, #f3efec 73%, #e6ded6 73%, #e6ded6 100%)">
 
 
@@ -329,24 +336,47 @@ body.mobiel #rol{overflow-x:auto;-webkit-overflow-scrolling:touch}
 <script>
 (function(){
 var rol=document.getElementById('rol'),s=document.getElementById('schaal'),hint=document.getElementById('hint'),TOP=120,H=840;
-function pas(){
-  var w=document.documentElement.clientWidth,mobiel=w<760,k=mobiel?.6:w/1440;
-  document.body.classList.toggle('mobiel',mobiel);
-  s.style.transform='scale('+k+') translateY(-'+TOP+'px)';
-  s.style.width='1440px';
-  rol.style.height=Math.ceil(H*k)+'px';
-  rol.firstElementChild.style.marginRight=mobiel?((1440*k)-1440)+'px':'0';
-  hint.lastElementChild.textContent=mobiel?'Tik op een gebouw, veeg opzij':'Klik op een gebouw';
-  if(mobiel&&!pas.gezet){rol.scrollLeft=(1440*k-w)/2;pas.gezet=1;}
-  try{parent.postMessage({bron:'dorp',type:'hoogte',hoogte:Math.ceil(H*k)},'*')}catch(e){}
+var VENSTERS=[[0,0,250,430],[1055,12,362,212],[380,10,540,290],[935,250,180,195],[280,415,460,320],[785,440,320,295],[1170,435,240,300]];
+var staand=document.getElementById('staand'),gebouwd=0;
+function bouwStaand(w){
+  staand.innerHTML='';var bron=s.firstElementChild;
+  VENSTERS.forEach(function(v,i){
+    var k=Math.min(1.5,(w-24)/v[2]),d=document.createElement('div');d.className='venster';
+    d.style.width=Math.round(v[2]*k)+'px';d.style.height=Math.round(v[3]*k)+'px';
+    var b=document.createElement('div');b.className='vbinnen';
+    b.style.transform='scale('+k+') translate('+(-v[0])+'px,'+(-(v[1]+TOP))+'px)';
+    var c=bron.cloneNode(true);
+    c.querySelectorAll('[id]').forEach(function(e){e.id=e.id+'-v'+i});
+    c.querySelectorAll('[clip-path]').forEach(function(e){e.setAttribute('clip-path',e.getAttribute('clip-path').replace(/#([\w-]+)/,'#$1-v'+i))});
+    var voet=c.querySelector('p[style*="bottom"]');if(voet)voet.remove();
+    b.appendChild(c);d.appendChild(b);staand.appendChild(d);
+    if(i<VENSTERS.length-1){var p=document.createElementNS('http://www.w3.org/2000/svg','svg');p.setAttribute('class','pijl');p.setAttribute('viewBox','0 0 4 34');p.setAttribute('aria-hidden','true');p.innerHTML='<line x1="2" y1="0" x2="2" y2="34" stroke="#800000" stroke-width="3" stroke-dasharray="6 6" class="stroom"/>';staand.appendChild(p);}
+  });
+  var oud=bron.querySelector('p[style*="bottom"]');
+  if(oud){var q=document.createElement('p');q.className='staand-voet';q.textContent=oud.textContent;staand.appendChild(q);}
+  if(nieuw)staand.querySelectorAll('a[target]').forEach(function(a){a.target='_blank';a.rel='noopener'});
+  vulTellers();
 }
+function pas(){
+  var w=document.documentElement.clientWidth,mobiel=w<760,k=w/1440;
+  document.body.classList.toggle('staand',mobiel);document.documentElement.classList.toggle('staand',mobiel);
+  hint.lastElementChild.textContent=mobiel?'Tik op een gebouw':'Klik op een gebouw';
+  var h;
+  if(mobiel){if(gebouwd!==w){bouwStaand(w);gebouwd=w;}h=staand.offsetHeight;}
+  else{s.style.transform='scale('+k+') translateY(-'+TOP+'px)';rol.style.height=Math.ceil(H*k)+'px';h=Math.ceil(H*k);}
+  try{parent.postMessage({bron:'dorp',type:'hoogte',hoogte:h},'*')}catch(e){}
+}
+var nieuw=/[?&]nieuw=1/.test(location.search);
+if(nieuw)document.querySelectorAll('a[target="_top"]').forEach(function(a){a.target='_blank';a.rel='noopener'});
+var tellerData=null;
+function vulTellers(){if(!tellerData)return;document.querySelectorAll('[data-teller]').forEach(function(e){var v=tellerData[e.dataset.teller];if(typeof v==='number')e.textContent=v.toLocaleString('nl-NL');});}
 document.querySelectorAll('.klik').forEach(function(a){if(parseInt(a.style.top,10)<640)a.classList.add('gebouw');});
 pas();addEventListener('resize',pas);
-setTimeout(function(){['scroll','pointerdown'].forEach(function(n){rol.addEventListener(n,function(){hint.style.opacity='0'},{passive:true,once:true})})},300);
+setTimeout(function(){['scroll','pointerdown'].forEach(function(n){addEventListener(n,function(){hint.style.opacity='0'},{passive:true,once:true})})},300);
 setTimeout(function(){hint.style.opacity='0'},7000);
 fetch('https://savoirfrance.fr/api/depot').then(function(r){return r.json()}).then(function(j){
   if(!j||!j.ok||!j.data)return;
-  document.querySelectorAll('[data-teller]').forEach(function(e){var v=j.data[e.dataset.teller];if(typeof v==='number')e.textContent=v.toLocaleString('nl-NL');});
+  tellerData=j.data;vulTellers();
 }).catch(function(){});
 })();
 </script>
