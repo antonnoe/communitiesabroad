@@ -1,18 +1,18 @@
 {
   "meta": {
-    "run": "2026-12-07T04:29:54.919Z",
+    "run": "2026-12-08T13:49:31.424Z",
     "droog": false,
     "samenvatting": {
       "kandidaten": 1,
       "waakpunten": 8,
       "voorstel_b": 0,
-      "voorstel_a": 0,
+      "voorstel_a": 2,
       "naar_opdrachtgever": 5,
-      "geen": 3,
-      "niet_opgehaald": 1,
+      "geen": 2,
+      "niet_opgehaald": 0,
       "niet_beoordeeld": 0,
-      "regels_toegevoegd": 0,
-      "fase_a": 0,
+      "regels_toegevoegd": 1,
+      "fase_a": 1,
       "fase_b": 0,
       "fase_c": 0
     },
@@ -20,9 +20,9 @@
   },
   "besluiten": [
     {
-      "mutatie": "m.2026.0044",
-      "parameter": "p.nl.ib.ouderenkorting",
-      "naam": "Ouderenkorting",
+      "mutatie": "m.2026.0061",
+      "parameter": "p.nl.box2.tarieven",
+      "naam": "Tarieven box 2",
       "titel": null,
       "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
@@ -33,26 +33,56 @@
           "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": "Afbouwpunt ouderenkorting € 46.577 € 1.000 -46",
+          "citaat": "Tarief lage schijf 24,50% 1%-punt 139",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel 2027 noemt wel andere niveaus voor 2027 (ouderenkorting € 1.993, afbouwpunt € 46.577, afbouwpercentage 15%), maar het is een indicatieve tabel met budgettaire effecten en geen wijzigingsbesluit of voorstel met ingangsdatum."
+          "toelichting": "De sleuteltabel is een budgettaire indicatie die de 2027-niveaus van box 2 weergeeft (24,5% en 31%, ongewijzigd), zonder een wijziging van de tarieven aan te kondigen of vast te stellen; het schijfgrensbedrag van € 69.703 is een niveau in de tabel, geen voorgestelde wijziging."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "1.993 euro, verminderd met 15 procent van het verzamelinkomen boven 46.577 euro",
+          "nieuwe_waarde": "24,5 procent tot en met 69.703 euro, 31 procent daarboven (niveau 2027 volgens sleuteltabel)",
           "ingangsdatum": null,
-          "citaat": "Ouderenkorting € 1.993 € 100 -196",
+          "citaat": "Schijfgrens op € 69.703",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel noemt als 'Niveau 2027' een ouderenkorting van € 1.993 met afbouwpunt € 46.577 (afwijkend van het register), maar is slechts een budgettaire indicatietabel zonder vastgestelde wettekst of ingangsdatum."
+          "toelichting": "De sleuteltabel 2027 noemt voor box 2 een schijfgrens van € 69.703 (tarieven 24,50% en 31,00% ongewijzigd), maar dit is een budgettaire indicatietabel en geen vastgestelde regel met ingangsdatum; het is waarschijnlijk een verwachte indexatie."
         }
       ]
     },
     {
-      "mutatie": "m.2026.0045",
-      "parameter": "p.nl.ib.premie_volksverzekeringen",
-      "naam": "Premiepercentages volksverzekeringen",
+      "mutatie": "m.2026.0062",
+      "parameter": "p.nl.box3.heffingsvrij_alleenstaand",
+      "naam": "Heffingsvrij vermogen box 3, alleenstaand",
+      "titel": null,
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "60.098 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "Heffingsvrij vermogen € 60.098 € 1.000 -16",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel 2027 noemt voor 2027 een heffingsvrij vermogen van € 60.098 (het register heeft 59.357), maar het is een budgettaire indicatie en geen vastgestelde wet of regeling."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "60.098 euro",
+          "ingangsdatum": null,
+          "citaat": "Heffingsvrij vermogen € 60.098 € 1.000 -16",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel (versie september 2026) noemt voor 2027 een niveau van € 60.098, anders dan de huidige € 59.357, maar het is een budgettaire indicatietabel en geen gepubliceerde vaststelling met ingangsdatum."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0063",
+      "parameter": "p.nl.box3.heffingsvrij_partners",
+      "naam": "Heffingsvrij vermogen box 3, partners",
       "titel": null,
       "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
@@ -65,7 +95,7 @@
           "ingangsdatum": null,
           "citaat": null,
           "citaat_klopt": false,
-          "toelichting": "De sleuteltabel 2027 geeft alleen budgettaire effecten van hypothetische maatregelen en noemt geen premiepercentages voor AOW, Anw of Wlz, dus er is geen wijziging van deze parameter."
+          "toelichting": "De sleuteltabel noemt alleen het heffingsvrij vermogen box 3 voor een enkele belastingplichtige (€ 60.098, budgettaire sleutel) en geen waarde voor partners of een wijziging daarvan."
         },
         {
           "door": "auditor-2",
@@ -73,46 +103,16 @@
           "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": null,
-          "citaat_klopt": false,
-          "toelichting": "De sleuteltabel noemt geen afzonderlijke premiepercentages voor AOW, Anw en Wlz; wel een gecombineerd tarief eerste schijf van 36,23% en een premiegrens van € 39.247 als niveau 2027, maar dat zijn budgettaire rekenniveaus en geen aangekondigde of vastgestelde wijziging van deze parameter."
+          "citaat": "Heffingsvrij vermogen € 60.098 € 1.000 -16",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel noemt alleen een niveau voor 2027 van € 60.098 per persoon als basis voor budgettaire sleutels, zegt niet letterlijk dat de waarde wijzigt en noemt geen bedrag voor partners, dus daarvoor zou een (niet toegestane) afleiding nodig zijn."
         }
       ]
     },
     {
-      "mutatie": "m.2026.0046",
-      "parameter": "p.nl.ib.tarieven_boven_aow",
-      "naam": "Tarieven box 1 boven de AOW-leeftijd",
-      "titel": null,
-      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-37022-2.html",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "a",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": "€ 41.637 – 8,58% € 41.637 € 78.426 € 3.572 38,16% € 78.426 – € 17.610 49,50%",
-          "citaat_klopt": true,
-          "toelichting": "Het Belastingplan 2027 is een voorstel van wet (Kamerstuk 37022, nr. 2) dat nieuwe tarieventabellen voorstelt, waarvan de tweede waarschijnlijk art. 2.10a (AOW-leeftijd) betreft, maar het is nog niet vastgesteld en de kop van die tabel ontbreekt in de tekst."
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": "– € 41.637 – 8,58% € 41.637 € 78.426 € 3.572 38,16% € 78.426 – € 17.610 49,50%",
-          "citaat_klopt": true,
-          "toelichting": "Het wetsvoorstel Belastingplan 2027 (Kamerstuk 37022, nr. 2) stelt een nieuwe tabel voor, vermoedelijk voor artikel 2.10a (grens € 41.637, 8,58% zonder premies volksverzekeringen); het is nog niet vastgesteld en de kop van onderdeel B ontbreekt in de opgehaalde tekst, zodat de koppeling aan deze par"
-        }
-      ]
-    },
-    {
-      "mutatie": "m.2026.0047",
-      "parameter": "p.nl.ib.tarieven_onder_aow",
-      "naam": "Tarieven box 1 onder de AOW-leeftijd",
+      "mutatie": "m.2026.0065",
+      "parameter": "p.nl.erf.tarieven",
+      "naam": "Tarieven erfbelasting",
       "titel": null,
       "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
@@ -120,62 +120,55 @@
         {
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
-          "fase": "a",
+          "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": "Tarief tweede schijf 38,16% 1%-punt 1086",
-          "citaat_klopt": true,
-          "toelichting": "De sleuteltabel geeft voor 2027 een tweede-schijftarief van 38,16% (nu 37,56%) en een gecombineerd eerste-schijftarief van 36,23%, maar dat is een budgettaire indicatie zonder vastgestelde regel of ingangsdatum, en het gecombineerde tarief is niet specifiek voor onder de AOW-leeftijd."
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De tekst is een sleuteltabel met budgettaire effecten, geen aankondiging of vaststelling van een wijziging; de tarieven (10/20, 18/36, 30/40 procent) blijven gelijk en de genoemde schijfgrens van € 162.795 is alleen het uitgangsniveau voor 2027."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "36,23 procent eerste schijf (gecombineerd), 38,16 procent tweede schijf tot 78.426 euro, 49,50 procent toptarief; grens ",
+          "nieuwe_waarde": "Schijfgrens 162.795 euro (niveau 2027); tarieven ongewijzigd: partner en kinderen 10/20 procent, (achter)kleinkinderen 1",
           "ingangsdatum": null,
-          "citaat": "Tarief eerste schijf (gecombineerd) 36,23% 1%-punt 3947\nTarief tweede schijf 38,16% 1%-punt 1086\nToptarief 49,50% 1%-punt 557",
+          "citaat": "Schijfgrens op € 162.795",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel (versie september 2026) noemt voor 2027 andere niveaus dan het register, maar alleen als rekenbasis voor budgettaire effecten en niet als vastgestelde wetswijziging met ingangsdatum, dus hooguit een verwachte wijziging."
+          "toelichting": "De budgettaire sleuteltabel noemt als niveau voor 2027 een schijfgrens van € 162.795 in plaats van € 158.669, met dezelfde tarieven, maar is een indicatieve bijlage en geen vaststelling met een ingangsdatum, dus hooguit een verwachte (indexatie)wijziging."
         }
       ]
     },
     {
-      "mutatie": "m.2026.0048",
-      "parameter": "p.nl.ovb.tarieven",
-      "naam": "Tarieven overdrachtsbelasting",
+      "mutatie": "m.2026.0066",
+      "parameter": "p.nl.ib.aftrektarief_hypotheekrente",
+      "naam": "Maximaal aftrektarief hypotheekrente",
       "titel": null,
-      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-37022-2.html",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "7 procent voor woningen die geen hoofdverblijf van de koper worden (nu 8 procent)",
+          "fase": "geen",
+          "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": "In artikel 14, tweede en zevende lid, wordt «8 percent» vervangen door «7 percent».",
-          "citaat_klopt": true,
-          "toelichting": "Deze tekst is een Kamerstuk met een wetsvoorstel dat in de Wet op belastingen van rechtsverkeer het 8-procenttarief voor woningen verlaagt naar 7 procent. Het is nog niet vastgesteld en de tekst noemt geen ingangsdatum."
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De sleuteltabel 2027 geeft alleen budgettaire sleutels met een aftrektarief van 38,16% als niveau en kondigt geen wijziging van het maximale aftrektarief hypotheekrente aan."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "7 procent voor woningen die geen hoofdverblijf van de koper worden (overige tarieven ongewijzigd)",
+          "nieuwe_waarde": "38,16 procent",
           "ingangsdatum": null,
-          "citaat": "In artikel 14, tweede en zevende lid, wordt «8 percent» vervangen door «7 percent».",
+          "citaat": "Aftrektarief tariefmaatregel (a) 38,16% 1%-punt -191",
           "citaat_klopt": true,
-          "toelichting": "Het wetsvoorstel (Kamerstuk 37022, nr. 2) verlaagt het tarief in artikel 14 van de Wet op belastingen van rechtsverkeer van 8 naar 7 procent; dat dit het tarief voor woningen zonder hoofdverblijf is, staat niet letterlijk in de tekst, en het fragment noemt geen ingangsdatum en is nog niet vastgestel"
+          "toelichting": "De sleuteltabel noemt als niveau voor 2027 een aftrektarief van 38,16% (afwijkend van de geregistreerde 37,56%), maar dit is een budgettaire indicatie en geen vastgestelde regel met ingangsdatum, en de tekst zegt niet letterlijk dat het tarief wijzigt."
         }
       ]
     }
   ],
-  "niet_opgehaald": [
-    {
-      "mutatie": null,
-      "naam": "SMIC, wettelijk minimumloon",
-      "bron_url": null,
-      "reden": "pagina wordt met JavaScript opgebouwd, de tekst staat niet in de HTML"
-    }
-  ]
+  "niet_opgehaald": []
 }
