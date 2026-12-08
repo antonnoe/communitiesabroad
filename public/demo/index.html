@@ -53,9 +53,9 @@ html,body{margin:0;height:100%;background:#e9e3dd;font-family:Mulish,system-ui,s
 .meters h3{grid-column:1/-1;margin:0;color:#d4af37}
 .meter b{display:block;font:700 58px Poppins,system-ui,sans-serif;color:#f5d77a;line-height:1}
 .meter span{display:block;margin-top:6px;font:600 19px/1.3 Mulish;color:#e9dfc8}
-.domeinen{width:660px;margin-top:22px;text-align:left}.domeinen:empty{display:none}
-.dom{display:flex;align-items:center;gap:12px;margin-top:7px;font:600 18px Mulish}
-.dom i{display:block;height:12px;border-radius:6px;background:#d4af37}.dom em{font-style:normal;width:250px;flex:none;color:#e9dfc8}
+.domeinen{width:520px;margin-top:22px;text-align:left}.domeinen:empty{display:none}
+.dom{display:flex;align-items:center;gap:10px;margin-top:8px;font:700 19px Mulish}
+.dom i{display:block;height:12px;border-radius:6px;background:#d4af37}.dom em{font-style:normal;width:230px;flex:none;color:#e9dfc8}
 .b-atelier{background:#fbefe4;color:#7a3b12;border-color:#d9772b}
 .vragen{width:640px;background:#fff;border:2px solid rgba(217,119,43,.5)}
 .vragen h3{color:#d9772b}
@@ -255,22 +255,24 @@ function rect(id){
 }
 var STAPPEN=[
  {z:3,b:-1,stap:'Het hele proces',titel:'Van bron tot Mijn dossier',regel:'Honderden officiële bronnen worden stap voor stap één persoonlijk dossier.'},
- {z:2,b:0,el:0,stap:'a. De bronnen',titel:'Franse bronnen',regel:'Alleen officiële en open bronnen. Geen forum, geen hoorzeggen.'},
- {z:2,b:1,el:1,stap:'b. De datahub',titel:'Peil, Le dépôt',regel:'Hier komen de bronnen binnen. Elke bron waarop een tool rust, wordt elke dag gecontroleerd.'},
- {z:1,b:1,el:'meters',stap:'c. Vandaag gemeten',titel:'Live uit Peil',regel:'Deze cijfers komen vandaag uit de metingen, niet uit een folder.'},
- {z:2,b:2,el:2,stap:"d. L'atelier",titel:'Waar ideeën ontstaan',regel:'Vragen en problemen van leden zijn de grondstof.'},
- {z:1,b:2,el:'vragen',stap:'e. Vragen van leden',titel:'Echte vragen uit het forum',regel:'Per onderwerp verzameld op Nederlanders.fr.'},
- {z:2,b:3,el:3,stap:"f. L'usine",titel:'Tools bouwen en testen',regel:'Gecontroleerde data wordt een tool die je zonder uitleg gebruikt.'},
- {z:1,b:3,el:'bouw',stap:'g. Bouwen',titel:'Van API naar gebruikersreis',regel:'Data uit Peil, rekenregels met bron en datum, schermen en de reis van vraag tot uitkomst.'},
- {z:1,b:3,el:'testen',stap:'h. Testen',titel:'Live getest',regel:'Elke tool wordt live gekeurd, door een ander dan de bouwer.'},
- {z:2,b:4,el:4,stap:'i. De kennishubs',titel:'Infofrankrijk en InfoPoche',regel:'Hier vind je de artikelen, dossiers en tools.'},
- {z:1,b:4,el:'siab',stap:'j. Service in a box',titel:'Echte vragen, echte oplossingen',regel:'Elke tool in een eigen doos met zes kanten. Een klik opent eerst de doos.'},
- {z:2,b:5,el:5,stap:'k. Het forum',titel:'Nederlanders.fr',regel:'Ervaringen, korte verhalen en vragen van leden.'},
- {z:1,b:5,el:'draad',stap:'l. Een draadje',titel:'Vraag en antwoord',regel:'Leden helpen elkaar met wat ze zelf hebben meegemaakt.'},
- {z:2,b:6,el:6,stap:'m. DossierFrankrijk.nl',titel:'Mijn dossier',regel:'Alles wat jij nodig hebt, op één plek.'},
- {z:1,b:6,el:'mijndossier',stap:'n. Mijn dossier',titel:'Vers, geordend, van jou',regel:'Een signaal als iets verandert, eigen mappen en een AI-assistent.'},
+ {z:2,b:0,el:0,stap:'De bronnen',titel:'Franse bronnen',regel:'Alleen officiële en open bronnen. Geen forum, geen hoorzeggen.'},
+ {z:2,b:1,el:1,stap:'De datahub',titel:'Peil, Le dépôt',regel:'Hier komen de bronnen binnen. Elke bron waarop een tool rust, wordt elke dag gecontroleerd.'},
+ {z:1,b:1,el:'meters',stap:'Vandaag gemeten',titel:'Live uit Peil',regel:'Deze cijfers komen vandaag uit de metingen, niet uit een folder.'},
+ {z:2,b:2,el:2,stap:"L'atelier",titel:'Waar ideeën ontstaan',regel:'Vragen en problemen van leden zijn de grondstof.'},
+ {z:1,b:2,el:'vragen',stap:'Vragen van leden',titel:'Echte vragen uit het forum',regel:'Per onderwerp verzameld op Nederlanders.fr.'},
+ {z:2,b:3,el:3,stap:"L'usine",titel:'Tools bouwen en testen',regel:'Gecontroleerde data wordt een tool die je zonder uitleg gebruikt.'},
+ {z:1,b:3,el:'bouw',stap:'Bouwen',titel:'Van API naar gebruikersreis',regel:'Data uit Peil, rekenregels met bron en datum, schermen en de reis van vraag tot uitkomst.'},
+ {z:1,b:3,el:'testen',stap:'Testen',titel:'Live getest',regel:'Elke tool wordt live gekeurd, door een ander dan de bouwer.'},
+ {z:2,b:4,el:4,stap:'De kennishubs',titel:'Infofrankrijk en InfoPoche',regel:'Hier vind je de artikelen, dossiers en tools.'},
+ {z:1,b:4,el:'siab',stap:'Service in a box',titel:'Echte vragen, echte oplossingen',regel:'Elke tool in een eigen doos met zes kanten. Een klik opent eerst de doos.'},
+ {z:2,b:5,el:5,stap:'Het forum',titel:'Nederlanders.fr',regel:'Ervaringen, korte verhalen en vragen van leden.'},
+ {z:1,b:5,el:'draad',stap:'Een draadje',titel:'Vraag en antwoord',regel:'Leden helpen elkaar met wat ze zelf hebben meegemaakt.'},
+ {z:2,b:6,el:6,stap:'DossierFrankrijk.nl',titel:'Mijn dossier',regel:'Alles wat jij nodig hebt, op één plek.'},
+ {z:1,b:6,el:'mijndossier',stap:'Mijn dossier',titel:'Vers, geordend, van jou',regel:'Een signaal als iets verandert, eigen mappen en een AI-assistent.'},
  {z:3,b:-1,eind:1,stap:'Het hele proces',titel:'Van bron tot Mijn dossier',regel:'Communities Abroad, van officiële bron tot jouw dossier.'}
 ];
+function letters(){var n=0;STAPPEN.forEach(function(s){if(s.z!==3){s.letter=String.fromCharCode(97+n)+'. ';n++}else s.letter=''})}
+letters();
 var i=0,timer=null,loopt=true,vrij=null,stap=document.getElementById('stap'),titel=document.getElementById('titel'),regel=document.getElementById('regel'),hint=document.getElementById('hint');
 var aanraak=matchMedia('(pointer:coarse)').matches;
 if(!aanraak){document.getElementById('h-veeg').textContent='Pijltjestoetsen: verder of terug.';document.getElementById('h-tik').textContent='Of klik rechts voor verder, links voor terug.';document.getElementById('h-zoom').textContent='Omhoog en omlaag: in- en uitzoomen.';document.getElementById('h-sleep').textContent='Scroll om rond te kijken.';}
@@ -291,7 +293,7 @@ function toonOverzicht(opBand,label){
 }
 function toon(){
   var s=STAPPEN[i];vrij=null;document.getElementById('h-sleeprij').hidden=true;
-  stap.textContent=s.stap;titel.textContent=s.titel;regel.textContent=s.regel;
+  stap.textContent=s.letter+s.stap;titel.textContent=s.titel;regel.textContent=s.regel;
   if(s.z===3)toonOverzicht(-1,false);else camera();
   plan();
 }
@@ -345,8 +347,13 @@ fetch('https://savoirfrance.fr/api/depot').then(function(r){return r.json()}).th
   if(!j||!j.ok||!j.data)return;var d=j.data;
   if(d.measuredAt)document.getElementById('gemeten').textContent='Vandaag gemeten, '+new Date(d.measuredAt).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});
   document.querySelectorAll('[data-t]').forEach(function(e){var v=d[e.dataset.t];if(typeof v==='number')e.textContent=v.toLocaleString('nl-NL')});
-  if(Array.isArray(d.perDomein)){var dom=document.getElementById('domeinen'),max=Math.max.apply(null,d.perDomein.map(function(x){return x.count}));
-    d.perDomein.slice(0,5).forEach(function(x){var r=document.createElement('div');r.className='dom';var em=document.createElement('em');em.textContent=x.key;var b=document.createElement('i');b.style.width=Math.round(x.count/max*360)+'px';var n=document.createElement('span');n.textContent=x.count;r.append(em,b,n);dom.appendChild(r)});}
+  if(Array.isArray(d.perDomein)){var dom=document.getElementById('domeinen'),kop=document.createElement('h3');kop.textContent='Databronnen per kennisdomein';kop.style.cssText='margin:0 0 6px;font:800 16px Mulish;letter-spacing:.12em;text-transform:uppercase;color:#d4af37';dom.appendChild(kop);var max=Math.max.apply(null,d.perDomein.map(function(x){return x.count}));
+    d.perDomein.forEach(function(x){var r=document.createElement('div');r.className='dom';var em=document.createElement('em');em.textContent=x.key;var b=document.createElement('i');b.style.width=Math.round(x.count/max*200)+'px';var n=document.createElement('span');n.textContent=x.count;r.append(em,b,n);dom.appendChild(r)});}
+  if(Array.isArray(d.perDomein)&&d.perDomein.length&&!STAPPEN.some(function(x){return x.el==='domeinen'})){
+    var na=STAPPEN.findIndex(function(x){return x.el==='meters'})+1;
+    STAPPEN.splice(na,0,{z:1,b:1,el:'domeinen',stap:'Per kennisdomein',titel:'Waar de databronnen over gaan',regel:'De databronnen in de vitrine van Peil, per kennisdomein geteld.'});
+    if(i>=na)i++;letters();
+  }
   stapel();vallen();camera();
 }).catch(function(){});
 Promise.all([fetch('https://tooldozen.vercel.app/dozen.json').then(function(r){return r.json()}),fetch('https://antonnoe-antons-cockpit-private.vercel.app/api/tooldozen/zichtbaar').then(function(r){return r.ok?r.json():{verborgen:[]}}).catch(function(){return {verborgen:[]}})]).then(function(a){
