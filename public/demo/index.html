@@ -10,12 +10,30 @@ html,body{margin:0;height:100%;background:#e9e3dd;font-family:Mulish,system-ui,s
 @media (max-width:600px){.wrap{padding:0}.tel{width:100vw!important;height:100svh!important;border-radius:0!important}}
 .toelicht{max-width:390px;margin:0 0 12px;font:600 13px/1.5 Mulish;color:#6b4a40;text-align:center}
 .tel{position:relative;width:min(1100px,100vw - 36px);height:min(840px,100svh - 36px);border-radius:28px;overflow:hidden;background:#f6f1ec;box-shadow:0 18px 50px rgba(0,0,0,.25);touch-action:pan-y}
-.zoom{position:absolute;left:0;right:0;top:0;height:52px;padding:12px;background:#f6f1ec;border-bottom:1px solid rgba(0,0,0,.06);z-index:3;display:flex;gap:6px}
-.zoom span{padding:5px 10px;border-radius:12px;background:#fff;font:800 12px Mulish;color:#8a8580;border:1px solid rgba(0,0,0,.08)}
-.zoom span.aan{background:#800000;color:#fff}
-.flits{position:absolute;right:12px;top:11px;z-index:4;padding:6px 12px;border-radius:14px;background:#1b1b1d;color:#d4af37;font:800 12px Mulish;letter-spacing:.12em;opacity:0;transition:opacity .3s}
-.flits.zie{opacity:1}
-.buhne{position:absolute;left:0;top:52px;right:0;bottom:150px;overflow:hidden}
+.buhne{position:absolute;left:0;top:0;right:0;bottom:112px;overflow:hidden;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.hint{position:absolute;left:50%;bottom:126px;transform:translateX(-50%);z-index:5;width:min(330px,calc(100% - 28px));padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 24px rgba(128,0,0,.10);border:1px solid rgba(128,0,0,.12);pointer-events:none;transition:opacity .6s}
+.hint.weg{opacity:0}
+.hint .r{display:flex;align-items:center;gap:12px;padding:5px 0;font:700 14px/1.3 Mulish;color:#3d2a20}
+.hint .ic{flex:none;width:46px;height:46px;border-radius:23px;background:rgba(128,0,0,.10);display:flex;align-items:center;justify-content:center}
+.rand{position:absolute;top:50%;z-index:4;width:34px;height:34px;margin-top:-17px;border-radius:17px;background:rgba(255,255,255,.55);color:rgba(128,0,0,.55);font:800 22px/32px Mulish;text-align:center;pointer-events:none}
+.rand.l{left:8px}.rand.r{right:8px}
+.click-ripple{fill:none;stroke:#800000;stroke-width:2.2;transform-origin:18px 16px;animation:clickRipple 1.8s cubic-bezier(.22,1,.36,1) infinite}
+.click-cursor{fill:#800000;stroke:#fff;stroke-width:1.5;stroke-linejoin:round;transform-origin:18px 16px;animation:clickPress 1.8s ease-in-out infinite}
+@keyframes clickPress{0%,20%,45%,100%{transform:translate(0,0) scale(1)}32%{transform:translate(1px,2px) scale(.88)}}
+@keyframes clickRipple{0%,28%{opacity:0;transform:scale(.3)}35%{opacity:.9;transform:scale(.5)}85%,100%{opacity:0;transform:scale(2.2)}}
+.swipe-track{stroke:rgba(128,0,0,.35);stroke-width:2;stroke-linecap:round}
+.swipe-arrow-left,.swipe-arrow-right{fill:none;stroke:#800000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.swipe-arrow-left{animation:arrowLeftPulse 2.2s ease-in-out infinite}.swipe-arrow-right{animation:arrowRightPulse 2.2s ease-in-out infinite}
+.swipe-handle{animation:swipeGlide 2.2s ease-in-out infinite}.swipe-halo{fill:rgba(128,0,0,.12)}.swipe-dot{fill:#800000}
+@keyframes swipeGlide{0%,100%{transform:translateX(0)}25%{transform:translateX(14px)}75%{transform:translateX(-14px)}}
+@keyframes arrowRightPulse{0%,60%,100%{opacity:.35;transform:translateX(0)}25%{opacity:1;transform:translateX(3px)}}
+@keyframes arrowLeftPulse{0%,40%,100%{opacity:.35;transform:translateX(0)}75%{opacity:1;transform:translateX(-3px)}}
+.knijp-a{animation:knijpA 2.4s ease-in-out infinite}.knijp-b{animation:knijpB 2.4s ease-in-out infinite}
+@keyframes knijpA{0%,100%{transform:translate(0,0)}50%{transform:translate(-7px,7px)}}
+@keyframes knijpB{0%,100%{transform:translate(0,0)}50%{transform:translate(7px,-7px)}}
+.sleep{animation:sleepY 2.2s ease-in-out infinite}
+@keyframes sleepY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.click-ripple,.click-cursor,.swipe-handle,.swipe-arrow-left,.swipe-arrow-right,.knijp-a,.knijp-b,.sleep{animation:none}}
 .wereld{position:absolute;left:0;top:0;width:1000px;transform-origin:0 0;transition:transform 1.4s cubic-bezier(.65,0,.35,1)}
 .trechter{position:absolute;left:0;top:0;pointer-events:none}
 .deeltje{position:absolute;left:497px;width:8px;height:8px;border-radius:4px;background:#d4af37;opacity:0}
@@ -80,19 +98,13 @@ html,body{margin:0;height:100%;background:#e9e3dd;font-family:Mulish,system-ui,s
 .md img{display:block;width:100%;border-radius:12px;margin-bottom:12px}
 .md h3{color:#800000}
 .pt{display:flex;gap:12px;padding:8px 0;font:700 21px/1.35 Mulish}.pt i{flex:none;width:12px;height:12px;margin-top:8px;border-radius:6px;background:#d4af37}
-.onder{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;border-top:1px solid rgba(0,0,0,.08);padding:14px 18px 12px;display:flex;flex-direction:column}
+.onder{position:absolute;left:0;right:0;bottom:0;height:112px;background:#fff;border-top:1px solid rgba(0,0,0,.08);padding:14px 18px 12px;display:flex;flex-direction:column}
 .stap{font:800 11.5px Mulish;letter-spacing:.12em;text-transform:uppercase;color:#800000}
 .titel{margin:3px 0 0;font:700 19px Poppins,system-ui,sans-serif;line-height:1.25}
 .regel{margin:4px 0 0;font:400 14px/1.45 Mulish;color:#3d4346}
-.knoppen{margin-top:auto;display:flex;align-items:center;gap:8px}
-.knoppen button{min-width:44px;height:44px;border-radius:22px;border:1px solid rgba(128,0,0,.25);background:#fff;color:#800000;font:800 18px Mulish;cursor:pointer}
-.stippen{flex:1;display:flex;justify-content:center;gap:4px}
-.stippen i{width:6px;height:6px;border-radius:3px;background:#d9d3cd}.stippen i.aan{background:#800000;width:14px}
 </style></head><body>
 <div class="wrap">
 <div class="tel">
-  <div class="zoom" aria-hidden="true"><span data-z="3">3x</span><span data-z="2">2x</span><span data-z="1">1x</span></div>
-  <div class="flits" id="flits">ZOOM IN</div>
   <div class="buhne" id="buhne">
     <div class="wereld" id="wereld">
       <svg class="trechter" id="trechter" width="1000" aria-hidden="true"></svg>
@@ -200,16 +212,17 @@ html,body{margin:0;height:100%;background:#e9e3dd;font-family:Mulish,system-ui,s
       </section>
     </div>
   </div>
+  <div class="rand l" aria-hidden="true">&#8249;</div><div class="rand r" aria-hidden="true">&#8250;</div>
+  <div class="hint" id="hint" aria-hidden="true">
+    <div class="r"><span class="ic"><svg width="40" height="30" viewBox="0 0 72 54"><line class="swipe-track" x1="16" y1="27" x2="56" y2="27"/><path class="swipe-arrow-left" d="M16 19 L8 27 L16 35"/><path class="swipe-arrow-right" d="M56 19 L64 27 L56 35"/><g class="swipe-handle"><circle class="swipe-halo" cx="36" cy="27" r="11"/><circle class="swipe-dot" cx="36" cy="27" r="6"/></g></svg></span><span id="h-veeg">Veeg naar links: verder. Naar rechts: terug.</span></div>
+    <div class="r"><span class="ic"><svg width="34" height="34" viewBox="0 0 48 48" style="overflow:visible"><circle class="click-ripple" cx="18" cy="16" r="7"/><path class="click-cursor" d="M18 16 L22.5 36.5 L27.5 29.5 L36.5 28.5 Z"/></svg></span><span id="h-tik">Of tik rechts voor verder, links voor terug.</span></div>
+    <div class="r"><span class="ic"><svg width="34" height="34" viewBox="0 0 48 48"><circle class="knijp-a" cx="20" cy="28" r="6" fill="#800000"/><circle class="knijp-b" cx="28" cy="20" r="6" fill="#800000"/></svg></span><span id="h-zoom">Twee vingers uit elkaar: inzoomen. Knijpen: uitzoomen.</span></div>
+    <div class="r" id="h-sleeprij" hidden><span class="ic"><svg width="34" height="34" viewBox="0 0 48 48"><g class="sleep"><circle cx="24" cy="26" r="7" fill="#800000"/><path d="M24 6 L18 13 M24 6 L30 13" stroke="#800000" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></svg></span><span id="h-sleep">Sleep omhoog of omlaag om rond te kijken.</span></div>
+  </div>
   <div class="onder">
     <div class="stap" id="stap"></div>
     <div class="titel" id="titel"></div>
     <div class="regel" id="regel"></div>
-    <div class="knoppen">
-      <button id="terug" aria-label="Vorige stap">&#8249;</button>
-      <div class="stippen" id="stippen"></div>
-      <button id="pauze" aria-label="Pauze">&#10074;&#10074;</button>
-      <button id="verder" aria-label="Volgende stap">&#8250;</button>
-    </div>
   </div>
 </div>
 </div>
@@ -241,48 +254,92 @@ function rect(id){
   return [x-20,y-20,e.offsetWidth+40,e.offsetHeight+40];
 }
 var STAPPEN=[
- {z:3,el:'alles',stap:'Het hele proces',titel:'Van bron tot Mijn dossier',regel:'Honderden officiële bronnen worden stap voor stap één persoonlijk dossier.'},
- {z:2,el:0,stap:'a. De bronnen',titel:'Franse bronnen',regel:'Alleen officiële en open bronnen. Geen forum, geen hoorzeggen.'},
- {z:2,el:1,stap:'b. De datahub',titel:'Peil, Le dépôt',regel:'Hier komen de bronnen binnen. Elke bron waarop een tool rust, wordt elke dag gecontroleerd.'},
- {z:1,el:'meters',stap:'c. Vandaag gemeten',titel:'Live uit Peil',regel:'Deze cijfers komen vandaag uit de metingen, niet uit een folder.'},
- {z:2,el:2,stap:"d. L'atelier",titel:'Waar ideeën ontstaan',regel:'Vragen en problemen van leden zijn de grondstof.'},
- {z:1,el:'vragen',stap:'e. Vragen van leden',titel:'Echte vragen uit het forum',regel:'Per onderwerp verzameld op Nederlanders.fr.'},
- {z:3,el:'alles',stap:'f. Het geheel',titel:'Van vraag naar gereedschap',regel:'Wat leden vragen, gaat door naar de fabriek.'},
- {z:2,el:3,stap:"g. L'usine",titel:'Tools bouwen en testen',regel:'Gecontroleerde data wordt een tool die je zonder uitleg gebruikt.'},
- {z:1,el:'bouw',stap:'h. Bouwen',titel:'Van API naar gebruikersreis',regel:'Data uit Peil, rekenregels met bron en datum, schermen en de reis van vraag tot uitkomst.'},
- {z:1,el:'testen',stap:'i. Testen',titel:'Live getest',regel:'Elke tool wordt live gekeurd, door een ander dan de bouwer.'},
- {z:2,el:4,stap:'j. De kennishubs',titel:'Infofrankrijk en InfoPoche',regel:'Hier vind je de artikelen, dossiers en tools.'},
- {z:1,el:'siab',stap:'k. Service in a box',titel:'Echte vragen, echte oplossingen',regel:'Elke tool in een eigen doos met zes kanten. Een klik opent eerst de doos.'},
- {z:2,el:5,stap:'l. Het forum',titel:'Nederlanders.fr',regel:'Ervaringen, korte verhalen en vragen van leden.'},
- {z:1,el:'draad',stap:'m. Een draadje',titel:'Vraag en antwoord',regel:'Leden helpen elkaar met wat ze zelf hebben meegemaakt.'},
- {z:2,el:6,stap:'n. DossierFrankrijk.nl',titel:'Mijn dossier',regel:'Alles wat jij nodig hebt, op één plek.'},
- {z:1,el:'mijndossier',stap:'o. Mijn dossier',titel:'Vers, geordend, van jou',regel:'Een signaal als iets verandert, eigen mappen en een AI-assistent.'},
- {z:3,el:'alles',stap:'Het hele proces',titel:'Van bron tot Mijn dossier',regel:'Communities Abroad, van officiële bron tot jouw dossier.'}
+ {z:3,b:-1,stap:'Het hele proces',titel:'Van bron tot Mijn dossier',regel:'Honderden officiële bronnen worden stap voor stap één persoonlijk dossier.'},
+ {z:2,b:0,el:0,stap:'a. De bronnen',titel:'Franse bronnen',regel:'Alleen officiële en open bronnen. Geen forum, geen hoorzeggen.'},
+ {z:2,b:1,el:1,stap:'b. De datahub',titel:'Peil, Le dépôt',regel:'Hier komen de bronnen binnen. Elke bron waarop een tool rust, wordt elke dag gecontroleerd.'},
+ {z:1,b:1,el:'meters',stap:'c. Vandaag gemeten',titel:'Live uit Peil',regel:'Deze cijfers komen vandaag uit de metingen, niet uit een folder.'},
+ {z:2,b:2,el:2,stap:"d. L'atelier",titel:'Waar ideeën ontstaan',regel:'Vragen en problemen van leden zijn de grondstof.'},
+ {z:1,b:2,el:'vragen',stap:'e. Vragen van leden',titel:'Echte vragen uit het forum',regel:'Per onderwerp verzameld op Nederlanders.fr.'},
+ {z:2,b:3,el:3,stap:"f. L'usine",titel:'Tools bouwen en testen',regel:'Gecontroleerde data wordt een tool die je zonder uitleg gebruikt.'},
+ {z:1,b:3,el:'bouw',stap:'g. Bouwen',titel:'Van API naar gebruikersreis',regel:'Data uit Peil, rekenregels met bron en datum, schermen en de reis van vraag tot uitkomst.'},
+ {z:1,b:3,el:'testen',stap:'h. Testen',titel:'Live getest',regel:'Elke tool wordt live gekeurd, door een ander dan de bouwer.'},
+ {z:2,b:4,el:4,stap:'i. De kennishubs',titel:'Infofrankrijk en InfoPoche',regel:'Hier vind je de artikelen, dossiers en tools.'},
+ {z:1,b:4,el:'siab',stap:'j. Service in a box',titel:'Echte vragen, echte oplossingen',regel:'Elke tool in een eigen doos met zes kanten. Een klik opent eerst de doos.'},
+ {z:2,b:5,el:5,stap:'k. Het forum',titel:'Nederlanders.fr',regel:'Ervaringen, korte verhalen en vragen van leden.'},
+ {z:1,b:5,el:'draad',stap:'l. Een draadje',titel:'Vraag en antwoord',regel:'Leden helpen elkaar met wat ze zelf hebben meegemaakt.'},
+ {z:2,b:6,el:6,stap:'m. DossierFrankrijk.nl',titel:'Mijn dossier',regel:'Alles wat jij nodig hebt, op één plek.'},
+ {z:1,b:6,el:'mijndossier',stap:'n. Mijn dossier',titel:'Vers, geordend, van jou',regel:'Een signaal als iets verandert, eigen mappen en een AI-assistent.'},
+ {z:3,b:-1,eind:1,stap:'Het hele proces',titel:'Van bron tot Mijn dossier',regel:'Communities Abroad, van officiële bron tot jouw dossier.'}
 ];
-var i=0,vorig=3,timer=null,loopt=true,stip=document.getElementById('stippen');
-var stap=document.getElementById('stap'),titel=document.getElementById('titel'),regel=document.getElementById('regel');
-STAPPEN.forEach(function(){stip.appendChild(document.createElement('i'))});
-function camera(){
-  var r=rect(STAPPEN[i].el),bw=B.clientWidth,bh=B.clientHeight,k=Math.min(bw/r[2],bh/r[3])*.95;
-  W.style.transform='translate('+((bw-r[2]*k)/2-r[0]*k)+'px,'+((bh-r[3]*k)/2-r[1]*k)+'px) scale('+k+')';
+var i=0,timer=null,loopt=true,vrij=null,stap=document.getElementById('stap'),titel=document.getElementById('titel'),regel=document.getElementById('regel'),hint=document.getElementById('hint');
+var aanraak=matchMedia('(pointer:coarse)').matches;
+if(!aanraak){document.getElementById('h-veeg').textContent='Pijltjestoetsen: verder of terug.';document.getElementById('h-tik').textContent='Of klik rechts voor verder, links voor terug.';document.getElementById('h-zoom').textContent='Omhoog en omlaag: in- en uitzoomen.';document.getElementById('h-sleep').textContent='Scroll om rond te kijken.';}
+function zet(tx,ty,k,direct){W.style.transition=direct?'none':'';W.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')';}
+function overzichtK(){return B.clientWidth/1000*.96;}
+function grens(ty,k){var min=Math.min(0,B.clientHeight-H*k-16);return Math.max(min,Math.min(16,ty));}
+function camera(direct){
+  var bw=B.clientWidth,bh=B.clientHeight;
+  if(vrij){var k=overzichtK();vrij.ty=grens(vrij.ty,k);zet((bw-1000*k)/2,vrij.ty,k,direct);return;}
+  var r=rect(STAPPEN[i].el),k2=Math.min(bw/r[2],bh/r[3])*.95;
+  zet((bw-r[2]*k2)/2-r[0]*k2,(bh-r[3]*k2)/2-r[1]*k2,k2,direct);
+}
+function toonOverzicht(opBand,label){
+  var k=overzichtK(),b=bands[Math.max(0,opBand)];
+  vrij={ty:opBand<0?(STAPPEN[i].eind?-1e9:16):B.clientHeight/2-(b.offsetTop+b.offsetHeight/2)*k};
+  if(label){stap.textContent='Het hele proces';titel.textContent='Van bron tot Mijn dossier';regel.textContent='Kijk rond, of zoom in op een onderdeel.';}
+  document.getElementById('h-sleeprij').hidden=false;camera();
 }
 function toon(){
-  var s=STAPPEN[i];camera();
+  var s=STAPPEN[i];vrij=null;document.getElementById('h-sleeprij').hidden=true;
   stap.textContent=s.stap;titel.textContent=s.titel;regel.textContent=s.regel;
-  document.querySelectorAll('.zoom span').forEach(function(e){e.classList.toggle('aan',+e.dataset.z===s.z)});
-  stip.querySelectorAll('i').forEach(function(e,n){e.classList.toggle('aan',n===i)});
-  var f=document.getElementById('flits');
-  if(s.z!==vorig){f.textContent=s.z<vorig?'ZOOM IN':'ZOOM UIT';f.classList.add('zie');setTimeout(function(){f.classList.remove('zie')},1300);}
-  vorig=s.z;plan();
+  if(s.z===3)toonOverzicht(-1,false);else camera();
+  plan();
 }
 function plan(){clearTimeout(timer);if(loopt)timer=setTimeout(function(){i=(i+1)%STAPPEN.length;toon()},5600);}
-function ga(d){i=(i+d+STAPPEN.length)%STAPPEN.length;toon();}
-document.getElementById('verder').onclick=function(){ga(1)};document.getElementById('terug').onclick=function(){ga(-1)};
-var p=document.getElementById('pauze');p.onclick=function(){loopt=!loopt;p.innerHTML=loopt?'&#10074;&#10074;':'&#9654;';p.setAttribute('aria-label',loopt?'Pauze':'Afspelen');plan();};
-B.addEventListener('click',function(){ga(1)});
-var x0=null;B.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-B.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){e.preventDefault();ga(dx<0?1:-1);}x0=null;});
-addEventListener('resize',camera);
+function stop(){if(loopt){loopt=false;clearTimeout(timer);}hint.classList.add('weg');}
+function bandInBeeld(){var k=overzichtK(),mid=(B.clientHeight/2-vrij.ty)/k,best=0,af=1e9;bands.forEach(function(b,n){var d=Math.abs(b.offsetTop+b.offsetHeight/2-mid);if(d<af){af=d;best=n}});return best;}
+function ga(d){
+  stop();
+  if(vrij&&STAPPEN[i].z!==3){var b=bandInBeeld();for(var n=0;n<STAPPEN.length;n++)if(STAPPEN[n].b===b&&STAPPEN[n].z===2){i=n;break;}if(d<0&&i>0)i--;toon();return;}
+  i=Math.max(0,Math.min(STAPPEN.length-1,i+d));toon();
+}
+function zoomIn(){
+  stop();
+  if(vrij){var b=bandInBeeld();for(var n=0;n<STAPPEN.length;n++)if(STAPPEN[n].b===b&&STAPPEN[n].z===2){i=n;break;}toon();return;}
+  var s=STAPPEN[i],v=STAPPEN[i+1];if(s.z===2&&v&&v.b===s.b&&v.z===1){i++;toon();}
+}
+function zoomUit(){
+  stop();var s=STAPPEN[i];if(vrij)return;
+  if(s.z===1){for(var n=i;n>=0;n--)if(STAPPEN[n].b===s.b&&STAPPEN[n].z===2){i=n;break;}toon();return;}
+  if(s.z===2)toonOverzicht(s.b,true);
+}
+// aanraken: vegen, tikken, slepen in het overzicht, knijpen
+var t0=null,pin=null,sleep=false;
+B.addEventListener('touchstart',function(e){
+  if(e.touches.length===2){var a=e.touches[0],c=e.touches[1];pin=Math.hypot(a.clientX-c.clientX,a.clientY-c.clientY);t0=null;return;}
+  var t=e.touches[0];t0={x:t.clientX,y:t.clientY,ty:vrij?vrij.ty:0,tijd:Date.now()};sleep=false;
+},{passive:true});
+B.addEventListener('touchmove',function(e){
+  e.preventDefault();
+  if(pin&&e.touches.length===2){var a=e.touches[0],c=e.touches[1],d=Math.hypot(a.clientX-c.clientX,a.clientY-c.clientY);if(d/pin>1.25){pin=null;zoomIn();}else if(d/pin<.8){pin=null;zoomUit();}return;}
+  if(!t0)return;var t=e.touches[0],dx=t.clientX-t0.x,dy=t.clientY-t0.y;
+  if(vrij&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>6){sleep=true;stop();vrij.ty=t0.ty+dy;camera(true);}
+},{passive:false});
+B.addEventListener('touchend',function(e){
+  if(!t0){if(!e.touches.length)pin=null;return;}
+  var t=e.changedTouches[0],dx=t.clientX-t0.x,dy=t.clientY-t0.y,kort=Date.now()-t0.tijd<500;t0=null;
+  if(sleep){sleep=false;return;}
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ga(dx<0?1:-1);return;}
+  if(kort&&Math.abs(dx)<10&&Math.abs(dy)<10){var r=B.getBoundingClientRect();ga(t.clientX-r.left<r.width/3?-1:1);}
+  e.preventDefault();
+});
+B.addEventListener('gesturestart',function(e){e.preventDefault()});
+// muis en toetsen
+B.addEventListener('click',function(e){if(aanraak)return;var r=B.getBoundingClientRect();ga(e.clientX-r.left<r.width/3?-1:1);});
+B.addEventListener('wheel',function(e){e.preventDefault();if(vrij){stop();vrij.ty-=e.deltaY;camera(true);}},{passive:false});
+addEventListener('keydown',function(e){if(e.key==='ArrowRight')ga(1);else if(e.key==='ArrowLeft')ga(-1);else if(e.key==='ArrowUp')zoomIn();else if(e.key==='ArrowDown')zoomUit();});
+setTimeout(function(){hint.classList.add('weg')},9000);
+addEventListener('resize',function(){camera(true)});
 document.querySelector('.md img').addEventListener('load',function(){stapel();vallen();camera()});
 fetch('https://savoirfrance.fr/api/depot').then(function(r){return r.json()}).then(function(j){
   if(!j||!j.ok||!j.data)return;var d=j.data;
