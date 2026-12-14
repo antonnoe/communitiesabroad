@@ -58,16 +58,7 @@ export default function RootLayout({
   return (
     <html lang="nl" className="h-full">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="stylesheet" href="/fonts/fonts.css" />
       </head>
       <body className="flex min-h-full flex-col antialiased">
         <div id="canet-slot" style={{ minHeight: 66 }} />
