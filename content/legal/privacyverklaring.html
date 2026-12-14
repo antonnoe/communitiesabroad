@@ -259,6 +259,10 @@ Freemium model · Artikelen · Interactieve tools &amp; calculators · Abonnemen
 — Correspondentie-assistent: juridische en administratieve brieven in het Frans
 — EnergiePortaal: energiekosten- en DPE-analyse voor woningen in Frankrijk
 
+<strong>Infopoche (infopoche.fr)</strong> — Mobiele app (web-app voor het beginscherm van je telefoon)
+Brengt artikelen, tools, forum, nieuws en kalender van het netwerk samen · Werkt zonder account · AI-functies Brief uitleggen, Vraag het archief (Klusarchief) en Kort antwoord met AI · Feedbackformulier · Optionele meldingen bij deadlines
+Hosting bij Vercel [TE CONTROLEREN: regio]; feedback, meldingen en de AI-functies via Supabase (AWS Frankfurt, EU)
+
 <strong>Café Claude (cafeclaude.fr)</strong> — AI-gestuurde assistent
 Click-funnel met zes domeinen · Pre-gegenereerde antwoorden met kwaliteitscontrole · Gekoppeld aan Infofrankrijk-content
 
@@ -357,6 +361,30 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
   <td>Duur van de sessie, tenzij opgeslagen in DossierFrankrijk.</td>
 </tr>
 <tr>
+  <td><strong>Infopoche – feedback</strong> (infopoche.fr)</td>
+  <td>Naam, onderdeel en eventueel de tool waar het over gaat, je opmerking, toestel en browser (vooraf ingevuld, aan te passen), optioneel je e-mailadres als je antwoord wilt. Geen IP-adressen.</td>
+  <td>Toestemming (vinkje bij elke verzending)</td>
+  <td>3 maanden.</td>
+</tr>
+<tr>
+  <td><strong>Infopoche – meldingen bij deadlines</strong> (infopoche.fr)</td>
+  <td>Alleen als je meldingen aanzet: het push-adres van je browser met de bijbehorende sleutels, de gekozen rubrieken, hoeveel dagen vooraf je een melding wilt en je departement (uit de postcode). Om dubbele meldingen te voorkomen: een versleutelde (gehashte) verwijzing naar je push-adres met de verstuurde melding.</td>
+  <td>Toestemming</td>
+  <td>Tot je meldingen uitzet, of tot de pushdienst meldt dat het adres niet meer geldig is. Verzendgegevens: 30 dagen.</td>
+</tr>
+<tr>
+  <td><strong>Infopoche – AI-functies</strong> (Brief uitleggen, Vraag het archief, Kort antwoord met AI)</td>
+  <td>De foto van een brief of de vraag die je stelt; bij een vervolgvraag in Vraag het archief ook de vorige vraag en het vorige antwoord. Infopoche bewaart foto, vraag en antwoord niet: alleen een tijdstempel per aanvraag voor de gebruikslimieten. Bij Kort antwoord met AI wordt je IP-adres kort in het werkgeheugen van de server gebruikt voor een limiet per gebruiker, niet opgeslagen.</td>
+  <td>Uitvoering overeenkomst [TE CONTROLEREN: grondslag]</td>
+  <td>Foto, vraag en antwoord: niet bewaard door Infopoche. Tijdstempels: Brief uitleggen 2 dagen; Vraag het archief en Kort antwoord [TE CONTROLEREN: bewaartermijn tijdstempels].</td>
+</tr>
+<tr>
+  <td><strong>Infopoche – postcode en locatie</strong> (infopoche.fr)</td>
+  <td>Postcode en plaatsnaam, alleen op je eigen apparaat (zie artikel 8). Je locatie alleen na een tik op "Gebruik mijn locatie": de coördinaten gaan alleen naar de API van de Franse overheid (geo.api.gouv.fr) om een postcode te vinden en worden nergens bewaard.</td>
+  <td>Toestemming</td>
+  <td>Op je apparaat tot je ze wist; locatie: niet bewaard.</td>
+</tr>
+<tr>
   <td><strong>Persoonlijk dossier</strong> (dossierfrankrijk.nl)</td>
   <td>Opgeslagen tool-resultaten, chatgesprekken, door gebruiker aangemaakte mappen.</td>
   <td>Uitvoering overeenkomst</td>
@@ -418,19 +446,19 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 </tr>
 <tr>
   <td>Anthropic PBC</td>
-  <td>AI-taalmodel voor Café Claude, Correspondentie-assistent en AI-conceptantwoorden bij hulpverzoeken (via de Vercel AI Gateway)</td>
+  <td>AI-taalmodel voor Café Claude, Correspondentie-assistent, AI-conceptantwoorden bij hulpverzoeken (via de Vercel AI Gateway) en de AI-functies van Infopoche (rechtstreeks via de Anthropic API)</td>
   <td>Verenigde Staten</td>
-  <td>Anthropic API Terms of Service; Zero Data Retention (geen opslag van prompts/antwoorden door Anthropic) [TE CONTROLEREN: Zero Data Retention ook bij gebruik via de Vercel AI Gateway]</td>
+  <td>Anthropic API Terms of Service; Zero Data Retention (geen opslag van prompts/antwoorden door Anthropic) [TE CONTROLEREN: Zero Data Retention ook bij gebruik via de Vercel AI Gateway; de app Infopoche zegt zelf dat Anthropic gegevens een beperkte tijd kan bewaren, dat strookt niet met Zero Data Retention]</td>
 </tr>
 <tr>
   <td>Supabase Inc.</td>
-  <td>Database &amp; authenticatie DossierFrankrijk, forum Nederlanders.fr en centrale inlog (account.infofrankrijk.com)</td>
+  <td>Database &amp; authenticatie DossierFrankrijk, forum Nederlanders.fr en centrale inlog (account.infofrankrijk.com); feedback, meldingen en AI-functies van Infopoche</td>
   <td>AWS Frankfurt (EU)</td>
   <td>Verwerkersovereenkomst (DPA)</td>
 </tr>
 <tr>
   <td>Vercel Inc.</td>
-  <td>Hosting webapplicaties en tools, waaronder het forum Nederlanders.fr en de centrale inlog; Vercel AI Gateway voor AI-conceptantwoorden bij hulpverzoeken</td>
+  <td>Hosting webapplicaties en tools, waaronder het forum Nederlanders.fr, de centrale inlog en Infopoche; Vercel AI Gateway voor AI-conceptantwoorden bij hulpverzoeken</td>
   <td>EU-regio; forum en centrale inlog: Frankfurt (fra1) [TE CONTROLEREN: locatie van de verwerking door de AI Gateway]</td>
   <td>Verwerkersovereenkomst (DPA)</td>
 </tr>
@@ -458,6 +486,12 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
   <td>Verenigde Staten en Europa</td>
   <td>Verwerkersovereenkomst (DPA) met EU-standaardcontractbepalingen (SCC's) [TE CONTROLEREN: DPF-certificering]</td>
 </tr>
+<tr>
+  <td>Pushdiensten van de browser (Google, Mozilla, Apple, Microsoft)</td>
+  <td>Bezorging van meldingen bij deadlines van Infopoche, alleen als je die aanzet; welke dienst het is, hangt af van je browser</td>
+  <td>Verenigde Staten [TE CONTROLEREN]</td>
+  <td>[TE CONTROLEREN: rol (verwerker of ontvanger) en waarborg]</td>
+</tr>
 </tbody>
 </table>
 
@@ -468,7 +502,7 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 
 <ul>
   <li><strong>NING</strong> (forumplatform nederlanders.fr, tot de overstap naar het eigen platform) — gevestigd in de VS. De DPF-certificering van NING is niet bevestigd. NING biedt een eigen Data Privacy Addendum aan. Na de overstap staan de forumgegevens bij Supabase (AWS Frankfurt) en Vercel (regio Frankfurt) in de EU.</li>
-  <li><strong>Anthropic PBC</strong> (AI-taalmodel voor Café Claude, Correspondentie-assistent en AI-conceptantwoorden bij hulpverzoeken) — gevestigd in de VS. De aan het taalmodel doorgestuurde gegevens worden verwerkt op servers van Anthropic in de Verenigde Staten. Anthropic biedt Zero Data Retention (ZDR) aan voor API-gebruik, wat inhoudt dat ingevoerde prompts en gegenereerde antwoorden niet door Anthropic worden opgeslagen na verwerking.</li>
+  <li><strong>Anthropic PBC</strong> (AI-taalmodel voor Café Claude, Correspondentie-assistent, AI-conceptantwoorden bij hulpverzoeken en de AI-functies van Infopoche) — gevestigd in de VS. De aan het taalmodel doorgestuurde gegevens worden verwerkt op servers van Anthropic in de Verenigde Staten. Anthropic biedt Zero Data Retention (ZDR) aan voor API-gebruik, wat inhoudt dat ingevoerde prompts en gegenereerde antwoorden niet door Anthropic worden opgeslagen na verwerking.</li>
   <li><strong>Resend (Resend, Inc.)</strong> (transactionele e-mailverzending: inloglinks, forummails en Raadplegingen) — gevestigd in de VS. Voor deze doorgifte zijn de Standaard Contractbepalingen (SCC's) van de Europese Commissie van toepassing.</li>
   <li><strong>Cloudflare, Inc.</strong> (Turnstile, bescherming tegen bots) — gevestigd in de VS, met datacenters in de VS en Europa. Voor deze doorgifte geldt een verwerkersovereenkomst met de Standaard Contractbepalingen (SCC's) van de Europese Commissie. [TE CONTROLEREN: DPF-certificering]</li>
 </ul>
@@ -495,6 +529,9 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <h3>7.5 AI-conceptantwoorden bij hulpverzoeken</h3>
 <p>Bij een hulpverzoek "Kan ik niet meer bij" op Nederlanders.fr kan een moderator een AI-conceptantwoord laten maken (een taalmodel van Anthropic, via de Vercel AI Gateway). De AI krijgt alleen de uitkomst van een vergelijking (per gegeven: klopt of klopt niet), je voornaam en de vrije tekst van je verzoek, nooit je e-mailadressen of telefoonnummer. De AI beslist niets en heeft geen contact met jou. Moderatoren zien dat het om een AI-concept gaat; een moderator past het concept aan en verstuurt het antwoord.</p>
 
+<h3>7.6 AI-functies in Infopoche</h3>
+<p>Infopoche heeft drie AI-functies, die een taalmodel van Anthropic (Claude) rechtstreeks aanroepen. <strong>Brief uitleggen</strong>: je maakt een foto van een Franse brief; het taalmodel leest hem en legt uit wie de afzender is, wat er gevraagd wordt en welke termijn de brief noemt, steeds met het letterlijke Franse citaat erbij. <strong>Vraag het archief</strong>: antwoorden uitsluitend uit gevonden draden van het oude Infofrankrijk-forum, met bronvermelding. <strong>Kort antwoord met AI</strong>: een korte samenvatting op basis van artikelen van Infofrankrijk.com, officiële Franse bronnen en het oude forum, met bronvermelding; je zoektermen gaan ook naar infofrankrijk.com. Zonder bron geeft de app geen antwoord. Bij elke functie staat in de app dat je met AI werkt en dat je vraag of foto naar Anthropic gaat. Infopoche bewaart foto's, vragen en antwoorden niet. Het advies is om persoonlijke nummers, zoals je fiscaal nummer, op een foto af te dekken. De uitkomst is een uitleg, geen advies (zie artikel 17). [TE CONTROLEREN: of deze functies onder de classificatie van 7.1 vallen]</p>
+
 <!-- ============================================================ -->
 <h2 id="localstorage">8. Lokale opslag in de browser (localStorage)</h2>
 
@@ -507,6 +544,7 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <ul>
   <li><strong>Correspondentie-assistent</strong> — Contactkaarten: namen, adressen en referentienummers van partijen waarmee je correspondeert. Deze gegevens worden uitsluitend lokaal opgeslagen zodat je ze bij een volgend gebruik niet opnieuw hoeft in te voeren.</li>
   <li><strong>Financieel Kompas</strong> — Laatst gebruikte invoerwaarden, zodat je bij een volgend bezoek niet alle gegevens opnieuw hoeft in te vullen.</li>
+  <li><strong>Infopoche</strong> — Je postcode en plaatsnaam, favorieten, welke modules je aan- of uitzet, de instelling Grotere tekst, je keuzes voor meldingen (rubrieken en dagen; het push-adres zelf niet), het tijdstip van je laatste bezoek en van de laatste oproep om abonnee te worden, de laatst geladen lijst van lift- en transportoproepen (openbare oproepen) en een technisch versiekenmerk. Voor de duur van een browsersessie (sessionStorage) onthoudt Infopoche of je de installatie-uitleg al zag of wegklikte. Naam, opmerking en e-mailadres uit het feedbackformulier en de foto's en vragen van de AI-functies worden nooit lokaal opgeslagen. Als je meldingen aanzet, gaan je keuzes ook naar de server (zie artikel 4).</li>
 </ul>
 
 <h3>8.3 Jouw controle</h3>
@@ -696,7 +734,7 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <!-- ============================================================ -->
 <h2 id="disclaimer-ai">17. Disclaimer AI-gegenereerde informatie</h2>
 
-<p>De volgende disclaimer is van toepassing op alle AI-gegenereerde content binnen het netwerk van platforms, waaronder antwoorden van Café Claude, gegenereerde brieven van de Correspondentie-assistent en AI-samenvattingen op Infofrankrijk.com:</p>
+<p>De volgende disclaimer is van toepassing op alle AI-gegenereerde content binnen het netwerk van platforms, waaronder antwoorden van Café Claude, gegenereerde brieven van de Correspondentie-assistent, AI-samenvattingen op Infofrankrijk.com en de AI-functies van Infopoche:</p>
 
 <div class="ca-privacy-note">
   <strong>AI-disclaimer</strong><br><br>
@@ -728,6 +766,7 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
     <li>Verwerkers bijgewerkt: NING tot de overstap, Supabase en Vercel ook voor forum en centrale inlog, Vercel AI Gateway, Resend ook voor inloglinks en forummails, Mailchimp vervangen door Laposta, Cloudflare (Turnstile) toegevoegd (artikelen 5 en 6).</li>
     <li>Nieuw artikel 7.5 over AI-conceptantwoorden bij hulpverzoeken.</li>
     <li>Gegevensstroom van de centrale inlog naar Nederlanders.fr toegevoegd (artikel 13).</li>
+    <li>Infopoche (infopoche.fr) toegevoegd: aan het netwerk (artikel 3), aan de gegevenstabel met feedback, meldingen bij deadlines, AI-functies en postcode en locatie (artikel 4), bij de verwerkers (Anthropic, Supabase, Vercel en de pushdiensten van de browser, artikelen 5 en 6), nieuw artikel 7.6 over de AI-functies, en bij lokale opslag (artikel 8).</li>
   </ul>
   <p><strong>Versie 2.3</strong> — 1 juni 2026<br>
   Wijzigingen ten opzichte van versie 2.2:</p>
