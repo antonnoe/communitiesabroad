@@ -283,6 +283,36 @@ Informatief; er worden geen persoonsgegevens verwerkt
 
 <strong>Frankrijknieuws</strong> — Nieuwsbrief
 Dagelijkse e-mail met nieuws uit en over Frankrijk
+
+<strong>Peil</strong> — Datahub
+Financiële parameters en berekeningsgrondslagen met bron en verificatiedatum, die de tools van het netwerk voeden · Geen dienst voor bezoekers; er worden geen persoonsgegevens van gebruikers verwerkt
+
+<strong>nieuws.infofrankrijk.com</strong> — Nieuwsvoorziening
+Dagelijks nieuws uit en over Frankrijk, in eigen woorden samengesteld uit openbare bronnen met hulp van een taalmodel (Anthropic) · Lezen zonder account · Vrijwillige redacteuren loggen in met een persoonlijke link
+Hosting bij Vercel; opslag bij Supabase (AWS Frankfurt, EU)
+
+<strong>recht.infofrankrijk.com</strong> — Erfrecht en familierecht NL-FR
+Informatie en beslishulp · Je antwoorden in de beslishulp blijven in je browser (sessionStorage) en gaan niet naar onze servers · Geen account, geen analytics
+
+<strong>SavoirFrance (savoirfrance.fr)</strong> — Presentatiesite
+Toont de kennis, tools en dossiers van het netwerk · Informatief; alleen je taalkeuze wordt in je browser bewaard
+
+<strong>vereniging.fr</strong> — Diensten voor verenigingen
+NieuwsbriefAssistent (nieuwsbrief en berichten van het bestuur) en WebsiteAssistent (verenigingswebsite met een deel alleen voor leden) · Proefomgeving voor besturen
+Hosting bij Vercel; opslag bij Supabase (AWS Frankfurt, EU); mail via Resend; taalmodellen van Anthropic en Mistral
+
+<strong>Kalender Frankrijk</strong> — Kalender
+Fiscale en administratieve termijnen, feestdagen en schoolvakanties, ook als agenda-abonnement (iCal) · Geen account; er worden geen persoonsgegevens van gebruikers verwerkt
+
+<strong>France Politique</strong> — Verkenningstool Franse politiek
+Partijen, politici, instituties en verkiezingen in begrijpelijk Nederlands · Geen account; toont openbare gegevens van politici in hun publieke rol
+
+<strong>Keuzewijzer e-facturatie (e-facturatie-frankrijk.vercel.app)</strong> — Keuzehulp
+Helpt bij het kiezen van een plateforme agréée voor e-facturatie · Geen account, geen cookies, geen opslag van persoonsgegevens
+
+<strong>Vervoersgroep (vervoersgroep.vercel.app)</strong> — Lift- en transportcentrale
+Ritten en transport aanbieden en zoeken · Geen account · Oproepen, met naam en e-mailadres, zijn bewust openbaar
+Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Script
 </div>
 
 <!-- ============================================================ -->
@@ -409,6 +439,36 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
   <td>Zolang ingeschreven. Uitschrijven via elke e-mail mogelijk.</td>
 </tr>
 <tr>
+  <td><strong>Redactie nieuws.infofrankrijk.com</strong> (vrijwillige redacteuren)</td>
+  <td>Naam van de redacteur, een versleutelde (gehashte) versie van de persoonlijke inloglink, rol, aanmaakdatum, laatste bezoek en datum van intrekken; een inlogcookie op je apparaat. Lezers van het nieuws: geen persoonsgegevens behalve de serverlogbestanden.</td>
+  <td>Gerechtvaardigd belang [TE CONTROLEREN: grondslag]</td>
+  <td>Zolang je redacteur bent; de link werkt niet meer na intrekken. Inlogcookie: 90 dagen, verlengd bij gebruik. [TE CONTROLEREN: bewaartermijn na intrekken; de gegevens blijven nu staan]</td>
+</tr>
+<tr>
+  <td><strong>NieuwsbriefAssistent en WebsiteAssistent</strong> (vereniging.fr)</td>
+  <td>Van redacteuren van een vereniging: naam, e-mailadres, rol en inlogcodes. Inhoud van nieuwsbrieven, berichten van het bestuur en de verenigingswebsite (die namen kan bevatten die de redacteur er zelf in zet). Voor het deel van de website alleen voor leden: de ledenlijst met e-mailadressen en eenmalige inloglinks. Gegevens uit een ledenbestand gaan nooit door een taalmodel.</td>
+  <td>Uitvoering overeenkomst met de vereniging. Voor de gegevens van leden is de vereniging verwerkingsverantwoordelijke en Communities Abroad verwerker, volgens een verwerkersovereenkomst.</td>
+  <td>Zolang de vereniging de dienst gebruikt [TE CONTROLEREN: bewaartermijn na beëindiging].</td>
+</tr>
+<tr>
+  <td><strong>Proefomgeving</strong> (vereniging.fr/proef)</td>
+  <td>Naam, naam van de vereniging, e-mailadres, gekozen kleuren en lettertype, eventueel een logo; tegen misbruik een afdruk (hash) van e-mailadres en IP-adres.</td>
+  <td>Uitvoering overeenkomst (op jouw verzoek)</td>
+  <td>30 dagen; de wisdatum staat op het scherm en in de mail.</td>
+</tr>
+<tr>
+  <td><strong>France Politique</strong></td>
+  <td>Van gebruikers: geen. De tool toont openbare gegevens van politici in hun publieke rol (naam, partij, functies, mandaten, kandidaturen en geregistreerd stemgedrag) uit open bronnen zoals data.senat.fr.</td>
+  <td>Gerechtvaardigd belang (informatie over het openbare bestuur)</td>
+  <td>Zolang de gegevens actueel of historisch relevant zijn [TE CONTROLEREN: bewaartermijn].</td>
+</tr>
+<tr>
+  <td><strong>Vervoersgroep</strong> (vervoersgroep.vercel.app)</td>
+  <td>Soort oproep (lift of transport, aanbod of vraag), naam, van- en naar-plaats, datum, je toelichting, e-mailadres, tijdstip van plaatsen en een technische bewerkcode. Naam en e-mailadres staan bewust openbaar in je oproep, zodat anderen contact met je kunnen opnemen; dat staat op het formulier.</td>
+  <td>Toestemming (je plaatst de oproep zelf, wetend dat hij openbaar is)</td>
+  <td>Openbaar zichtbaar tot 3 dagen na de vertrekdatum. [TE CONTROLEREN: de oproepen blijven daarna in de Google Sheet staan en worden niet automatisch gewist; de site zegt dat ze automatisch worden verwijderd]</td>
+</tr>
+<tr>
   <td><strong>Advertentiepartners</strong></td>
   <td>Naam contactpersoon, e-mailadres, bedrijfsnaam, KvK-nummer, bankgegevens.</td>
   <td>Uitvoering overeenkomst / Wettelijke verplichting</td>
@@ -446,20 +506,20 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 </tr>
 <tr>
   <td>Anthropic PBC</td>
-  <td>AI-taalmodel voor Café Claude, Correspondentie-assistent, AI-conceptantwoorden bij hulpverzoeken (via de Vercel AI Gateway) en de AI-functies van Infopoche (rechtstreeks via de Anthropic API)</td>
+  <td>AI-taalmodel voor Café Claude, Correspondentie-assistent, AI-conceptantwoorden bij hulpverzoeken (via de Vercel AI Gateway), de AI-functies van Infopoche (rechtstreeks via de Anthropic API) en het ordenen en herschrijven van nieuwsbrieven en berichten van het bestuur in de NieuwsbriefAssistent (vereniging.fr)</td>
   <td>Verenigde Staten</td>
-  <td>Anthropic API Terms of Service; Zero Data Retention (geen opslag van prompts/antwoorden door Anthropic) [TE CONTROLEREN: Zero Data Retention ook bij gebruik via de Vercel AI Gateway; de app Infopoche zegt zelf dat Anthropic gegevens een beperkte tijd kan bewaren, dat strookt niet met Zero Data Retention]</td>
+  <td>Anthropic API-voorwaarden. Anthropic wist invoer en uitvoer van de API standaard automatisch binnen 30 dagen; langer alleen als de invoer door Anthropic is aangemerkt als mogelijke overtreding van het gebruiksbeleid (dan tot 2 jaar) of als de wet dat vereist. Zero Data Retention (geen opslag) geldt alleen met een aparte afspraak met Anthropic. [TE CONTROLEREN: ZDR-afspraak] Via de Vercel AI Gateway bewaart de gateway zelf geen prompts of antwoorden; Zero Data Retention richting Anthropic geldt daar alleen als die per aanvraag of voor het hele team is ingeschakeld. [TE CONTROLEREN: ZDR-instelling in de AI Gateway; de code vraagt er nu niet om]</td>
 </tr>
 <tr>
   <td>Supabase Inc.</td>
-  <td>Database &amp; authenticatie DossierFrankrijk, forum Nederlanders.fr en centrale inlog (account.infofrankrijk.com); feedback, meldingen en AI-functies van Infopoche</td>
+  <td>Database &amp; authenticatie DossierFrankrijk, forum Nederlanders.fr en centrale inlog (account.infofrankrijk.com); feedback, meldingen en AI-functies van Infopoche; NieuwsbriefAssistent en WebsiteAssistent (vereniging.fr); redactie van nieuws.infofrankrijk.com</td>
   <td>AWS Frankfurt (EU)</td>
   <td>Verwerkersovereenkomst (DPA)</td>
 </tr>
 <tr>
   <td>Vercel Inc.</td>
-  <td>Hosting webapplicaties en tools, waaronder het forum Nederlanders.fr, de centrale inlog en Infopoche; Vercel AI Gateway voor AI-conceptantwoorden bij hulpverzoeken</td>
-  <td>EU-regio; forum en centrale inlog: Frankfurt (fra1) [TE CONTROLEREN: locatie van de verwerking door de AI Gateway]</td>
+  <td>Hosting webapplicaties en tools, waaronder het forum Nederlanders.fr, de centrale inlog, Infopoche, vereniging.fr, nieuws.infofrankrijk.com en Vervoersgroep; Vercel AI Gateway voor AI-conceptantwoorden bij hulpverzoeken</td>
+  <td>EU-regio; forum en centrale inlog: Frankfurt (fra1). AI Gateway: zonder regio-instelling kiest de gateway zelf waar het model draait, ook buiten de EU. [TE CONTROLEREN: regio-instelling AI Gateway; de code zet nu geen EU-regio]</td>
   <td>Verwerkersovereenkomst (DPA)</td>
 </tr>
 <tr>
@@ -471,12 +531,12 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <tr>
   <td>Laposta</td>
   <td>Verzending nieuwsbrieven: nieuwsbrief Nederlanders.fr en andere nieuwsbrieven [TE CONTROLEREN: welke nieuwsbrieven precies]</td>
-  <td>Nederland</td>
+  <td>Nederland (Laposta B.V., Zutphen); servers in Nederland, subverwerkers in de EU</td>
   <td>Verwerkersovereenkomst (DPA) [TE CONTROLEREN: verwerkersovereenkomst met Laposta afgesloten]</td>
 </tr>
 <tr>
   <td>Resend (Resend, Inc.)</td>
-  <td>Transactionele e-mailverzending: inloglinks, forummails (contactverzoeken, berichten van moderatoren) en Raadplegingen (opt-in koppeling)</td>
+  <td>Transactionele e-mailverzending: inloglinks, forummails (contactverzoeken, berichten van moderatoren), Raadplegingen (opt-in koppeling) en de mails van vereniging.fr (inlogcodes, proefmails, nieuwsbrief naar jezelf, inloglinks voor leden; verzendregio Ierland)</td>
   <td>Verenigde Staten</td>
   <td>Verwerkersovereenkomst (DPA); Standaard Contractbepalingen (SCC's)</td>
 </tr>
@@ -484,7 +544,19 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
   <td>Cloudflare, Inc. (Turnstile)</td>
   <td>Bescherming tegen bots op het aanmeldformulier, het hulpformulier en het aanvragen van een inloglink (technische signalen zoals IP-adres en browserkenmerken)</td>
   <td>Verenigde Staten en Europa</td>
-  <td>Verwerkersovereenkomst (DPA) met EU-standaardcontractbepalingen (SCC's) [TE CONTROLEREN: DPF-certificering]</td>
+  <td>Gecertificeerd onder het EU-US Data Privacy Framework (DPF); verwerkersovereenkomst (DPA) met de EU-standaardcontractbepalingen (SCC's) als terugval</td>
+</tr>
+<tr>
+  <td>Mistral AI</td>
+  <td>Taalmodel voor de inleiding en de zoekindex van de NieuwsbriefAssistent (vereniging.fr); bij het zoeken van foto's gaat alleen de titel van een kaart mee</td>
+  <td>Frankrijk (EU)</td>
+  <td>Verwerkersovereenkomst (DPA) [TE CONTROLEREN: verwerkersovereenkomst met Mistral afgesloten]</td>
+</tr>
+<tr>
+  <td>Google (Google Sheets en Google Apps Script)</td>
+  <td>Opslag van de oproepen van Vervoersgroep</td>
+  <td>[TE CONTROLEREN: Google Ireland Ltd of Google LLC (VS), afhankelijk van het account]</td>
+  <td>[TE CONTROLEREN: zakelijk Google Workspace-account met verwerkersovereenkomst, of persoonlijk account; DPF-certificering Google LLC]</td>
 </tr>
 <tr>
   <td>Pushdiensten van de browser (Google, Mozilla, Apple, Microsoft)</td>
@@ -502,9 +574,10 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 
 <ul>
   <li><strong>NING</strong> (forumplatform nederlanders.fr, tot de overstap naar het eigen platform) — gevestigd in de VS. De DPF-certificering van NING is niet bevestigd. NING biedt een eigen Data Privacy Addendum aan. Na de overstap staan de forumgegevens bij Supabase (AWS Frankfurt) en Vercel (regio Frankfurt) in de EU.</li>
-  <li><strong>Anthropic PBC</strong> (AI-taalmodel voor Café Claude, Correspondentie-assistent, AI-conceptantwoorden bij hulpverzoeken en de AI-functies van Infopoche) — gevestigd in de VS. De aan het taalmodel doorgestuurde gegevens worden verwerkt op servers van Anthropic in de Verenigde Staten. Anthropic biedt Zero Data Retention (ZDR) aan voor API-gebruik, wat inhoudt dat ingevoerde prompts en gegenereerde antwoorden niet door Anthropic worden opgeslagen na verwerking.</li>
+  <li><strong>Anthropic PBC</strong> (AI-taalmodel voor Café Claude, Correspondentie-assistent, AI-conceptantwoorden bij hulpverzoeken, de AI-functies van Infopoche en de NieuwsbriefAssistent) — gevestigd in de VS. De aan het taalmodel doorgestuurde gegevens worden verwerkt op servers van Anthropic in de Verenigde Staten. Anthropic wist invoer en uitvoer van de API standaard automatisch binnen 30 dagen; langer alleen als de invoer door Anthropic is aangemerkt als mogelijke overtreding van het gebruiksbeleid (dan tot 2 jaar) of als de wet dat vereist. Zero Data Retention (geen opslag) geldt alleen met een aparte afspraak met Anthropic. [TE CONTROLEREN: ZDR-afspraak]</li>
   <li><strong>Resend (Resend, Inc.)</strong> (transactionele e-mailverzending: inloglinks, forummails en Raadplegingen) — gevestigd in de VS. Voor deze doorgifte zijn de Standaard Contractbepalingen (SCC's) van de Europese Commissie van toepassing.</li>
-  <li><strong>Cloudflare, Inc.</strong> (Turnstile, bescherming tegen bots) — gevestigd in de VS, met datacenters in de VS en Europa. Voor deze doorgifte geldt een verwerkersovereenkomst met de Standaard Contractbepalingen (SCC's) van de Europese Commissie. [TE CONTROLEREN: DPF-certificering]</li>
+  <li><strong>Cloudflare, Inc.</strong> (Turnstile, bescherming tegen bots) — gevestigd in de VS, met datacenters in de VS en Europa. Cloudflare is gecertificeerd onder het EU-US Data Privacy Framework; vervalt die certificering, dan gelden de Standaard Contractbepalingen (SCC's) uit de verwerkersovereenkomst.</li>
+  <li><strong>Google</strong> (Google Sheets en Google Apps Script voor Vervoersgroep) — de oproepen kunnen op servers van Google buiten de EER staan. [TE CONTROLEREN: contractpartij en waarborg (DPF of SCC's)]</li>
 </ul>
 
 <p>Voor doorgifte naar de VS baseren wij ons waar mogelijk op het <strong>EU-US Data Privacy Framework (DPF)</strong>, het adequaatheidsbesluit dat de Europese Commissie op 10 juli 2023 heeft vastgesteld. Indien een verwerker niet onder het DPF is gecertificeerd, zijn de standaard contractbepalingen van de betreffende dienstverlener of de <strong>Standaard Contractbepalingen (SCC's)</strong> van de Europese Commissie van toepassing.</p>
@@ -545,6 +618,7 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
   <li><strong>Correspondentie-assistent</strong> — Contactkaarten: namen, adressen en referentienummers van partijen waarmee je correspondeert. Deze gegevens worden uitsluitend lokaal opgeslagen zodat je ze bij een volgend gebruik niet opnieuw hoeft in te voeren.</li>
   <li><strong>Financieel Kompas</strong> — Laatst gebruikte invoerwaarden, zodat je bij een volgend bezoek niet alle gegevens opnieuw hoeft in te vullen.</li>
   <li><strong>Infopoche</strong> — Je postcode en plaatsnaam, favorieten, welke modules je aan- of uitzet, de instelling Grotere tekst, je keuzes voor meldingen (rubrieken en dagen; het push-adres zelf niet), het tijdstip van je laatste bezoek en van de laatste oproep om abonnee te worden, de laatst geladen lijst van lift- en transportoproepen (openbare oproepen) en een technisch versiekenmerk. Voor de duur van een browsersessie (sessionStorage) onthoudt Infopoche of je de installatie-uitleg al zag of wegklikte. Naam, opmerking en e-mailadres uit het feedbackformulier en de foto's en vragen van de AI-functies worden nooit lokaal opgeslagen. Als je meldingen aanzet, gaan je keuzes ook naar de server (zie artikel 4).</li>
+  <li><strong>recht.infofrankrijk.com, SavoirFrance en France Politique</strong> — recht.infofrankrijk.com onthoudt je antwoorden in de beslishulp voor de duur van een browsersessie (sessionStorage); SavoirFrance onthoudt je taalkeuze; France Politique bewaart een kopie van de openbare gegevens die het toont, zodat de tool sneller laadt. Geen van deze gegevens gaat naar onze servers.</li>
 </ul>
 
 <h3>8.3 Jouw controle</h3>
@@ -568,7 +642,7 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <h3>9.4 Gegevensverwerking</h3>
 <p>Café Claude verwerkt tijdens een sessie: de door jou ingevoerde vragen en context, je e-mailadres (bij ingelogde sessies via SSO), en de door de AI gegenereerde antwoorden. Chatgesprekken worden niet permanent opgeslagen op de servers van Communities Abroad, tenzij je ervoor kiest een gesprek op te slaan in DossierFrankrijk.</p>
 
-<p>De vragen die je invoert, worden doorgestuurd naar het AI-taalmodel van Anthropic (Claude). Anthropic verwerkt deze gegevens conform de Anthropic API Terms of Service. Bij API-gebruik met Zero Data Retention (ZDR) worden ingevoerde prompts en gegenereerde antwoorden niet door Anthropic opgeslagen na verwerking. De verwerking vindt plaats op servers in de Verenigde Staten (zie ook artikel 6).</p>
+<p>De vragen die je invoert, worden doorgestuurd naar het AI-taalmodel van Anthropic (Claude). Anthropic verwerkt deze gegevens conform de Anthropic API Terms of Service. Anthropic wist invoer en uitvoer van de API standaard automatisch binnen 30 dagen; langer alleen als de invoer door Anthropic is aangemerkt als mogelijke overtreding van het gebruiksbeleid (dan tot 2 jaar) of als de wet dat vereist. Zero Data Retention (geen opslag) geldt alleen met een aparte afspraak met Anthropic. [TE CONTROLEREN: ZDR-afspraak] De verwerking vindt plaats op servers in de Verenigde Staten (zie ook artikel 6).</p>
 
 <!-- ============================================================ -->
 <h2 id="correspondentie-assistent">10. Correspondentie-assistent</h2>
@@ -767,6 +841,8 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
     <li>Nieuw artikel 7.5 over AI-conceptantwoorden bij hulpverzoeken.</li>
     <li>Gegevensstroom van de centrale inlog naar Nederlanders.fr toegevoegd (artikel 13).</li>
     <li>Infopoche (infopoche.fr) toegevoegd: aan het netwerk (artikel 3), aan de gegevenstabel met feedback, meldingen bij deadlines, AI-functies en postcode en locatie (artikel 4), bij de verwerkers (Anthropic, Supabase, Vercel en de pushdiensten van de browser, artikelen 5 en 6), nieuw artikel 7.6 over de AI-functies, en bij lokale opslag (artikel 8).</li>
+    <li>Negen platforms toegevoegd aan het netwerk: Peil, nieuws.infofrankrijk.com, recht.infofrankrijk.com, SavoirFrance, vereniging.fr (NieuwsbriefAssistent en WebsiteAssistent), Kalender Frankrijk, France Politique, Keuzewijzer e-facturatie en Vervoersgroep (artikel 3). Gegevenstabel aangevuld voor de redactie van nieuws.infofrankrijk.com, vereniging.fr (ook de proefomgeving), France Politique en Vervoersgroep (artikel 4). Mistral AI en Google (Sheets en Apps Script) toegevoegd als verwerkers; Anthropic, Supabase, Vercel en Resend aangevuld (artikelen 5 en 6). Lokale opslag van recht.infofrankrijk.com, SavoirFrance en France Politique toegevoegd (artikel 8).</li>
+    <li>Bewaring door Anthropic gecorrigeerd: standaard tot 30 dagen, Zero Data Retention alleen met een aparte afspraak; uitleg over bewaring en regio bij de Vercel AI Gateway (artikelen 5, 6 en 9.4). Cloudflare: DPF-certificering bevestigd (artikelen 5 en 6). Laposta: vestiging en servers in Nederland (artikel 5).</li>
   </ul>
   <p><strong>Versie 2.3</strong> — 1 juni 2026<br>
   Wijzigingen ten opzichte van versie 2.2:</p>
@@ -801,7 +877,7 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
   <p><strong>Communities Abroad</strong><br>
   Landgoed de Stille Wille 174 · 5091 WE Oirschot · Nederland<br>
   KvK 55741509 · info@communitiesabroad.com<br><br>
-  Deze privacyverklaring is van toepassing op het volledige netwerk van platforms: Infofrankrijk.com, Nederlanders.fr, Nedergids.nl, DoctorsOnMaps.com, CaféClaude.fr, DossierFrankrijk.nl en Frankrijknieuws.</p>
+  Deze privacyverklaring is van toepassing op het volledige netwerk van platforms: Infofrankrijk.com, Nederlanders.fr, Nedergids.nl, DoctorsOnMaps.com, CaféClaude.fr, DossierFrankrijk.nl, Frankrijknieuws en de andere platforms uit artikel 3.</p>
 </div>
 
 </div>
