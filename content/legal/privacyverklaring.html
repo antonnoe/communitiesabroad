@@ -512,18 +512,18 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
   <td>Anthropic PBC</td>
   <td>AI-taalmodel voor Café Claude, Correspondentie-assistent, AI-conceptantwoorden bij hulpverzoeken (via de Vercel AI Gateway), de AI-functies van Infopoche (rechtstreeks via de Anthropic API) en het ordenen en herschrijven van nieuwsbrieven en berichten van het bestuur in de NieuwsbriefAssistent (vereniging.fr)</td>
   <td>Verenigde Staten</td>
-  <td>Anthropic API-voorwaarden. Anthropic wist invoer en uitvoer van de API standaard automatisch binnen 30 dagen; langer alleen als de invoer door Anthropic is aangemerkt als mogelijke overtreding van het gebruiksbeleid (dan tot 2 jaar) of als de wet dat vereist. Zero Data Retention (geen opslag) geldt alleen met een aparte afspraak met Anthropic. [TE CONTROLEREN: ZDR-afspraak] Via de Vercel AI Gateway bewaart de gateway zelf geen prompts of antwoorden; Zero Data Retention richting Anthropic geldt daar alleen als die per aanvraag of voor het hele team is ingeschakeld. [TE CONTROLEREN: ZDR-instelling in de AI Gateway; de code vraagt er nu niet om]</td>
+  <td>Anthropic API-voorwaarden. Anthropic wist invoer en uitvoer van de API standaard automatisch binnen 30 dagen; langer alleen als de invoer door Anthropic is aangemerkt als mogelijke overtreding van het gebruiksbeleid (dan tot 2 jaar) of als de wet dat vereist. Zero Data Retention (geen opslag) geldt alleen met een aparte afspraak met Anthropic. [TE CONTROLEREN: ZDR-afspraak] Via de Vercel AI Gateway bewaart de gateway zelf geen prompts of antwoorden; Bij de AI-concepten in het beheer van het forum vraagt de code per aanvraag Zero Data Retention en verwerking in de EU; is dat niet beschikbaar, dan wordt er geen concept gemaakt.</td>
 </tr>
 <tr>
   <td>Supabase Inc.</td>
   <td>Database &amp; authenticatie DossierFrankrijk, forum Nederlanders.fr en centrale inlog (account.infofrankrijk.com); feedback, meldingen en AI-functies van Infopoche; NieuwsbriefAssistent en WebsiteAssistent (vereniging.fr); redactie van nieuws.infofrankrijk.com</td>
-  <td>AWS Frankfurt (EU)</td>
+  <td>AWS Frankfurt (EU); DossierFrankrijk: AWS Ierland (EU)</td>
   <td>Verwerkersovereenkomst (DPA)</td>
 </tr>
 <tr>
   <td>Vercel Inc.</td>
   <td>Hosting webapplicaties en tools, waaronder het forum Nederlanders.fr, de centrale inlog, Infopoche, vereniging.fr, nieuws.infofrankrijk.com en Vervoersgroep; Vercel AI Gateway voor AI-conceptantwoorden bij hulpverzoeken</td>
-  <td>EU-regio; forum en centrale inlog: Frankfurt (fra1). AI Gateway: zonder regio-instelling kiest de gateway zelf waar het model draait, ook buiten de EU. [TE CONTROLEREN: regio-instelling AI Gateway; de code zet nu geen EU-regio]</td>
+  <td>EU-regio; forum en centrale inlog: Frankfurt (fra1). AI Gateway: verwerking in de EU, per aanvraag afgedwongen.</td>
   <td>Verwerkersovereenkomst (DPA)</td>
 </tr>
 <tr>
