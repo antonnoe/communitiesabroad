@@ -190,7 +190,7 @@
 <h1>Privacyverklaring Communities Abroad</h1>
 
 <p class="ca-privacy-meta">
-  <strong>Versie:</strong> 2.3 — 1 juni 2026<br>
+  <strong>Versie:</strong> 2.4 — 14 december 2026<br>
   <strong>Van toepassing op:</strong> het volledige netwerk van platforms van Communities Abroad<br>
   <strong>Verantwoordelijke:</strong> Communities Abroad, KvK 55741509, Oirschot, Nederland
 </p>
@@ -212,7 +212,7 @@
     <li><a href="#raadplegingen">Raadplegingen en onderlinge koppeling</a></li>
     <li><a href="#datastromen">Datastromen tussen platforms</a></li>
     <li><a href="#cookies">Cookies</a></li>
-    <li><a href="#rechten">Uw rechten onder de AVG</a></li>
+    <li><a href="#rechten">Jouw rechten onder de AVG</a></li>
     <li><a href="#datalekken">Datalekken</a></li>
     <li><a href="#disclaimer-ai">Disclaimer AI-gegenereerde informatie</a></li>
     <li><a href="#klachten">Klachten</a></li>
@@ -223,7 +223,7 @@
 <!-- ============================================================ -->
 <h2 id="inleiding">1. Inleiding</h2>
 
-<p>Communities Abroad neemt uw privacy serieus. Deze verklaring beschrijft hoe wij, als verwerkingsverantwoordelijke, persoonsgegevens verzamelen, gebruiken, delen en beschermen binnen ons netwerk van platforms, bestaande uit websites, forums, directories, AI-diensten en nieuwsbrieven.</p>
+<p>Communities Abroad neemt jouw privacy serieus. Deze verklaring beschrijft hoe wij, als verwerkingsverantwoordelijke, persoonsgegevens verzamelen, gebruiken, delen en beschermen binnen ons netwerk van platforms, bestaande uit websites, forums, directories, AI-diensten en nieuwsbrieven.</p>
 
 <p>Dit document vervangt alle eerdere privacyverklaringen van Communities Abroad en is van toepassing op alle hieronder genoemde platforms.</p>
 
@@ -236,7 +236,7 @@ Landgoed de Stille Wille 174<br>
 Nederland<br>
 KvK-nummer: 55741509</p>
 
-<p>Voor alle vragen of verzoeken met betrekking tot uw privacy: <strong>info@communitiesabroad.com</strong></p>
+<p>Voor alle vragen of verzoeken met betrekking tot jouw privacy: <strong>info@communitiesabroad.com</strong></p>
 
 <!-- ============================================================ -->
 <h2 id="netwerk-platforms">3. Het netwerk van platforms</h2>
@@ -246,6 +246,10 @@ KvK-nummer: 55741509</p>
 <div class="ca-privacy-schema">
 <strong>Nederlanders.fr</strong> — Community &amp; forum (25.000+ leden)
 Gratis toegankelijk · Discussies · Deep links naar Infofrankrijk
+In overgang van NING (VS) naar een eigen platform: database en authenticatie bij Supabase (AWS Frankfurt, EU), hosting bij Vercel (regio Frankfurt). Tot de overstap draait het forum nog op NING.
+
+<strong>Centrale inlog (account.infofrankrijk.com)</strong> — Eén account voor het netwerk
+Inloggen met een inloglink per e-mail of met een passkey (vingerafdruk, gezicht of pincode van je eigen apparaat) · Geen wachtwoorden · Nederlanders.fr is het eerste platform dat erop is aangesloten
 
 <strong>Infofrankrijk.com</strong> — Informatieportaal &amp; tools
 Freemium model · Artikelen · Interactieve tools &amp; calculators · Abonnementenbeheer (master identity)
@@ -280,7 +284,7 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <!-- ============================================================ -->
 <h2 id="gegevens">4. Welke gegevens verwerken wij, waarom en hoe lang?</h2>
 
-<p>Wij verwerken verschillende soorten gegevens, afhankelijk van de dienst die u gebruikt. Voor elke verwerking hebben wij een wettelijke grondslag onder de AVG en een specifieke bewaartermijn.</p>
+<p>Wij verwerken verschillende soorten gegevens, afhankelijk van de dienst die je gebruikt. Voor elke verwerking hebben wij een wettelijke grondslag onder de AVG en een specifieke bewaartermijn.</p>
 
 <table class="ca-privacy-table">
 <thead>
@@ -294,9 +298,39 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <tbody>
 <tr>
   <td><strong>Forum</strong> (nederlanders.fr)</td>
-  <td>Gebruikersnaam, e-mailadres, IP-adres, profielgegevens (vrijwillig), geplaatste berichten.</td>
+  <td>Eigen platform: weergavenaam, e-mailadres, optioneel profiel (foto, regio, woonplaats, over mij, zichtbaarheid), berichten en reacties, geüploade foto's (verkleind; alle metadata zoals GPS-locatie en cameragegevens worden verwijderd), gevolgde berichten, contactverzoeken en privéberichten tussen leden, meldingen van ongepaste inhoud, mailvoorkeuren. Tot de overstap op NING: gebruikersnaam, e-mailadres, IP-adres, profielgegevens (vrijwillig), geplaatste berichten.</td>
   <td>Uitvoering overeenkomst</td>
-  <td>Zolang account actief is. Na verwijdering worden berichten geanonimiseerd.</td>
+  <td>Zolang account actief is. Na verwijdering worden berichten geanonimiseerd. Ongebruikte foto-uploads worden na 24 uur gewist.</td>
+</tr>
+<tr>
+  <td><strong>Centrale inlog</strong> (account.infofrankrijk.com)</td>
+  <td>E-mailadres, eenmalige inloglinks, bij een passkey de gegevens die nodig zijn om je apparaat te herkennen. Je vingerafdruk, gezicht of pincode verlaten je apparaat nooit en komen niet bij ons.</td>
+  <td>Uitvoering overeenkomst</td>
+  <td>Zolang account actief is.</td>
+</tr>
+<tr>
+  <td><strong>Aanmeldingen nieuwe leden</strong> (nederlanders.fr)</td>
+  <td>Gegevens uit het aanmeldformulier, waaronder e-mailadres en de reden van aanmelding.</td>
+  <td>Uitvoering overeenkomst</td>
+  <td>Goedgekeurd: zolang account actief is. Afgewezen: 12 maanden.</td>
+</tr>
+<tr>
+  <td><strong>Hulpverzoeken "Kan ik niet meer bij"</strong> (nederlanders.fr)</td>
+  <td>Naam, oud en nieuw e-mailadres, optioneel telefoonnummer, aanmeldjaar, titel van een eigen bericht, vrije tekst.</td>
+  <td>Uitvoering overeenkomst</td>
+  <td>12 maanden.</td>
+</tr>
+<tr>
+  <td><strong>Moderatie</strong> (nederlanders.fr)</td>
+  <td>Meldingen van ongepaste inhoud, logboek van handelingen van moderatoren.</td>
+  <td>Gerechtvaardigd belang [TE CONTROLEREN: grondslag]</td>
+  <td>Zolang account actief is, daarna geanonimiseerd.</td>
+</tr>
+<tr>
+  <td><strong>Bescherming tegen bots</strong> (aanmeldformulier, hulpformulier, aanvragen inloglink)</td>
+  <td>Technische signalen zoals IP-adres en browserkenmerken, verwerkt door Cloudflare Turnstile.</td>
+  <td>Gerechtvaardigd belang</td>
+  <td>[TE CONTROLEREN: bewaartermijn bij Cloudflare]</td>
 </tr>
 <tr>
   <td><strong>Informatieportaal</strong> (infofrankrijk.com)</td>
@@ -336,7 +370,7 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 </tr>
 <tr>
   <td><strong>Directories</strong> (nedergids.nl, doctorsonmaps.com)</td>
-  <td>Naam, (zakelijk) adres, e-mailadres, telefoonnummer, specialisatie, en overige gegevens die u aanlevert voor uw vermelding.</td>
+  <td>Naam, (zakelijk) adres, e-mailadres, telefoonnummer, specialisatie, en overige gegevens die je aanlevert voor je vermelding.</td>
   <td>Uitvoering overeenkomst</td>
   <td>Zolang vermelding actief is, of tot verzoek om verwijdering.</td>
 </tr>
@@ -364,7 +398,7 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <!-- ============================================================ -->
 <h2 id="verwerkers">5. Verwerkers en subverwerkers</h2>
 
-<p>Wij verkopen uw persoonsgegevens nooit aan derden. Wij delen uw gegevens alleen met verwerkers als dit noodzakelijk is voor onze dienstverlening, of als wij hiertoe wettelijk verplicht zijn.</p>
+<p>Wij verkopen jouw persoonsgegevens nooit aan derden. Wij delen je gegevens alleen met verwerkers als dit noodzakelijk is voor onze dienstverlening, of als wij hiertoe wettelijk verplicht zijn.</p>
 
 <table class="ca-privacy-table">
 <thead>
@@ -378,26 +412,26 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <tbody>
 <tr>
   <td>NING</td>
-  <td>Forumplatform nederlanders.fr</td>
+  <td>Forumplatform nederlanders.fr (tot de overstap naar het eigen platform)</td>
   <td>Verenigde Staten</td>
   <td>NING Data Privacy Addendum; DPF-certificering niet bevestigd</td>
 </tr>
 <tr>
   <td>Anthropic PBC</td>
-  <td>AI-taalmodel voor Café Claude en Correspondentie-assistent</td>
+  <td>AI-taalmodel voor Café Claude, Correspondentie-assistent en AI-conceptantwoorden bij hulpverzoeken (via de Vercel AI Gateway)</td>
   <td>Verenigde Staten</td>
-  <td>Anthropic API Terms of Service; Zero Data Retention (geen opslag van prompts/antwoorden door Anthropic)</td>
+  <td>Anthropic API Terms of Service; Zero Data Retention (geen opslag van prompts/antwoorden door Anthropic) [TE CONTROLEREN: Zero Data Retention ook bij gebruik via de Vercel AI Gateway]</td>
 </tr>
 <tr>
   <td>Supabase Inc.</td>
-  <td>Database &amp; authenticatie DossierFrankrijk</td>
+  <td>Database &amp; authenticatie DossierFrankrijk, forum Nederlanders.fr en centrale inlog (account.infofrankrijk.com)</td>
   <td>AWS Frankfurt (EU)</td>
   <td>Verwerkersovereenkomst (DPA)</td>
 </tr>
 <tr>
   <td>Vercel Inc.</td>
-  <td>Hosting webapplicaties en tools</td>
-  <td>EU-regio</td>
+  <td>Hosting webapplicaties en tools, waaronder het forum Nederlanders.fr en de centrale inlog; Vercel AI Gateway voor AI-conceptantwoorden bij hulpverzoeken</td>
+  <td>EU-regio; forum en centrale inlog: Frankfurt (fra1) [TE CONTROLEREN: locatie van de verwerking door de AI Gateway]</td>
   <td>Verwerkersovereenkomst (DPA)</td>
 </tr>
 <tr>
@@ -407,16 +441,22 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
   <td>Verwerkersovereenkomst (DPA)</td>
 </tr>
 <tr>
-  <td>Mailchimp (Intuit Inc.)</td>
-  <td>Verzending nieuwsbrief Frankrijknieuws</td>
-  <td>Verenigde Staten</td>
-  <td>Verwerkersovereenkomst (DPA); DPF-gecertificeerd</td>
+  <td>Laposta</td>
+  <td>Verzending nieuwsbrieven: nieuwsbrief Nederlanders.fr en andere nieuwsbrieven [TE CONTROLEREN: welke nieuwsbrieven precies]</td>
+  <td>Nederland</td>
+  <td>Verwerkersovereenkomst (DPA) [TE CONTROLEREN: verwerkersovereenkomst met Laposta afgesloten]</td>
 </tr>
 <tr>
   <td>Resend (Resend, Inc.)</td>
-  <td>Transactionele e-mailverzending bij Raadplegingen (opt-in koppeling)</td>
+  <td>Transactionele e-mailverzending: inloglinks, forummails (contactverzoeken, berichten van moderatoren) en Raadplegingen (opt-in koppeling)</td>
   <td>Verenigde Staten</td>
   <td>Verwerkersovereenkomst (DPA); Standaard Contractbepalingen (SCC's)</td>
+</tr>
+<tr>
+  <td>Cloudflare, Inc. (Turnstile)</td>
+  <td>Bescherming tegen bots op het aanmeldformulier, het hulpformulier en het aanvragen van een inloglink (technische signalen zoals IP-adres en browserkenmerken)</td>
+  <td>Verenigde Staten en Europa</td>
+  <td>Verwerkersovereenkomst (DPA) met EU-standaardcontractbepalingen (SCC's) [TE CONTROLEREN: DPF-certificering]</td>
 </tr>
 </tbody>
 </table>
@@ -427,10 +467,10 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <p>Sommige van onze verwerkers zijn gevestigd buiten de Europese Economische Ruimte (EER), met name in de Verenigde Staten. Dit betreft:</p>
 
 <ul>
-  <li><strong>NING</strong> (forumplatform nederlanders.fr) — gevestigd in de VS. De DPF-certificering van NING is niet bevestigd. NING biedt een eigen Data Privacy Addendum aan.</li>
-  <li><strong>Anthropic PBC</strong> (AI-taalmodel voor Café Claude en Correspondentie-assistent) — gevestigd in de VS. De aan het taalmodel doorgestuurde gegevens worden verwerkt op servers van Anthropic in de Verenigde Staten. Anthropic biedt Zero Data Retention (ZDR) aan voor API-gebruik, wat inhoudt dat ingevoerde prompts en gegenereerde antwoorden niet door Anthropic worden opgeslagen na verwerking.</li>
-  <li><strong>Mailchimp (Intuit Inc.)</strong> (nieuwsbrief Frankrijknieuws) — gevestigd in de VS. Mailchimp is gecertificeerd onder het EU-US Data Privacy Framework (DPF).</li>
-  <li><strong>Resend (Resend, Inc.)</strong> (transactionele e-mailverzending bij Raadplegingen) — gevestigd in de VS. Voor deze doorgifte zijn de Standaard Contractbepalingen (SCC's) van de Europese Commissie van toepassing.</li>
+  <li><strong>NING</strong> (forumplatform nederlanders.fr, tot de overstap naar het eigen platform) — gevestigd in de VS. De DPF-certificering van NING is niet bevestigd. NING biedt een eigen Data Privacy Addendum aan. Na de overstap staan de forumgegevens bij Supabase (AWS Frankfurt) en Vercel (regio Frankfurt) in de EU.</li>
+  <li><strong>Anthropic PBC</strong> (AI-taalmodel voor Café Claude, Correspondentie-assistent en AI-conceptantwoorden bij hulpverzoeken) — gevestigd in de VS. De aan het taalmodel doorgestuurde gegevens worden verwerkt op servers van Anthropic in de Verenigde Staten. Anthropic biedt Zero Data Retention (ZDR) aan voor API-gebruik, wat inhoudt dat ingevoerde prompts en gegenereerde antwoorden niet door Anthropic worden opgeslagen na verwerking.</li>
+  <li><strong>Resend (Resend, Inc.)</strong> (transactionele e-mailverzending: inloglinks, forummails en Raadplegingen) — gevestigd in de VS. Voor deze doorgifte zijn de Standaard Contractbepalingen (SCC's) van de Europese Commissie van toepassing.</li>
+  <li><strong>Cloudflare, Inc.</strong> (Turnstile, bescherming tegen bots) — gevestigd in de VS, met datacenters in de VS en Europa. Voor deze doorgifte geldt een verwerkersovereenkomst met de Standaard Contractbepalingen (SCC's) van de Europese Commissie. [TE CONTROLEREN: DPF-certificering]</li>
 </ul>
 
 <p>Voor doorgifte naar de VS baseren wij ons waar mogelijk op het <strong>EU-US Data Privacy Framework (DPF)</strong>, het adequaatheidsbesluit dat de Europese Commissie op 10 juli 2023 heeft vastgesteld. Indien een verwerker niet onder het DPF is gecertificeerd, zijn de standaard contractbepalingen van de betreffende dienstverlener of de <strong>Standaard Contractbepalingen (SCC's)</strong> van de Europese Commissie van toepassing.</p>
@@ -452,25 +492,28 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <h3>7.4 AI-geletterdheid</h3>
 <p>Conform artikel 4 van de AI-verordening draagt Communities Abroad zorg voor voldoende kennis en bewustzijn over de mogelijkheden en beperkingen van de ingezette AI-systemen.</p>
 
+<h3>7.5 AI-conceptantwoorden bij hulpverzoeken</h3>
+<p>Bij een hulpverzoek "Kan ik niet meer bij" op Nederlanders.fr kan een moderator een AI-conceptantwoord laten maken (een taalmodel van Anthropic, via de Vercel AI Gateway). De AI krijgt alleen de uitkomst van een vergelijking (per gegeven: klopt of klopt niet), je voornaam en de vrije tekst van je verzoek, nooit je e-mailadressen of telefoonnummer. De AI beslist niets en heeft geen contact met jou. Moderatoren zien dat het om een AI-concept gaat; een moderator past het concept aan en verstuurt het antwoord.</p>
+
 <!-- ============================================================ -->
 <h2 id="localstorage">8. Lokale opslag in de browser (localStorage)</h2>
 
 <h3>8.1 Wat is localStorage?</h3>
-<p>Sommige tools binnen het netwerk van platforms slaan gegevens op in de lokale opslag van uw browser (localStorage). Deze gegevens worden niet naar onze servers verstuurd en blijven uitsluitend op uw eigen apparaat.</p>
+<p>Sommige tools binnen het netwerk van platforms slaan gegevens op in de lokale opslag van je browser (localStorage). Deze gegevens worden niet naar onze servers verstuurd en blijven uitsluitend op je eigen apparaat.</p>
 
 <h3>8.2 Welke tools gebruiken localStorage?</h3>
 <p>De volgende tools maken gebruik van localStorage:</p>
 
 <ul>
-  <li><strong>Correspondentie-assistent</strong> — Contactkaarten: namen, adressen en referentienummers van partijen waarmee u correspondeert. Deze gegevens worden uitsluitend lokaal opgeslagen zodat u ze bij een volgend gebruik niet opnieuw hoeft in te voeren.</li>
-  <li><strong>Financieel Kompas</strong> — Laatst gebruikte invoerwaarden, zodat u bij een volgend bezoek niet alle gegevens opnieuw hoeft in te vullen.</li>
+  <li><strong>Correspondentie-assistent</strong> — Contactkaarten: namen, adressen en referentienummers van partijen waarmee je correspondeert. Deze gegevens worden uitsluitend lokaal opgeslagen zodat je ze bij een volgend gebruik niet opnieuw hoeft in te voeren.</li>
+  <li><strong>Financieel Kompas</strong> — Laatst gebruikte invoerwaarden, zodat je bij een volgend bezoek niet alle gegevens opnieuw hoeft in te vullen.</li>
 </ul>
 
-<h3>8.3 Uw controle</h3>
-<p>U kunt localStorage-gegevens te allen tijde verwijderen via de instellingen van uw browser, of via de wisfunctie die in de betreffende tool is ingebouwd. Het verwijderen van localStorage-gegevens heeft geen invloed op uw account of abonnement.</p>
+<h3>8.3 Jouw controle</h3>
+<p>Je kunt localStorage-gegevens te allen tijde verwijderen via de instellingen van je browser, of via de wisfunctie die in de betreffende tool is ingebouwd. Het verwijderen van localStorage-gegevens heeft geen invloed op je account of abonnement.</p>
 
 <h3>8.4 Optionele synchronisatie met DossierFrankrijk</h3>
-<p>De Correspondentie-assistent biedt de mogelijkheid om contactkaarten op te slaan in DossierFrankrijk. Dit gebeurt alleen op uw uitdrukkelijke verzoek (opt-in). Wanneer u hiervoor kiest, worden de contactkaartgegevens overgedragen naar de Supabase-database van DossierFrankrijk en vallen zij onder de bewaarvoorwaarden van artikel 11 van deze verklaring.</p>
+<p>De Correspondentie-assistent biedt de mogelijkheid om contactkaarten op te slaan in DossierFrankrijk. Dit gebeurt alleen op jouw uitdrukkelijke verzoek (opt-in). Wanneer je hiervoor kiest, worden de contactkaartgegevens overgedragen naar de Supabase-database van DossierFrankrijk en vallen zij onder de bewaarvoorwaarden van artikel 11 van deze verklaring.</p>
 
 <!-- ============================================================ -->
 <h2 id="cafeclaude">9. Café Claude – AI-assistent</h2>
@@ -482,12 +525,12 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <p>De AI-assistent kan onjuiste, onvolledige of verouderde informatie genereren. Dit is een inherente eigenschap van generatieve AI-technologie ("hallucinatie"). De gegenereerde antwoorden zijn niet geverifieerd door een mens, tenzij uitdrukkelijk anders vermeld.</p>
 
 <h3>9.3 Geen persoonlijk advies</h3>
-<p>De informatie die Café Claude verstrekt is algemeen van aard en vormt uitdrukkelijk geen individueel juridisch, fiscaal, financieel of medisch advies. Voor beslissingen met juridische, financiële of medische gevolgen dient u altijd een gekwalificeerde adviseur te raadplegen.</p>
+<p>De informatie die Café Claude verstrekt is algemeen van aard en vormt uitdrukkelijk geen individueel juridisch, fiscaal, financieel of medisch advies. Voor beslissingen met juridische, financiële of medische gevolgen dien je altijd een gekwalificeerde adviseur te raadplegen.</p>
 
 <h3>9.4 Gegevensverwerking</h3>
-<p>Café Claude verwerkt tijdens een sessie: de door u ingevoerde vragen en context, uw e-mailadres (bij ingelogde sessies via SSO), en de door de AI gegenereerde antwoorden. Chatgesprekken worden niet permanent opgeslagen op de servers van Communities Abroad, tenzij u ervoor kiest een gesprek op te slaan in DossierFrankrijk.</p>
+<p>Café Claude verwerkt tijdens een sessie: de door jou ingevoerde vragen en context, je e-mailadres (bij ingelogde sessies via SSO), en de door de AI gegenereerde antwoorden. Chatgesprekken worden niet permanent opgeslagen op de servers van Communities Abroad, tenzij je ervoor kiest een gesprek op te slaan in DossierFrankrijk.</p>
 
-<p>De vragen die u invoert worden doorgestuurd naar het AI-taalmodel van Anthropic (Claude). Anthropic verwerkt deze gegevens conform de Anthropic API Terms of Service. Bij API-gebruik met Zero Data Retention (ZDR) worden ingevoerde prompts en gegenereerde antwoorden niet door Anthropic opgeslagen na verwerking. De verwerking vindt plaats op servers in de Verenigde Staten (zie ook artikel 6).</p>
+<p>De vragen die je invoert, worden doorgestuurd naar het AI-taalmodel van Anthropic (Claude). Anthropic verwerkt deze gegevens conform de Anthropic API Terms of Service. Bij API-gebruik met Zero Data Retention (ZDR) worden ingevoerde prompts en gegenereerde antwoorden niet door Anthropic opgeslagen na verwerking. De verwerking vindt plaats op servers in de Verenigde Staten (zie ook artikel 6).</p>
 
 <!-- ============================================================ -->
 <h2 id="correspondentie-assistent">10. Correspondentie-assistent</h2>
@@ -499,12 +542,12 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <p>De briefinhoud in de modi "cache" en "basis" is afkomstig van geverifieerde externe bronnen, waaronder modelbrieven van het Institut National de la Consommation (INC, inc-conso.fr) en informatie van economie.gouv.fr. In de modus "vrij" wordt de briefinhoud door het AI-model gegenereerd en is deze niet geverifieerd.</p>
 
 <h3>10.3 Gegevensverwerking</h3>
-<p>De Correspondentie-assistent verwerkt tijdens een sessie: de door u gemaakte keuzes in de klikstroom, de door u ingevoerde adresgegevens en referentienummers, en de gegenereerde brief. In de modi "basis" en "vrij" worden uw invoer en de gegenereerde brief doorgestuurd naar het AI-taalmodel van Anthropic (Claude) conform dezelfde voorwaarden als beschreven in artikel 9.4.</p>
+<p>De Correspondentie-assistent verwerkt tijdens een sessie: de door jou gemaakte keuzes in de klikstroom, de door jou ingevoerde adresgegevens en referentienummers, en de gegenereerde brief. In de modi "basis" en "vrij" worden jouw invoer en de gegenereerde brief doorgestuurd naar het AI-taalmodel van Anthropic (Claude) conform dezelfde voorwaarden als beschreven in artikel 9.4.</p>
 
 <p>In de modus "cache" vindt geen verwerking door een extern AI-model plaats; de brief wordt volledig lokaal samengesteld op basis van vooraf gecachete templates.</p>
 
 <h3>10.4 Contactkaarten</h3>
-<p>De Correspondentie-assistent biedt de mogelijkheid om contactgegevens van partijen waarmee u correspondeert (zoals namen, adressen en referentienummers) op te slaan als contactkaarten. Deze worden standaard opgeslagen in de localStorage van uw browser (zie artikel 8). Optioneel kunt u contactkaarten synchroniseren met DossierFrankrijk (zie artikel 8.4).</p>
+<p>De Correspondentie-assistent biedt de mogelijkheid om contactgegevens van partijen waarmee je correspondeert (zoals namen, adressen en referentienummers) op te slaan als contactkaarten. Deze worden standaard opgeslagen in de localStorage van je browser (zie artikel 8). Optioneel kun je contactkaarten synchroniseren met DossierFrankrijk (zie artikel 8.4).</p>
 
 <h3>10.5 AI-auditeur</h3>
 <p>Elke gegenereerde brief doorloopt een geautomatiseerde kwaliteitscontrole (AI-auditeur, 9 checks). De uitkomst van deze controle wordt aan de gebruiker getoond als een kwaliteitsbadge. Deze controle is volledig geautomatiseerd en vindt plaats via het AI-taalmodel van Anthropic.</p>
@@ -516,16 +559,16 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <p>DossierFrankrijk biedt abonnees van Infofrankrijk de mogelijkheid om resultaten van interactieve tools en chatgesprekken met Café Claude op te slaan in een persoonlijk, digitaal dossier.</p>
 
 <h3>11.2 Wat wordt opgeslagen</h3>
-<p>In DossierFrankrijk worden uitsluitend de volgende gegevenstypen opgeslagen: resultaten van tools en calculators op Infofrankrijk.com (zoals vastgoedanalyses, energiekostenberekeningen en belastingscenario's), chatgesprekken met Café Claude die u kiest op te slaan, gegenereerde brieven uit de Correspondentie-assistent die u kiest op te slaan, contactkaarten uit de Correspondentie-assistent (bij opt-in synchronisatie), door u aangemaakte mappen en de daarin opgeslagen items, en AI-samenvattingen van artikelen en overheidswebsites. U kunt geen eigen bestanden uploaden, geen vrije tekst invoeren en geen externe documenten toevoegen.</p>
+<p>In DossierFrankrijk worden uitsluitend de volgende gegevenstypen opgeslagen: resultaten van tools en calculators op Infofrankrijk.com (zoals vastgoedanalyses, energiekostenberekeningen en belastingscenario's), chatgesprekken met Café Claude die je kiest op te slaan, gegenereerde brieven uit de Correspondentie-assistent die je kiest op te slaan, contactkaarten uit de Correspondentie-assistent (bij opt-in synchronisatie), door jou aangemaakte mappen en de daarin opgeslagen items, en AI-samenvattingen van artikelen en overheidswebsites. Je kunt geen eigen bestanden uploaden, geen vrije tekst invoeren en geen externe documenten toevoegen.</p>
 
 <h3>11.3 Persoonsgegevens</h3>
-<p>Hoewel de opgeslagen content zelf vaak algemeen van aard is, worden deze gegevens gekoppeld aan uw account. Daarmee kwalificeren zij als persoonsgegevens in de zin van de AVG. Communities Abroad verwerkt deze gegevens als verwerkingsverantwoordelijke.</p>
+<p>Hoewel de opgeslagen content zelf vaak algemeen van aard is, worden deze gegevens gekoppeld aan je account. Daarmee kwalificeren zij als persoonsgegevens in de zin van de AVG. Communities Abroad verwerkt deze gegevens als verwerkingsverantwoordelijke.</p>
 
 <h3>11.4 Toegang door beheerder</h3>
 <p>Communities Abroad heeft als beheerder van de onderliggende database technisch toegang tot de opgeslagen gegevens van alle gebruikers. Communities Abroad verbindt zich ertoe deze toegang uitsluitend te gebruiken voor: technisch onderhoud en foutherstel, het uitvoeren van verzoeken van de gebruiker (inzage, export, verwijdering), en situaties waarin daartoe een wettelijke verplichting bestaat. Communities Abroad raadpleegt, kopieert of analyseert nooit individuele dossiers voor commerciële, redactionele of andere doeleinden.</p>
 
 <h3>11.5 Export en verwijdering</h3>
-<p>U kunt te allen tijde uw volledige dossier exporteren als PDF of gestructureerd bestand. U kunt individuele items, mappen of uw volledige dossier permanent verwijderen. Bij opzegging van het abonnement wordt het dossier na 90 dagen automatisch en onomkeerbaar verwijderd, tenzij u eerder om verwijdering verzoekt.</p>
+<p>Je kunt te allen tijde je volledige dossier exporteren als PDF of gestructureerd bestand. Je kunt individuele items, mappen of je volledige dossier permanent verwijderen. Bij opzegging van het abonnement wordt het dossier na 90 dagen automatisch en onomkeerbaar verwijderd, tenzij je eerder om verwijdering verzoekt.</p>
 
 <!-- ============================================================ -->
 <h2 id="raadplegingen">12. Raadplegingen en onderlinge koppeling</h2>
@@ -540,7 +583,7 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
   <li>De gegeven toestemming is te allen tijde intrekbaar en gegevens worden op verzoek verwijderd.</li>
 </ul>
 
-<p>De gegevens uit de opt-in koppeling worden verwerkt op grond van uw toestemming en bewaard tot uiterlijk 3 maanden na de door u opgegeven periode (zie artikel 4). Voor de verzending van e-mailberichten in het kader van Raadplegingen maken wij gebruik van Resend (zie artikelen 5 en 6).</p>
+<p>De gegevens uit de opt-in koppeling worden verwerkt op grond van jouw toestemming en bewaard tot uiterlijk 3 maanden na de door jou opgegeven periode (zie artikel 4). Voor de verzending van e-mailberichten in het kader van Raadplegingen maken wij gebruik van Resend (zie artikelen 5 en 6).</p>
 
 <!-- ============================================================ -->
 <h2 id="datastromen">13. Datastromen tussen platforms</h2>
@@ -605,43 +648,50 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
   <td>Geen persoonsgegevens; alleen deep links</td>
   <td>Verwijzingen naar relevante discussies</td>
 </tr>
+<tr>
+  <td>Centrale inlog (account.infofrankrijk.com)</td>
+  <td>Nederlanders.fr (eigen platform)</td>
+  <td>Inlogsessie van je account</td>
+  <td>Inloggen op het forum</td>
+</tr>
 </tbody>
 </table>
 
 <div class="ca-privacy-note">
-  <strong>SSO-mechanisme:</strong> Wanneer u bent ingelogd op Infofrankrijk.com, wordt een versleuteld token (HMAC-SHA256) gegenereerd waarmee u automatisch wordt herkend bij DossierFrankrijk, Café Claude, Correspondentie-assistent, Financieel Kompas en EnergiePortaal. Dit token bevat uitsluitend uw e-mailadres en abonneestatus en wordt via een beveiligde verbinding (HTTPS) overgedragen.
+  <strong>SSO-mechanisme:</strong> Wanneer je bent ingelogd op Infofrankrijk.com, wordt een versleuteld token (HMAC-SHA256) gegenereerd waarmee je automatisch wordt herkend bij DossierFrankrijk, Café Claude, Correspondentie-assistent, Financieel Kompas en EnergiePortaal. Dit token bevat uitsluitend je e-mailadres en abonneestatus en wordt via een beveiligde verbinding (HTTPS) overgedragen.<br><br>
+  <strong>Centrale inlog:</strong> Daarnaast is er één centrale inlog voor het netwerk via account.infofrankrijk.com, met een inloglink per e-mail of een passkey, zonder wachtwoord. Nederlanders.fr is het eerste platform dat hierop is aangesloten.
 </div>
 
 <!-- ============================================================ -->
 <h2 id="cookies">14. Cookies</h2>
 
-<p>Onze websites maken gebruik van cookies. Sommige zijn technisch noodzakelijk voor de werking van de website, andere worden gebruikt voor analyse van websiteverkeer. Bij uw eerste bezoek krijgt u de keuze welke cookies u accepteert. U kunt uw keuzes te allen tijde wijzigen via de cookie-instellingen op de betreffende website.</p>
+<p>Onze websites maken gebruik van cookies. Sommige zijn technisch noodzakelijk voor de werking van de website, andere worden gebruikt voor analyse van websiteverkeer. Bij je eerste bezoek krijg je de keuze welke cookies je accepteert. Je kunt je keuzes te allen tijde wijzigen via de cookie-instellingen op de betreffende website.</p>
 
 <!-- ============================================================ -->
-<h2 id="rechten">15. Uw rechten onder de AVG</h2>
+<h2 id="rechten">15. Jouw rechten onder de AVG</h2>
 
-<p>U heeft te allen tijde controle over uw persoonsgegevens. Onder de AVG heeft u de volgende rechten:</p>
+<p>Je hebt te allen tijde controle over je persoonsgegevens. Onder de AVG heb je de volgende rechten:</p>
 
-<p><strong>Recht op inzage</strong> — U kunt opvragen welke gegevens wij van u verwerken. Forum- en directorygebruikers kunnen veel gegevens zelf inzien via hun profiel. In DossierFrankrijk kunt u uw volledige dossier op elk moment zelf inzien.</p>
+<p><strong>Recht op inzage</strong> — Je kunt opvragen welke gegevens wij van jou verwerken. Forum- en directorygebruikers kunnen veel gegevens zelf inzien via hun profiel. In DossierFrankrijk kun je je volledige dossier op elk moment zelf inzien.</p>
 
-<p><strong>Recht op rectificatie</strong> — U kunt onjuiste gegevens laten corrigeren of zelf aanpassen via uw profiel.</p>
+<p><strong>Recht op rectificatie</strong> — Je kunt onjuiste gegevens laten corrigeren of zelf aanpassen via je profiel.</p>
 
-<p><strong>Recht op verwijdering</strong> — U kunt verzoeken om verwijdering van uw gegevens, tenzij wij een wettelijke bewaarplicht hebben. In DossierFrankrijk kunt u zelf items, mappen en uw volledige dossier verwijderen.</p>
+<p><strong>Recht op verwijdering</strong> — Je kunt verzoeken om verwijdering van je gegevens, tenzij wij een wettelijke bewaarplicht hebben. In DossierFrankrijk kun je zelf items, mappen en je volledige dossier verwijderen.</p>
 
-<p><strong>Recht op beperking</strong> — U kunt verzoeken de verwerking van uw gegevens tijdelijk te stoppen in bepaalde omstandigheden.</p>
+<p><strong>Recht op beperking</strong> — Je kunt verzoeken de verwerking van je gegevens tijdelijk te stoppen in bepaalde omstandigheden.</p>
 
-<p><strong>Recht op gegevensoverdraagbaarheid</strong> — U kunt uw gegevens in een gestructureerd, gangbaar en machineleesbaar formaat opvragen. DossierFrankrijk biedt een exportfunctie waarmee u uw dossier kunt downloaden.</p>
+<p><strong>Recht op gegevensoverdraagbaarheid</strong> — Je kunt je gegevens in een gestructureerd, gangbaar en machineleesbaar formaat opvragen. DossierFrankrijk biedt een exportfunctie waarmee je je dossier kunt downloaden.</p>
 
-<p><strong>Recht van bezwaar</strong> — U kunt bezwaar maken tegen verwerkingen op basis van gerechtvaardigd belang.</p>
+<p><strong>Recht van bezwaar</strong> — Je kunt bezwaar maken tegen verwerkingen op basis van gerechtvaardigd belang.</p>
 
-<p><strong>Recht om toestemming in te trekken</strong> — Wanneer verwerking op toestemming is gebaseerd (zoals voor de nieuwsbrief), kunt u deze altijd intrekken.</p>
+<p><strong>Recht om toestemming in te trekken</strong> — Wanneer verwerking op toestemming is gebaseerd (zoals voor de nieuwsbrief), kun je deze altijd intrekken.</p>
 
-<p>U kunt een verzoek indienen via <strong>info@communitiesabroad.com</strong>. Wij reageren binnen één maand op uw verzoek.</p>
+<p>Je kunt een verzoek indienen via <strong>info@communitiesabroad.com</strong>. Wij reageren binnen één maand op je verzoek.</p>
 
 <!-- ============================================================ -->
 <h2 id="datalekken">16. Datalekken</h2>
 
-<p>Indien zich een inbreuk voordoet op de beveiliging van persoonsgegevens, handelt Communities Abroad conform de AVG (artikelen 33 en 34). Dit betekent dat wij een datalek binnen 72 uur melden bij de Autoriteit Persoonsgegevens wanneer er een risico is voor de rechten van betrokkenen. Wanneer het lek een hoog risico oplevert voor uw rechten en vrijheden, informeren wij u ook rechtstreeks.</p>
+<p>Indien zich een inbreuk voordoet op de beveiliging van persoonsgegevens, handelt Communities Abroad conform de AVG (artikelen 33 en 34). Dit betekent dat wij een datalek binnen 72 uur melden bij de Autoriteit Persoonsgegevens wanneer er een risico is voor de rechten van betrokkenen. Wanneer het lek een hoog risico oplevert voor jouw rechten en vrijheden, informeren wij jou ook rechtstreeks.</p>
 
 <!-- ============================================================ -->
 <h2 id="disclaimer-ai">17. Disclaimer AI-gegenereerde informatie</h2>
@@ -659,16 +709,26 @@ Dagelijkse e-mail met nieuws uit en over Frankrijk
 <!-- ============================================================ -->
 <h2 id="klachten">18. Klachten</h2>
 
-<p>Heeft u een klacht over hoe wij met uw privacy omgaan? Neem dan eerst contact op via info@communitiesabroad.com, zodat wij samen een oplossing kunnen vinden. U heeft daarnaast altijd het recht een klacht in te dienen bij de <strong>Autoriteit Persoonsgegevens</strong> (autoriteitpersoonsgegevens.nl).</p>
+<p>Heb je een klacht over hoe wij met jouw privacy omgaan? Neem dan eerst contact op via info@communitiesabroad.com, zodat wij samen een oplossing kunnen vinden. Je hebt daarnaast altijd het recht een klacht in te dienen bij de <strong>Autoriteit Persoonsgegevens</strong> (autoriteitpersoonsgegevens.nl).</p>
 
 <!-- ============================================================ -->
 <h2 id="wijzigingen">19. Wijzigingen</h2>
 
-<p>Dit privacybeleid kan van tijd tot tijd worden gewijzigd. De meest actuele versie vindt u altijd op deze pagina, met de datum van de laatste update bovenaan. Substantiële wijzigingen worden minimaal 30 dagen voor inwerkingtreding gecommuniceerd via e-mail aan geregistreerde gebruikers en gepubliceerd op de betreffende platforms.</p>
+<p>Dit privacybeleid kan van tijd tot tijd worden gewijzigd. De meest actuele versie vind je altijd op deze pagina, met de datum van de laatste update bovenaan. Substantiële wijzigingen worden minimaal 30 dagen voor inwerkingtreding gecommuniceerd via e-mail aan geregistreerde gebruikers en gepubliceerd op de betreffende platforms.</p>
 
 <!-- ============================================================ -->
 <div class="ca-privacy-changelog">
   <p class="ca-privacy-changelog-title">Wijzigingslog</p>
+  <p><strong>Versie 2.4</strong> — 14 december 2026<br>
+  Wijzigingen ten opzichte van versie 2.3:</p>
+  <ul>
+    <li>Aanspreekvorm overal "je" en "jouw" in plaats van "u" en "uw"; de betekenis is gelijk gebleven.</li>
+    <li>Overgang van het forum Nederlanders.fr van NING naar een eigen platform (Supabase en Vercel, Frankfurt) en de centrale inlog via account.infofrankrijk.com toegevoegd (artikel 3).</li>
+    <li>Gegevenstabel bijgewerkt: forum op het eigen platform, centrale inlog, aanmeldingen, hulpverzoeken (bewaartermijn 12 maanden), moderatie en bescherming tegen bots (artikel 4).</li>
+    <li>Verwerkers bijgewerkt: NING tot de overstap, Supabase en Vercel ook voor forum en centrale inlog, Vercel AI Gateway, Resend ook voor inloglinks en forummails, Mailchimp vervangen door Laposta, Cloudflare (Turnstile) toegevoegd (artikelen 5 en 6).</li>
+    <li>Nieuw artikel 7.5 over AI-conceptantwoorden bij hulpverzoeken.</li>
+    <li>Gegevensstroom van de centrale inlog naar Nederlanders.fr toegevoegd (artikel 13).</li>
+  </ul>
   <p><strong>Versie 2.3</strong> — 1 juni 2026<br>
   Wijzigingen ten opzichte van versie 2.2:</p>
   <ul>
