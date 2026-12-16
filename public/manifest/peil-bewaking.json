@@ -1,15 +1,15 @@
 {
   "meta": {
-    "run": "2026-12-15T04:32:36.941Z",
+    "run": "2026-12-16T04:26:07.456Z",
     "droog": false,
     "samenvatting": {
       "kandidaten": 11,
       "waakpunten": 8,
       "voorstel_b": 0,
-      "voorstel_a": 3,
-      "naar_opdrachtgever": 8,
-      "geen": 4,
-      "niet_opgehaald": 4,
+      "voorstel_a": 0,
+      "naar_opdrachtgever": 7,
+      "geen": 11,
+      "niet_opgehaald": 1,
       "niet_beoordeeld": 0,
       "regels_toegevoegd": 0,
       "fase_a": 0,
@@ -33,9 +33,9 @@
           "fase": "a",
           "nieuwe_waarde": null,
           "ingangsdatum": "2027-01-01",
-          "citaat": "le prix repère de vente de gaz s'établira alors à 214,37 € TTC par mégawattheure (MWh) , contre 206,26 € TTC/MWh en décembre",
+          "citaat": "le prix repère de vente de gaz s'établira alors à 214,37 € TTC par mégawattheure (MWh)",
           "citaat_klopt": true,
-          "toelichting": "De tekst meldt via Service Public dat de CRE het prix repère per 1 januari 2027 verhoogt van 206,26 naar 214,37 € TTC/MWh (+3,9 %). Dat is een indicatieve CRE-publicatie in een nieuwsbericht, geen wettelijke vaststelling. Het getal betreft de totale prijs per MWh en niet het variabele deel per kWh P"
+          "toelichting": "Service-public meldt dat de CRE een stijging van het prix repère per 1 januari 2027 aankondigt (214,37 € TTC/MWh gemiddeld). Dat is een aankondiging in een nieuwsbericht, geen vastgestelde regel in een gepubliceerde tekst, en het getal is niet hetzelfde als het variabele deel voor het verwarmingspro"
         },
         {
           "door": "auditor-2",
@@ -43,39 +43,9 @@
           "fase": "a",
           "nieuwe_waarde": null,
           "ingangsdatum": "2027-01-01",
-          "citaat": "le prix repère de vente de gaz s'établira alors à 214,37 € TTC par mégawattheure (MWh) , contre 206,26 € TTC/MWh en décembre",
+          "citaat": "La Commission de régulation de l’énergie (CRE) indique que le prix repère de vente de gaz s'établira alors à 214,37 € TTC par mégawattheure (MWh) , contre 206,26 € TTC/MWh en décembre",
           "citaat_klopt": true,
-          "toelichting": "Het Service-Public-nieuwsbericht meldt een stijging van de prix repère per 1 januari 2027, maar het genoemde getal (214,37 €/MWh) is een gemiddelde all-in prijs en niet het variabele deel voor het verwarmingsprofiel (in het register al 0,17708 voor januari); de tekst is bovendien geen gepubliceerde "
-        }
-      ]
-    },
-    {
-      "mutatie": null,
-      "parameter": "p.fr.apa.participation_drempels",
-      "naam": "APA, inkomensgrenzen en schijven voor de eigen bijdrage (thuis en in een instelling)",
-      "titel": null,
-      "bron_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055150598",
-      "reden": "geen van beide auditors kon oordelen",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "geen",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": null,
-          "citaat_klopt": false,
-          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  {\"fase\":\"b\",\"nieu)"
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "geen",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": null,
-          "citaat_klopt": false,
-          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  {\"fase\":\"b\",\"nieuwe_waarde\":\"thuis: schijfgrenzen A1 tot 0,4 maal MTP en A2 tot 0,63 maal MTP (was 0,317 en 0,498); gee)"
+          "toelichting": "Het nieuwsbericht van Service Public meldt dat de CRE de prix repère per 1 januari 2027 verhoogt, maar noemt alleen een gemiddelde all-in prijs van 214,37 €/MWh (tegenover 206,26 in december) en niet het variabele deel voor het verwarmingsprofiel (registerwaarde 0,16896, januari al bekend als 0,1770"
         }
       ]
     },
@@ -91,21 +61,21 @@
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
           "fase": "a",
-          "nieuwe_waarde": "1,032 (+3,2 %) voor belastingjaar 2027",
+          "nieuwe_waarde": "+3,1 % (de tekst noemt ook +3,2 %)",
           "ingangsdatum": null,
-          "citaat": "l'indexation des valeurs locatives cadastrales, réévaluées de 3,2 % en novembre 2026 contre 0,8 % l'année précédente",
+          "citaat": "une revalorisation automatique de 3,1 %, indexée sur l'inflation, est attendue",
           "citaat_klopt": true,
-          "toelichting": "Een krant meldt een automatische herwaardering van de valeurs locatives voor 2027 (3,2 %, elders in dezelfde tekst 3,1 %), zonder verwijzing naar een gepubliceerde officiële tekst of een ingangsdatum, dus de wijziging is verwacht maar niet vastgesteld."
+          "toelichting": "De krant meldt een verwachte automatische herwaardering voor 2027 van 3,1 % (elders in de tekst 3,2 % in november 2026), maar citeert geen gepubliceerde officiële tekst, en de twee percentages spreken elkaar tegen."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "+3,2 % (of +3,1 %; de tekst spreekt zichzelf tegen)",
+          "nieuwe_waarde": "+3,1 % (coëfficiënt 1,031) voor belastingjaar 2027; de tekst noemt elders ook 3,2 %",
           "ingangsdatum": null,
-          "citaat": "repose sur l'indexation des valeurs locatives cadastrales, réévaluées de 3,2 % en novembre 2026 contre 0,8 % l'année précédente",
+          "citaat": "D'un côté, une revalorisation automatique de 3,1 %, indexée sur l'inflation, est attendue.",
           "citaat_klopt": true,
-          "toelichting": "Het krantenartikel meldt een automatische herwaardering voor 2027 (+3,2 % volgens de ene passage, +3,1 % volgens de andere) zonder te verwijzen naar een gepubliceerde regel met nummer en datum, dus geldt dit alleen als verwachte wijziging."
+          "toelichting": "Een krantenartikel verwacht voor 2027 een automatische herwaardering van 3,1 %, maar spreekt zichzelf tegen (elders 3,2 % 'en novembre 2026') en verwijst niet naar een gepubliceerde vaststelling met nummer en datum."
         }
       ]
     },
@@ -123,19 +93,19 @@
           "fase": "a",
           "nieuwe_waarde": null,
           "ingangsdatum": "2027-01-01",
-          "citaat": "le prix repère de vente de gaz (PRVG) augmente en moyenne de",
+          "citaat": "le prix repère de vente de gaz (PRVG) augmente en moyenne de 3,9 % TTC au 1er janvier à 214,37 euros/MWh TTC",
           "citaat_klopt": true,
-          "toelichting": "De krant meldt een aankondiging van de CRE dat het prix repère op 1 januari 2027 gemiddeld met 3,9 % stijgt (214,37 euro/MWh TTC), maar dat is geen gepubliceerde vaststelling en niet het variabele deel voor het verwarmingsprofiel in euro/kWh PCS (0,17708 volgens het register)."
+          "toelichting": "Een krant meldt de aankondiging van de CRE dat het prix repère op 1 januari 2027 gemiddeld 3,9 % stijgt, maar het genoemde bedrag (214,37 euro/MWh TTC) is een gemiddelde en niet het variabele deel van het verwarmingsprofiel, en het is geen gepubliceerde vaststelling."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "gemiddeld +3,9 % TTC per 1 januari 2027 (gemiddelde PRVG 214,37 euros/MWh TTC; het variabele deel voor het verwarmingspr",
+          "nieuwe_waarde": "gemiddeld +3,9 % TTC per 1 januari 2027 (gemiddelde PRVG 214,37 euro/MWh TTC; het variabele deel voor het verwarmingspro",
           "ingangsdatum": "2027-01-01",
           "citaat": "le prix repère de vente de gaz (PRVG) augmente en moyenne de 3,9 % TTC au 1er janvier à 214,37 euros/MWh TTC contre 206,26 euros/MWh TTC au 1er décembre",
           "citaat_klopt": true,
-          "toelichting": "Het krantenartikel meldt de CRE-aankondiging van een gemiddelde stijging van de prix repère met 3,9 % per 1 januari 2027 (gemiddeld 214,37 €/MWh TTC, abonnement inbegrepen), maar noemt niet het variabele deel voor het verwarmingsprofiel (in het register 0,17708 voor januari) en is zelf geen vaststel"
+          "toelichting": "Het krantenartikel meldt de door de CRE aangekondigde gemiddelde stijging van de prix repère per 1 januari, maar geeft alleen het gemiddelde van 214,37 euro/MWh TTC en niet het variabele deel voor het verwarmingsprofiel (in het register al 0,17708), en het is geen gepubliceerde regel met nummer en d"
         }
       ]
     },
@@ -153,19 +123,19 @@
           "fase": "a",
           "nieuwe_waarde": null,
           "ingangsdatum": "2027-01-01",
-          "citaat": "la CRE annonce que le prix repère moyen passera de 206,26 euros à 214,37 euros le mégawattheure TTC",
+          "citaat": "a annoncé, jeudi 10 décembre 2026, une hausse de 3,9 % TTC de son prix repère au 1er janvier",
           "citaat_klopt": true,
-          "toelichting": "De krant meldt een CRE-aankondiging van 10 december 2026 over een stijging van het gemiddelde prix repère per 1 januari 2027, maar dat is een gemiddelde (214,37 euro/MWh TTC) en niet het variabele deel voor het verwarmingsprofiel, en de tekst zelf is geen gepubliceerde vaststelling."
+          "toelichting": "De krant meldt een CRE-aankondiging van een stijging van het gemiddelde prix repère per 1 januari 2027 (van 206,26 naar 214,37 euro/MWh TTC), maar geeft geen gepubliceerde tekst en geen cijfer voor het variabele deel van het verwarmingsprofiel."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "+3,9 % TTC op de prix repère per 1 januari 2027; gemiddelde prix repère van 206,26 naar 214,37 euro/MWh TTC (geen waarde",
+          "nieuwe_waarde": null,
           "ingangsdatum": "2027-01-01",
-          "citaat": "une hausse de 3,9 % TTC de son prix repère au 1er janvier",
+          "citaat": "la CRE annonce que le prix repère moyen passera de 206,26 euros à 214,37 euros le mégawattheure TTC",
           "citaat_klopt": true,
-          "toelichting": "Het krantenartikel meldt de door de CRE aangekondigde stijging van de prix repère per januari 2027, die het register al kent (0,17708); het noemt alleen het gemiddelde (214,37 euro/MWh TTC) en niet het variabele deel van het verwarmingsprofiel, en verwijst niet naar een in de Journal officiel gepubl"
+          "toelichting": "Het krantenartikel meldt een CRE-communiqué over een stijging van 3,9 % van het gemiddelde prix repère per 1 januari 2027 (206,26 naar 214,37 €/MWh TTC), maar noemt niet het variabele deel voor het verwarmingsprofiel (register: al 0,17708 voor januari) en verwijst niet naar een in een officieel publ"
         }
       ]
     },
@@ -181,81 +151,81 @@
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
           "fase": "a",
-          "nieuwe_waarde": "214,37 euro per MWh TTC (prix repère januari 2027, totaalcijfer; niet het variabele deel van het verwarmingsprofiel)",
+          "nieuwe_waarde": "214,37 euros per MWh TTC (gemiddeld prix repère, niet specifiek het variabele deel van het verwarmingsprofiel)",
           "ingangsdatum": "2027-01-01",
-          "citaat": "À compter du 1er janvier, dans le détail, le prix repère va passer de 206,6 euros du mégawattheure (MWh) TTC à 214,37 euros, calcule la Commission.",
+          "citaat": "À compter du 1er janvier, le prix repère va passer de 206,6 euros du mégawattheure (MWh) TTC à 214,37 euros",
           "citaat_klopt": true,
-          "toelichting": "De krant meldt de door de CRE aangekondigde stijging van het prix repère met 3,9 % per 1 januari 2027, maar geeft geen gepubliceerde vaststellingstekst en noemt niet het variabele deel van het verwarmingsprofiel in euro per kWh PCS."
+          "toelichting": "Een krant meldt de CRE-aankondiging van een stijging van het prix repère naar 214,37 €/MWh TTC per 1 januari 2027, maar geen gepubliceerde officiële tekst, en het cijfer betreft het gemiddelde prix repère en niet het variabele deel van het verwarmingsprofiel."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "214,37 euros/MWh TTC (gemiddelde prix repère, niet het variabele deel voor het verwarmingsprofiel)",
+          "nieuwe_waarde": null,
           "ingangsdatum": "2027-01-01",
           "citaat": "À compter du 1er janvier, le prix repère va passer de 206,6 euros du mégawattheure (MWh) TTC à 214,37 euros, calcule la Commission.",
           "citaat_klopt": true,
-          "toelichting": "Le Figaro meldt een door de CRE aangekondigde stijging van de prix repère per 1 januari 2027 (al als 0,17708 in het register voorzien), maar noemt alleen een gemiddelde all-in-prijs per MWh en niet het variabele deel voor het verwarmingsprofiel; een krantenbericht over een CRE-mededeling is bovendie"
+          "toelichting": "Le Figaro meldt dat de CRE een stijging van de prix repère per 1 januari 2027 aankondigt, maar noemt alleen de gemiddelde all-in prijs (206,6 naar 214,37 €/MWh TTC, inclusief abonnement) en niet het variabele deel voor het verwarmingsprofiel, en een krantenbericht is geen vaststelling, dus fase a zo"
         }
       ]
     },
     {
-      "mutatie": "m.2026.0118",
-      "parameter": "p.nl.ib.tarieven_boven_aow",
-      "naam": "Tarieven box 1 boven de AOW-leeftijd",
+      "mutatie": "m.2026.0131",
+      "parameter": "p.fr.succ.hernieuwingstermijn",
+      "naam": "Hernieuwingstermijn van de schenkingsvrijstelling",
       "titel": null,
-      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-37022-2.html",
+      "bron_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi.pdf",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": "Mesure temporaire d’allègement de la fiscalité des donations pour encourager les transmissions intergénérationnelles",
+          "citaat_klopt": true,
+          "toelichting": "Het is alleen de inhoudsopgave van het projet de loi de finances 2027; artikel 4 noemt een tijdelijke verlichting van de schenkingsbelasting, maar de tekst zegt niets over de hernieuwingstermijn van 15 jaar."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
           "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
           "citaat": null,
           "citaat_klopt": false,
-          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  {\"fase\":\"a\",\"nieuwe_waarde\":null,\"waarde_json\":null,\"ingangsdatum\":null,\"citaat\":\"I II III IV – € 41.637 – 8,58% € 41.6)"
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "tabel artikel 2.10a (vermoedelijk): 8,58% tot € 41.637, 38,16% tot € 78.426, 49,50% daarboven (exclusief premies volksve",
-          "ingangsdatum": null,
-          "citaat": "– € 41.637 – 8,58% € 41.637 € 78.426 € 3.572 38,16% € 78.426 – € 17.610 49,50%",
-          "citaat_klopt": true,
-          "toelichting": "Dit is een wetsvoorstel en nog geen vastgestelde wet; onderdeel B bevat een nieuwe tabel met andere schijfgrenzen, maar onzeker blijft of die bij artikel 2.10a hoort, omdat de verwijzing in de opgehaalde tekst ontbreekt, en de tarieven zijn exclusief de premies volksverzekeringen, dus niet direct ve"
+          "toelichting": "De tekst is alleen de inhoudsopgave van het wetsvoorstel; artikel 4 noemt een tijdelijke verlichting van de schenkingsbelasting, maar zegt letterlijk niets over de hernieuwingstermijn van 15 jaar of een wijziging daarvan."
         }
       ]
     },
     {
-      "mutatie": "m.2026.0119",
-      "parameter": "p.nl.ib.tarieven_onder_aow",
-      "naam": "Tarieven box 1 onder de AOW-leeftijd",
+      "mutatie": "m.2026.0135",
+      "parameter": "p.fr.tva.regime_drempels",
+      "naam": "Btw, drempels van het régime simplifié (RSD)",
       "titel": null,
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "bron_url": "https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
-          "fase": "geen",
+          "fase": "b",
           "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": "Tarief tweede schijf 38,16% 1%-punt 1086",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "L’article 38 de la loi de finances 2025 supprime, à compter du 1er janvier 2027, le régime simplifié d’imposition (RSI) en matière de TVA.",
           "citaat_klopt": true,
-          "toelichting": "De tekst is een sleuteltabel met budgettaire effecten; de genoemde 2027-niveaus (36,23% gecombineerd, 38,16%, 49,50%) zijn uitgangsniveaus, geen aangekondigde of vastgestelde tariefwijziging, al wijken ze af van het register."
+          "toelichting": "Het btw-régime simplifié wordt per 1 januari 2027 afgeschaft en vervangen door het réel normal, waardoor de RSD-drempels vervallen; er is geen nieuw drempelbedrag, want de genoemde 1.000.000/1.100.000 euro betreft alleen de aangifteperiodiciteit, en de wetspublicatiedatum ontbreekt."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "36,23 procent tot 39.247 euro, 38,16 procent tot 78.426 euro, 49,50 procent daarboven (niveau 2027 volgens sleuteltabel)",
-          "ingangsdatum": null,
-          "citaat": "Tarief eerste schijf (gecombineerd) 36,23% 1%-punt 3947\nTarief tweede schijf 38,16% 1%-punt 1086",
+          "fase": "b",
+          "nieuwe_waarde": "Het régime simplifié voor de btw wordt per 1 januari 2027 afgeschaft en vervangen door het réel normal, waardoor de RSI-",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "L’article 38 de la loi de finances 2025 supprime, à compter du 1er janvier 2027, le régime simplifié d’imposition (RSI) en matière de TVA.",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel (versie september 2026) noemt als niveau voor 2027 andere tarieven (36,23% en 38,16%) en een andere eerste schijfgrens (€ 39.247), maar het is een budgettair overzicht en geen vastgestelde wettekst met ingangsdatum, dus hooguit een verwachte wijziging."
+          "toelichting": "De tekst verwijst met artikelnummer naar de vastgestelde loi de finances 2025, die het régime simplifié en daarmee deze drempels per 1 januari 2027 afschaft; er is geen nieuw drempelbedrag, dus het citaat bevat geen getal en de afschaffing past niet goed in het waardeformat, vandaar onzeker."
         }
       ]
     }
@@ -266,24 +236,6 @@
       "naam": "Gasprijs, prix repère van de CRE (variabel deel, verwarmingsprofiel)",
       "bron_url": null,
       "reden": "pagina wordt met JavaScript opgebouwd, de tekst staat niet in de HTML"
-    },
-    {
-      "mutatie": "m.2026.0122",
-      "naam": "Primaire-energiefactor elektriciteit",
-      "bron_url": "https://www.legifrance.gouv.fr/eli/arrete/2026/8/19/VLOL2617030A/jo/texte",
-      "reden": "HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0123",
-      "naam": "DPE-klassegrenzen voor woningen tot en met 40 m2 en op meer dan 800 meter hoogte",
-      "bron_url": "https://www.legifrance.gouv.fr/eli/arrete/2026/6/11/VLOL2607636A/jo/texte",
-      "reden": "HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0124",
-      "naam": "Taxe de publicité foncière bij VEFA",
-      "bron_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054566924",
-      "reden": "HTTP 403"
     }
   ]
 }
