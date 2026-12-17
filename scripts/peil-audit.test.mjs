@@ -498,7 +498,7 @@ test("peil-pagina-506: per regel maximaal één statuszin", () => {
     if (w.status.startsWith("Volgens Peil")) assert.ok(!/nog niet nagelezen|niet gelezen/.test(w.toelichting) , `${w.id}`);
     assert.ok(!/\(voorlopig\)\s*\(/.test(`${w.nieuwe_waarde} ${toev}`), w.id);
   }
-  for (const id of ["0123", "0124", "0151"]) { const w = regelMet(id); const t = `${wordtToevoeging(w, teksten4)} ${w.toelichting}`; assert.ok(((t.match(/nog niet (nagelezen|gelezen|definitief)|\(verwacht/g)) ?? []).length <= 1, `${id}: ${t}`); }
+  for (const id of ["0123", "0124", "0222"]) { const w = regelMet(id); const t = `${wordtToevoeging(w, teksten4)} ${w.toelichting}`; assert.ok(((t.match(/nog niet (nagelezen|gelezen|definitief)|\(verwacht/g)) ?? []).length <= 1, `${id}: ${t}`); }
 });
 
 test("peil-pagina-507: geen registertekst in zichtbare tekst", () => {
