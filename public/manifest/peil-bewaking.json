@@ -1,15 +1,15 @@
 {
   "meta": {
-    "run": "2026-12-17T04:26:44.578Z",
+    "run": "2026-12-18T04:25:56.445Z",
     "droog": false,
     "samenvatting": {
-      "kandidaten": 16,
+      "kandidaten": 12,
       "waakpunten": 8,
       "voorstel_b": 0,
-      "voorstel_a": 0,
-      "naar_opdrachtgever": 7,
-      "geen": 13,
-      "niet_opgehaald": 2,
+      "voorstel_a": 1,
+      "naar_opdrachtgever": 9,
+      "geen": 7,
+      "niet_opgehaald": 1,
       "niet_beoordeeld": 0,
       "regels_toegevoegd": 0,
       "fase_a": 0,
@@ -31,111 +31,21 @@
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
           "fase": "a",
-          "nieuwe_waarde": "+3,1 % voor 2027 (de tekst noemt elders ook 3,2 %)",
+          "nieuwe_waarde": "+3,2 % (de tekst noemt elders ook 3,1 %)",
           "ingangsdatum": null,
-          "citaat": "D'un côté, une revalorisation automatique de 3,1 %, indexée sur l'inflation, est attendue.",
+          "citaat": "indexation des valeurs locatives cadastrales, réévaluées de 3,2 % en novembre 2026 contre 0,8 % l'année précédente",
           "citaat_klopt": true,
-          "toelichting": "De krant meldt een verwachte automatische herwaardering voor 2027 van 3,1 % (elders 3,2 %), maar verwijst niet naar een gepubliceerde tekst met nummer en datum, dus de wijziging is nog niet vastgesteld."
+          "toelichting": "Een krantenartikel meldt een herwaardering van 3,2 % (elders 3,1 %) voor 2027, zonder verwijzing naar een gepubliceerde tekst met nummer en datum, dus geen vaststelling (fase b)."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "+3,1 % (1,031) voor belastingjaar 2027; de tekst noemt elders ook 3,2 %",
+          "nieuwe_waarde": "3,1 % (de tekst noemt elders 3,2 %)",
           "ingangsdatum": null,
-          "citaat": "D'un côté, une revalorisation automatique de 3,1 %, indexée sur l'inflation, est attendue.",
+          "citaat": "une revalorisation automatique de 3,1 %, indexée sur l'inflation, est attendue",
           "citaat_klopt": true,
-          "toelichting": "Het krantenartikel verwacht voor 2027 een automatische herwaardering van 3,1 %, maar verwijst niet naar een gepubliceerde regel met nummer en datum en noemt elders 3,2 % (\"réévaluées de 3,2 % en novembre 2026 contre 0,8 % l'année précédente\"), dus de nieuwe waarde is onzeker."
-        }
-      ]
-    },
-    {
-      "mutatie": null,
-      "parameter": "p.fr.energie.prijs_gas_prix_repere",
-      "naam": "Gasprijs, prix repère van de CRE (variabel deel, verwarmingsprofiel)",
-      "titel": null,
-      "bron_url": "https://www.sudouest.fr/economie/energie/gaz/tarifs-du-gaz-le-prix-de-reference-va-de-nouveau-augmenter-au-1er-janvier-2027-une-hausse-de-3-9-annoncee-31861136.php",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "a",
-          "nieuwe_waarde": null,
-          "ingangsdatum": "2027-01-01",
-          "citaat": "le prix repère de vente de gaz (PRVG) augmente en moyenne de 3,9 % TTC au 1er janvier à 214,37 euros/MWh TTC contre 206,26 euros/MWh TTC au 1er décembre",
-          "citaat_klopt": true,
-          "toelichting": "De krant meldt een CRE-aankondiging dat het prix repère per 1 januari 2027 gemiddeld 3,9 % stijgt, maar het gaat om een gemiddeld tarief (214,37 euro/MWh TTC), niet om het variabele deel van het verwarmingsprofiel, en er is geen gepubliceerde vaststellingstekst."
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": null,
-          "ingangsdatum": "2027-01-01",
-          "citaat": "le prix repère de vente de gaz (PRVG) augmente en moyenne de 3,9 % TTC au 1er janvier à 214,37 euros/MWh TTC contre 206,26 euros/MWh TTC au 1er décembre",
-          "citaat_klopt": true,
-          "toelichting": "De krant meldt alleen de CRE-aankondiging van een gemiddelde stijging van de prix repère per 1 januari 2027 (gemiddelde 214,37 €/MWh inclusief alle componenten, niet het variabele deel voor het verwarmingsprofiel), zonder verwijzing naar een gepubliceerde regel met nummer en datum; daarom fase a zon"
-        }
-      ]
-    },
-    {
-      "mutatie": null,
-      "parameter": "p.fr.energie.prijs_gas_prix_repere",
-      "naam": "Gasprijs, prix repère van de CRE (variabel deel, verwarmingsprofiel)",
-      "titel": null,
-      "bron_url": "https://www.economiematin.fr/prix-gaz-janvier-2027-cre-hausse-facture",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "a",
-          "nieuwe_waarde": null,
-          "ingangsdatum": "2027-01-01",
-          "citaat": "a annoncé, jeudi 10 décembre 2026, une hausse de 3,9 % TTC de son prix repère au 1er janvier",
-          "citaat_klopt": true,
-          "toelichting": "De krant meldt dat de CRE een stijging van 3,9 % TTC van de prix repère per 1 januari 2027 aankondigt (gemiddeld 206,26 naar 214,37 euro/MWh), maar noemt geen getal voor het variabele deel van het verwarmingsprofiel en is zelf geen gepubliceerde vaststelling."
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": null,
-          "ingangsdatum": "2027-01-01",
-          "citaat": "la CRE annonce que le prix repère moyen passera de 206,26 euros à 214,37 euros le mégawattheure TTC",
-          "citaat_klopt": true,
-          "toelichting": "Het krantenartikel meldt de door de CRE aangekondigde stijging van 3,9 % per 1 januari 2027, maar noemt alleen het gemiddelde prix repère (214,37 euro/MWh TTC, inclusief abonnement) en niet het variabele deel voor het verwarmingsprofiel; een krant is bovendien geen vaststelling, dus fase a met onzek"
-        }
-      ]
-    },
-    {
-      "mutatie": null,
-      "parameter": "p.fr.energie.prijs_gas_prix_repere",
-      "naam": "Gasprijs, prix repère van de CRE (variabel deel, verwarmingsprofiel)",
-      "titel": null,
-      "bron_url": "https://www.lefigaro.fr/conjoncture/le-prix-de-reference-du-gaz-va-de-nouveau-augmenter-en-janvier-de-3-9-annonce-la-commission-de-regulation-de-l-energie-20261210",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "a",
-          "nieuwe_waarde": null,
-          "ingangsdatum": "2027-01-01",
-          "citaat": "À compter du 1er janvier, le prix repère va passer de 206,6 euros du mégawattheure (MWh) TTC à 214,37 euros",
-          "citaat_klopt": true,
-          "toelichting": "De krant meldt een door de CRE aangekondigde stijging van het prix repère met 3,9% per 1 januari 2027, maar dat is geen gepubliceerde vaststelling. De genoemde bedragen (206,6 en 214,37 euro/MWh TTC) komen niet duidelijk overeen met het variabele deel voor het verwarmingsprofiel (0,17708 euro/kWh vo"
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": null,
-          "ingangsdatum": "2027-01-01",
-          "citaat": "À compter du 1er janvier, dans le détail, le prix repère va passer de 206,6 euros du mégawattheure (MWh) TTC à 214,37 euros, calcule la Commission.",
-          "citaat_klopt": true,
-          "toelichting": "De krant meldt een CRE-aankondiging van +3,9 % per 1 januari 2027, maar noemt alleen het gemiddelde prix repère (206,6 naar 214,37 €/MWh TTC, inclusief abonnement) en niet het variabele deel voor het verwarmingsprofiel; die januari-wijziging staat al in het register (0,17708), dus er volgt geen nieu"
+          "toelichting": "Het krantenartikel verwacht voor 2027 een automatische herwaardering van 3,1 % (elders 3,2 % tegenover 0,8 % het jaar ervoor), maar noemt die cijfers onderling tegenstrijdig en verwijst niet naar een gepubliceerde tekst met nummer en datum."
         }
       ]
     },
@@ -150,61 +60,31 @@
         {
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
-          "fase": "b",
-          "nieuwe_waarde": "Alle bedragen van de base minimum worden voor 2027 met 1,7 % verhoogd (de tekst noemt geen nieuwe bedragen per omzetklas",
-          "ingangsdatum": "2027-01-01",
-          "citaat": "Les montants de base minimum mentionnés dans le barème de fixation de la base minimum de cotisation foncière des entreprises prévu au 1 du I de l’ article 1647 D du code général des impôts sont revalorisés chaque année comme le taux prévisionnel, associé au projet de loi de finances pour l’année, d’",
-          "citaat_klopt": true,
-          "toelichting": "De BOFiP-publicatie van 16/12/2026 stelt de verhoging van de base minimum voor 2027 vast op 1,7 %, maar noemt geen nieuwe bedragen en geen exacte ingangsdatum, dus 2027-01-01 is afgeleid uit 'pour 2027'."
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
           "fase": "a",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
           "citaat": "Ce taux prévisionnel est égal, pour 2027, à 1,7 %.",
           "citaat_klopt": true,
-          "toelichting": "De BOFiP-actualiteit van 16/12/2026 meldt dat de bedragen van de base minimum voor 2027 met 1,7 % worden geïndexeerd, maar noemt geen nieuwe bedragen en verwijst niet naar een tekst in de Journal officiel, dus fase b kan niet met een citaat met de nieuwe waarde worden onderbouwd."
-        }
-      ]
-    },
-    {
-      "mutatie": "m.2026.0136",
-      "parameter": "p.fr.av.abattements",
-      "naam": "Assurance vie, abattements",
-      "titel": null,
-      "bron_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi.pdf",
-      "reden": "geen van beide auditors kon oordelen",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "geen",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": "ARTICLE 6 : Protection du modèle de l’assurance-vie",
-          "citaat_klopt": true,
-          "toelichting": "Het fragment is alleen de inhoudsopgave van het projet de loi de finances 2027; artikel 6 gaat over assurance-vie, maar de tekst noemt geen abattements, bedragen of tarieven, dus een wijziging van deze parameter is niet aantoonbaar."
+          "toelichting": "De tekst kondigt een herwaardering van de base minimum voor 2027 aan met een voorlopig percentage van 1,7 %, maar noemt geen nieuwe bedragen of een publicatie met ingangsdatum, dus het is niet als vastgesteld te beschouwen."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
-          "fase": "geen",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": "ARTICLE 6 : Protection du modèle de l’assurance-vie",
+          "fase": "b",
+          "nieuwe_waarde": "Bedragen van de base minimum voor 2027 geïndexeerd met 1,7 % ten opzichte van 2026 (nieuwe bedragen niet in de tekst gen",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "Les montants de base minimum mentionnés dans le barème de fixation de la base minimum de cotisation foncière des entreprises prévu au 1 du I de l’ article 1647 D du code général des impôts sont revalorisés chaque année comme le taux prévisionnel, associé au projet de loi de finances pour l’année, d’",
           "citaat_klopt": true,
-          "toelichting": "De opgehaalde tekst is alleen de inhoudsopgave van het PLF 2027; artikel 6 gaat over assurance-vie, maar de tekst noemt geen wijziging van de abattements of tarieven uit de artikelen 990 I, 757 B of 125-0 A, dus een wijziging blijkt niet letterlijk en de inhoud van artikel 6 moet nog worden nagekeke"
+          "toelichting": "Deze BOFiP-actualiteit van de DGFiP bevestigt dat de bedragen voor 2027 met 1,7 % worden geïndexeerd op grond van artikel 1647 D CGI, maar het is geen Journal officiel-tekst, de nieuwe bedragen en de vrijstellingsdrempel worden niet letterlijk genoemd en de ingangsdatum is alleen afgeleid uit 'pour "
         }
       ]
     },
     {
-      "mutatie": "m.2026.0139",
-      "parameter": "p.nl.box3.rendement_beleggingen",
-      "naam": "Forfaitair rendement box 3, overige bezittingen (beleggingen en onroerend goed)",
+      "mutatie": "m.2026.0206",
+      "parameter": "p.nl.ib.aftrektarief_hypotheekrente",
+      "naam": "Maximaal aftrektarief hypotheekrente",
       "titel": null,
-      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-1270843.pdf",
+      "bron_url": "https://www.eerstekamer.nl/behandeling/20261112/gewijzigd_voorstel_van_wet_2/document3/f=/vn2qnxn9tkum.pdf",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
@@ -213,9 +93,9 @@
           "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": "parameterwijzigingen om de belastingdruk box 3 te verlagen",
-          "citaat_klopt": true,
-          "toelichting": "De brief noemt alleen in algemene zin parameterwijzigingen in scenario 1, zonder het forfaitaire rendement op beleggingen of een nieuwe waarde te noemen, en er is niets vastgesteld."
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "geen geldig antwoord (stop: max_tokens; begin: )"
         },
         {
           "door": "auditor-2",
@@ -225,18 +105,192 @@
           "ingangsdatum": null,
           "citaat": null,
           "citaat_klopt": false,
-          "toelichting": "De brief bespreekt scenario's voor box 3, waaronder algemene 'parameterwijzigingen om de belastingdruk box 3 te verlagen', maar noemt geen wijziging van het forfaitaire rendement van 6,00 procent op overige bezittingen."
+          "toelichting": "Dit Eerste Kamer-wetsvoorstel (Belastingplan 2027) wijzigt de tariefschijven in artikel 2.10 en 2.10a, waaronder 38,02% in de tweede schijf, maar noemt het aftrektarief voor de hypotheekrente nergens letterlijk; een eventuele afgeleide wijziging mag hier niet worden aangenomen."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0207",
+      "parameter": "p.nl.ib.algemene_heffingskorting_max",
+      "naam": "Algemene heffingskorting, maximum",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "b",
+          "nieuwe_waarde": "3.164 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "Tabel algemene heffingskorting: als u in 2027 nog niet de AOW-leeftijd hebt Verzamelinkomen Algemene heffingskorting tot € 30.910 € 3.164",
+          "citaat_klopt": true,
+          "toelichting": "De officiële Belastingdienst-pagina over de voorlopige aanslag 2027 noemt een maximale algemene heffingskorting van € 3.164 voor 2027 (huidig register: 3.115), maar verwijst niet naar een wet of Staatsblad met nummer en datum, dus de fase is niet geheel zeker."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "3.164 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "Tabel algemene heffingskorting: als u in 2027 nog niet de AOW-leeftijd hebt Verzamelinkomen Algemene heffingskorting tot € 30.910 € 3.164",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst rekent voor de voorlopige aanslag 2027 met een maximale algemene heffingskorting van € 3.164 in plaats van € 3.115, maar de pagina is geen gepubliceerde wettekst en verwijst niet met nummer en datum naar een Staatsbladpublicatie, dus geldt fase a."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0208",
+      "parameter": "p.nl.ib.hk_afbouw_start",
+      "naam": "Startpunt afbouw algemene heffingskorting",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "30.910 euro",
+          "ingangsdatum": null,
+          "citaat": "vanaf € 30.910 tot € 80.819 € 3.164 - 6,340% x (verzamelinkomen - € 30.910)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst gebruikt voor de voorlopige aanslag 2027 een afbouwstart van € 30.910 in plaats van € 29.736, maar de tekst verwijst niet naar een wet of Staatsblad met nummer en datum, dus is de wijziging niet als vastgesteld te beschouwen."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "30.910 euro",
+          "ingangsdatum": null,
+          "citaat": "vanaf € 30.910 tot € 80.819 € 3.164 - 6,340% x (verzamelinkomen - € 30.910)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst rekent voor de voorlopige aanslag 2027 met een afbouwstartpunt van € 30.910 in plaats van € 29.736, maar deze pagina is geen gepubliceerde wettekst en verwijst niet naar een Staatsblad of regeling met nummer en datum, dus de vaststelling blijkt hier niet uit."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0209",
+      "parameter": "p.nl.ib.hk_afbouw_factor",
+      "naam": "Afbouwfactor algemene heffingskorting",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "6,340 procent",
+          "ingangsdatum": null,
+          "citaat": "€ 3.164 - 6,340% x (verzamelinkomen - € 30.910)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst gebruikt voor de voorlopige aanslag 2027 een afbouwpercentage van 6,340% (nu 6,398%), maar de pagina verwijst niet naar een gepubliceerde wet of een Staatsblad met ingangsdatum."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "6,340%",
+          "ingangsdatum": null,
+          "citaat": "vanaf € 30.910 tot € 80.819 € 3.164 - 6,340% x (verzamelinkomen - € 30.910)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst rekent voor de voorlopige aanslag 2027 met een afbouwpercentage van 6,340% in plaats van 6,398%, maar de pagina is geen vaststellende publicatie en verwijst niet naar een wet of Staatsblad met nummer en datum."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0210",
+      "parameter": "p.nl.ib.arbeidskorting_max",
+      "naam": "Arbeidskorting, maximum",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "5.791 euro",
+          "ingangsdatum": null,
+          "citaat": "vanaf € 47.784 tot € 136.740 € 5.791 - 6,510% x (arbeidsinkomen - € 47.784)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst-pagina over de voorlopige aanslag 2027 laat de arbeidskorting afbouwen vanaf € 5.791 bij € 47.784, wat hoger is dan de huidige € 5.685. Het maximum wordt echter niet als zodanig genoemd, en de tekst verwijst niet naar een gepubliceerde wet met nummer en datum, dus is het geen vast"
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "5.791 euro",
+          "ingangsdatum": null,
+          "citaat": "vanaf € 47.784 tot € 136.740 € 5.791 - 6,510% x (arbeidsinkomen - € 47.784)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst noemt voor de voorlopige aanslag 2027 een maximale arbeidskorting van € 5.791 (afwijkend van 5.685), maar deze pagina is geen gepubliceerde wettekst en verwijst niet met nummer en datum naar een Staatsblad-publicatie, en het maximum staat er niet expliciet als zodanig."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0211",
+      "parameter": "p.nl.ib.ak_afbouw_start",
+      "naam": "Startpunt afbouw arbeidskorting",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "47.784 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "vanaf € 26.865 tot € 47.784 € 5.400 + 1,869% x (arbeidsinkomen - € 26.865) vanaf € 47.784 tot € 136.740 € 5.791 - 6,510% x (arbeidsinkomen - € 47.784)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst-pagina over de voorlopige aanslag 2027 noemt 47.784 euro als startpunt van de afbouw (huidig register: 45.592), maar verwijst niet naar een Staatsblad-publicatie met nummer en datum, dus geldt dit als aangekondigd en niet als vastgesteld."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "47.784 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "vanaf € 47.784 tot € 136.740 € 5.791 - 6,510% x (arbeidsinkomen - € 47.784)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst noemt voor de voorlopige aanslag 2027 een afbouwstart van de arbeidskorting van € 47.784 (nu € 45.592), maar deze pagina is geen gepubliceerde wettekst en verwijst niet met nummer en datum naar een Staatsblad-publicatie, dus fase \"b\" kan niet worden vastgesteld."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0212",
+      "parameter": "p.nl.ib.arbeidskorting_onder_aow",
+      "naam": "Arbeidskorting onder de AOW-leeftijd, trajecten",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2027",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  {\"fase\":\"b\",\"nieuwe_waarde\":\"8,273 procent tot 12.438 euro arbeidsinkomen, dan 1.029 euro plus 30,297 procent, dan 5.40)"
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "8,273 procent tot 12.438 euro arbeidsinkomen, dan 1.029 euro plus 30,297 procent vanaf 12.438, dan 5.400 euro plus 1,869",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "vanaf € 12.439 tot en met € 26.865 € 1.029 + 30,297% x (arbeidsinkomen - € 12.438)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst publiceert voor 2027 nieuwe bedragen en percentages voor de arbeidskorting onder de AOW-leeftijd, maar de pagina is geen gepubliceerde wettekst en verwijst niet naar een Staatsblad met nummer en datum, dus is fase b niet aantoonbaar."
         }
       ]
     }
   ],
   "niet_opgehaald": [
-    {
-      "mutatie": null,
-      "naam": "Gasprijs, prix repère van de CRE (variabel deel, verwarmingsprofiel)",
-      "bron_url": null,
-      "reden": "pagina wordt met JavaScript opgebouwd, de tekst staat niet in de HTML"
-    },
     {
       "mutatie": null,
       "naam": "AOW-vakantiegeld per maand (vakantie-uitkering)",
