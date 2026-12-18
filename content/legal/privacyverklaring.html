@@ -196,6 +196,8 @@
     .ca-privacy .ca-privacy-table--verwerkers td:nth-child(2)::before { content: "Waarvoor"; }
     .ca-privacy .ca-privacy-table--verwerkers td:nth-child(3)::before { content: "Waar"; }
     .ca-privacy .ca-privacy-table--verwerkers td:nth-child(4)::before { content: "Waarborg"; }
+    .ca-privacy .ca-privacy-table--cookies td:nth-child(1) { font-weight: 700; color: #800000; }
+    .ca-privacy .ca-privacy-table--cookies td:nth-child(3)::before { display: inline; content: "Duur: "; }
     .ca-privacy .ca-privacy-table--stromen td:nth-child(1)::before { content: "Van"; }
     .ca-privacy .ca-privacy-table--stromen td:nth-child(2)::before { content: "Naar"; }
     .ca-privacy .ca-privacy-table--stromen td:nth-child(3)::before { content: "Welke gegevens"; }
@@ -591,7 +593,7 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 </tr>
 <tr>
   <td>Vercel Inc.</td>
-  <td>Hosting van webapplicaties en tools; Vercel AI Gateway voor de AI-functies van het forum (concepten bij hulpverzoeken, rubriekvoorstel bij het keuren, indelen in rubrieken, inleiding weekoverzicht)</td>
+  <td>Hosting van webapplicaties en tools; Vercel AI Gateway voor de AI-functies van het forum (concepten bij hulpverzoeken, rubriekvoorstel bij het keuren, indelen in rubrieken, inleiding weekoverzicht); Vercel Web Analytics voor bezoekcijfers van de nieuwe versie van Infofrankrijk.com, zonder cookies (zie artikel 14)</td>
   <td>Rekenregio Frankfurt (EU): forum Nederlanders.fr, centrale inlog en vereniging.fr. Rekenregio Washington (VS): onder meer Infopoche, Café Claude, DossierFrankrijk, Correspondentie-assistent, Nedergids, Raadplegingen, Vervoersgroep en nieuws.infofrankrijk.com (gemeten op 17 december 2026). AI Gateway van het forum: verwerking in de EU, per aanvraag afgedwongen. Vercel is een Amerikaans bedrijf en kan ook elders gegevens verwerken, bijvoorbeeld voor logbestanden</td>
   <td>Gecertificeerd onder het DPF; verwerkersovereenkomst (DPA) met SCC's, onderdeel van de voorwaarden</td>
 </tr>
@@ -914,32 +916,29 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 <!-- ============================================================ -->
 <h2 id="cookies">14. Cookies</h2>
 
-<p>Sommige cookies zijn nodig om een website te laten werken. Andere meten bezoek of horen bij een dienst van een ander bedrijf.</p>
+<p><strong>Infofrankrijk.com</strong> gebruikt geen Google Analytics meer. Sinds 18 december 2026 staat het uit. Betaaldienst Stripe plaatst wel cookies, ook als je niets betaalt of kiest. PayPal en Google (lettertypen, een script) zien je IP-adres. Bij inloggen of betalen kunnen er cookies bij komen. De nieuwe versie telt bezoek met Vercel Web Analytics, zonder cookies: pagina, tijdstip, verwijzende site, plaats bij benadering, apparaat en browser. Volgens Vercel is dat niet tot jou te herleiden.</p>
 
-<p><strong>Infofrankrijk.com</strong> gebruikt geen Google Analytics meer. Sinds 18 december 2026 staat het uit. Wel plaatst de betaaldienst Stripe cookies als je de site opent, ook als je niets betaalt en nog niets hebt gekozen in de cookiemelding:</p>
-<ul>
-  <li>__stripe_mid: 1 jaar;</li>
-  <li>__stripe_sid: 30 minuten;</li>
-  <li>m, op het adres van Stripe zelf (m.stripe.com): volgens Stripe 2 jaar.</li>
-</ul>
-<p>Stripe gebruikt ze naar eigen zeggen om fraude bij betalingen te voorkomen. De cookiemelding bewaart haar instellingen in cookies die beginnen met cmplz_ (1 jaar). De site laadt ook onderdelen van PayPal, en lettertypen en een script van Google. Die bedrijven zien dan je IP-adres. Dit hebben wij op 18 december 2026 nagekeken zonder in te loggen. Log je in of betaal je, dan kunnen er cookies bij komen.</p>
+<p><strong>Nederlanders.fr</strong> gebruikt alleen noodzakelijke cookies en vraagt daarom geen cookiekeuze. Je instellingen en een onverstuurde advertentie staan in je browser (localStorage). Toont een pagina iets van YouTube, Vimeo, NING of onze andere sites (Vercel, GitHub Pages), dan ziet die partij je IP-adres. YouTube en Vimeo kunnen zelf gegevens opslaan.</p>
 
-<p><strong>Oude cookies van Google Analytics wissen.</strong> Was je eerder op Infofrankrijk.com of op het oude forum, dan kunnen er nog cookies in je browser staan waarvan de naam begint met _ga, ook als je daar nooit voor hebt gekozen. Infofrankrijk.com en het nieuwe forum gebruiken ze niet. Je wist ze in de instellingen van je browser: zoek naar cookies of sitegegevens en verwijder die van infofrankrijk.com en nederlanders.fr. Daarna log je daar opnieuw in. Doe je niets, dan verlopen ze vanzelf; dat kan ruim een jaar duren.</p>
+<p><strong>Nedergids, Infopoche en de centrale inlog</strong> meten je bezoek niet.</p>
 
-<p><strong>Nederlanders.fr</strong> gebruikt geen cookies of scripts voor analyse of reclame en vraagt daarom geen cookiekeuze. Het gebruikt wel deze cookies, die nodig zijn voor wat je zelf doet:</p>
-<ul>
-  <li>je inlogsessie;</li>
-  <li>de stappen tijdens het inloggen: hooguit 1 uur (op account.infofrankrijk.com 15 minuten);</li>
-  <li>je keuze "Later" bij de vraag naar je departement: 7 dagen;</li>
-  <li>de taal van je advertentie, Nederlands of Frans: 7 dagen;</li>
-  <li>welke soort advertentie je gaat betalen, zodat je na de betaling op het juiste formulier terugkomt: hooguit 2 uur. Dit cookie zetten wij alleen als de algemene betaallink wordt gebruikt.</li>
-</ul>
+<p><strong>Het oude forum</strong> (nederlandersfr.ning.com) laadt Google Analytics en doubleclick.net al voordat je iets kiest. Wij willen het uiterlijk in juli 2027 sluiten.</p>
 
-<p>In de opslag van je browser (localStorage) onthoudt het forum of de zijbalk open of dicht is, of je de uitnodiging voor het weekoverzicht hebt weggeklikt, je instellingen voor de chat en een advertentie die je nog niet hebt verstuurd.</p>
+<p><strong>Oude _ga-cookies</strong> kunnen nog in je browser staan, ook als je daar nooit voor hebt gekozen. Wissen: verwijder in je browser de cookies van infofrankrijk.com en nederlanders.fr en log opnieuw in.</p>
 
-<p>Het forum toont ook onderdelen van andere adressen: de balk met onze sites, het nieuwsblok, de vervoershub en de kalenders van ons eigen netwerk (bij Vercel en GitHub Pages), video's van YouTube en Vimeo, en een klein aantal oude afbeeldingen die nog bij NING staan. Komt zo'n onderdeel in beeld, dan ziet die partij je IP-adres. Voor YouTube gebruiken wij het adres met uitgebreide privacy (youtube-nocookie.com). YouTube en Vimeo kunnen bij het afspelen zelf gegevens opslaan.</p>
-
-<p><strong>Het oude forum bij NING</strong> (nederlandersfr.ning.com) laadt Google Analytics en een meetadres van Google (doubleclick.net) al voordat je een cookiekeuze maakt. NING plaatst daar ook eigen cookies, waaronder xn_visitor, met een looptijd van 10 jaar. Dat blijft zo zolang het oude forum bereikbaar is; wij willen het uiterlijk in juli 2027 sluiten. Wil je deze cookies niet, open het oude forum dan niet.</p>
+<table class="ca-privacy-table ca-privacy-table--cookies">
+<thead><tr><th>Cookie</th><th>Waarvoor</th><th>Hoe lang</th></tr></thead>
+<tbody>
+<tr><td>__stripe_mid, __stripe_sid, m</td><td>Infofrankrijk: Stripe, tegen fraude</td><td>1 jaar, 30 minuten, 2 jaar</td></tr>
+<tr><td>cmplz_…</td><td>Infofrankrijk: cookiemelding</td><td>1 jaar</td></tr>
+<tr><td>sb-…</td><td>Forum en inlog: ingelogd blijven</td><td>Tot je uitlogt, hooguit 400 dagen</td></tr>
+<tr><td>nl_inlog_…, na_login</td><td>Forum en inlog: het inloggen</td><td>1 uur, 15 minuten</td></tr>
+<tr><td>nlfr-departement-later</td><td>Forum: je keuze "Later"</td><td>7 dagen</td></tr>
+<tr><td>nlfr_advertentie_…</td><td>Forum: taal en betaling van je advertentie</td><td>7 dagen, 2 uur</td></tr>
+<tr><td>_ga…</td><td>Oude forum: Google Analytics</td><td>Ruim een jaar</td></tr>
+<tr><td>xn_visitor, ning_session</td><td>Oude forum: NING</td><td>10 jaar, 1 uur</td></tr>
+</tbody>
+</table>
 
 <!-- ============================================================ -->
 <h2 id="rechten">15. Jouw rechten onder de AVG</h2>
@@ -1022,7 +1021,7 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
     <li>Raadplegingen: de afdruk tegen dubbel stemmen noemen wij niet langer volledig anoniem (artikelen 4 en 12).</li>
     <li>DossierFrankrijk: je kunt eigen notities toevoegen, er is geen knop om alles te downloaden en het dossier wordt na opzegging niet automatisch gewist. De eerdere tekst klopte daar niet (artikelen 4, 11 en 15).</li>
     <li>Bewaartermijnen die wij nog niet automatisch uitvoeren of nog niet konden bevestigen, noemen wij nu ook zo (artikel 4).</li>
-    <li>Google Analytics staat sinds 18 december 2026 uit op Infofrankrijk.com. Beschreven zijn de cookies van Stripe op die site, de metingen op het oude forum en hoe je oude _ga-cookies wist (artikelen 5, 6 en 14).</li>
+    <li>Google Analytics staat sinds 18 december 2026 uit op Infofrankrijk.com. Beschreven zijn de cookies van Stripe op die site, de bezoekerstelling van de nieuwe versie met Vercel Web Analytics, de metingen op het oude forum en hoe je oude _ga-cookies wist (artikelen 5, 6 en 14).</li>
     <li>Cookies per website beschreven (artikel 14). Financieel Kompas bewaart geen invoer in je browser; dat stond er ten onrechte (artikel 8).</li>
     <li>Klacht indienen kan ook bij de toezichthouder in Frankrijk of België (artikel 18).</li>
     <li>Aanspreekvorm overal "je" en "jouw" in plaats van "u" en "uw".</li>

@@ -29,8 +29,8 @@ Gemeten in een schone browser, zonder inlog, op de startpagina en /abonnement/ v
 **Klopt pas na controle:** "Infofrankrijk.com gebruikt geen Google Analytics meer. Sinds 18 december 2026 staat het uit.", plus dezelfde mededeling in artikel 5 en het wijzigingslog. Tijdens het schrijven stond het nog aan. Het adres nederlandersfr.ning.com stuurt nu nog door naar www.nederlanders.fr en klopt pas na de verhuizing.
 
 Open:
-- De nieuwe Infofrankrijk (infofrankrijk-next) laadt Vercel Web Analytics (`src/app/layout.tsx`), zonder cookies. Vóór livegang weghalen, of noemen in artikel 5 en 14.
-- infofrankrijk.com/cookiebeleid/ (WordPress) noemt nog Google, Adobe, advertentie- en trackingcookies. Vervangen door een verwijzing naar artikel 14.
+- Vercel Web Analytics, nagekeken op 18-12-2026 in code, browser en Vercel-project: alleen infofrankrijk-next gebruikt het, sinds 16-12-2026 (commit ac1e4f0, "B8"). De browser stuurt per pagina een bericht (POST .../view, 200) en Vercel gaf 152 weergaven en 12 bezoekers (16 tot en met 18-12). nlfr-v2, Nedergids, if-mobiel en account-infofrankrijk: niet in de code, en Vercel meldt "not enabled". Een eerdere meting "geen analytics" klopte niet; het script staat op een willekeurig pad zonder "insights" of "analytics" in de naam. Wat wordt geteld: vercel.com/docs/analytics/privacy-policy.
+- infofrankrijk.com/cookiebeleid/ (WordPress) noemt nog Google, Adobe, advertentie- en trackingcookies. Vervangende tekst: cookiebeleid.html bij de ontwerpen, plaatsen nadat Google Analytics aantoonbaar uit staat.
 - Hoe lang Google de al verzamelde bezoekcijfers bewaart, is niet nagekeken.
 - De algemene voorwaarden (2.2) zeggen niets over cookies, analyse of profilering: niets gewijzigd.
 
