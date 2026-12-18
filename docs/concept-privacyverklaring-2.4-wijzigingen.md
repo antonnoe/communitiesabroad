@@ -20,6 +20,20 @@ De definitieve tekst staat in `content/legal/privacyverklaring.html`, ingang 21-
 | Mailmeldingen | hoofdschakelaar uit | database |
 | Chat 48 uur, aanwezigheid 7 dagen, maillog 6 maanden | taken draaien | pg_cron |
 
+### Google Analytics uit op Infofrankrijk (18-12-2026)
+Gemeten in een schone browser, zonder inlog, op de startpagina en /abonnement/ van infofrankrijk.com, vóór het uitzetten:
+- Zonder keuze: `_ga`, `_ga_W2Q55KRMFK` (plugin Beehive), `__stripe_mid` (1 jaar), `__stripe_sid` (30 minuten), `m` op m.stripe.com, `cmplz_policy_id`, `cmplz_statistics` (staat vooraf op "allow").
+- Verzoeken naar PayPal, fonts.googleapis.com, fonts.gstatic.com en ajax.googleapis.com. Geen cookies van PayPal gezien. Doel en duur van de Stripe-cookies: stripe.com, cookie-instellingen.
+- Oude forum: `_ga` op .nederlanders.fr (dus ook na de verhuizing nog in de browser), doubleclick.net, `xn_visitor` (10 jaar). Bron van de meting: GTM-T5W4WQ en een los script G-DRX3JEKRZE in de eigen code van het netwerk.
+
+**Klopt pas na controle:** "Infofrankrijk.com gebruikt geen Google Analytics meer. Sinds 18 december 2026 staat het uit.", plus dezelfde mededeling in artikel 5 en het wijzigingslog. Tijdens het schrijven stond het nog aan. Het adres nederlandersfr.ning.com stuurt nu nog door naar www.nederlanders.fr en klopt pas na de verhuizing.
+
+Open:
+- De nieuwe Infofrankrijk (infofrankrijk-next) laadt Vercel Web Analytics (`src/app/layout.tsx`), zonder cookies. Vóór livegang weghalen, of noemen in artikel 5 en 14.
+- infofrankrijk.com/cookiebeleid/ (WordPress) noemt nog Google, Adobe, advertentie- en trackingcookies. Vervangen door een verwijzing naar artikel 14.
+- Hoe lang Google de al verzamelde bezoekcijfers bewaart, is niet nagekeken.
+- De algemene voorwaarden (2.2) zeggen niets over cookies, analyse of profilering: niets gewijzigd.
+
 ### Beloften die niet klopten
 Verwijderd of verzacht in de tekst:
 1. DossierFrankrijk: automatisch wissen na 90 dagen, export als pdf, "geen vrije tekst". Niet gevonden in de code; notities kunnen wel.

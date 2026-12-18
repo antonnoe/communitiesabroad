@@ -603,7 +603,7 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 </tr>
 <tr>
   <td>Stripe, PayPal en Mollie</td>
-  <td>Betalingen: abonnementen van Infofrankrijk (Stripe en PayPal), advertenties op Nederlanders.fr en betaalde vermeldingen op Nedergids (Mollie). Je vult je betaalgegevens bij de betaaldienst in</td>
+  <td>Betalingen: abonnementen van Infofrankrijk (Stripe en PayPal), advertenties op Nederlanders.fr en betaalde vermeldingen op Nedergids (Mollie). Je vult je betaalgegevens bij de betaaldienst in. Onderdelen van Stripe en PayPal laden op Infofrankrijk.com ook als je niets betaalt (zie artikel 14)</td>
   <td>Europa; Stripe en PayPal ook daarbuiten, waaronder de VS</td>
   <td>Betaaldiensten onder financieel toezicht, met een eigen privacyverklaring</td>
 </tr>
@@ -614,10 +614,10 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
   <td>Een verwerkersovereenkomst is nog niet bevestigd</td>
 </tr>
 <tr>
-  <td>Google (Google Analytics)</td>
-  <td>Bezoekcijfers van Infofrankrijk.com, pas nadat je statistische cookies accepteert. Niet op Nederlanders.fr</td>
-  <td>Europa en Verenigde Staten</td>
-  <td>Alleen met jouw toestemming; je kunt die altijd intrekken via de cookie-instellingen</td>
+  <td>Google (lettertypen, scripts en bezoekcijfers)</td>
+  <td>Infofrankrijk.com: lettertypen en een script; Google ziet dan je IP-adres. Google Analytics staat daar sinds 18 december 2026 uit. Oude forum bij NING: ook Google Analytics en doubleclick.net, voor bezoekcijfers. Niet op het nieuwe Nederlanders.fr (zie artikel 14)</td>
+  <td>Kan buiten de EER zijn, waaronder de Verenigde Staten</td>
+  <td>Een verwerkersovereenkomst is nog niet bevestigd</td>
 </tr>
 <tr>
   <td>YouTube (Google) en Vimeo</td>
@@ -682,10 +682,10 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
   <li><strong>Anthropic PBC</strong>: wat je invoert in Café Claude, de Correspondentie-assistent (modi "basis" en "vrij"), de AI-Toelichter van Financieel Kompas, de AI-assistent van DossierFrankrijk en de AI-functies van Infopoche gaat naar de VS. Bewaring: zie artikel 5.</li>
   <li><strong>Resend</strong>: alle mails uit artikel 5, met je e-mailadres en de inhoud van de mail, worden 30 dagen in de VS bewaard.</li>
   <li><strong>GitHub</strong>: de dagelijkse reservekopie van Nederlanders.fr en de inlog, en het archief van het oude forum.</li>
-  <li><strong>Cloudflare</strong> (als Turnstile aanstaat), <strong>Google</strong> (Vervoersgroep en, na je toestemming, Google Analytics op Infofrankrijk.com), <strong>Stripe en PayPal</strong> (betalingen), <strong>YouTube en Vimeo</strong> (video's) en de <strong>pushdiensten</strong> van je browser.</li>
+  <li><strong>Cloudflare</strong> (als Turnstile aanstaat), <strong>Google</strong> (Vervoersgroep, lettertypen en een script op Infofrankrijk.com, en Google Analytics op het oude forum), <strong>Stripe en PayPal</strong> (betalingen en hun onderdelen op Infofrankrijk.com), <strong>YouTube en Vimeo</strong> (video's) en de <strong>pushdiensten</strong> van je browser.</li>
 </ul>
 
-<p>Voor doorgifte naar de VS baseren wij ons op het <strong>EU-US Data Privacy Framework (DPF)</strong>, het adequaatheidsbesluit van de Europese Commissie van 10 juli 2023 (Uitvoeringsbesluit (EU) 2023/1795), als de partij daaronder is gecertificeerd (Vercel, Resend, Cloudflare en GitHub). Bij Anthropic en Supabase gelden de <strong>Standaard Contractbepalingen (SCC's)</strong> van de Europese Commissie. Voor NING en voor het Google-account van Vervoersgroep is de waarborg niet bevestigd. Tegen het DPF loopt een beroep bij het Hof van Justitie van de EU (zaak C-703/25 P). Vervalt het, dan passen wij deze verklaring aan.</p>
+<p>Voor doorgifte naar de VS baseren wij ons op het <strong>EU-US Data Privacy Framework (DPF)</strong>, het adequaatheidsbesluit van de Europese Commissie van 10 juli 2023 (Uitvoeringsbesluit (EU) 2023/1795), als de partij daaronder is gecertificeerd (Vercel, Resend, Cloudflare en GitHub). Bij Anthropic en Supabase gelden de <strong>Standaard Contractbepalingen (SCC's)</strong> van de Europese Commissie. Voor NING en Google is de waarborg niet bevestigd. Tegen het DPF loopt een beroep bij het Hof van Justitie van de EU (zaak C-703/25 P). Vervalt het, dan passen wij deze verklaring aan.</p>
 
 <p>Communities Abroad streeft ernaar alle nieuwe diensten en verwerkers binnen de EU te selecteren. Waar dat (nog) niet zo is, vertellen wij in deze verklaring waar je gegevens terechtkomen en welke waarborg er is.</p>
 
@@ -914,9 +914,17 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 <!-- ============================================================ -->
 <h2 id="cookies">14. Cookies</h2>
 
-<p>Sommige cookies zijn nodig om een website te laten werken. Andere meten bezoek. Voor die tweede soort vragen wij eerst je toestemming.</p>
+<p>Sommige cookies zijn nodig om een website te laten werken. Andere meten bezoek of horen bij een dienst van een ander bedrijf.</p>
 
-<p><strong>Infofrankrijk.com.</strong> Bij je eerste bezoek kies je welke cookies je accepteert. Google Analytics gebruiken wij pas nadat je statistische cookies accepteert. Je keuze wijzig je via de cookie-instellingen op die site.</p>
+<p><strong>Infofrankrijk.com</strong> gebruikt geen Google Analytics meer. Sinds 18 december 2026 staat het uit. Wel plaatst de betaaldienst Stripe cookies als je de site opent, ook als je niets betaalt en nog niets hebt gekozen in de cookiemelding:</p>
+<ul>
+  <li>__stripe_mid: 1 jaar;</li>
+  <li>__stripe_sid: 30 minuten;</li>
+  <li>m, op het adres van Stripe zelf (m.stripe.com): volgens Stripe 2 jaar.</li>
+</ul>
+<p>Stripe gebruikt ze naar eigen zeggen om fraude bij betalingen te voorkomen. De cookiemelding bewaart haar instellingen in cookies die beginnen met cmplz_ (1 jaar). De site laadt ook onderdelen van PayPal, en lettertypen en een script van Google. Die bedrijven zien dan je IP-adres. Dit hebben wij op 18 december 2026 nagekeken zonder in te loggen. Log je in of betaal je, dan kunnen er cookies bij komen.</p>
+
+<p><strong>Oude cookies van Google Analytics wissen.</strong> Was je eerder op Infofrankrijk.com of op het oude forum, dan kunnen er nog cookies in je browser staan waarvan de naam begint met _ga, ook als je daar nooit voor hebt gekozen. Infofrankrijk.com en het nieuwe forum gebruiken ze niet. Je wist ze in de instellingen van je browser: zoek naar cookies of sitegegevens en verwijder die van infofrankrijk.com en nederlanders.fr. Daarna log je daar opnieuw in. Doe je niets, dan verlopen ze vanzelf; dat kan ruim een jaar duren.</p>
 
 <p><strong>Nederlanders.fr</strong> gebruikt geen cookies of scripts voor analyse of reclame en vraagt daarom geen cookiekeuze. Het gebruikt wel deze cookies, die nodig zijn voor wat je zelf doet:</p>
 <ul>
@@ -930,6 +938,8 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 <p>In de opslag van je browser (localStorage) onthoudt het forum of de zijbalk open of dicht is, of je de uitnodiging voor het weekoverzicht hebt weggeklikt, je instellingen voor de chat en een advertentie die je nog niet hebt verstuurd.</p>
 
 <p>Het forum toont ook onderdelen van andere adressen: de balk met onze sites, het nieuwsblok, de vervoershub en de kalenders van ons eigen netwerk (bij Vercel en GitHub Pages), video's van YouTube en Vimeo, en een klein aantal oude afbeeldingen die nog bij NING staan. Komt zo'n onderdeel in beeld, dan ziet die partij je IP-adres. Voor YouTube gebruiken wij het adres met uitgebreide privacy (youtube-nocookie.com). YouTube en Vimeo kunnen bij het afspelen zelf gegevens opslaan.</p>
+
+<p><strong>Het oude forum bij NING</strong> (nederlandersfr.ning.com) laadt Google Analytics en een meetadres van Google (doubleclick.net) al voordat je een cookiekeuze maakt. NING plaatst daar ook eigen cookies, waaronder xn_visitor, met een looptijd van 10 jaar. Dat blijft zo zolang het oude forum bereikbaar is; wij willen het uiterlijk in juli 2027 sluiten. Wil je deze cookies niet, open het oude forum dan niet.</p>
 
 <!-- ============================================================ -->
 <h2 id="rechten">15. Jouw rechten onder de AVG</h2>
@@ -1012,6 +1022,7 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
     <li>Raadplegingen: de afdruk tegen dubbel stemmen noemen wij niet langer volledig anoniem (artikelen 4 en 12).</li>
     <li>DossierFrankrijk: je kunt eigen notities toevoegen, er is geen knop om alles te downloaden en het dossier wordt na opzegging niet automatisch gewist. De eerdere tekst klopte daar niet (artikelen 4, 11 en 15).</li>
     <li>Bewaartermijnen die wij nog niet automatisch uitvoeren of nog niet konden bevestigen, noemen wij nu ook zo (artikel 4).</li>
+    <li>Google Analytics staat sinds 18 december 2026 uit op Infofrankrijk.com. Beschreven zijn de cookies van Stripe op die site, de metingen op het oude forum en hoe je oude _ga-cookies wist (artikelen 5, 6 en 14).</li>
     <li>Cookies per website beschreven (artikel 14). Financieel Kompas bewaart geen invoer in je browser; dat stond er ten onrechte (artikel 8).</li>
     <li>Klacht indienen kan ook bij de toezichthouder in Frankrijk of België (artikel 18).</li>
     <li>Aanspreekvorm overal "je" en "jouw" in plaats van "u" en "uw".</li>
