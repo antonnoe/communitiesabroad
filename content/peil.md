@@ -169,13 +169,14 @@ werving:
 pagina:
   kop:
     titel: "Elke vastgestelde waarde met een controleerbare bron"
-    tekst: "Peil is het register achter onze tools. Zoek een belastingtarief, drempel, vergoeding of termijn van Nederland of Frankrijk en zie meteen waar die vandaan komt."
-    cijfers:
-      vastgesteld: "vastgestelde waarden en berekeningsgrondslagen"
-      bronpaginas: "bronpagina’s die de bronwacht elke nacht naloopt"
-      bronpaginasRegelmatig: "bronpagina’s die de bronwacht regelmatig naloopt"
-      wetteksten: "Franse wetteksten als vaste kopie bewaard"
-      tools: "tools en diensten gekoppeld aan Peil"
+    tekst: "Peil is de datahub achter onze rekentools. Zoek een belastingtarief, drempel, vergoeding of termijn van Nederland of Frankrijk en zie meteen waar die vandaan komt."
+  # Zelfde namen en volgorde als de route op dossierfrankrijk.nl. De getallen komen uit Peil, nooit met de hand invullen.
+  route:
+    label: "De route van officiële bron tot dossier"
+    bron: { naam: "Officiële bron", tekst: "bronpagina’s, elke nacht nagelopen", tekstRegelmatig: "bronpagina’s, regelmatig nagelopen" }
+    datahub: { naam: "Datahub", tekst: "vastgestelde waarden, elk met bron en datum" }
+    rekentool: { naam: "Rekentool", tekst: "tools en diensten die ermee werken" }
+    dossier: { naam: "Mijn dossier", tekst: "Verandert een waarde waarmee jij rekende? Dan zie je dat." }
   zoek:
     label: "Zoek een waarde in Peil"
     plaatshouder: "Bijvoorbeeld erfbelasting, AOW of taxe foncière"
@@ -209,7 +210,7 @@ pagina:
       - { id: "p.nl.zorg.eigen_risico", titel: "Verplicht eigen risico", eenheid: "euro per jaar" }
       - { id: "p.nl.zorg.nominale_premie", titel: "Standaardpremie zorgtoeslag", eenheid: "euro per jaar" }
   domeinen:
-    titel: "Blader per kennisdomein"
+    titel: "Blader in de datahub"
     tekst: "Kies een onderwerp. Bij elke waarde staan de bron, de datum waarop die is vastgesteld en de volgende controle."
     alle: "Toon alle {n} waarden"
     keuze: "Kies een kennisdomein"
@@ -219,10 +220,9 @@ pagina:
   klopt:
     titel: "Zo weten wij dat het klopt"
     stappen:
-      - { titel: "Elke nacht naar de bron", titelRegelmatig: "Regelmatig naar de bron", tekst: "Peil leest de bronpagina’s die leesbaar zijn opnieuw en ziet wat er is veranderd." }
+      - { titel: "De wettekst bewaard", tekst: "Van {wetteksten} Franse wetteksten houden wij een vaste kopie. Zo zien wij precies wat er verandert." }
       - { titel: "Twee losse controles", tekst: "Voordat Peil zelf een waarde aanpast, moeten twee verschillende AI-modellen die los van elkaar in de officiële tekst terugvinden." }
       - { titel: "Een mens beslist waar nodig", tekst: "Verandert niet alleen het bedrag maar ook de regel, dan is menselijk akkoord nodig." }
-      - { titel: "Dan pas naar de tools", tekst: "De waarde gaat met bron en datum naar de tools die ermee rekenen." }
     parameters: "Parameters"
     grondslagen: "Berekeningsgrondslagen"
     meter: "{vast} van de {totaal} zijn vastgesteld uit een officiële tekst."
@@ -231,15 +231,15 @@ pagina:
     meer: "Lees hoe wij elk cijfer controleren"
     meerHref: "/zo-controleren-wij"
   tools:
-    titel: "Deze tools rekenen ermee"
-    tekst: "Het aantal Peil-waarden per tool. Verandert een waarde, dan is bekend welke tools die gebruiken."
+    titel: "Rekentools op de datahub"
+    tekst: "Het aantal waarden uit Peil per tool. Verandert een waarde, dan is bekend welke tools die gebruiken."
     alle: "Bekijk per tool welke waarden erin zitten"
     alleHref: "/manifest/tools"
   slot:
-    titel: "Wat betekent dit voor jou?"
-    tekst: "Dat lees je op Infofrankrijk. Met een abonnement kun je ook doorvragen bij Café Claude en steun je het werk achter Peil."
-    knop: "Bekijk het abonnement"
-    href: "https://infofrankrijk.com/abonnement/"
+    titel: "En dan jouw dossier"
+    tekst: "Bewaar je uitkomst in DossierFrankrijk. Verandert een waarde waarmee jij hebt gerekend, dan zie je dat in je dossier. Voor abonnees van Infofrankrijk."
+    knop: "Zie hoe het werkt"
+    href: "https://www.dossierfrankrijk.nl/login#zo-werkt-het"
   voet: { versie: "Peil", stand: "Stand", bronwacht: "Laatste bronwacht", uitgave: "Een uitgave van Communities Abroad" }
 mutaties:
   titel: "Wat er verandert"

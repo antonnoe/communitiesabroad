@@ -7,16 +7,18 @@ import { getPeilPagina } from "@/lib/peil-pagina";
 import { PeilDomeinen, PeilWijzigingen, PeilZoek, type WaardeTekst, type ZoekTekst } from "@/components/peil-register";
 
 // Openbare pagina van Peil. Cijfers uit public/manifest/peil-werving.json en peil-pagina.json (scripts/peil-export.mjs), teksten uit content/peil.md (pagina).
+interface Halte { naam: string; tekst: string }
 interface Tekst {
   metadata: { title: string; description: string; descriptionRegelmatig: string };
   werving: { zoeken: { leeswijzer: { termen: string[]; tekst: string; linkTekst: string; href: string } } };
   pagina: {
-    kop: { titel: string; tekst: string; cijfers: { vastgesteld: string; bronpaginas: string; bronpaginasRegelmatig: string; wetteksten: string; tools: string } };
+    kop: { titel: string; tekst: string };
+    route: { label: string; bron: Halte & { tekstRegelmatig: string }; datahub: Halte; rekentool: Halte; dossier: Halte };
     zoek: ZoekTekst & { voorbeeld: string };
     waarde: WaardeTekst;
     wijzigingen: { titel: string; tekst: string; vanaf: string; wordt: string; alles: string; keuze: string; alle: string; alleHref: string; toon: { id: string; titel: string; eenheid: string }[] };
     domeinen: { titel: string; tekst: string; alle: string; keuze: string; volgorde: string[]; kort: Record<string, string>; eerst: string[] };
-    klopt: { titel: string; stappen: { titel: string; titelRegelmatig?: string; tekst: string }[]; parameters: string; grondslagen: string; meter: string; meterAria: string; rest: string; meer: string; meerHref: string };
+    klopt: { titel: string; stappen: { titel: string; tekst: string }[]; parameters: string; grondslagen: string; meter: string; meterAria: string; rest: string; meer: string; meerHref: string };
     tools: { titel: string; tekst: string; alle: string; alleHref: string };
     slot: { titel: string; tekst: string; knop: string; href: string };
     voet: { versie: string; stand: string; bronwacht: string; uitgave: string };
@@ -53,6 +55,14 @@ function Meter({ m, naam, kleur, t }: { m: WervingMeter; naam: string; kleur: st
   );
 }
 
+// Pictogrammen van de route, gelijk aan die op dossierfrankrijk.nl.
+const PICTO = {
+  bron: <path d="M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18" />,
+  datahub: <><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></>,
+  rekentool: <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" /></>,
+  dossier: <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />,
+};
+
 export default function PeilPage() {
   const inhoud = getContent<Tekst>("peil");
   const c = inhoud.pagina;
@@ -63,12 +73,13 @@ export default function PeilPage() {
   const nacht = w?.bronwacht_nachtelijk === true;
   const vandaag = w?.laatste_bronwacht ?? w?.peildatum ?? "";
 
-  const cijfers: [number | null | undefined, string][] = [
-    [w?.vastgesteld, c.kop.cijfers.vastgesteld],
-    [w?.bronpaginas, nacht ? c.kop.cijfers.bronpaginas : c.kop.cijfers.bronpaginasRegelmatig],
-    [w?.wetteksten, c.kop.cijfers.wetteksten],
-    [w?.tools.aantal, c.kop.cijfers.tools],
+  const route: { id: keyof typeof PICTO; naar: string; naam: string; tekst: string; getal?: number | null; nodig: boolean }[] = [
+    { id: "bron", naar: "klopt-kop", naam: c.route.bron.naam, tekst: nacht ? c.route.bron.tekst : c.route.bron.tekstRegelmatig, getal: w?.bronpaginas, nodig: true },
+    { id: "datahub", naar: "dom-kop", naam: c.route.datahub.naam, tekst: c.route.datahub.tekst, getal: w?.vastgesteld, nodig: true },
+    { id: "rekentool", naar: "tools-kop", naam: c.route.rekentool.naam, tekst: c.route.rekentool.tekst, getal: w?.tools.aantal, nodig: true },
+    { id: "dossier", naar: "slot-kop", naam: c.route.dossier.naam, tekst: c.route.dossier.tekst, nodig: false },
   ];
+  const stappen = c.klopt.stappen.filter((s) => !s.tekst.includes("{wetteksten}") || typeof w?.wetteksten === "number").map((s) => ({ ...s, tekst: vul(s.tekst, { wetteksten: nl(w?.wetteksten ?? 0) }) }));
   const regels = d
     ? c.wijzigingen.toon.flatMap((x) => {
         const m = d.wijzigingen.filter((y) => y.parameter === x.id && y.ingangsdatum >= (w?.peildatum ?? "")).sort((a, b) => a.ingangsdatum.localeCompare(b.ingangsdatum))[0];
@@ -89,14 +100,7 @@ export default function PeilPage() {
     <div className="pr">
       <section className="pr-band pr-hero" aria-labelledby="titel">
         <div className="pr-in">
-          <div className="pr-hk">
-            <div><h1 id="titel">{c.kop.titel}</h1><p className="sub">{c.kop.tekst}</p></div>
-            {w && (
-              <dl className="pr-cijf">
-                {cijfers.map(([n, t]) => (typeof n === "number" ? <div key={t}><dt>{t}</dt><dd>{nl(n)}</dd></div> : null))}
-              </dl>
-            )}
-          </div>
+          <h1 id="titel">{c.kop.titel}</h1><p className="sub">{c.kop.tekst}</p>
           {d && (
             <PeilZoek
               t={c.zoek} w={c.waarde} aantal={d.parameters.length} vandaag={vandaag} leeswijzer={inhoud.werving.zoeken.leeswijzer}
@@ -105,6 +109,22 @@ export default function PeilPage() {
           )}
         </div>
       </section>
+
+      {w && d && (
+        <nav className="pr-ro" aria-label={c.route.label}>
+          <ol className="pr-in">
+            {route.map((r) => (
+              <li key={r.id} className={r.id === "datahub" ? "hier" : undefined}>
+                <a href={`#${r.naar}`}>
+                  <span className="c"><svg viewBox="0 0 24 24" aria-hidden="true">{PICTO[r.id]}</svg></span>
+                  <strong>{r.naam}</strong>
+                  {(!r.nodig || typeof r.getal === "number") && <span className="t">{typeof r.getal === "number" && <b>{nl(r.getal)}</b>} {r.tekst}</span>}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
 
       {regels.length > 0 && (
         <section className="pr-band" aria-labelledby="wijz-kop">
@@ -128,7 +148,7 @@ export default function PeilPage() {
       <section className="pr-band" aria-labelledby="klopt-kop">
         <div className="pr-in">
           <h2 id="klopt-kop">{c.klopt.titel}</h2>
-          <ol className="pr-hoe">{c.klopt.stappen.map((s) => <li key={s.titel}><h3>{!nacht && s.titelRegelmatig ? s.titelRegelmatig : s.titel}</h3><p>{s.tekst}</p></li>)}</ol>
+          <ol className="pr-hoe">{stappen.map((s) => <li key={s.titel}><h3>{s.titel}</h3><p>{s.tekst}</p></li>)}</ol>
           {w && (
             <>
               <div className="pr-me">
