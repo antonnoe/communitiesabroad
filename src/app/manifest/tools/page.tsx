@@ -3,6 +3,7 @@ import Link from "next/link";
 import "../toolkaart.css";
 import { getContent } from "@/lib/content";
 import { datumKort, datumLang, getToolIndex } from "@/lib/toolkaart";
+import { openSinds, vandaagIso } from "@/lib/controle.mjs";
 
 interface OverzichtTekst {
   overzicht: {
@@ -45,6 +46,7 @@ export default function ToolkaartenPage() {
       <div className="lijst">
         {index.tools.map((k) => {
           const leeg = k.rekenwijze === "niet in register";
+          const open = openSinds((k.waarden ?? []).map((w) => w.volgende_controle), vandaagIso());
           const controle = k.aantal_gecontroleerde_stappen < k.aantal_rekenstappen;
           return (
             <div className="tk-scherm" key={k.slug} style={{ width: "100%" }}>
@@ -90,8 +92,8 @@ export default function ToolkaartenPage() {
                     <span className="uitleg">{t.tegels.laatste}</span>
                   </div>
                   <div className="tegel">
-                    <span className="getal klein">{k.volgende_controle?.label ?? "onbekend"}</span>
-                    <span className="uitleg">{t.tegels.volgende}</span>
+                    <span className="getal klein">{open ? datumKort(open) : (k.volgende_controle?.label ?? "onbekend")}</span>
+                    <span className="uitleg">{open ? t.tegels.loopt : t.tegels.volgende}</span>
                   </div>
                 </div>
               </article>

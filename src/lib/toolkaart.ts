@@ -86,6 +86,7 @@ export interface ToolIndexItem {
   rekenwijze: "gecontroleerd" | "nog in controle" | "niet in register";
   laatste_controle: string | null;
   volgende_controle: { datum: string; label: string } | null;
+  waarden?: { id: string; naam: string; status: string; volgende_controle: string | null }[];
 }
 
 const map = path.join(process.cwd(), "public", "manifest", "tools");

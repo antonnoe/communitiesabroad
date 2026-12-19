@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { ontdubbelPerParameter, publiekeTekst, schoonOmschrijving, zegtOnveranderd } from "./peil-mutatie-tekst.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { openSinds, staatOpen, vandaagIso } from "../src/lib/controle.mjs";
 
 const pad = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "manifest", "peil-zoek.json");
 const tekst = readFileSync(pad, "utf8");
@@ -127,7 +128,7 @@ test("toolkaarten: elk bedrag en elke rekenstap toont laatste en volgende contro
     for (const b of k.bedragen) {
       controleer(b, `${k.slug}: ${b.id}`);
       assert.ok(typeof b.verandert === "string" && b.verandert.length > 0, `${k.slug}: ${b.id} verandert`);
-      if (b.volgende_controle.datum) assert.ok(b.volgende_controle.datum > k.stand, `${k.slug}: ${b.id} datum niet na de stand`);
+      if (b.volgende_controle.datum) assert.ok(b.volgende_controle.datum > b.verificatiedatum, `${k.slug}: ${b.id} datum niet na de laatste controle`);
     }
     for (const s of k.rekenstappen) {
       controleer(s, `${k.slug}: ${s.id}`);
@@ -187,6 +188,22 @@ test("toolkaarten: kaartdata klopt met het register (peil-zoek.json en, indien a
       assert.equal(r.status, "vastgesteld");
       assert.equal(publiekeTekst(r.waarde_weergave), b.waarde_weergave);
     }
+  }
+});
+
+test("toolkaarten: een verstreken controlemoment verschijnt nooit als toekomst", () => {
+  assert.equal(staatOpen("2026-12-15", "2026-12-14"), false);
+  assert.equal(staatOpen("2026-12-15", "2026-12-15"), true);
+  assert.equal(staatOpen(null, "2026-12-19"), false);
+  assert.equal(openSinds(["2027-04-15", "2026-12-15", null, "2026-12-01"], "2026-12-19"), "2026-12-01");
+  assert.equal(openSinds(["2027-04-15", null], "2026-12-19"), null);
+  assert.equal(vandaagIso(new Date("2026-12-14T23:30:00Z")), "2026-12-15");
+  // Beide pagina's tonen elk controlemoment via deze regel.
+  const kaart = readFileSync(join(dirname(pad), "..", "..", "src", "app", "manifest", "tool", "[slug]", "page.tsx"), "utf8");
+  for (const x of ["b.volgende_controle.datum", "s.volgende_controle.datum", "x.herziening"]) assert.ok(kaart.includes(`controleLabel(${x},`), x);
+  for (const p of [["tool", "[slug]"], ["tools"]]) {
+    const t = readFileSync(join(dirname(pad), "..", "..", "src", "app", "manifest", ...p, "page.tsx"), "utf8");
+    assert.ok(/openSinds\(/.test(t) && !/\{k\.volgende_controle\?\.label/.test(t), p.join("/"));
   }
 });
 

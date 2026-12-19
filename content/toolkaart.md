@@ -9,6 +9,7 @@ tegels:
   stappenWoord: "rekenstappen"
   laatste: "laatst gecontroleerd"
   volgende: "volgende controle"
+  loopt: "begin van de controle die nog loopt"
 rekenwijzeLabel: "Rekenwijze nog in controle"
 rekenwijzeUitleg: "De bedragen zelf zijn gecontroleerd bij de officiële bron. Van de rekenstappen van deze tool zijn nog niet alle stappen met de hand nagerekend."
 rekenwijzeOpen: "Nog niet nagerekend:"
@@ -27,6 +28,7 @@ bedragen:
   gecontroleerd: "Gecontroleerd"
   vanaf: "Vanaf"
   volgende: "Volgende controle"
+  loopt: "Controle loopt sinds"
   vaststeller: "Vastgesteld door {x}"
   toonAlle: "Toon alle {n} bedragen"
   toonRest: "Toon de overige {n} bedragen"
@@ -36,6 +38,7 @@ schattingen:
   intro: "Voor deze bedragen bestaat geen officieel tarief. De tool rekent met een schatting en toont die apart, dus niet als gecontroleerd bedrag."
   label: "schatting"
   herziening: "Herziening"
+  loopt: "Herziening loopt sinds"
 rekenwijze:
   kop: "Hoe de tool rekent"
   stapGecontroleerd: "gecontroleerd"
@@ -46,6 +49,7 @@ rekenwijze:
   gecontroleerd: "Rekenwijze gecontroleerd"
   laatsteStap: "Laatst gecontroleerd"
   volgendeStap: "volgende controle"
+  loopt: "controle loopt sinds"
 zoWerkenWij:
   kop: "Zo werken wij"
   tekst: "Elk bedrag controleren wij half april (Franse bedragen) en half december (Nederlandse bedragen en CAK). Daarnaast leest de bronwacht de bronpagina’s dagelijks, om te zien of ze veranderd zijn."

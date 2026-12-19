@@ -259,12 +259,12 @@ function veranderingTekst(p) {
   return { jaarlijks: "Verandert jaarlijks", halfjaarlijks: "Verandert twee keer per jaar", doorlopend: "Wordt doorlopend bijgewerkt", meerjaarlijks: "Verandert om de paar jaar" }[f] ?? "Nog niet bekend hoe vaak het verandert";
 }
 
-// Eerstvolgend controlemoment: Frankrijk half april, Nederland (en CAK) half december, gezien vanaf de peildatum.
+// Eerstvolgend controlemoment: Frankrijk half april, Nederland (en CAK) half december, gezien vanaf de dag van de export (nooit een dag die al voorbij is).
 function volgendeControle(landen) {
   // Grensoverschrijdende bedragen (XB) bepalen het moment niet zelf; alleen XB: beide momenten gelden.
   const sleutels = new Set([...landen].filter((l) => l === "FR" || l === "NL").map((l) => (l === "FR" ? "fr_april" : "nl_december")));
   if (!sleutels.size) ijkmomenten.forEach((m) => sleutels.add(m.sleutel));
-  const ref = new Date(`${stand}T00:00:00Z`);
+  const ref = new Date(`${exportDag > stand ? exportDag : stand}T00:00:00Z`);
   let beste = null;
   for (const m of ijkmomenten.filter((x) => sleutels.has(x.sleutel))) {
     let jaar = ref.getUTCFullYear();

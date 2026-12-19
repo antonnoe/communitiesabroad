@@ -5,6 +5,7 @@ import "../../toolkaart.css";
 import { getContent } from "@/lib/content";
 import { bedragAnker, datumKort, datumLang, getToolIndex, getToolkaart, volgordeZin } from "@/lib/toolkaart";
 import type { Bedrag, VolgendeControle } from "@/lib/toolkaart";
+import { openSinds, staatOpen, vandaagIso } from "@/lib/controle.mjs";
 import MeldingFormulier from "@/components/melding-formulier";
 import OpenBijAnker from "@/components/open-bij-anker";
 
@@ -22,9 +23,9 @@ interface KaartTekst {
   rekenwijzeUitleg: string;
   rekenwijzeOpen: string;
   rekenwijzeNogN: string;
-  bedragen: { kop: string; bronBijgewerkt: string; intro: string; leeg: string; kolommen: string[]; toonRest: string; toonRestEen?: string; gecontroleerd: string; vanaf: string; volgende: string; vaststeller: string };
-  schattingen: { kop: string; intro: string; label: string; herziening: string };
-  rekenwijze: { kop: string; stapGecontroleerd: string; stapInControle: string; bronLink: string; leeg: string; gebruikt: string; gecontroleerd: string; laatsteStap: string; volgendeStap: string };
+  bedragen: { kop: string; bronBijgewerkt: string; intro: string; leeg: string; kolommen: string[]; toonRest: string; toonRestEen?: string; gecontroleerd: string; vanaf: string; volgende: string; loopt: string; vaststeller: string };
+  schattingen: { kop: string; intro: string; label: string; herziening: string; loopt: string };
+  rekenwijze: { kop: string; stapGecontroleerd: string; stapInControle: string; bronLink: string; leeg: string; gebruikt: string; gecontroleerd: string; laatsteStap: string; volgendeStap: string; loopt: string };
   zoWerkenWij: { kop: string; tekst: string; linkLabel: string; linkHref: string };
   melding: Record<string, string>;
   disclaimer: string;
@@ -54,6 +55,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function volgendeTekst(v: VolgendeControle, t: KaartTekst): string {
   return v.datum ? datumKort(v.datum) : t.zoSnelMogelijk;
+}
+
+// "Volgende controle" bij een moment dat nog komt, "Controle loopt sinds" bij een moment dat voorbij is.
+function controleLabel(datum: string | null, label: string, loopt: string): string {
+  return staatOpen(datum, vandaagIso()) ? loopt : label;
 }
 
 function Rij({ b, t }: { b: Bedrag; t: KaartTekst }) {
@@ -109,7 +115,7 @@ function Rij({ b, t }: { b: Bedrag; t: KaartTekst }) {
       </span>
       <span className="controle">
         <span>
-          {t.bedragen.volgende}: <b>{volgendeTekst(b.volgende_controle, t)}</b>
+          {controleLabel(b.volgende_controle.datum, `${t.bedragen.volgende}:`, t.bedragen.loopt)} <b>{volgendeTekst(b.volgende_controle, t)}</b>
           {b.instantie ? <> &middot; {t.bedragen.vaststeller.replace("{x}", b.instantie)}</> : null}.
         </span>
         <span className="reden">{b.volgende_controle.reden}</span>
@@ -124,6 +130,7 @@ export default async function ToolkaartPage({ params }: { params: Promise<{ slug
   if (!k) notFound();
   const t = getContent<KaartTekst>("toolkaart");
   const stappen = k.rekenstappen;
+  const open = openSinds([...k.bedragen.map((b) => b.volgende_controle.datum), ...k.schattingen.map((x) => x.herziening)], vandaagIso());
   const metStatus = stappen.filter((s) => s.status === "gecontroleerd" || s.status === "nog in controle");
   const gecontroleerd = metStatus.filter((s) => s.status === "gecontroleerd").length;
   const inControle = metStatus.length > gecontroleerd;
@@ -174,8 +181,8 @@ export default async function ToolkaartPage({ params }: { params: Promise<{ slug
               <span className="uitleg">{t.tegels.laatste}</span>
             </div>
             <div className="tegel">
-              <span className="getal klein">{k.volgende_controle?.label ?? "onbekend"}</span>
-              <span className="uitleg">{t.tegels.volgende}</span>
+              <span className="getal klein">{open ? datumKort(open) : (k.volgende_controle?.label ?? "onbekend")}</span>
+              <span className="uitleg">{open ? t.tegels.loopt : t.tegels.volgende}</span>
             </div>
           </section>
           {inControle ? (
@@ -251,7 +258,7 @@ export default async function ToolkaartPage({ params }: { params: Promise<{ slug
                     <p className="schattoelichting">{x.toelichting}</p>
                     {x.herziening ? (
                       <p className="schatherziening">
-                        {t.schattingen.herziening}: <b>{datumKort(x.herziening)}</b>
+                        {controleLabel(x.herziening, `${t.schattingen.herziening}:`, t.schattingen.loopt)} <b>{datumKort(x.herziening)}</b>
                       </p>
                     ) : null}
                   </li>
@@ -287,7 +294,7 @@ export default async function ToolkaartPage({ params }: { params: Promise<{ slug
                           </p>
                         ) : null}
                         <p className="stapcontrole">
-                          {t.rekenwijze.laatsteStap} {datumKort(s.laatste_controle) || "onbekend"} &middot; {t.rekenwijze.volgendeStap} {volgendeTekst(s.volgende_controle, t)}
+                          {t.rekenwijze.laatsteStap} {datumKort(s.laatste_controle) || "onbekend"} &middot; {controleLabel(s.volgende_controle.datum, t.rekenwijze.volgendeStap, t.rekenwijze.loopt)} {volgendeTekst(s.volgende_controle, t)}
                         </p>
                         {s.omschrijving ? <p>{s.omschrijving}</p> : null}
                         {s.status !== "gecontroleerd" && s.toelichting ? (
