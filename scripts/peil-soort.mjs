@@ -13,7 +13,7 @@ export function korteBron(tekst) {
   // Alles tussen haakjes is toelichting of een bestandskenmerk, behalve (EU) en (EG) in de naam van een verordening.
   let t = String(tekst ?? "").split(";")[0];
   for (let i = 0; i < 3; i += 1) t = t.replace(/\s*\((?!EU\)|EG\))[^()]*\)/g, "");
-  const kort = t.split(/\s*\((?!EU\)|EG\))|: '|, (?:geldende |in de )?versie|, gelezen|, stand |, geconsolideerde /)[0].replace(/\s+,/g, ",").replace(/\s{2,}/g, " ").replace(/^[\s,.]+|[\s,.]+$/g, "");
+  const kort = t.split(/\s*\((?!EU\)|EG\))|: (?:\p{L}+ )?'|, (?:geldende |in de )?versie|, gelezen|, stand |, geconsolideerde /u)[0].replace(/\s+,/g, ",").replace(/\s{2,}/g, " ").replace(/^[\s,.]+|[\s,.]+$/g, "");
   if (kort.length <= 100) return kort;
   const knip = Math.max(kort.lastIndexOf(", ", 100), kort.lastIndexOf(" (", 100), kort.lastIndexOf(" en ", 100));
   return knip > 20 ? kort.slice(0, knip) : kort.slice(0, kort.lastIndexOf(" ", 100));
@@ -39,3 +39,12 @@ export const zonderWerknotitie = (t) => NET.reduce((s, [a, b]) => s.replace(a, b
 // Waarden die zonder rekenmodel of programma niets zeggen: op /peil alleen de naam en de bron.
 const ALLEEN_BRON = /^p\.fr\.(?:dpe\.(?:dh19_per_zone|nref19_per_zone|ue_plancher_terre_plein|b_reductiecoefficient|umur0_pierre|apports_internes|fractie_gratis_winsten|intermittentie|rendementen_installatie|ketel_fioul_standaard|verlichting|ventilatie_hulpenergie)|markt\.(?:apicarto_cadastre|apicarto_gpu|geopf_geocodage|georisques_api)|rga\.simulator_links)$/;
 export const toontAlleenBron = (id, waarde) => ALLEEN_BRON.test(id) || heeftWerknotitie(waarde);
+
+// Interne codes in lopende tekst: tussen haakjes vervallen ze, anders komt de naam ervoor in de plaats. Een veld dat alleen een code is (id) blijft.
+const CODE = String.raw`\b[pr]\.(?:fr|nl|xb)\.[a-z0-9_]+(?:\.[a-z0-9_]+)*`;
+const ALLEEN_CODE = new RegExp(`^${CODE}$`), TUSSEN_HAAKJES = new RegExp(String.raw`\s*\((?:zie )?${CODE}\)`, "g"), LOS = new RegExp(CODE, "g");
+export function zonderInterneCodes(t, namen) {
+  if (ALLEEN_CODE.test(t) || /^https?:/.test(t)) return t;
+  return t.replace(/\s*\((?:BWBR|LEGIARTI|JORFTEXT)[\w-]*\)/g, "").replace(/\((?:BWBR|LEGIARTI|JORFTEXT)[\w-]*, /g, "(")
+    .replace(TUSSEN_HAAKJES, "").replace(LOS, (id) => (namen.has(id) ? `“${namen.get(id)}”` : "een andere regel"));
+}

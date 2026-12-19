@@ -11,11 +11,13 @@ import { aantalControleurs, VEREIST_AANTAL_CONTROLEURS } from "./peil-controleur
 import { bronwachtInfo, nachtelijkGeslaagd, zonderOnzichtbaar } from "./peil-bronwacht.mjs";
 import { eersteZin, isDatumParameter, statusVan as regelStatus } from "./peil-weergave.mjs";
 import { controleerLandgrens } from "./peil-landgrens.mjs";
-import { korteBron, soortVan, toontAlleenBron, zonderWerknotitie } from "./peil-soort.mjs";
+import { korteBron, soortVan, toontAlleenBron, zonderInterneCodes, zonderWerknotitie } from "./peil-soort.mjs";
 import { bronNaamUitAdres, bronNaamVolgtAdres, naamZonderProcent, publiekVervang, zonderHerhaling, bronLabelVoor, zoekWaarde, bronNaamZoek, datumsNaarTekst, eindpunt, ontdubbelPerParameter, publiekeTekst, ramingOpruimen, schoneBronNaam, schoonOmschrijving, toelichtingVoor, zegtOnveranderd, zonderIngangsdatum } from "./peil-mutatie-tekst.mjs";
 
 /** JSON voor publiek gebruik: "m2" wordt "m²". */
-const json = (o) => zonderOnzichtbaar(publiekVervang(JSON.stringify(o, (k, v) => ((k === "naam" || k === "naam_nl") && typeof v === "string" ? naamZonderProcent(v) : v)).replace(/(?<![A-Za-z0-9])m2(?!\d)/g, "m²")));
+const json = (o) => zonderOnzichtbaar(publiekVervang(JSON.stringify(o, (k, v) => (typeof v !== "string" ? v : zonderInterneCodes((k === "naam" || k === "naam_nl") ? naamZonderProcent(v) : v, interneNamen))).replace(/(?<![A-Za-z0-9])m2(?!\d)/g, "m²")));
+// Namen bij interne codes; gevuld zodra het register is gelezen.
+const interneNamen = new Map();
 const exportDag = (process.env.PEIL_EXPORT_DATUM ?? new Date().toISOString()).slice(0, 10);
 const kenm = (k) => publiekeTekst(datumsNaarTekst(normaliseerKenmerk(k)), false).replace(/ door verificateur en keurder/g, "");
 const bron = process.argv[2];
@@ -124,6 +126,7 @@ function categorieVoor(id) {
 const alleRekenregels = (() => {
   try { return JSON.parse(readFileSync(join(dirname(bron), "rekenregels.json"), "utf8")).rekenregels ?? []; } catch { return []; }
 })();
+for (const x of [...register.parameters, ...alleRekenregels]) interneNamen.set(x.id, x.naam_nl);
 // Een waarde van het ene land in een berekening van het andere stopt de export (scripts/peil-landgrens.mjs).
 const landgrens = alleRekenregels.length ? controleerLandgrens(register.parameters.filter((p) => p.status !== "vervallen"), alleRekenregels.filter((r) => r.status !== "vervallen")) : null;
 if (landgrens?.fouten.length) {
@@ -971,7 +974,7 @@ const werving = {};
     versie: register.meta?.versie ?? null,
     parameters: parameters.map((p) => ({
       id: p.id, domein: domeinVan.get(codeVan.get(p.id)) ?? null, land: p.land, soort: soortVan(inRegister.get(p.id)), naam: p.naam, waarde: toontAlleenBron(p.id, p.waarde_weergave) ? "" : p.waarde_weergave,
-      bron: (p.bron_naam ?? p.bron_kenmerk ?? "").replace(/\s*\((?:BWBR|LEGIARTI|JORFTEXT)\w*\)/g, "") || null, url: p.bron_url, vastgesteld: p.verificatiedatum, nagelopen: p.bron_nagelopen ?? null,
+      bron: (p.bron_naam ?? p.bron_kenmerk ?? "").replace(/: '.*$/, "") || null, url: p.bron_url, vastgesteld: p.verificatiedatum, nagelopen: p.bron_nagelopen ?? null,
       controle: p.volgende_controle ?? null, woorden: [p.naam_fr, p.trefwoorden].filter(Boolean).join(" "),
     })),
     // Berekeningsgrondslagen: alleen de naam en de wettelijke bron, de rekenwijze blijft intern.
@@ -979,7 +982,7 @@ const werving = {};
       id: r.id, domein: domeinVan.get(r.regeling?.code) ?? null, land: r.land, naam: publiekeTekst(r.naam_nl), bron: korteBron(kenm(r.bron_kenmerk)) || null,
       url: httpsOfNull(r.bron_url), vastgesteld: r.verificatiedatum ?? null, woorden: r.naam_fr ?? "",
     })),
-    landgrens: landgrens ? { berekeningen: landgrens.berekeningen, waarden: landgrens.waarden, kruispunten: landgrens.kruispunten } : null,
+    landgrens: landgrens ? { berekeningen: landgrens.berekeningen, per_land: landgrens.per_land, waarden: landgrens.waarden, kruispunten: landgrens.kruispunten } : null,
     wijzigingen: (mutatieWijzigingen ?? [])
       .filter((w) => (w.fase === "b" || w.fase === "c") && w.bronsoort === "primair" && !w.verwacht && w.ingangsdatum)
       .map((w) => ({ id: w.id, parameter: w.parameter, ingangsdatum: w.ingangsdatum, oud: enkelGetal(w.vorige_waarde ?? w.nu, "oud"), nieuw: enkelGetal(w.nieuwe_waarde, "nieuw") }))

@@ -11,7 +11,7 @@ export interface PeilPagina {
   versie: string | null;
   parameters: PeilWaarde[];
   grondslagen: PeilGrondslag[];
-  landgrens: { berekeningen: number; waarden: number; kruispunten: number } | null;
+  landgrens: { berekeningen: number; per_land: Record<"FR" | "NL", number>; waarden: number; kruispunten: number } | null;
   wijzigingen: { id: string; parameter: string; ingangsdatum: string; oud: string; nieuw: string }[];
   tools: { naam: string; aantal: number; slug: string | null }[];
 }

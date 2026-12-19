@@ -18,7 +18,8 @@ interface Tekst {
     zoek: ZoekTekst & { voorbeelden: string[] };
     waarde: WaardeTekst;
     wijzigingen: { titel: string; tekst: string; vanaf: string; wordt: string; alle: string; alleHref: string; toon: { id: string; titel: string; eenheid: string }[] };
-    domeinen: BladerTekst & { titel: string; tekst: string; volgorde: string[]; kort: Record<string, string>; eerst: string[] };
+    landgrens: { tonen: boolean; titel: string; tekst: string; vakken: Record<"FR" | "NL", { kop: string; nul: string }>; tussen: string; cafe: string };
+  domeinen: BladerTekst & { titel: string; tekst: string; volgorde: string[]; kort: Record<string, string>; eerst: string[] };
     klopt: { titel: string; stappen: { titel: string; tekst: string }[]; parameters: string; grondslagen: string; meter: string; meterAria: string; rest: string; meer: string; meerHref: string };
     tools: { titel: string; tekst: string; alle: string; alleHref: string };
     slot: { titel: string; tekst: string; knop: string; href: string };
@@ -154,6 +155,20 @@ export default function PeilPage() {
           <div className="pr-in">
             <h2 id="dom-kop">{c.domeinen.titel}</h2><p className="pr-lead">{c.domeinen.tekst}</p>
             <PeilDomeinen domeinen={domeinen} eerst={c.domeinen.eerst} start={start} t={c.domeinen} w={c.waarde} vandaag={vandaag} />
+          </div>
+        </section>
+      )}
+
+      {c.landgrens.tonen && d?.landgrens && (
+        <section className="pr-band pr-grens" aria-labelledby="grens-kop">
+          <div className="pr-in">
+            <h2 id="grens-kop">{c.landgrens.titel}</h2><p className="pr-lead">{c.landgrens.tekst.replace("{n}", nl(d.landgrens.berekeningen))}</p>
+            <div className="pr-gv">
+              {(["FR", "NL"] as const).map((l) => (
+                <div key={l}><h3>{nl(d.landgrens!.per_land[l])} {c.landgrens.vakken[l].kop}</h3><p><b>0</b> {c.landgrens.vakken[l].nul}</p></div>
+              ))}
+            </div>
+            <p className="pr-gt">{c.landgrens.tussen}</p><p className="pr-gt">{c.landgrens.cafe}</p>
           </div>
         </section>
       )}

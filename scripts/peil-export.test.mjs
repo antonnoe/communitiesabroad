@@ -651,7 +651,7 @@ test("openbare bestanden: nergens een werknotitie of intern kenmerk", () => {
   for (const naam of ["peil-pagina.json", "peil-mutaties.json", "peil-zoek.json"]) {
     const fouten = [];
     const loop = (o, pad) => {
-      if (typeof o === "string") { if (/keurder|vermoedelijk een drukfout|zie de opmerking|niet in dit register/i.test(o)) fouten.push(pad); }
+      if (typeof o === "string") { if ((/keurder|vermoedelijk een drukfout|zie de opmerking|niet in dit register/i.test(o) || (/\s/.test(o) && /\b[pr]\.(?:fr|nl|xb)\.[a-z]/.test(o)))) fouten.push(pad); }
       else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) loop(v, `${pad}.${k}`);
     };
     loop(JSON.parse(readFileSync(new URL(naam, map), "utf8")), naam);

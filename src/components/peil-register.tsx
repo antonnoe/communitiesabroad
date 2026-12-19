@@ -139,7 +139,7 @@ export function PeilDomeinen({ domeinen, eerst, start, t, w, vandaag }: { domein
           {lijstDomeinen.map((d) => <button key={d.id} type="button" aria-pressed={kies === d.id} onClick={() => kiesDomein(d.id)}>{d.naam}<span>{d.aantal[land]}</span></button>)}
         </div>
         <div className="pr-pa" ref={paneel}>
-          <h3 className="pr-pk">{w.land[land]}: {domeinen.find((d) => d.id === kies)?.naam.toLowerCase()}</h3>
+          <h3 className="pr-pk">{w.land[land]}: {domeinen.find((d) => d.id === kies)?.naam.toLowerCase().replace("aow", "AOW")}</h3>
           {SOORTEN.map((s) => {
             const x = lijst.filter((p) => p.soort === s);
             const alle = open.includes(s) || x.length <= TOON + 1;

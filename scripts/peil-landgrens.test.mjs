@@ -10,6 +10,7 @@ test("landgrens: een Nederlands tarief in een Franse berekening wordt geweigerd,
   const par = [P("p.fr.ir.schijven"), P("p.nl.ib.schijven")];
   assert.equal(controleerLandgrens(par, [R("r.fr.ir.x", ["p.fr.ir.schijven"]), R("r.nl.ib.x", ["p.nl.ib.schijven"])], []).fouten.length, 0);
   assert.match(controleerLandgrens(par, [R("r.fr.ir.x", ["p.nl.ib.schijven"])], []).fouten[0], /rekent met p\.nl\.ib\.schijven/);
+  assert.match(controleerLandgrens(par, [R("r.fr.ir.x", [], [], { omschrijving: "maal p.nl.ib.schijven" })], []).fouten[0], /noemt p\.nl\.ib\.schijven zonder opgave/);
   assert.match(controleerLandgrens(par, [R("r.nl.ib.x", ["p.fr.ir.schijven"])], []).fouten[0], /rekent met p\.fr\.ir\.schijven/);
   assert.match(controleerLandgrens(par, [R("r.nl.ib.y"), R("r.fr.ir.x", [], ["r.nl.ib.y"])], []).fouten[0], /rekent met r\.nl\.ib\.y/);
 });

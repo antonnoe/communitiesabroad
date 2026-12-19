@@ -40,6 +40,14 @@ export function controleerLandgrens(parameters, rekenregels, kruispunten = KRUIS
       fouten.push(x.land === ANDER[r.land] ? `${r.id} (${r.land}) rekent met ${id} (${x.land})` : `${r.id} (${r.land}) gebruikt ${id} uit het recht tussen beide landen zonder vastgelegde reden`);
     }
   }
+  // Noemt de tekst van een grondslag iets van het andere land dat niet als gebruikt is opgegeven, dan is dat ook een fout.
+  for (const r of rekenregels) {
+    const opgegeven = new Set([...(r.gebruikt_parameters ?? []), ...(r.gebruikt_rekenregels ?? [])]);
+    const tekst = JSON.stringify([r.omschrijving, r.volgorde, r.uitzonderingen]);
+    for (const id of new Set(tekst.match(/\b[pr]\.(?:fr|nl)\.[a-z0-9_.]*[a-z0-9_]/g) ?? [])) {
+      if (ANDER[r.land] === land(id) && !opgegeven.has(id)) fouten.push(`${r.id} (${r.land}) noemt ${id} zonder opgave`);
+    }
+  }
   kruispunten.forEach((k, i) => { if (!gebruikt.has(i)) fouten.push(`kruispunt ${k.van} naar ${k.naar} bestaat niet meer, haal het van de lijst`); });
-  return { fouten, berekeningen: rekenregels.length, waarden: parameters.length, kruispunten: kruispunten.length };
+  return { fouten, berekeningen: rekenregels.length, per_land: { FR: rekenregels.filter((r) => r.land === "FR").length, NL: rekenregels.filter((r) => r.land === "NL").length }, waarden: parameters.length, kruispunten: kruispunten.length };
 }

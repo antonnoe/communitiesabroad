@@ -228,6 +228,16 @@ pagina:
     volgorde: ["vastgoed", "erven-schenken", "inkomstenbelasting", "pensioen", "gezondheid", "ouderenzorg", "ondernemen", "energie", "administratie", "verdrag"]
     kort: { inkomstenbelasting: "Inkomstenbelasting", verdrag: "Belastingverdrag" }
     eerst: ["p.fr.tf.taxe_fonciere", "p.fr.th.taxe_habitation_residence_secondaire", "p.fr.koopakte.bedenktijd_koper", "p.fr.pv.exoneration_residence_principale", "p.fr.diagnostics.geldigheid_diagnostic_electrique", "p.fr.succ.abattement_per_kind", "p.fr.succ.barema_lijn_directe", "p.fr.succ.vrijstelling_echtgenoot", "p.nl.erf.vrijstelling_kind", "p.nl.erf.vrijstelling_partner", "p.nl.erf.tarieven", "p.nl.aow.bruto_alleenstaand", "p.nl.aow.bruto_partner", "p.nl.aow.pensioengerechtigde_leeftijd_per_jaar", "p.fr.retraite.wettelijke_leeftijd"]
+  landgrens:
+    # Staat uit tot het stuk is goedgekeurd; daarna true.
+    tonen: false
+    titel: "Een Nederlands tarief komt nooit in een Franse berekening"
+    tekst: "En andersom ook niet. De datahub controleert dat bij elke bijwerking voor alle {n} berekeningen. Klopt er één niet, dan gaat er niets naar buiten."
+    vakken:
+      FR: { kop: "Franse berekeningen", nul: "Nederlandse tarieven" }
+      NL: { kop: "Nederlandse berekeningen", nul: "Franse tarieven" }
+    tussen: "Soms laat de wet zelf beide landen meetellen, zoals bij het belastingverdrag of de CAK-bijdrage. Dat recht staat apart, en de reden ligt vast."
+    cafe: "Ook Café Claude let hierop: een nieuw antwoord krijgt pas akkoord na een tweede AI-controle, die ook kijkt of Nederlands en Frans recht door elkaar lopen."
   klopt:
     titel: "Zo weten wij dat het klopt"
     stappen:
