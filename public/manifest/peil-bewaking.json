@@ -1,18 +1,18 @@
 {
   "meta": {
-    "run": "2026-12-18T04:25:56.445Z",
+    "run": "2026-12-19T04:25:05.133Z",
     "droog": false,
     "samenvatting": {
-      "kandidaten": 12,
+      "kandidaten": 16,
       "waakpunten": 8,
       "voorstel_b": 0,
       "voorstel_a": 1,
       "naar_opdrachtgever": 9,
-      "geen": 7,
+      "geen": 8,
       "niet_opgehaald": 1,
       "niet_beoordeeld": 0,
-      "regels_toegevoegd": 0,
-      "fase_a": 0,
+      "regels_toegevoegd": 1,
+      "fase_a": 1,
       "fase_b": 0,
       "fase_c": 0
     },
@@ -31,21 +31,21 @@
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
           "fase": "a",
-          "nieuwe_waarde": "+3,2 % (de tekst noemt elders ook 3,1 %)",
+          "nieuwe_waarde": "3,2 % (tekst noemt ook 3,1 %)",
           "ingangsdatum": null,
-          "citaat": "indexation des valeurs locatives cadastrales, réévaluées de 3,2 % en novembre 2026 contre 0,8 % l'année précédente",
+          "citaat": "réévaluées de 3,2 % en novembre 2026 contre 0,8 % l'année précédente",
           "citaat_klopt": true,
-          "toelichting": "Een krantenartikel meldt een herwaardering van 3,2 % (elders 3,1 %) voor 2027, zonder verwijzing naar een gepubliceerde tekst met nummer en datum, dus geen vaststelling (fase b)."
+          "toelichting": "De krant meldt een automatische herwaardering voor 2027 (3,2 % voor de valeurs locatives, elders 3,1 % voor de taxe foncière), maar verwijst niet naar een gepubliceerde wettekst of arrêté met ingangsdatum, en de twee percentages spreken elkaar tegen."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "3,1 % (de tekst noemt elders 3,2 %)",
+          "nieuwe_waarde": "3,1 % (belastingjaar 2027)",
           "ingangsdatum": null,
           "citaat": "une revalorisation automatique de 3,1 %, indexée sur l'inflation, est attendue",
           "citaat_klopt": true,
-          "toelichting": "Het krantenartikel verwacht voor 2027 een automatische herwaardering van 3,1 % (elders 3,2 % tegenover 0,8 % het jaar ervoor), maar noemt die cijfers onderling tegenstrijdig en verwijst niet naar een gepubliceerde tekst met nummer en datum."
+          "toelichting": "Het krantenartikel verwacht voor 2027 een automatische herwaardering van 3,1 % (elders in de tekst staat 3,2 %, tegenover 0,8 % het jaar ervoor), maar het is geen vaststelling en verwijst niet naar een gepubliceerde tekst met nummer en datum; de cijfers zijn bovendien onderling tegenstrijdig."
         }
       ]
     },
@@ -65,204 +65,24 @@
           "ingangsdatum": null,
           "citaat": "Ce taux prévisionnel est égal, pour 2027, à 1,7 %.",
           "citaat_klopt": true,
-          "toelichting": "De tekst kondigt een herwaardering van de base minimum voor 2027 aan met een voorlopig percentage van 1,7 %, maar noemt geen nieuwe bedragen of een publicatie met ingangsdatum, dus het is niet als vastgesteld te beschouwen."
+          "toelichting": "De tekst kondigt een indexering van de base minimum voor 2027 aan met een voorspeld percentage van 1,7 %, maar noemt geen nieuwe bedragen of een vastgestelde wettelijke ingangsdatum."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
-          "fase": "b",
-          "nieuwe_waarde": "Bedragen van de base minimum voor 2027 geïndexeerd met 1,7 % ten opzichte van 2026 (nieuwe bedragen niet in de tekst gen",
-          "ingangsdatum": "2027-01-01",
-          "citaat": "Les montants de base minimum mentionnés dans le barème de fixation de la base minimum de cotisation foncière des entreprises prévu au 1 du I de l’ article 1647 D du code général des impôts sont revalorisés chaque année comme le taux prévisionnel, associé au projet de loi de finances pour l’année, d’",
-          "citaat_klopt": true,
-          "toelichting": "Deze BOFiP-actualiteit van de DGFiP bevestigt dat de bedragen voor 2027 met 1,7 % worden geïndexeerd op grond van artikel 1647 D CGI, maar het is geen Journal officiel-tekst, de nieuwe bedragen en de vrijstellingsdrempel worden niet letterlijk genoemd en de ingangsdatum is alleen afgeleid uit 'pour "
-        }
-      ]
-    },
-    {
-      "mutatie": "m.2026.0206",
-      "parameter": "p.nl.ib.aftrektarief_hypotheekrente",
-      "naam": "Maximaal aftrektarief hypotheekrente",
-      "titel": null,
-      "bron_url": "https://www.eerstekamer.nl/behandeling/20261112/gewijzigd_voorstel_van_wet_2/document3/f=/vn2qnxn9tkum.pdf",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "geen",
+          "fase": "a",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": null,
-          "citaat_klopt": false,
-          "toelichting": "geen geldig antwoord (stop: max_tokens; begin: )"
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "geen",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": null,
-          "citaat_klopt": false,
-          "toelichting": "Dit Eerste Kamer-wetsvoorstel (Belastingplan 2027) wijzigt de tariefschijven in artikel 2.10 en 2.10a, waaronder 38,02% in de tweede schijf, maar noemt het aftrektarief voor de hypotheekrente nergens letterlijk; een eventuele afgeleide wijziging mag hier niet worden aangenomen."
+          "citaat": "Ce taux prévisionnel est égal, pour 2027, à 1,7 %.",
+          "citaat_klopt": true,
+          "toelichting": "De BOFiP-actualiteit van 16/12/2026 zegt dat de bedragen van de base minimum voor 2027 met 1,7 % worden geïndexeerd op grond van art. 1647 D CGI, maar noemt geen nieuwe eurobedragen en is zelf geen publicatie in de Journal officiel; daarom alleen fase \"a\", met onzekerheid."
         }
       ]
     },
     {
-      "mutatie": "m.2026.0207",
-      "parameter": "p.nl.ib.algemene_heffingskorting_max",
-      "naam": "Algemene heffingskorting, maximum",
-      "titel": null,
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "b",
-          "nieuwe_waarde": "3.164 euro",
-          "ingangsdatum": "2027-01-01",
-          "citaat": "Tabel algemene heffingskorting: als u in 2027 nog niet de AOW-leeftijd hebt Verzamelinkomen Algemene heffingskorting tot € 30.910 € 3.164",
-          "citaat_klopt": true,
-          "toelichting": "De officiële Belastingdienst-pagina over de voorlopige aanslag 2027 noemt een maximale algemene heffingskorting van € 3.164 voor 2027 (huidig register: 3.115), maar verwijst niet naar een wet of Staatsblad met nummer en datum, dus de fase is niet geheel zeker."
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "3.164 euro",
-          "ingangsdatum": "2027-01-01",
-          "citaat": "Tabel algemene heffingskorting: als u in 2027 nog niet de AOW-leeftijd hebt Verzamelinkomen Algemene heffingskorting tot € 30.910 € 3.164",
-          "citaat_klopt": true,
-          "toelichting": "De Belastingdienst rekent voor de voorlopige aanslag 2027 met een maximale algemene heffingskorting van € 3.164 in plaats van € 3.115, maar de pagina is geen gepubliceerde wettekst en verwijst niet met nummer en datum naar een Staatsbladpublicatie, dus geldt fase a."
-        }
-      ]
-    },
-    {
-      "mutatie": "m.2026.0208",
-      "parameter": "p.nl.ib.hk_afbouw_start",
-      "naam": "Startpunt afbouw algemene heffingskorting",
-      "titel": null,
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "30.910 euro",
-          "ingangsdatum": null,
-          "citaat": "vanaf € 30.910 tot € 80.819 € 3.164 - 6,340% x (verzamelinkomen - € 30.910)",
-          "citaat_klopt": true,
-          "toelichting": "De Belastingdienst gebruikt voor de voorlopige aanslag 2027 een afbouwstart van € 30.910 in plaats van € 29.736, maar de tekst verwijst niet naar een wet of Staatsblad met nummer en datum, dus is de wijziging niet als vastgesteld te beschouwen."
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "30.910 euro",
-          "ingangsdatum": null,
-          "citaat": "vanaf € 30.910 tot € 80.819 € 3.164 - 6,340% x (verzamelinkomen - € 30.910)",
-          "citaat_klopt": true,
-          "toelichting": "De Belastingdienst rekent voor de voorlopige aanslag 2027 met een afbouwstartpunt van € 30.910 in plaats van € 29.736, maar deze pagina is geen gepubliceerde wettekst en verwijst niet naar een Staatsblad of regeling met nummer en datum, dus de vaststelling blijkt hier niet uit."
-        }
-      ]
-    },
-    {
-      "mutatie": "m.2026.0209",
-      "parameter": "p.nl.ib.hk_afbouw_factor",
-      "naam": "Afbouwfactor algemene heffingskorting",
-      "titel": null,
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "6,340 procent",
-          "ingangsdatum": null,
-          "citaat": "€ 3.164 - 6,340% x (verzamelinkomen - € 30.910)",
-          "citaat_klopt": true,
-          "toelichting": "De Belastingdienst gebruikt voor de voorlopige aanslag 2027 een afbouwpercentage van 6,340% (nu 6,398%), maar de pagina verwijst niet naar een gepubliceerde wet of een Staatsblad met ingangsdatum."
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "6,340%",
-          "ingangsdatum": null,
-          "citaat": "vanaf € 30.910 tot € 80.819 € 3.164 - 6,340% x (verzamelinkomen - € 30.910)",
-          "citaat_klopt": true,
-          "toelichting": "De Belastingdienst rekent voor de voorlopige aanslag 2027 met een afbouwpercentage van 6,340% in plaats van 6,398%, maar de pagina is geen vaststellende publicatie en verwijst niet naar een wet of Staatsblad met nummer en datum."
-        }
-      ]
-    },
-    {
-      "mutatie": "m.2026.0210",
-      "parameter": "p.nl.ib.arbeidskorting_max",
-      "naam": "Arbeidskorting, maximum",
-      "titel": null,
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "5.791 euro",
-          "ingangsdatum": null,
-          "citaat": "vanaf € 47.784 tot € 136.740 € 5.791 - 6,510% x (arbeidsinkomen - € 47.784)",
-          "citaat_klopt": true,
-          "toelichting": "De Belastingdienst-pagina over de voorlopige aanslag 2027 laat de arbeidskorting afbouwen vanaf € 5.791 bij € 47.784, wat hoger is dan de huidige € 5.685. Het maximum wordt echter niet als zodanig genoemd, en de tekst verwijst niet naar een gepubliceerde wet met nummer en datum, dus is het geen vast"
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "5.791 euro",
-          "ingangsdatum": null,
-          "citaat": "vanaf € 47.784 tot € 136.740 € 5.791 - 6,510% x (arbeidsinkomen - € 47.784)",
-          "citaat_klopt": true,
-          "toelichting": "De Belastingdienst noemt voor de voorlopige aanslag 2027 een maximale arbeidskorting van € 5.791 (afwijkend van 5.685), maar deze pagina is geen gepubliceerde wettekst en verwijst niet met nummer en datum naar een Staatsblad-publicatie, en het maximum staat er niet expliciet als zodanig."
-        }
-      ]
-    },
-    {
-      "mutatie": "m.2026.0211",
-      "parameter": "p.nl.ib.ak_afbouw_start",
-      "naam": "Startpunt afbouw arbeidskorting",
-      "titel": null,
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
-      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
-      "oordelen": [
-        {
-          "door": "auditor-1",
-          "model": "claude-sonnet-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "47.784 euro",
-          "ingangsdatum": "2027-01-01",
-          "citaat": "vanaf € 26.865 tot € 47.784 € 5.400 + 1,869% x (arbeidsinkomen - € 26.865) vanaf € 47.784 tot € 136.740 € 5.791 - 6,510% x (arbeidsinkomen - € 47.784)",
-          "citaat_klopt": true,
-          "toelichting": "De Belastingdienst-pagina over de voorlopige aanslag 2027 noemt 47.784 euro als startpunt van de afbouw (huidig register: 45.592), maar verwijst niet naar een Staatsblad-publicatie met nummer en datum, dus geldt dit als aangekondigd en niet als vastgesteld."
-        },
-        {
-          "door": "auditor-2",
-          "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "47.784 euro",
-          "ingangsdatum": "2027-01-01",
-          "citaat": "vanaf € 47.784 tot € 136.740 € 5.791 - 6,510% x (arbeidsinkomen - € 47.784)",
-          "citaat_klopt": true,
-          "toelichting": "De Belastingdienst noemt voor de voorlopige aanslag 2027 een afbouwstart van de arbeidskorting van € 47.784 (nu € 45.592), maar deze pagina is geen gepubliceerde wettekst en verwijst niet met nummer en datum naar een Staatsblad-publicatie, dus fase \"b\" kan niet worden vastgesteld."
-        }
-      ]
-    },
-    {
-      "mutatie": "m.2026.0212",
-      "parameter": "p.nl.ib.arbeidskorting_onder_aow",
-      "naam": "Arbeidskorting onder de AOW-leeftijd, trajecten",
+      "mutatie": "m.2026.0213",
+      "parameter": "p.nl.ib.arbeidskorting_aow",
+      "naam": "Arbeidskorting vanaf de AOW-leeftijd, trajecten",
       "titel": null,
       "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2027",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
@@ -275,17 +95,197 @@
           "ingangsdatum": null,
           "citaat": null,
           "citaat_klopt": false,
-          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  {\"fase\":\"b\",\"nieuwe_waarde\":\"8,273 procent tot 12.438 euro arbeidsinkomen, dan 1.029 euro plus 30,297 procent, dan 5.40)"
+          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  {\"fase\":\"b\",\"nieuwe_waarde\":\"4,142% tot en met 12.438 euro; daarna 516 euro + 15,165%; vanaf 26.865 euro 2.705 euro + 0)"
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "8,273 procent tot 12.438 euro arbeidsinkomen, dan 1.029 euro plus 30,297 procent vanaf 12.438, dan 5.400 euro plus 1,869",
+          "nieuwe_waarde": "vanaf 2027 (hele jaar AOW-leeftijd): 4,142% tot en met 12.438 euro arbeidsinkomen, dan 516 euro plus 15,165% boven 12.43",
           "ingangsdatum": "2027-01-01",
-          "citaat": "vanaf € 12.439 tot en met € 26.865 € 1.029 + 30,297% x (arbeidsinkomen - € 12.438)",
+          "citaat": "Tabel arbeidskorting: in 2027 het hele jaar de AOW-leeftijd Arbeidsinkomen Arbeidskorting * tot en met € 12.438 4,142% x arbeidsinkomen vanaf € 12.439 tot en met € 26.865 € 516 + 15,165% x (arbeidsinkomen - € 12.438) vanaf € 26.866 tot en met € 47.784 € 2.705 + 0,935% x (arbeidsinkomen - € 26.865) v",
           "citaat_klopt": true,
-          "toelichting": "De Belastingdienst publiceert voor 2027 nieuwe bedragen en percentages voor de arbeidskorting onder de AOW-leeftijd, maar de pagina is geen gepubliceerde wettekst en verwijst niet naar een Staatsblad met nummer en datum, dus is fase b niet aantoonbaar."
+          "toelichting": "De Belastingdienst publiceert voor 2027 een AOW-tabel met andere percentages en grenzen dan het register, maar dit is een voorlichtingspagina zonder verwijzing naar een wet of Staatsblad met nummer en datum, dus geen fase \"b\"."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0214",
+      "parameter": "p.nl.ib.algemene_heffingskorting_aow",
+      "naam": "Algemene heffingskorting vanaf de AOW-leeftijd",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2027",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "b",
+          "nieuwe_waarde": "1.585 euro, verminderd met 3,174 procent van het verzamelinkomen boven 30.910 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "Tabel: algemene heffingskorting: in 2027 het hele jaar de AOW-leeftijd Verzamelinkomen Algemene heffingskorting * tot en met € 30.910 € 1.585 vanaf € 30.911 tot en met € 80.919 € 1.585 - 3,174% x (verzamelinkomen - € 30.910)",
+          "citaat_klopt": true,
+          "toelichting": "De officiële Belastingdienst-tabel 2027 noemt voor AOW-gerechtigden andere waarden (1.585 euro, 3,174%, grens 30.910) dan het register, maar verwijst niet naar een wet of Staatsblad met nummer en datum."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "1.585 euro, verminderd met 3,174 procent van het verzamelinkomen boven 30.910 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "€ 1.585 - 3,174% x (verzamelinkomen - € 30.910)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst noemt voor wie in 2027 het hele jaar de AOW-leeftijd heeft andere bedragen (1.585 euro, 3,174%, 30.910 euro), maar dit is een voorlichtingstabel zonder verwijzing naar een wet of Staatsblad met nummer en datum, en de grens (80.919 tegenover 80.820) is inconsistent; daarom geen fas"
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0215",
+      "parameter": "p.nl.ib.ouderenkorting",
+      "naam": "Ouderenkorting",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "2.100 euro, verminderd met 15% van het verzamelinkomen boven 46.718 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "Tabel ouderenkorting 2027 Verzamelinkomen Ouderenkorting tot € 46.718 € 2.100 vanaf € 46.718 tot € 60.718 € 2.100 - 15% x (verzamelinkomen - € 46.718)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst noemt voor 2027 een ouderenkorting van € 2.100 met afbouw boven € 46.718, maar dit zijn de cijfers voor de voorlopige aanslag ('we rekenen met') en de tekst verwijst niet naar een gepubliceerde wet of een Staatsblad-nummer, dus de wijziging is nog niet vastgesteld."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "2.100 euro, verminderd met 15 procent van het verzamelinkomen boven 46.718 euro (2027)",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "Tabel ouderenkorting 2027 Verzamelinkomen Ouderenkorting tot € 46.718 € 2.100 vanaf € 46.718 tot € 60.718 € 2.100 - 15% x (verzamelinkomen - € 46.718)",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst rekent voor de voorlopige aanslag 2027 met een ouderenkorting van € 2.100 en een afbouwgrens van € 46.718, maar de pagina is geen vaststellende tekst en verwijst niet met nummer en datum naar een gepubliceerde wet of regeling, dus fase 'b' is niet aangetoond."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0216",
+      "parameter": "p.nl.ib.alleenstaande_ouderenkorting",
+      "naam": "Alleenstaande ouderenkorting",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "b",
+          "nieuwe_waarde": "549 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "In 2027 is de alleenstaandeouderenkorting € 549.",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst noemt voor 2027 een alleenstaandeouderenkorting van € 549 (nu 540), maar de pagina verwijst niet naar een wet of Staatsblad met nummer en datum, dus de vaststelling is niet helemaal zeker."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "549 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "In 2027 is de alleenstaandeouderenkorting € 549.",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst noemt voor de voorlopige aanslag 2027 een alleenstaande ouderenkorting van € 549 (register: 540 euro), maar dit is een uitvoeringspagina zonder verwijzing naar een gepubliceerde regeling met nummer en datum, dus geen fase b."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0217",
+      "parameter": "p.nl.box2.tarieven",
+      "naam": "Tarieven box 2",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_2/box_2",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "23,5 procent tot 68.843 euro, 29 procent daarboven (2027)",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "2027 1 tot € 68.843 23,50% 2 vanaf € 68.843 29,00%",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst-pagina noemt voor 2027 lagere tarieven (23,5% en 29%), maar verwijst niet naar een Staatsblad-publicatie met nummer en datum, dus de wijziging is niet aantoonbaar vastgesteld."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "23,5 procent tot 68.843 euro, 29 procent daarboven (2027)",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "2027 1 tot € 68.843 23,50% 2 vanaf € 68.843 29,00%",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst noemt voor 2027 lagere box 2-tarieven (23,5% en 29%), maar verwijst niet naar een wet of Staatsbladpublicatie met nummer en datum, dus fase b is op basis van deze tekst niet aantoonbaar."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0218",
+      "parameter": "p.nl.box3.heffingsvrij_alleenstaand",
+      "naam": "Heffingsvrij vermogen box 3, alleenstaand",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "60.280 euro",
+          "ingangsdatum": null,
+          "citaat": "Heffingsvrij vermogen 2027 € 60.280 € 120.560",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst noemt voor 2027 een heffingsvrij vermogen van € 60.280 zonder fiscale partner, hoger dan de huidige 59.357, maar dit is een cijfer voor de voorlopige aanslag en geen verwijzing naar een gepubliceerde wet of ander Staatsblad-besluit met datum."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "60.280 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "Zonder fiscale partner Met fiscale partner Heffingsvrij vermogen 2027 € 60.280 € 120.560",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst rekent voor de voorlopige aanslag 2027 met een heffingsvrij vermogen van € 60.280 zonder fiscale partner (nu 59.357), maar de tekst verwijst niet met nummer en datum naar een gepubliceerde wet of Staatsbladpublicatie, dus geen fase b."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0219",
+      "parameter": "p.nl.box3.heffingsvrij_partners",
+      "naam": "Heffingsvrij vermogen box 3, partners",
+      "titel": null,
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "120.560 euro",
+          "ingangsdatum": null,
+          "citaat": "Heffingsvrij vermogen 2027 € 60.280 € 120.560",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst noemt voor 2027 een heffingsvrij vermogen van € 120.560 met fiscale partner, maar dit is een rekenuitgangspunt voor de voorlopige aanslag en geen verwijzing naar een gepubliceerde wet met nummer en datum."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "120.560 euro",
+          "ingangsdatum": null,
+          "citaat": "Zonder fiscale partner Met fiscale partner Heffingsvrij vermogen 2027 € 60.280 € 120.560",
+          "citaat_klopt": true,
+          "toelichting": "De Belastingdienst noemt voor de voorlopige aanslag 2027 een heffingsvrij vermogen met fiscale partner van € 120.560 in plaats van 118.714, maar de pagina is geen gepubliceerde wettekst en verwijst niet met nummer en datum naar een vaststelling, dus fase b kan hierop niet worden gebaseerd."
         }
       ]
     }
