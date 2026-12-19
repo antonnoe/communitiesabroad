@@ -42,7 +42,7 @@ interface Tekst {
     voet: { regel: string; zoeken: string; werken: string; werkenHref: string };
   };
 }
-interface MeterTekst { titel: string; aria: string; regel1: string; regel2: string; regel2ZonderMarkt: string; uitleg: string; uitlegZonderMarkt: string }
+interface MeterTekst { titel: string; aria: string; regel1: string; regel2: string; uitleg: string }
 
 export const dynamic = "force-static";
 
@@ -89,8 +89,7 @@ function Icoon({ naam }: { naam: string }) {
 function Meter({ m, t, kleur, label }: { m: WervingMeter; t: MeterTekst; kleur: string; label: string }) {
   const p = m.percentage ?? 0;
   const lengte = ((p / 100) * Math.PI * 100).toFixed(2);
-  const w = { p, vast: nl(m.vastgesteld), aangekondigd: nl(m.aangekondigd), controle: nl(m.in_controle), gezocht: nl(m.bron_gezocht), markt: nl(m.marktprijs) };
-  const metMarkt = m.marktprijs > 0;
+  const w = { p, vast: nl(m.vastgesteld), aangekondigd: nl(m.aangekondigd), controle: nl(m.in_controle) };
   return (
     <div className="pw-meter">
       <div className="pw-boog">
@@ -103,8 +102,8 @@ function Meter({ m, t, kleur, label }: { m: WervingMeter; t: MeterTekst; kleur: 
       <div>
         <h2 className="p">{t.titel}</h2>
         <p className="tab eerste">{vul(t.regel1, w)}</p>
-        <p className="tab">{vul(metMarkt ? t.regel2 : t.regel2ZonderMarkt, w)}</p>
-        <p className="pw-meteruitleg">{metMarkt ? t.uitleg : t.uitlegZonderMarkt}</p>
+        <p className="tab">{vul(t.regel2, w)}</p>
+        <p className="pw-meteruitleg">{t.uitleg}</p>
       </div>
     </div>
   );

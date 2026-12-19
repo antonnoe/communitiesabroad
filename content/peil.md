@@ -26,18 +26,14 @@ werving:
       titel: "Parameters"
       aria: "{p} procent van de parameters vastgesteld"
       regel1: "{vast} vastgesteld uit een officiële tekst"
-      regel2: "{aangekondigd} aangekondigd voor volgend jaar, {gezocht} bron wordt gezocht, {markt} marktprijs"
-      regel2ZonderMarkt: "{aangekondigd} aangekondigd voor volgend jaar, {gezocht} bron wordt gezocht"
-      uitleg: "Aangekondigd: de overheid heeft het bedrag voorgesteld of geraamd, maar nog niet vastgesteld. Bron wordt gezocht: wij hebben de officiële bron nog niet gevonden. Marktprijs: geen overheidsbedrag."
-      uitlegZonderMarkt: "Aangekondigd: de overheid heeft het bedrag voorgesteld of geraamd, maar nog niet vastgesteld. Bron wordt gezocht: wij hebben de officiële bron nog niet gevonden."
+      regel2: "{aangekondigd} geschat of voorlopig, {controle} nog zonder officiële bron"
+      uitleg: "Geschat of voorlopig: een schatting, of een cijfer dat de overheid nog niet definitief heeft vastgesteld. Zonder officiële bron: die hebben wij nog niet gevonden, of die bestaat niet, zoals bij marktprijzen."
     grondslagen:
       titel: "Berekeningsgrondslagen"
       aria: "{p} procent van de berekeningsgrondslagen vastgesteld"
       regel1: "{vast} vastgesteld uit een officiële tekst"
-      regel2: "{aangekondigd} aangekondigd voor volgend jaar, {gezocht} bron wordt gezocht, {markt} marktprijs"
-      regel2ZonderMarkt: "{aangekondigd} aangekondigd voor volgend jaar, {gezocht} bron wordt gezocht"
-      uitleg: "Aangekondigd: de overheid heeft het bedrag voorgesteld of geraamd, maar nog niet vastgesteld. Bron wordt gezocht: wij hebben de officiële bron nog niet gevonden. Marktprijs: geen overheidsbedrag."
-      uitlegZonderMarkt: "Aangekondigd: de overheid heeft het bedrag voorgesteld of geraamd, maar nog niet vastgesteld. Bron wordt gezocht: wij hebben de officiële bron nog niet gevonden."
+      regel2: "{aangekondigd} op basis van een schatting, {controle} nog zonder officiële bron"
+      uitleg: "Schatting: vooral eigen rekenwijzen voor energieverbruik, waarvoor geen wettelijke rekenregel geldt."
     totaal:
       titel: "Waarden en grondslagen in Peil"
       sub: "{p} parameters, {g} berekeningsgrondslagen"
@@ -47,7 +43,7 @@ werving:
     domeinenTegel:
       titel: "Kennisdomeinen"
       sub: "van inkomstenbelasting tot energie"
-    voet: "Wat nog niet vastgesteld is, staat apart als aangekondigd, met bron in onderzoek of als marktprijs, en wordt niet als vaststaand gepresenteerd. Peil wordt regelmatig gecontroleerd; een uitgebreide kwaliteitsmeting is in voorbereiding."
+    voet: "Wat niet is vastgesteld, staat apart en presenteren wij niet als vaststaand. Peil wordt regelmatig gecontroleerd; een uitgebreide kwaliteitsmeting is in voorbereiding."
   zelfreinigend:
     titel: "Zelfreinigend en zelfgroeiend"
     tekst: "Elke nacht leest Peil de bronpagina's opnieuw, voor zover ze leesbaar zijn. Verandert er iets, dan wordt dat gesignaleerd en na controle bijgewerkt. Verhuist een pagina, dan volgt Peil vanzelf. Wat nog ontbreekt staat per onderwerp op een lijst en wordt gericht aangevuld. Zo wordt Peil elke dag gecontroleerd en steeds completer."

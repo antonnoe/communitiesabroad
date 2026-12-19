@@ -807,6 +807,8 @@ const WERVING_FASE_A_TOEGESTAAN = new Map([
   ["m.2026.0178", { alleenUitleg: true, status: "vastgesteld" }],
 ]);
 const WERVING_MAX_KAARTEN = 4;
+// Geen kaart op /peil: de waarde blijft gelijk (8,5 procent), alleen het wetsartikel verandert. De plaats wordt niet aangevuld (besluit opdrachtgever 19-12-2026).
+const WERVING_ZONDER_KAART = new Set(["m.2026.0186"]);
 const MARKTKLASSEN = new Set(["marktindex", "indicatief", "contractueel"]);
 const werving = {};
 {
@@ -865,8 +867,9 @@ const werving = {};
   const vastgelegdAflopend = (a, b) => String(b.vastgelegd_op ?? "").localeCompare(String(a.vastgelegd_op ?? "")) || b.id.localeCompare(a.id);
   const faseC = kandidaten.filter((w) => w.fase === "c").sort(vastgelegdAflopend);
   const faseB = kandidaten.filter((w) => w.fase === "b").sort(opDatum);
-  const vast = [...faseC, ...faseB].slice(0, WERVING_MAX_KAARTEN);
-  const aanvulling = kandidaten.filter((w) => w.fase === "a" && WERVING_FASE_A_TOEGESTAAN.has(w.id)).sort(vastgelegdAflopend).slice(0, WERVING_MAX_KAARTEN - vast.length);
+  const gekozen = [...faseC, ...faseB].slice(0, WERVING_MAX_KAARTEN);
+  const vast = gekozen.filter((w) => !WERVING_ZONDER_KAART.has(w.id));
+  const aanvulling = kandidaten.filter((w) => w.fase === "a" && WERVING_FASE_A_TOEGESTAAN.has(w.id)).sort(vastgelegdAflopend).slice(0, WERVING_MAX_KAARTEN - gekozen.length);
   // Twee controleurs bij een fase c: de bijbehorende fase b (zelfde parameter en ingangsdatum, niet vervangen) én de fase c rusten elk op twee verschillende model-id's.
   const vervangenRuw = new Set((mutatiesRuw?.mutaties ?? []).map((m) => m.corrigeert).filter(Boolean));
   const bTweeControleurs = (w) => (mutatiesRuw?.mutaties ?? []).some((m) => m.fase === "b" && m.parameter === w.parameter && m.ingangsdatum === w.ingangsdatum && !vervangenRuw.has(m.id) && m.soort !== "ingetrokken" && aantalControleurs(m.verificaties) >= VEREIST_AANTAL_CONTROLEURS);
