@@ -938,5 +938,37 @@ const werving = {};
     wijzigingen: kaarten4,
   });
   schrijfManifest("peil-werving.json", werving);
+
+  // ---- Pagina /peil: public/manifest/peil-pagina.json (zoeken, bladeren per domein, wijzigingen en tools) ----
+  // Alleen openbare velden, kort gehouden omdat de browser dit bestand ophaalt. De pagina zelf bevat geen cijfers.
+  const domeinVan = new Map();
+  if (Array.isArray(domeinenBron?.domeinen)) for (const d of domeinenBron.domeinen) for (const c of d.regelingcodes ?? []) domeinVan.set(c, d.id);
+  const codeVan = new Map(register.parameters.map((p) => [p.id, p.regeling?.code]));
+  // Eén bedrag uit een weergave: het eerste stuk (tot een puntkomma of "plus"), daarin het laatste (oud) of eerste (nieuw) getal met een eenheid.
+  // Staat er geen eenheid bij, dan telt alleen een weergave die zelf één getal is. Lukt dat niet, dan komt de regel niet op de pagina.
+  const enkelGetal = (t, kant) => {
+    const stuk = String(t ?? "").split(/;|, plus\b/)[0].trim();
+    if (/^\d+(?:[.,]\d+)*$/.test(stuk)) return stuk;
+    const g = [...stuk.matchAll(/(\d+(?:\.\d{3})*(?:,\d+)?) (?:euro|procent)\b/g)].map((m) => m[1]);
+    const n = g.map((x) => Number(x.replaceAll(".", "").replace(",", ".")));
+    // Nieuw: precies één bedrag. Oud: meer dan één mag alleen als ze dicht bij elkaar liggen (twee halfjaren van hetzelfde bedrag), dan telt het laatste.
+    if (kant === "nieuw") return g.length === 1 ? g[0] : null;
+    return g.length && Math.max(...n) <= Math.min(...n) * 1.25 ? g.at(-1) : null;
+  };
+  const tel = (naam) => kaarten.find((k) => k.naam === naam);
+  schrijfManifest("peil-pagina.json", {
+    stand: "ok",
+    versie: register.meta?.versie ?? null,
+    parameters: parameters.map((p) => ({
+      id: p.id, domein: domeinVan.get(codeVan.get(p.id)) ?? null, land: p.land, naam: p.naam, waarde: p.waarde_weergave,
+      bron: p.bron_naam ?? p.bron_kenmerk ?? null, url: p.bron_url, vastgesteld: p.verificatiedatum, nagelopen: p.bron_nagelopen ?? null,
+      controle: p.volgende_controle ?? null, woorden: [p.naam_fr, p.trefwoorden].filter(Boolean).join(" "),
+    })),
+    wijzigingen: (mutatieWijzigingen ?? [])
+      .filter((w) => (w.fase === "b" || w.fase === "c") && w.bronsoort === "primair" && !w.verwacht && w.ingangsdatum)
+      .map((w) => ({ id: w.id, parameter: w.parameter, ingangsdatum: w.ingangsdatum, oud: enkelGetal(w.vorige_waarde ?? w.nu, "oud"), nieuw: enkelGetal(w.nieuwe_waarde, "nieuw") }))
+      .filter((w) => w.oud && w.nieuw && w.oud !== w.nieuw),
+    tools: Object.entries(perTool).map(([naam, aantal]) => ({ naam, aantal, slug: tel(naam)?.slug ?? null })).sort((a, b) => b.aantal - a.aantal || a.naam.localeCompare(b.naam, "nl")),
+  });
 }
 function getalOfNull(v) { return Number.isInteger(v) && v >= 0 ? v : null; }

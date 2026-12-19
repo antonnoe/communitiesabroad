@@ -41,7 +41,7 @@ src/
 │   ├── diensten/     # Diensten pagina
 │   ├── hoe-wij-werken/  # Hoe wij werken pagina
 │   ├── partners/     # Partners pagina
-│   ├── peil/         # Peil, wervingspagina (meters, bewijs, vier wijzigingskaarten, domeinen, zoeken; getallen uit public/manifest/peil-werving.json, teksten uit content/peil.md) (+ /peil/wijzigingen)
+│   ├── peil/         # Peil, openbare pagina (zoeken, wijzigingen, bladeren per domein, controles, tools; getallen uit public/manifest/peil-werving.json en peil-pagina.json, teksten uit content/peil.md onder `pagina`) (+ /peil/wijzigingen)
 │   ├── manifest/     # /manifest/tools (overzicht) en /manifest/tool/[slug] (toolkaart)
 │   ├── api/peil-melding/  # POST-route voor een melding bij een toolkaart
 │   ├── contact/      # Contact pagina

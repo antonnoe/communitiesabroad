@@ -59,7 +59,7 @@ heenTerug:
     - kop: "Een bekende verouderde waarde:"
       tekst: "een nieuw antwoord dat er één bevat, wordt niet bewaard."
     - kop: "De auditor vindt iets:"
-      tekst: "dat wordt een signaal voor Peil. Peil wijzigt nooit zelf een waarde; een mens beslist na controle bij de bron."
+      tekst: "dat wordt een signaal voor Peil. Een nieuwe waarde komt er pas in na twee losse controles bij de bron, en waar nodig na akkoord van een mens."
 onderAntwoord:
   bovenregel: "Onder elk antwoord"
   titel: "Je kunt het tot in detail controleren"

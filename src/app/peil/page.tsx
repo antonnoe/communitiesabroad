@@ -1,48 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import "./peil-werving.css";
+import "./peil-register.css";
 import { getContent } from "@/lib/content";
-import PeilZoekBlok from "@/components/peil-zoek-blok";
-import { getPeilWerving, type WervingKaart, type WervingMeter } from "@/lib/peil-werving";
-import { nietBreken } from "@/lib/peil-open";
+import { getPeilWerving, type WervingMeter } from "@/lib/peil-werving";
+import { getPeilPagina } from "@/lib/peil-pagina";
+import { PeilDomeinen, PeilWijzigingen, PeilZoek, type WaardeTekst, type ZoekTekst } from "@/components/peil-register";
 
-// Wervingspagina van Peil. Alle getallen komen uit public/manifest/peil-werving.json (scripts/peil-export.mjs), alle teksten uit content/peil.md.
+// Openbare pagina van Peil. Cijfers uit public/manifest/peil-werving.json en peil-pagina.json (scripts/peil-export.mjs), teksten uit content/peil.md (pagina).
 interface Tekst {
   metadata: { title: string; description: string; descriptionRegelmatig: string };
-  werving: {
-    kruimel: { huis: string; huisHref: string; nu: string; aria: string; zoekKnop: string; zoekKnopAria: string };
-    kop: { bovenregel: string; titel: string; nacht: string; regelmatig: string; intro: string; versie: string; stand: string; bronwacht: string };
-    meters: {
-      vastgesteld: string;
-      parameters: MeterTekst;
-      grondslagen: MeterTekst;
-      totaal: { titel: string; sub: string };
-      vastgesteldTegel: { titel: string; sub: string };
-      domeinenTegel: { titel: string; sub: string };
-      voet: string;
-    };
-    zelfreinigend: { titel: string; tekst: string; titelRegelmatig: string; tekstRegelmatig: string };
-    bewijs: { titel: string; intro: string; tegels: { icoon: string; getal: string; titel: string; tekst: string; tekstDeels?: string; titelRegelmatig?: string; tekstRegelmatig?: string }[] };
-    wijzigingen: {
-      titel: string; intro: string; gaatIn: string; sinds: string; was: string; wordt: string; bron: string;
-      land: Record<string, string>; status: Record<string, string>; titels: Record<string, string>;
-      naregel: { kop: string; tekst: string }; alle: string; alleHref: string;
-    };
-    domeinen: {
-      titel: string; intro: string; voorop: string; parameters: string; parameter: string; grondslagen: string; grondslag: string;
-      land: Record<string, string>; voorbeeld: Record<string, string>;
-    };
-    zoeken: {
-      titel: string; intro: string; label: string; placeholder: string; knop: string; uitleg: string; frameTitel: string;
-      leeswijzer: { termen: string[]; tekst: string; linkTekst: string; href: string };
-      tools: { titel: string; voor: string; sterk: string; na: string; voorkeur: string[]; en: string; knop: string; href: string };
-      abonnement: { titel: string; tekst: string; knop: string; href: string };
-    };
-    telwoorden: string[];
-    voet: { regel: string; zoeken: string; werken: string; werkenHref: string };
+  werving: { zoeken: { leeswijzer: { termen: string[]; tekst: string; linkTekst: string; href: string } } };
+  pagina: {
+    kop: { titel: string; tekst: string; cijfers: { vastgesteld: string; bronpaginas: string; bronpaginasRegelmatig: string; wetteksten: string; tools: string } };
+    zoek: ZoekTekst & { voorbeeld: string };
+    waarde: WaardeTekst;
+    wijzigingen: { titel: string; tekst: string; vanaf: string; wordt: string; alles: string; keuze: string; alle: string; alleHref: string; toon: { id: string; titel: string; eenheid: string }[] };
+    domeinen: { titel: string; tekst: string; alle: string; keuze: string; volgorde: string[]; kort: Record<string, string>; eerst: string[] };
+    klopt: { titel: string; stappen: { titel: string; titelRegelmatig?: string; tekst: string }[]; parameters: string; grondslagen: string; meter: string; meterAria: string; rest: string; meer: string; meerHref: string };
+    tools: { titel: string; tekst: string; alle: string; alleHref: string };
+    slot: { titel: string; tekst: string; knop: string; href: string };
+    voet: { versie: string; stand: string; bronwacht: string; uitgave: string };
   };
 }
-interface MeterTekst { titel: string; aria: string; regel1: string; regel2: string; uitleg: string }
 
 export const dynamic = "force-static";
 
@@ -52,256 +31,145 @@ export function generateMetadata(): Metadata {
   return { title: t.title, description: nacht ? t.description : t.descriptionRegelmatig, alternates: { canonical: "/peil" } };
 }
 
-const vul = (tekst: string, w: Record<string, string | number | null | undefined>) =>
-  tekst.replace(/\{(\w+)\}/g, (m, k) => (w[k] === undefined || w[k] === null ? m : String(w[k])));
 const nl = (n: number) => n.toLocaleString("nl-NL");
-const datum = (iso: string | null | undefined) => (iso ? iso.split("-").reverse().join("-") : "");
-const datumKort = datum;
+const MAAND = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+const dag = (iso: string) => { const [j, m, d] = iso.split("-").map(Number); return `${d} ${MAAND[m - 1]} ${j}`; };
+const vul = (t: string, w: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (m, k) => String(w[k] ?? m));
 
-const IC: Record<string, React.ReactNode> = {
-  rekenmachine: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h2" /></>,
-  boek: <><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z" /><path d="M18 8h2v11a2 2 0 0 1-2 2M8 9h6M8 13h6" /></>,
-  inkomstenbelasting: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></>,
-  verdrag: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>,
-  "erven-schenken": <><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13" /><path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0" /></>,
-  vastgoed: <><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10M10 20v-6h4v6" /></>,
-  gezondheid: <><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" /><path d="M9 11h6M12 8v6" /></>,
-  ouderenzorg: <><circle cx="10" cy="5" r="2" /><path d="M10 8v6l-2 6M10 14l3 6M10 10l-3 2M16 9v11" /></>,
-  pensioen: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
-  ondernemen: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5h6v2M3 13h18" /></>,
-  energie: <path d="M13 3L5 14h6l-1 7 8-11h-6z" />,
-  administratie: <><path d="M4 4h10l6 6v10H4z" /><path d="M14 4v6h6M8 14h8M8 17h5" /></>,
-  bron: <><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 14l2 2 4-4" /></>,
-  klok: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
-  wet: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></>,
-  mensen: <><circle cx="8" cy="9" r="3" /><circle cx="16" cy="9" r="3" /><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5" /></>,
-  bronboek: <><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z" /><path d="M18 8h2v11a2 2 0 0 1-2 2M8 11l2 2 4-4" /></>,
-};
-
-function Icoon({ naam }: { naam: string }) {
+function Meter({ m, naam, kleur, t }: { m: WervingMeter; naam: string; kleur: string; t: Tekst["pagina"]["klopt"] }) {
+  if (m.percentage === null) return null;
+  const boog = "M20 120A100 100 0 0 1 220 120";
   return (
-    <span className="pw-tegel">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#800000" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{IC[naam] ?? null}</svg>
-    </span>
-  );
-}
-
-function Meter({ m, t, kleur, label }: { m: WervingMeter; t: MeterTekst; kleur: string; label: string }) {
-  const p = m.percentage ?? 0;
-  const lengte = ((p / 100) * Math.PI * 100).toFixed(2);
-  const w = { p, vast: nl(m.vastgesteld), aangekondigd: nl(m.aangekondigd), controle: nl(m.in_controle) };
-  return (
-    <div className="pw-meter">
-      <div className="pw-boog">
-        <svg viewBox="0 0 240 134" role="img" aria-label={vul(t.aria, w)}>
-          <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="#efebe7" strokeWidth="18" strokeLinecap="round" />
-          <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke={kleur} strokeWidth="18" strokeLinecap="round" strokeDasharray={`${lengte} 400`} />
-        </svg>
-        <div className="pw-boogtekst"><span className="p tab groot">{p}%</span><span className="label">{label}</span></div>
-      </div>
+    <div className="pr-bo">
       <div>
-        <h2 className="p">{t.titel}</h2>
-        <p className="tab eerste">{vul(t.regel1, w)}</p>
-        <p className="tab">{vul(t.regel2, w)}</p>
-        <p className="pw-meteruitleg">{t.uitleg}</p>
+        <svg viewBox="0 0 240 132" role="img" aria-label={vul(t.meterAria, { p: m.percentage })}>
+          <path d={boog} fill="none" stroke="#efe6e1" strokeWidth="22" />
+          <path d={boog} fill="none" stroke={kleur} strokeWidth="22" strokeDasharray={`${((m.percentage / 100) * Math.PI * 100).toFixed(1)} 400`} />
+        </svg>
+        <span className="pc">{m.percentage}%</span>
       </div>
+      <div><h3>{naam}</h3><p>{vul(t.meter, { vast: nl(m.vastgesteld), totaal: nl(m.noemer) })}</p></div>
     </div>
   );
 }
 
-function Wijziging({ k, t }: { k: WervingKaart; t: Tekst["werving"]["wijzigingen"] }) {
-  const titel = vul(t.titels[k.parameter] ?? k.naam, { jaar: k.ingangsdatum.slice(0, 4) });
-  const goed = k.status !== "gepubliceerd";
-  return (
-    <article className="pw-kaart">
-      <div className="top">
-        <div><span className="klein">{vul(t.gaatIn, { land: t.land[k.land ?? ""] ?? "" })}</span><span className="p tab datum">{datumKort(k.ingangsdatum)}</span></div>
-        <div><span className="klein">{t.sinds}</span><span className="tab sinds">{datumKort(k.vastgelegd_op)}</span></div>
-      </div>
-      <h3 className="p">{titel}</h3>
-      {k.oud && k.nieuw ? (
-        <div className="wasrij"><span className="k">{t.was}</span><span>{nietBreken(k.oud)}</span><span className="k">{t.wordt}</span><span className="w">{nietBreken(k.nieuw)}</span></div>
-      ) : (
-        k.uitleg && <p className="uitleg">{nietBreken(k.uitleg)}</p>
-      )}
-      <div className="voet">
-        <span className={`pw-chip ${goed ? "goed" : "wacht"}`}>{t.status[k.status] ?? k.status}</span>
-        {k.bron_naam && (
-          <span>{t.bron} {k.bron_url ? <a href={k.bron_url} rel="noopener">{nietBreken(k.bron_naam)}</a> : nietBreken(k.bron_naam)}</span>
-        )}
-      </div>
-    </article>
-  );
-}
-
-function lijstNamen(namen: string[], en: string) {
-  if (namen.length <= 1) return namen.join("");
-  return `${namen.slice(0, -1).join(", ")} ${en} ${namen[namen.length - 1]}`;
-}
-
 export default function PeilPage() {
-  const c = getContent<Tekst>("peil").werving;
-  const w = getPeilWerving();
-  const ok = w && w.stand === "ok";
-  const telwoord = (n: number) => c.telwoorden[n] ?? String(n);
-  const hoofd = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  const inhoud = getContent<Tekst>("peil");
+  const c = inhoud.pagina;
+  const wv = getPeilWerving();
+  const w = wv?.stand === "ok" ? wv : null;
+  const pg = getPeilPagina();
+  const d = pg?.stand === "ok" ? pg : null;
+  const nacht = w?.bronwacht_nachtelijk === true;
+  const vandaag = w?.laatste_bronwacht ?? w?.peildatum ?? "";
 
-  const doms = ok && w.domeinen ? [...w.domeinen].sort((a, b) => Number(b.id === c.domeinen.voorop) - Number(a.id === c.domeinen.voorop)) : [];
-  const toolNamen = ok
-    ? c.zoeken.tools.voorkeur.map((s) => w.tools.voorbeelden.find((x) => x.slug === s)?.naam).filter((x): x is string => Boolean(x))
+  const cijfers: [number | null | undefined, string][] = [
+    [w?.vastgesteld, c.kop.cijfers.vastgesteld],
+    [w?.bronpaginas, nacht ? c.kop.cijfers.bronpaginas : c.kop.cijfers.bronpaginasRegelmatig],
+    [w?.wetteksten, c.kop.cijfers.wetteksten],
+    [w?.tools.aantal, c.kop.cijfers.tools],
+  ];
+  const regels = d
+    ? c.wijzigingen.toon.flatMap((x) => {
+        const m = d.wijzigingen.filter((y) => y.parameter === x.id && y.ingangsdatum >= (w?.peildatum ?? "")).sort((a, b) => a.ingangsdatum.localeCompare(b.ingangsdatum))[0];
+        return m ? [{ id: m.id, land: x.id.split(".")[1].toUpperCase(), titel: x.titel, eenheid: x.eenheid, datum: m.ingangsdatum, oud: m.oud, nieuw: m.nieuw }] : [];
+      })
     : [];
-  const tegels = c.bewijs.tegels.filter((t) => ok && !(t.icoon === "mensen" && w.controleurs === null) && !(t.icoon === "klok" && (w.bronpaginas === null || w.wetsartikelen === null)) && !(t.icoon === "wet" && w.wetteksten === null));
-  const volledig = ok && w.bron_percentage === 100;
-  const nacht = ok && w.bronwacht_nachtelijk === true;
+  const naamVan = new Map((w?.domeinen ?? []).map((x) => [x.id, x.naam]));
+  const domeinen = d
+    ? [...c.domeinen.volgorde, ...[...naamVan.keys()].filter((id) => !c.domeinen.volgorde.includes(id))]
+        .map((id) => ({ id, naam: c.domeinen.kort[id] ?? naamVan.get(id) ?? id, aantal: d.parameters.filter((p) => p.domein === id).length }))
+        .filter((x) => x.aantal > 0)
+    : [];
+  const plek = (id: string) => { const i = c.domeinen.eerst.indexOf(id); return i < 0 ? c.domeinen.eerst.length : i; };
+  const start = d && domeinen.length ? d.parameters.filter((p) => p.domein === domeinen[0].id).sort((a, b) => plek(a.id) - plek(b.id)).slice(0, 5) : [];
+  const meeste = d?.tools[0]?.aantal ?? 1;
 
   return (
-    <div className="pw">
-      <div className="pw-bar">
-        <div>
-          <nav aria-label={c.kruimel.aria}>
-            <Link href={c.kruimel.huisHref}>{c.kruimel.huis}</Link> <span aria-hidden="true">/</span> <span aria-current="page" style={{ color: "#1d2430", fontWeight: 700 }}>{c.kruimel.nu}</span>
-          </nav>
-          <a href="#zoeken" className="pw-knop rand pw-zoekknop" aria-label={c.kruimel.zoekKnopAria}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-            <span className="pw-zoekknoptekst">{c.kruimel.zoekKnop}</span>
-          </a>
-        </div>
-      </div>
-      <div className="pw-main">
-        <section aria-labelledby="titel" className="pw-hero">
-          <div className="pw-hero-top">
-            <div className="pw-hero-tekst">
-              <p className="pw-oog">{c.kop.bovenregel}</p>
-              <h1 id="titel" className="p">{c.kop.titel} {nacht ? c.kop.nacht : c.kop.regelmatig}</h1>
-              <p className="pw-intro">{c.kop.intro}</p>
-            </div>
-            {ok && (
-              <dl className="pw-meta">
-                {w.versie && <><dt>{c.kop.versie}</dt><dd className="tab">{w.versie}</dd></>}
-                {w.peildatum && <><dt>{c.kop.stand}</dt><dd className="tab">{datum(w.peildatum)}</dd></>}
-                {w.laatste_bronwacht && <><dt>{c.kop.bronwacht}</dt><dd className="tab">{datum(w.laatste_bronwacht)}</dd></>}
+    <div className="pr">
+      <section className="pr-band pr-hero" aria-labelledby="titel">
+        <div className="pr-in">
+          <div className="pr-hk">
+            <div><h1 id="titel">{c.kop.titel}</h1><p className="sub">{c.kop.tekst}</p></div>
+            {w && (
+              <dl className="pr-cijf">
+                {cijfers.map(([n, t]) => (typeof n === "number" ? <div key={t}><dt>{t}</dt><dd>{nl(n)}</dd></div> : null))}
               </dl>
             )}
           </div>
-          {ok && (
-            <div className="pw-kaart pw-meters">
-              <div className="pw-meterrij">
-                <Meter m={w.parameters} t={c.meters.parameters} kleur="#800000" label={c.meters.vastgesteld} />
-                <div className="pw-scheid" aria-hidden="true" />
-                <Meter m={w.grondslagen} t={c.meters.grondslagen} kleur="#5f7189" label={c.meters.vastgesteld} />
-              </div>
-              <div className="pw-getallen">
-                <div className="pw-getal"><span className="p tab groot">{nl(w.totaal)}</span><span className="t">{c.meters.totaal.titel}</span><span className="s tab">{vul(c.meters.totaal.sub, { p: nl(w.parameters.noemer), g: nl(w.grondslagen.noemer) })}</span></div>
-                <div className="pw-getal"><span className="p tab groot">{nl(w.vastgesteld)}</span><span className="t">{c.meters.vastgesteldTegel.titel}</span><span className="s">{c.meters.vastgesteldTegel.sub}</span></div>
-                {w.domeinen && <div className="pw-getal"><span className="p tab groot">{nl(w.domeinen.length)}</span><span className="t">{c.meters.domeinenTegel.titel}</span><span className="s">{c.meters.domeinenTegel.sub}</span></div>}
-              </div>
-              <p className="pw-uitleg">{c.meters.voet}</p>
-            </div>
+          {d && (
+            <PeilZoek
+              t={c.zoek} w={c.waarde} aantal={d.parameters.length} vandaag={vandaag} leeswijzer={inhoud.werving.zoeken.leeswijzer}
+              voorbeeld={d.parameters.find((p) => p.id === c.zoek.voorbeeld) ?? d.parameters[0] ?? null}
+            />
           )}
-        </section>
+        </div>
+      </section>
 
-        <section aria-labelledby="zelf-kop">
-          <div className="pw-kaart pw-band">
-            <h2 id="zelf-kop">{nacht ? c.zelfreinigend.titel : c.zelfreinigend.titelRegelmatig}</h2>
-            <p>{nacht ? c.zelfreinigend.tekst : c.zelfreinigend.tekstRegelmatig}</p>
+      {regels.length > 0 && (
+        <section className="pr-band" aria-labelledby="wijz-kop">
+          <div className="pr-in pr-wb">
+            <div className="pr-kr"><h2 id="wijz-kop">{c.wijzigingen.titel}</h2><p className="pr-lead">{c.wijzigingen.tekst}</p></div>
+            <PeilWijzigingen regels={regels} t={c.wijzigingen} land={c.waarde.land} />
+            <p className="pr-link"><Link href={c.wijzigingen.alleHref}>{c.wijzigingen.alle}</Link></p>
           </div>
         </section>
+      )}
 
-        {ok && (
-          <section aria-labelledby="bewijs-kop" className="pw-sectie">
-            <div className="pw-kopblok">
-              <h2 id="bewijs-kop" className="pw-sectiekop">{c.bewijs.titel}</h2>
-              <p className="pw-lead">{vul(c.bewijs.intro, { n: telwoord(tegels.length) })}</p>
-            </div>
-            <div className="pw-bewijs">
-              {tegels.map((t) => {
-                const waarden = { percentage: w.bron_percentage, vast: nl(w.vastgesteld), metBron: nl(w.vastgesteld_met_bron), bronpaginas: w.bronpaginas !== null ? nl(w.bronpaginas) : "", wetsartikelen: w.wetsartikelen !== null ? nl(w.wetsartikelen) : "", wetteksten: w.wetteksten !== null ? nl(w.wetteksten) : "", controleurs: w.controleurs, metBronGetal: w.vastgesteld_met_bron };
-                const basis = t.icoon === "bron" && !volledig && t.tekstDeels ? t.tekstDeels : t.tekst;
-                const tekst = !nacht && t.tekstRegelmatig ? t.tekstRegelmatig : basis;
-                const titel = !nacht && t.titelRegelmatig ? t.titelRegelmatig : t.titel;
-                const getal = t.getal;
-                return (
-                  <article key={t.icoon} className="pw-kaart">
-                    <Icoon naam={t.icoon} />
-                    {getal && <span className="p tab getal">{vul(getal, waarden)}</span>}
-                    <h3 className="p">{titel}</h3>
-                    <p>{vul(tekst, waarden)}</p>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        )}
+      {domeinen.length > 0 && (
+        <section className="pr-band pr-zacht" aria-labelledby="dom-kop">
+          <div className="pr-in">
+            <h2 id="dom-kop">{c.domeinen.titel}</h2><p className="pr-lead">{c.domeinen.tekst}</p>
+            <PeilDomeinen domeinen={domeinen} eerst={c.domeinen.eerst} start={start} t={c.domeinen} w={c.waarde} vandaag={vandaag} />
+          </div>
+        </section>
+      )}
 
-        {ok && w.wijzigingen.length > 0 && (
-          <section aria-labelledby="wijz-kop" className="pw-sectie">
-            <div className="pw-kopblok">
-              <h2 id="wijz-kop" className="pw-sectiekop">{c.wijzigingen.titel}</h2>
-              <p className="pw-lead">{vul(c.wijzigingen.intro, { n: w.wijzigingen_gevolgd ?? "" })}</p>
-            </div>
-            <div className="pw-wijz">
-              {w.wijzigingen.map((k) => <Wijziging key={k.id} k={k} t={c.wijzigingen} />)}
-            </div>
-            <p className="pw-nagelezen"><span className="streep" aria-hidden="true" /><span><strong>{c.wijzigingen.naregel.kop}</strong> {c.wijzigingen.naregel.tekst}</span></p>
-            <p className="pw-allelink"><Link href={c.wijzigingen.alleHref}>{c.wijzigingen.alle}</Link></p>
-          </section>
-        )}
+      <section className="pr-band" aria-labelledby="klopt-kop">
+        <div className="pr-in">
+          <h2 id="klopt-kop">{c.klopt.titel}</h2>
+          <ol className="pr-hoe">{c.klopt.stappen.map((s) => <li key={s.titel}><h3>{!nacht && s.titelRegelmatig ? s.titelRegelmatig : s.titel}</h3><p>{s.tekst}</p></li>)}</ol>
+          {w && (
+            <>
+              <div className="pr-me">
+                <Meter m={w.parameters} naam={c.klopt.parameters} kleur="#800000" t={c.klopt} />
+                <Meter m={w.grondslagen} naam={c.klopt.grondslagen} kleur="#5f7189" t={c.klopt} />
+              </div>
+              <p className="pr-nb">{c.klopt.rest}</p>
+            </>
+          )}
+          <p className="pr-link"><Link href={c.klopt.meerHref}>{c.klopt.meer}</Link></p>
+        </div>
+      </section>
 
-        {doms.length > 0 && (
-          <section aria-labelledby="dom-kop" className="pw-sectie">
-            <div className="pw-kopblok">
-              <h2 id="dom-kop" className="pw-sectiekop">{vul(c.domeinen.titel, { n: hoofd(telwoord(doms.length)) })}</h2>
-              <p className="pw-lead">{c.domeinen.intro}</p>
-            </div>
-            <div className="pw-dom">
-              {doms.map((d) => (
-                <article key={d.id} className="pw-kaart">
-                  <div className="kopje">
-                    <Icoon naam={d.id} />
-                    <div><h3 className="p">{d.naam}</h3><span className="land">{c.domeinen.land[d.landen.join("+")] ?? ""}</span></div>
-                  </div>
-                  <div className="tel">
-                    <span><span className="p tab groot">{nl(d.parameters)}</span><span className="eenheid">{d.parameters === 1 ? c.domeinen.parameter : c.domeinen.parameters}</span></span>
-                    <span><span className="p tab groot">{nl(d.grondslagen)}</span><span className="eenheid">{d.grondslagen === 1 ? c.domeinen.grondslag : c.domeinen.grondslagen}</span></span>
-                  </div>
-                  {c.domeinen.voorbeeld[d.id] && <p className="vb">{c.domeinen.voorbeeld[d.id]}</p>}
-                </article>
+      {d && d.tools.length > 0 && (
+        <section className="pr-band pr-zacht" aria-labelledby="tools-kop">
+          <div className="pr-in">
+            <h2 id="tools-kop">{c.tools.titel}</h2><p className="pr-lead">{c.tools.tekst}</p>
+            <div className="pr-tb">
+              {d.tools.map((x) => (
+                <div key={x.naam} className="pr-t">
+                  <span>{x.slug ? <Link href={`/manifest/tool/${x.slug}`}>{x.naam}</Link> : x.naam}</span><b>{x.aantal}</b>
+                  <i aria-hidden="true"><i style={{ width: `${(x.aantal / meeste) * 100}%` }} /></i>
+                </div>
               ))}
             </div>
-          </section>
-        )}
-
-        <section id="zoeken" aria-labelledby="route-kop" className="pw-sectie" style={{ scrollMarginTop: 16 }}>
-          <div className="pw-kopblok">
-            <h2 id="route-kop" className="pw-sectiekop">{c.zoeken.titel}</h2>
-            <p className="pw-lead">{c.zoeken.intro}</p>
-          </div>
-          <div className="pw-kaart pw-zoek">
-            <PeilZoekBlok label={c.zoeken.label} placeholder={c.zoeken.placeholder} knop={c.zoeken.knop} uitleg={c.zoeken.uitleg} frameTitel={c.zoeken.frameTitel} leeswijzer={c.zoeken.leeswijzer} />
-          </div>
-          <div className="pw-route">
-            {ok && w.tools.aantal !== null && (
-              <article className="pw-kaart">
-                <Icoon naam="rekenmachine" />
-                <h3 className="p">{c.zoeken.tools.titel}</h3>
-                <p>{c.zoeken.tools.voor} <strong className="tab">{vul(c.zoeken.tools.sterk, { n: w.tools.aantal })}</strong> {vul(c.zoeken.tools.na, { namen: lijstNamen(toolNamen, c.zoeken.tools.en) })}</p>
-                <Link href={c.zoeken.tools.href} className="pw-knop rand">{c.zoeken.tools.knop}<span aria-hidden="true" style={{ fontSize: 20 }}>&#8250;</span></Link>
-              </article>
-            )}
-            <article className="pw-kaart">
-              <Icoon naam="boek" />
-              <h3 className="p">{c.zoeken.abonnement.titel}</h3>
-              <p>{c.zoeken.abonnement.tekst}</p>
-              <a href={c.zoeken.abonnement.href} className="pw-knop vol">{c.zoeken.abonnement.knop}<span aria-hidden="true" style={{ fontSize: 20 }}>&#8250;</span></a>
-            </article>
+            <p className="pr-link"><Link href={c.tools.alleHref}>{c.tools.alle}</Link></p>
           </div>
         </section>
+      )}
 
-        <footer className="pw-voet">
-          {ok && <span>{vul(c.voet.regel, { versie: w.versie ?? "", stand: datum(w.peildatum) })}</span>}
-          <span className="links"><a href="#zoeken">{c.voet.zoeken}</a><Link href={c.voet.werkenHref}>{c.voet.werken}</Link></span>
-        </footer>
-      </div>
+      <section className="pr-band pr-slot" aria-labelledby="slot-kop">
+        <div className="pr-in"><div><h2 id="slot-kop">{c.slot.titel}</h2><p>{c.slot.tekst}</p></div><a href={c.slot.href}>{c.slot.knop}</a></div>
+      </section>
+      {w && (
+        <div className="pr-vt"><div className="pr-in">
+          {w.versie && <span>{c.voet.versie} {w.versie}</span>}
+          {w.peildatum && <span>{c.voet.stand} {dag(w.peildatum)}</span>}
+          {w.laatste_bronwacht && <span>{c.voet.bronwacht} {dag(w.laatste_bronwacht)}</span>}
+          <span>{c.voet.uitgave}</span>
+        </div></div>
+      )}
     </div>
   );
 }

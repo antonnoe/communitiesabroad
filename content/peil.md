@@ -166,6 +166,81 @@ werving:
     zoeken: "Zoeken in Peil"
     werken: "Hoe wij werken"
     werkenHref: "/hoe-wij-werken"
+pagina:
+  kop:
+    titel: "Elke vastgestelde waarde met een controleerbare bron"
+    tekst: "Peil is het register achter onze tools. Zoek een belastingtarief, drempel, vergoeding of termijn van Nederland of Frankrijk en zie meteen waar die vandaan komt."
+    cijfers:
+      vastgesteld: "vastgestelde waarden en berekeningsgrondslagen"
+      bronpaginas: "bronpagina’s die de bronwacht elke nacht naloopt"
+      bronpaginasRegelmatig: "bronpagina’s die de bronwacht regelmatig naloopt"
+      wetteksten: "Franse wetteksten als vaste kopie bewaard"
+      tools: "tools en diensten gekoppeld aan Peil"
+  zoek:
+    label: "Zoek een waarde in Peil"
+    plaatshouder: "Bijvoorbeeld erfbelasting, AOW of taxe foncière"
+    tips: ["Erfbelasting", "AOW", "Taxe foncière", "Eigen risico", "Meerwaarde"]
+    voorbeeld: "p.fr.ifi.drempel"
+    een: "waarde"
+    meer: "waarden"
+    rest: "Nog {n} gevonden. Typ een woord erbij om te verfijnen."
+    niets: "Niets gevonden. Probeer een ander woord, bijvoorbeeld de Franse naam."
+  waarde:
+    vastgesteld: "Vastgesteld op"
+    nagelopen: "Bron nagelopen op"
+    volgende: "Volgende controle"
+    loopt: "Controle loopt sinds"
+    land: { FR: "Frankrijk", NL: "Nederland", XB: "Nederland en Frankrijk" }
+  wijzigingen:
+    titel: "Dit verandert er"
+    tekst: "Peil legt een wijziging vast zodra de officiële tekst er is, meestal vóór de ingangsdatum."
+    vanaf: "vanaf"
+    wordt: "wordt"
+    alles: "Alles"
+    keuze: "Kies een land"
+    alle: "Alle wijzigingen met bron"
+    alleHref: "/peil/wijzigingen"
+    # Alleen parameters uit deze lijst komen op de pagina, in deze volgorde. De bedragen en datums komen uit Peil.
+    toon:
+      - { id: "p.fr.sociaal.smic", titel: "Minimumloon (SMIC)", eenheid: "euro bruto per uur" }
+      - { id: "p.nl.aow.bruto_alleenstaand", titel: "AOW voor alleenstaanden", eenheid: "euro bruto per maand, zonder vakantiegeld" }
+      - { id: "p.nl.aow.bruto_partner", titel: "AOW voor gehuwden en samenwonenden", eenheid: "euro bruto per persoon per maand, zonder vakantiegeld" }
+      - { id: "p.xb.cak.woonlandfactor_fr", titel: "Woonlandfactor Frankrijk, voor de CAK-bijdrage", eenheid: "factor" }
+      - { id: "p.nl.zorg.eigen_risico", titel: "Verplicht eigen risico", eenheid: "euro per jaar" }
+      - { id: "p.nl.zorg.nominale_premie", titel: "Standaardpremie zorgtoeslag", eenheid: "euro per jaar" }
+  domeinen:
+    titel: "Blader per kennisdomein"
+    tekst: "Kies een onderwerp. Bij elke waarde staan de bron, de datum waarop die is vastgesteld en de volgende controle."
+    alle: "Toon alle {n} waarden"
+    keuze: "Kies een kennisdomein"
+    volgorde: ["vastgoed", "erven-schenken", "inkomstenbelasting", "pensioen", "gezondheid", "ouderenzorg", "ondernemen", "energie", "administratie", "verdrag"]
+    kort: { inkomstenbelasting: "Inkomstenbelasting", verdrag: "Belastingverdrag" }
+    eerst: ["p.fr.tf.taxe_fonciere", "p.fr.th.taxe_habitation_residence_secondaire", "p.fr.koopakte.bedenktijd_koper", "p.fr.pv.exoneration_residence_principale", "p.fr.diagnostics.geldigheid_diagnostic_electrique", "p.fr.succ.abattement_per_kind", "p.fr.succ.vrijstelling_echtgenoot", "p.fr.succ.barema_lijn_directe", "p.nl.erf.vrijstelling_kind", "p.nl.erf.tarieven", "p.nl.aow.bruto_alleenstaand", "p.nl.aow.bruto_partner", "p.nl.aow.pensioengerechtigde_leeftijd_per_jaar", "p.fr.retraite.wettelijke_leeftijd"]
+  klopt:
+    titel: "Zo weten wij dat het klopt"
+    stappen:
+      - { titel: "Elke nacht naar de bron", titelRegelmatig: "Regelmatig naar de bron", tekst: "Peil leest de bronpagina’s die leesbaar zijn opnieuw en ziet wat er is veranderd." }
+      - { titel: "Twee losse controles", tekst: "Voordat Peil zelf een waarde aanpast, moeten twee verschillende AI-modellen die los van elkaar in de officiële tekst terugvinden." }
+      - { titel: "Een mens beslist waar nodig", tekst: "Verandert niet alleen het bedrag maar ook de regel, dan is menselijk akkoord nodig." }
+      - { titel: "Dan pas naar de tools", tekst: "De waarde gaat met bron en datum naar de tools die ermee rekenen." }
+    parameters: "Parameters"
+    grondslagen: "Berekeningsgrondslagen"
+    meter: "{vast} van de {totaal} zijn vastgesteld uit een officiële tekst."
+    meterAria: "{p} procent vastgesteld"
+    rest: "De overige waarden zijn geschat, voorlopig of nog zonder officiële bron. Die staan apart en presenteren wij niet als vaststaand."
+    meer: "Lees hoe wij elk cijfer controleren"
+    meerHref: "/zo-controleren-wij"
+  tools:
+    titel: "Deze tools rekenen ermee"
+    tekst: "Het aantal Peil-waarden per tool. Verandert een waarde, dan is bekend welke tools die gebruiken."
+    alle: "Bekijk per tool welke waarden erin zitten"
+    alleHref: "/manifest/tools"
+  slot:
+    titel: "Wat betekent dit voor jou?"
+    tekst: "Dat lees je op Infofrankrijk. Met een abonnement kun je ook doorvragen bij Café Claude en steun je het werk achter Peil."
+    knop: "Bekijk het abonnement"
+    href: "https://infofrankrijk.com/abonnement/"
+  voet: { versie: "Peil", stand: "Stand", bronwacht: "Laatste bronwacht", uitgave: "Een uitgave van Communities Abroad" }
 mutaties:
   titel: "Wat er verandert"
   titelKomend: "Wat er aankomt"
