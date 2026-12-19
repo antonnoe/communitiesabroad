@@ -169,7 +169,7 @@ werving:
 pagina:
   kop:
     titel: "Elke vastgestelde waarde met een controleerbare bron"
-    tekst: "Peil is de datahub achter onze rekentools. Zoek een belastingtarief, drempel, vergoeding of termijn van Nederland of Frankrijk en zie meteen waar die vandaan komt."
+    tekst: "Peil is de datahub achter onze rekentools. Frans en Nederlands recht staan strikt gescheiden, net als tarieven en regels. Bij elke waarde zie je waar die vandaan komt."
   # Zelfde namen en volgorde als de route op dossierfrankrijk.nl. De getallen komen uit Peil, nooit met de hand invullen.
   route:
     label: "De route van officiële bron tot dossier"
@@ -182,24 +182,28 @@ pagina:
     plaatshouder: "Bijvoorbeeld erfbelasting, AOW of taxe foncière"
     # Alleen onderwerpen met minstens vijf waarden; een knop met één resultaat is geen knop waard.
     tips: ["Erfbelasting", "AOW", "Taxe foncière", "Verhuur", "Meerwaarde"]
-    voorbeeld: "p.fr.ifi.drempel"
+    voorbeelden: ["p.fr.succ.abattement_per_kind", "p.nl.erf.vrijstelling_kind"]
     een: "waarde"
     meer: "waarden"
-    rest: "Nog {n} gevonden. Typ een woord erbij om te verfijnen."
-    niets: "Niets gevonden. Probeer een ander woord, bijvoorbeeld de Franse naam."
+    gevonden: "gevonden"
+    rest: "Nog {n}. Typ een woord erbij om te verfijnen."
+    niets: { FR: "Niets gevonden in het Franse recht. Probeer een ander woord, bijvoorbeeld de Franse naam.", NL: "Niets gevonden in het Nederlandse recht." }
   waarde:
     vastgesteld: "Vastgesteld op"
     nagelopen: "Bron nagelopen op"
     volgende: "Volgende controle"
     loopt: "Controle loopt sinds"
-    land: { FR: "Frankrijk", NL: "Nederland", XB: "Nederland en Frankrijk" }
+    land: { FR: "Frankrijk", NL: "Nederland", XB: "Tussen Nederland en Frankrijk" }
+    soort:
+      T: { naam: "Tarieven en bedragen", uitleg: "officieel vastgesteld" }
+      R: { naam: "Regels en termijnen", uitleg: "voorwaarden, plichten en normen" }
+      B: { naam: "Berekeningsgrondslagen", uitleg: "hoe een bedrag wordt berekend" }
+      G: { naam: "Marktprijzen en gegevensbronnen", uitleg: "geen wetgeving" }
   wijzigingen:
     titel: "Dit verandert er"
     tekst: "Peil legt een wijziging vast zodra de officiële tekst er is, meestal vóór de ingangsdatum."
-    vanaf: "vanaf"
+    vanaf: "Vanaf"
     wordt: "wordt"
-    alles: "Alles"
-    keuze: "Kies een land"
     alle: "Alle wijzigingen met bron"
     alleHref: "/peil/wijzigingen"
     # Alleen parameters uit deze lijst komen op de pagina, in deze volgorde. De bedragen en datums komen uit Peil.
@@ -212,12 +216,18 @@ pagina:
       - { id: "p.nl.zorg.nominale_premie", titel: "Standaardpremie zorgtoeslag", eenheid: "euro per jaar" }
   domeinen:
     titel: "Blader in de datahub"
-    tekst: "Kies een onderwerp. Bij elke waarde staan de bron, de datum waarop die is vastgesteld en de volgende controle."
-    alle: "Toon alle {n} waarden"
-    keuze: "Kies een kennisdomein"
+    tekst: "Kies eerst het land, dan het onderwerp. Tarieven en regels staan apart."
+    alle: "Toon alle {n}"
+    kiesLand: "Kies een land"
+    kiesDomein: "Kies een onderwerp"
+    waarden: "waarden"
+    recht:
+      FR: { naam: "Frans recht", bron: "Légifrance, BOFiP, Service-Public" }
+      NL: { naam: "Nederlands recht", bron: "wetten.overheid.nl, Staatscourant, Belastingdienst" }
+    tussen: "Tussen beide landen: belastingverdrag, CAK en Europese regels ({n})"
     volgorde: ["vastgoed", "erven-schenken", "inkomstenbelasting", "pensioen", "gezondheid", "ouderenzorg", "ondernemen", "energie", "administratie", "verdrag"]
     kort: { inkomstenbelasting: "Inkomstenbelasting", verdrag: "Belastingverdrag" }
-    eerst: ["p.fr.tf.taxe_fonciere", "p.fr.th.taxe_habitation_residence_secondaire", "p.fr.koopakte.bedenktijd_koper", "p.fr.pv.exoneration_residence_principale", "p.fr.diagnostics.geldigheid_diagnostic_electrique", "p.fr.succ.abattement_per_kind", "p.fr.succ.vrijstelling_echtgenoot", "p.fr.succ.barema_lijn_directe", "p.nl.erf.vrijstelling_kind", "p.nl.erf.tarieven", "p.nl.aow.bruto_alleenstaand", "p.nl.aow.bruto_partner", "p.nl.aow.pensioengerechtigde_leeftijd_per_jaar", "p.fr.retraite.wettelijke_leeftijd"]
+    eerst: ["p.fr.tf.taxe_fonciere", "p.fr.th.taxe_habitation_residence_secondaire", "p.fr.koopakte.bedenktijd_koper", "p.fr.pv.exoneration_residence_principale", "p.fr.diagnostics.geldigheid_diagnostic_electrique", "p.fr.succ.abattement_per_kind", "p.fr.succ.barema_lijn_directe", "p.fr.succ.vrijstelling_echtgenoot", "p.nl.erf.vrijstelling_kind", "p.nl.erf.vrijstelling_partner", "p.nl.erf.tarieven", "p.nl.aow.bruto_alleenstaand", "p.nl.aow.bruto_partner", "p.nl.aow.pensioengerechtigde_leeftijd_per_jaar", "p.fr.retraite.wettelijke_leeftijd"]
   klopt:
     titel: "Zo weten wij dat het klopt"
     stappen:

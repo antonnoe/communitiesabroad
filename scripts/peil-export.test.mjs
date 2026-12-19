@@ -1,5 +1,6 @@
 // Controleert de gegenereerde public/manifest/peil-zoek.json op uitsluitend openbare velden.
 import { test } from "node:test";
+import { heeftWerknotitie, toontAlleenBron } from "./peil-soort.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ontdubbelPerParameter, publiekeTekst, schoonOmschrijving, zegtOnveranderd } from "./peil-mutatie-tekst.mjs";
@@ -608,15 +609,29 @@ const ppag = JSON.parse(readFileSync(ppad, "utf8"));
 test("pagina: dezelfde vastgestelde waarden als de zoekfunctie, elk met een domein, alleen openbare velden", () => {
   assert.equal(ppag.stand, "ok");
   assert.deepEqual(ppag.parameters.map((p) => p.id), data.parameters.map((p) => p.id));
-  const mag = new Set(["id", "domein", "land", "naam", "waarde", "bron", "url", "vastgesteld", "nagelopen", "controle", "woorden"]);
+  const mag = new Set(["id", "domein", "land", "soort", "naam", "waarde", "bron", "url", "vastgesteld", "nagelopen", "controle", "woorden"]);
   const domeinen = new Set(werving.domeinen.map((d) => d.id));
   for (const [i, p] of ppag.parameters.entries()) {
     for (const k of Object.keys(p)) assert.ok(mag.has(k), `${p.id}: ${k}`);
     assert.ok(domeinen.has(p.domein), `${p.id}: domein ${p.domein}`);
-    assert.equal(p.waarde, data.parameters[i].waarde_weergave);
+    assert.equal(p.waarde, toontAlleenBron(p.id, data.parameters[i].waarde_weergave) ? "" : data.parameters[i].waarde_weergave);
+    assert.ok(!heeftWerknotitie(`${p.naam} ${p.waarde} ${p.bron}`), `${p.id}: werknotitie in openbare tekst`);
     assert.equal(p.vastgesteld, data.parameters[i].verificatiedatum);
   }
   assert.ok(!/gebruikt_in|opmerkingen_intern|token/.test(readFileSync(ppad, "utf8")));
+});
+
+test("pagina: elke waarde en grondslag heeft één land en een geldige soort; grondslagen tonen geen rekenwijze", () => {
+  for (const p of ppag.parameters) { assert.ok(["FR", "NL", "XB"].includes(p.land), p.id); assert.ok(["T", "R", "G"].includes(p.soort), `${p.id}: soort ${p.soort}`); }
+  assert.equal(ppag.grondslagen.length, werving.grondslagen.vastgesteld);
+  const domeinen = new Set(werving.domeinen.map((d) => d.id));
+  for (const g of ppag.grondslagen) {
+    assert.deepEqual(Object.keys(g), ["id", "domein", "land", "naam", "bron", "url", "vastgesteld", "woorden"]);
+    assert.ok(domeinen.has(g.domein) && g.bron && g.naam, g.id);
+    assert.ok(!heeftWerknotitie(`${g.naam} ${g.bron}`), g.id);
+    assert.ok(!/LEGIARTI|BWBR|[rp]\.(fr|nl|xb)\./.test(`${g.naam} ${g.bron}`), `${g.id}: ${g.naam} | ${g.bron}`);
+  }
+  assert.equal(ppag.parameters.length + ppag.grondslagen.length, werving.vastgesteld);
 });
 
 test("pagina: een wijziging toont alleen een echt ander bedrag dat letterlijk in het mutatierapport staat", () => {
@@ -629,4 +644,19 @@ test("pagina: een wijziging toont alleen een echt ander bedrag dat letterlijk in
   }
   // Btw overzee verandert niet van bedrag en heeft meer dan één tarief: nooit op de pagina.
   assert.ok(!ppag.wijzigingen.some((w) => w.parameter === "p.fr.tva.tarief_dom"));
+});
+
+test("openbare bestanden: nergens een werknotitie of intern kenmerk", () => {
+  const map = new URL("../public/manifest/", import.meta.url);
+  for (const naam of ["peil-pagina.json", "peil-mutaties.json", "peil-zoek.json"]) {
+    const fouten = [];
+    const loop = (o, pad) => {
+      if (typeof o === "string") { if (/keurder|vermoedelijk een drukfout|zie de opmerking|niet in dit register/i.test(o)) fouten.push(pad); }
+      else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) loop(v, `${pad}.${k}`);
+    };
+    loop(JSON.parse(readFileSync(new URL(naam, map), "utf8")), naam);
+    assert.deepEqual(fouten, []);
+  }
+  const d = JSON.parse(readFileSync(new URL("peil-pagina.json", map), "utf8"));
+  for (const p of d.parameters) assert.ok(!/BWBR|LEGIARTI|JORFTEXT/.test(p.bron ?? ""), p.id);
 });

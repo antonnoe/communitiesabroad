@@ -4,7 +4,8 @@ import "./peil-register.css";
 import { getContent } from "@/lib/content";
 import { getPeilWerving, type WervingMeter } from "@/lib/peil-werving";
 import { getPeilPagina } from "@/lib/peil-pagina";
-import { PeilDomeinen, PeilWijzigingen, PeilZoek, type WaardeTekst, type ZoekTekst } from "@/components/peil-register";
+import { alsWaarde } from "@/lib/peil-waarde";
+import { PeilDomeinen, PeilZoek, type BladerTekst, type WaardeTekst, type ZoekTekst } from "@/components/peil-register";
 
 // Openbare pagina van Peil. Cijfers uit public/manifest/peil-werving.json en peil-pagina.json (scripts/peil-export.mjs), teksten uit content/peil.md (pagina).
 interface Halte { naam: string; tekst: string }
@@ -14,10 +15,10 @@ interface Tekst {
   pagina: {
     kop: { titel: string; tekst: string };
     route: { label: string; bron: Halte & { tekstRegelmatig: string }; datahub: Halte; rekentool: Halte; dossier: Halte };
-    zoek: ZoekTekst & { voorbeeld: string };
+    zoek: ZoekTekst & { voorbeelden: string[] };
     waarde: WaardeTekst;
-    wijzigingen: { titel: string; tekst: string; vanaf: string; wordt: string; alles: string; keuze: string; alle: string; alleHref: string; toon: { id: string; titel: string; eenheid: string }[] };
-    domeinen: { titel: string; tekst: string; alle: string; keuze: string; volgorde: string[]; kort: Record<string, string>; eerst: string[] };
+    wijzigingen: { titel: string; tekst: string; vanaf: string; wordt: string; alle: string; alleHref: string; toon: { id: string; titel: string; eenheid: string }[] };
+    domeinen: BladerTekst & { titel: string; tekst: string; volgorde: string[]; kort: Record<string, string>; eerst: string[] };
     klopt: { titel: string; stappen: { titel: string; tekst: string }[]; parameters: string; grondslagen: string; meter: string; meterAria: string; rest: string; meer: string; meerHref: string };
     tools: { titel: string; tekst: string; alle: string; alleHref: string };
     slot: { titel: string; tekst: string; knop: string; href: string };
@@ -33,6 +34,7 @@ export function generateMetadata(): Metadata {
   return { title: t.title, description: nacht ? t.description : t.descriptionRegelmatig, alternates: { canonical: "/peil" } };
 }
 
+const LANDEN = ["FR", "NL", "XB"];
 const nl = (n: number) => n.toLocaleString("nl-NL");
 const MAAND = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
 const dag = (iso: string) => { const [j, m, d] = iso.split("-").map(Number); return `${d} ${MAAND[m - 1]} ${j}`; };
@@ -87,13 +89,14 @@ export default function PeilPage() {
       })
     : [];
   const naamVan = new Map((w?.domeinen ?? []).map((x) => [x.id, x.naam]));
-  const domeinen = d
-    ? [...c.domeinen.volgorde, ...[...naamVan.keys()].filter((id) => !c.domeinen.volgorde.includes(id))]
-        .map((id) => ({ id, naam: c.domeinen.kort[id] ?? naamVan.get(id) ?? id, aantal: d.parameters.filter((p) => p.domein === id).length }))
-        .filter((x) => x.aantal > 0)
-    : [];
+  // Waarden en berekeningsgrondslagen samen; per domein het aantal per land (FR, NL en XB: tussen beide landen).
+  const alles = d ? [...d.parameters, ...d.grondslagen.map(alsWaarde)] : [];
+  const domeinen = [...c.domeinen.volgorde, ...[...naamVan.keys()].filter((id) => !c.domeinen.volgorde.includes(id))]
+    .map((id) => ({ id, naam: c.domeinen.kort[id] ?? naamVan.get(id) ?? id, aantal: Object.fromEntries(LANDEN.map((l) => [l, alles.filter((p) => p.domein === id && p.land === l).length])) }))
+    .filter((x) => LANDEN.some((l) => x.aantal[l] > 0));
   const plek = (id: string) => { const i = c.domeinen.eerst.indexOf(id); return i < 0 ? c.domeinen.eerst.length : i; };
-  const start = d && domeinen.length ? d.parameters.filter((p) => p.domein === domeinen[0].id).sort((a, b) => plek(a.id) - plek(b.id)).slice(0, 5) : [];
+  // Voor het eerste scherm zonder JavaScript: het eerste domein van Frankrijk, per soort de eerste waarden.
+  const start = domeinen.length ? ["T", "R", "B", "G"].flatMap((s) => alles.filter((p) => p.domein === domeinen[0].id && p.land === "FR" && p.soort === s).sort((a, b) => plek(a.id) - plek(b.id))) : [];
   const meeste = d?.tools[0]?.aantal ?? 1;
 
   return (
@@ -103,8 +106,8 @@ export default function PeilPage() {
           <h1 id="titel">{c.kop.titel}</h1><p className="sub">{c.kop.tekst}</p>
           {d && (
             <PeilZoek
-              t={c.zoek} w={c.waarde} aantal={d.parameters.length} vandaag={vandaag} leeswijzer={inhoud.werving.zoeken.leeswijzer}
-              voorbeeld={d.parameters.find((p) => p.id === c.zoek.voorbeeld) ?? d.parameters[0] ?? null}
+              t={c.zoek} w={c.waarde} aantal={alles.length} eerst={c.domeinen.eerst} vandaag={vandaag} leeswijzer={inhoud.werving.zoeken.leeswijzer}
+              voorbeelden={c.zoek.voorbeelden.flatMap((id) => d.parameters.filter((p) => p.id === id))}
             />
           )}
         </div>
@@ -128,9 +131,19 @@ export default function PeilPage() {
 
       {regels.length > 0 && (
         <section className="pr-band" aria-labelledby="wijz-kop">
-          <div className="pr-in pr-wb">
-            <div className="pr-kr"><h2 id="wijz-kop">{c.wijzigingen.titel}</h2><p className="pr-lead">{c.wijzigingen.tekst}</p></div>
-            <PeilWijzigingen regels={regels} t={c.wijzigingen} land={c.waarde.land} />
+          <div className="pr-in">
+            <h2 id="wijz-kop">{c.wijzigingen.titel}</h2><p className="pr-lead">{c.wijzigingen.tekst}</p>
+            {LANDEN.filter((l) => regels.some((x) => x.land === l)).map((l) => (
+              <div key={l} className="pr-wl">
+                <h3>{c.waarde.land[l]}</h3>
+                {regels.filter((x) => x.land === l).map((x) => (
+                  <article key={x.id} className="pr-v">
+                    <div><h4>{x.titel}</h4><small>{c.wijzigingen.vanaf} {dag(x.datum)}</small></div>
+                    <span className="o">{x.oud}</span><span className="p" role="img" aria-label={c.wijzigingen.wordt}>→</span><span className="u">{x.nieuw}</span><span className="e">{x.eenheid}</span>
+                  </article>
+                ))}
+              </div>
+            ))}
             <p className="pr-link"><Link href={c.wijzigingen.alleHref}>{c.wijzigingen.alle}</Link></p>
           </div>
         </section>
