@@ -180,7 +180,8 @@ pagina:
   zoek:
     label: "Zoek een waarde in Peil"
     plaatshouder: "Bijvoorbeeld erfbelasting, AOW of taxe foncière"
-    tips: ["Erfbelasting", "AOW", "Taxe foncière", "Eigen risico", "Meerwaarde"]
+    # Alleen onderwerpen met minstens vijf waarden; een knop met één resultaat is geen knop waard.
+    tips: ["Erfbelasting", "AOW", "Taxe foncière", "Verhuur", "Meerwaarde"]
     voorbeeld: "p.fr.ifi.drempel"
     een: "waarde"
     meer: "waarden"
