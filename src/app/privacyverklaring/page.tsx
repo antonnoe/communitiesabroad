@@ -4,7 +4,7 @@ import { getLegalDocument } from "@/lib/legal";
 export const metadata: Metadata = {
   title: "Privacyverklaring",
   description:
-    "Privacyverklaring van Communities Abroad — hoe wij uw persoonsgegevens verzamelen, gebruiken en beschermen binnen ons netwerk van platforms.",
+    "Privacyverklaring van Communities Abroad: hoe wij je persoonsgegevens verzamelen, gebruiken en beschermen binnen ons netwerk van platforms.",
 };
 
 export default function PrivacyverklaringPage() {
