@@ -5,6 +5,9 @@ import { getContent } from "@/lib/content";
 import { getPeilWerving, type WervingMeter } from "@/lib/peil-werving";
 import { getPeilPagina } from "@/lib/peil-pagina";
 import { alsWaarde } from "@/lib/peil-waarde";
+import { getPeilMutaties } from "@/lib/peil-open";
+import { maakVolg } from "@/lib/peil-volg.mjs";
+import { PeilVolg, type VolgTekst } from "@/components/peil-volg";
 import { PeilDomeinen, PeilZoek, type BladerTekst, type WaardeTekst, type ZoekTekst } from "@/components/peil-register";
 
 // Openbare pagina van Peil. Cijfers uit public/manifest/peil-werving.json en peil-pagina.json (scripts/peil-export.mjs), teksten uit content/peil.md (pagina).
@@ -13,7 +16,8 @@ interface Tekst {
   metadata: { title: string; description: string; descriptionRegelmatig: string };
   werving: { zoeken: { leeswijzer: { termen: string[]; tekst: string; linkTekst: string; href: string } } };
   pagina: {
-    kop: { titel: string; tekst: string };
+    kop: { titel: string; tekst: string; tekstRegelmatig: string; nagelopen: string };
+    volg: VolgTekst & { parameter: string; opbouwParameter: string };
     route: { label: string; bron: Halte & { tekstRegelmatig: string }; datahub: Halte; rekentool: Halte; dossier: Halte };
     zoek: ZoekTekst & { voorbeelden: string[] };
     waarde: WaardeTekst;
@@ -83,6 +87,7 @@ export default function PeilPage() {
     { id: "dossier", naar: "slot-kop", naam: c.route.dossier.naam, tekst: c.route.dossier.tekst, nodig: false },
   ];
   const stappen = c.klopt.stappen.filter((s) => !s.tekst.includes("{wetteksten}") || typeof w?.wetteksten === "number").map((s) => ({ ...s, tekst: vul(s.tekst, { wetteksten: nl(w?.wetteksten ?? 0) }) }));
+  const volg = d && vandaag ? maakVolg({ wijzigingen: d.wijzigingen, parameters: d.parameters, mutaties: getPeilMutaties()?.wijzigingen ?? [] }, c.volg, vandaag) : null;
   const regels = d
     ? c.wijzigingen.toon.flatMap((x) => {
         const m = d.wijzigingen.filter((y) => y.parameter === x.id && y.ingangsdatum >= (w?.peildatum ?? "")).sort((a, b) => a.ingangsdatum.localeCompare(b.ingangsdatum))[0];
@@ -104,7 +109,8 @@ export default function PeilPage() {
     <div className="pr">
       <section className="pr-band pr-hero" aria-labelledby="titel">
         <div className="pr-in">
-          <h1 id="titel">{c.kop.titel}</h1><p className="sub">{c.kop.tekst}</p>
+          <h1 id="titel">{c.kop.titel}</h1><p className="sub">{nacht ? c.kop.tekst : c.kop.tekstRegelmatig}</p>
+          {w?.laatste_bronwacht && <p className="pr-op">{c.kop.nagelopen} {dag(w.laatste_bronwacht)}</p>}
           {d && (
             <PeilZoek
               t={c.zoek} w={c.waarde} aantal={alles.length} eerst={c.domeinen.eerst} vandaag={vandaag} leeswijzer={inhoud.werving.zoeken.leeswijzer}
@@ -128,6 +134,15 @@ export default function PeilPage() {
             ))}
           </ol>
         </nav>
+      )}
+
+      {volg && (
+        <section className="pr-band pr-zacht pr-volg" aria-labelledby="volg-kop">
+          <div className="pr-in">
+            <h2 id="volg-kop">{c.volg.titel}</h2>
+            <PeilVolg v={volg} t={c.volg} datum={dag(volg.datum)} picto={PICTO} namen={{ bron: c.route.bron.naam, datahub: c.route.datahub.naam, rekentool: c.route.rekentool.naam, dossier: c.route.dossier.naam }} />
+          </div>
+        </section>
       )}
 
       {regels.length > 0 && (

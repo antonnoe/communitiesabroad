@@ -168,8 +168,10 @@ werving:
     werkenHref: "/hoe-wij-werken"
 pagina:
   kop:
-    titel: "Elke vastgestelde waarde met een controleerbare bron"
-    tekst: "Peil is de datahub achter onze rekentools. Frans en Nederlands recht staan strikt gescheiden, net als tarieven en regels. Bij elke waarde zie je waar die vandaan komt."
+    titel: "Peil staat nooit stil"
+    tekst: "Je kijkt hier naar de stand van vandaag. Elke nacht lopen wij de officiële bronnen na. Verandert een bedrag of regel, dan weten wij welke rekentools mee moeten, en zie je het terug in je dossier."
+    tekstRegelmatig: "Peil is de datahub achter onze rekentools. Wij lopen de officiële bronnen regelmatig na. Verandert een bedrag of regel, dan weten wij welke rekentools mee moeten, en zie je het terug in je dossier."
+    nagelopen: "Laatst nagelopen:"
   # Zelfde namen en volgorde als de route op dossierfrankrijk.nl. De getallen komen uit Peil, nooit met de hand invullen.
   route:
     label: "De route van officiële bron tot dossier"
@@ -177,6 +179,33 @@ pagina:
     datahub: { naam: "Datahub", tekst: "vastgestelde waarden, elk met bron en datum" }
     rekentool: { naam: "Rekentool", tekst: "tools en diensten die ermee werken" }
     dossier: { naam: "Mijn dossier", tekst: "Verandert een waarde waarmee jij rekende? Dan zie je dat." }
+  # Eén waarde van bron tot dossier (mock-up akkoord 20-12-2026). De bedragen, datum, bronnen en het percentage komen uit Peil;
+  # levert Peil ze niet eenduidig, dan staat het onderdeel niet op de pagina. Na de ingangsdatum wisselen de teksten vanzelf.
+  volg:
+    parameter: "p.nl.aow.bruto_alleenstaand"
+    opbouwParameter: "p.nl.aow.korting_per_niet_verzekerd_jaar"
+    titel: "Volg één waarde door het netwerk"
+    omhoog: "De AOW gaat op {datum} omhoog. Kijk wat er dan gebeurt."
+    omlaag: "De AOW gaat op {datum} omlaag. Kijk wat er dan gebeurt."
+    wasOmhoog: "De AOW ging op {datum} omhoog. Kijk wat er toen gebeurde."
+    wasOmlaag: "De AOW ging op {datum} omlaag. Kijk wat er toen gebeurde."
+    kies: "Kies een datum"
+    vandaag: "Vandaag"
+    vanaf: "Vanaf {datum}"
+    tot: "Tot {datum}"
+    nu: "Nu"
+    geldtVanaf: "geldt vanaf {datum}"
+    geldtTot: "geldt tot {datum}"
+    eenheid: "bruto per maand, alleenstaand, zonder vakantiegeld"
+    jarenLabel: "Jaren AOW opgebouwd:"
+    jarenWaarde: "{n} van {max}"
+    uitkomst: "jouw AOW, bruto per maand"
+    bewaard: "Je uitkomst is bewaard"
+    bewaardTekst: "{uitkomst}, met de waarde van vandaag"
+    bewaardToen: "{uitkomst}, met de waarde van toen"
+    gewijzigd: "Een van de waarden is gewijzigd"
+    gewijzigdTekst: "Was {oud}, nu {nieuw}"
+    voet: "Rekenvoorbeeld: elk verzekerd jaar telt voor {procent} procent."
   zoek:
     label: "Zoek een waarde in Peil"
     plaatshouder: "Bijvoorbeeld erfbelasting, AOW of taxe foncière"
