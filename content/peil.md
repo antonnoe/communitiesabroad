@@ -229,8 +229,7 @@ pagina:
     kort: { inkomstenbelasting: "Inkomstenbelasting", verdrag: "Belastingverdrag" }
     eerst: ["p.fr.tf.taxe_fonciere", "p.fr.th.taxe_habitation_residence_secondaire", "p.fr.koopakte.bedenktijd_koper", "p.fr.pv.exoneration_residence_principale", "p.fr.diagnostics.geldigheid_diagnostic_electrique", "p.fr.succ.abattement_per_kind", "p.fr.succ.barema_lijn_directe", "p.fr.succ.vrijstelling_echtgenoot", "p.nl.erf.vrijstelling_kind", "p.nl.erf.vrijstelling_partner", "p.nl.erf.tarieven", "p.nl.aow.bruto_alleenstaand", "p.nl.aow.bruto_partner", "p.nl.aow.pensioengerechtigde_leeftijd_per_jaar", "p.fr.retraite.wettelijke_leeftijd"]
   landgrens:
-    # Staat uit tot het stuk is goedgekeurd; daarna true.
-    tonen: false
+    tonen: true
     titel: "Een Nederlands tarief komt nooit in een Franse berekening"
     tekst: "En andersom ook niet. De datahub controleert dat bij elke bijwerking voor alle {n} berekeningen. Klopt er één niet, dan gaat er niets naar buiten."
     vakken:
