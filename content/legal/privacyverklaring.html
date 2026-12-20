@@ -277,6 +277,7 @@ Inloggen met een inloglink per e-mail of met een passkey (vingerafdruk, gezicht 
 
 <strong>Infofrankrijk.com</strong>: informatieportaal &amp; tools
 Freemium model · Artikelen · Interactieve tools &amp; calculators · Abonnementenbeheer (master identity)
+De meeste pagina's staan sinds 20 december 2026 op een nieuwe site, www.infofrankrijk.com, bij Vercel (rekenregio Washington, VS). Aanmelden, inloggen, je account en betalen draaien nog op de oude site, infofrankrijk.com, bij TransIP (Nederland). Ben je daar ingelogd, dan zie je ook de andere pagina's op de oude site.
 
 <strong>Interactieve tools op Infofrankrijk.com:</strong>
 · Financieel Kompas: belasting- en inkomenssimulatie voor Nederlanders in Frankrijk
@@ -359,7 +360,7 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 <tbody>
 <tr>
   <td><strong>Forum</strong> (nederlanders.fr)</td>
-  <td>Weergavenaam, naam, e-mailadres, datum waarop je lid werd, optioneel profiel (foto, woonplaats, over mij), berichten en reacties, geüploade foto's (verkleind; metadata zoals GPS-locatie en cameragegevens worden verwijderd), tags, gevolgde berichten en rubrieken, contactverzoeken en privéberichten tussen leden, meldingen van ongepaste inhoud, mailvoorkeuren. Berichten en reacties zijn openbaar en kunnen in zoekmachines komen. Je profiel is standaard voor iedereen zichtbaar; bij Instellingen kun je kiezen voor alleen leden.</td>
+  <td>Weergavenaam, naam, e-mailadres, datum waarop je lid werd, optioneel profiel (foto, woonplaats, over mij), berichten en reacties, geüploade foto's (verkleind; metadata zoals GPS-locatie en cameragegevens worden verwijderd), tags, gevolgde berichten en rubrieken, contactverzoeken en privéberichten tussen leden, meldingen van ongepaste inhoud, mailvoorkeuren. Berichten en reacties zijn openbaar en kunnen in zoekmachines komen. Je profiel is standaard voor iedereen zichtbaar; bij Instellingen kun je kiezen voor alleen leden. Is je profiel voor iedereen zichtbaar en heb je minstens één bericht geplaatst, dan kan ook een bezoeker zonder account je vinden door op je naam te zoeken. Hij ziet dan je naam, je foto en je aantal berichten.</td>
   <td>Uitvoering overeenkomst</td>
   <td>Zolang je account actief is. Wat er bij verwijdering van je account gebeurt, en wat dan nog bewaard blijft, staat in artikel 15. Ongebruikte foto-uploads worden na 24 uur gewist.</td>
 </tr>
@@ -395,9 +396,9 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 </tr>
 <tr>
   <td><strong>Centrale inlog</strong> (account.infofrankrijk.com)</td>
-  <td>E-mailadres, eenmalige inloglinks en per inlogsessie je IP-adres, browserkenmerken en tijdstippen. Bij een passkey: de publieke sleutel, een technisch kenmerk en de naam van het apparaat, en wanneer je hem het laatst gebruikte. Je vingerafdruk, gezicht of pincode verlaten je apparaat nooit en komen niet bij ons. Vul je je naam in plaats van je e-mailadres in, dan tonen wij een deels verborgen versie van het bijbehorende adres.</td>
+  <td>E-mailadres, eenmalige inloglinks en per inlogsessie je IP-adres, browserkenmerken en tijdstippen. Bij een passkey: de publieke sleutel, een technisch kenmerk en de naam van het apparaat, en wanneer je hem het laatst gebruikte. Je vingerafdruk, gezicht of pincode verlaten je apparaat nooit en komen niet bij ons. Vul je je profielnaam in plaats van je e-mailadres in, dan gaat de link naar het e-mailadres van dat account; van dat adres laten wij niets zien. Na je eerste inlog krijg je één welkomstmail. Vroeg je een inloglink aan maar lukte het inloggen niet, dan kun je na een dag één mail met hulp krijgen. Per account bewaren wij of en wanneer die twee mails zijn verstuurd, niet het adres of de inhoud.</td>
   <td>Uitvoering overeenkomst</td>
-  <td>E-mailadres en passkeys: zolang je account bestaat. Een passkey kun je zelf verwijderen. Sessiegegevens: zolang de sessie in het inlogsysteem staat; uitloggen beëindigt haar.</td>
+  <td>E-mailadres en passkeys: zolang je account bestaat. Een passkey kun je zelf verwijderen. Sessiegegevens: zolang de sessie in het inlogsysteem staat; uitloggen beëindigt haar. Gegevens over de welkomstmail en de hulpmail: zolang je account bestaat.</td>
 </tr>
 <tr>
   <td><strong>Aanmeldingen nieuwe leden</strong> (nederlanders.fr)</td>
@@ -407,7 +408,7 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 </tr>
 <tr>
   <td><strong>Hulpverzoeken "Kan ik niet meer bij"</strong> (nederlanders.fr)</td>
-  <td>Naam, oud en nieuw e-mailadres, optioneel telefoonnummer, aanmeldjaar, titel van een eigen bericht, vrije tekst, het land dat bij je IP-adres hoort en de uitkomst van de vergelijking met het bestaande account.</td>
+  <td>Je profielnaam en je nieuwe e-mailadres. Als je ze invult: je oude e-mailadres, aanmeldjaar, departement en de titel van een eigen bericht. Je mobiele nummer, als je hulp via WhatsApp kiest. Verder het land dat bij je IP-adres hoort, de uitkomst van de vergelijking met het bestaande account en of er bezwaar is gemaakt. Wij controleren of het account van jou is met een code in een privébericht vanaf het oude forum, of in een WhatsApp-gesprek met een moderator. Na zo'n WhatsApp-gesprek krijgt het oude e-mailadres eerst een mail. Komt er binnen 48 uur geen bezwaar, dan wordt het adres van het account vanzelf gewijzigd.</td>
   <td>Uitvoering overeenkomst</td>
   <td>Wij willen deze na 12 maanden wissen. Dat gaat met de hand, niet automatisch.</td>
 </tr>
@@ -431,9 +432,9 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 </tr>
 <tr>
   <td><strong>Bescherming tegen bots</strong> (aanmeldformulier, hulpformulier, aanvragen inloglink)</td>
-  <td>Je IP-adres, kort in het werkgeheugen van de server, om het aantal aanvragen te beperken. Wij kunnen daarnaast Cloudflare Turnstile aanzetten. Bij het schrijven van deze versie (18 december 2026) stond Turnstile uit. Staat het aan, dan krijgt Cloudflare je IP-adres en technische kenmerken van je browser en verbinding.</td>
+  <td>Je IP-adres, kort in het werkgeheugen van de server, om het aantal aanvragen te beperken. Vraag je hulp, of een inloglink met je profielnaam, dan bewaren wij daarvoor ook twee versleutelde kenmerken (hash): een van het adres of account en een van je verbinding. Wij kunnen daarnaast Cloudflare Turnstile aanzetten. Bij het schrijven van deze versie (20 december 2026) stond Turnstile uit. Staat het aan, dan krijgt Cloudflare je IP-adres en technische kenmerken van je browser en verbinding.</td>
   <td>Gerechtvaardigd belang</td>
-  <td>Werkgeheugen: zolang de telling loopt, niet opgeslagen in de database. Cloudflare noemt voor Turnstile geen vaste bewaartermijn.</td>
+  <td>Werkgeheugen: zolang de telling loopt, niet opgeslagen in de database. Versleutelde kenmerken: ze tellen 24 uur mee en worden bij de eerstvolgende aanvraag daarna gewist. Cloudflare noemt voor Turnstile geen vaste bewaartermijn.</td>
 </tr>
 <tr>
   <td><strong>Informatieportaal</strong> (infofrankrijk.com)</td>
@@ -593,19 +594,19 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 </tr>
 <tr>
   <td>Vercel Inc.</td>
-  <td>Hosting van webapplicaties en tools; Vercel AI Gateway voor de AI-functies van het forum (concepten bij hulpverzoeken, rubriekvoorstel bij het keuren, indelen in rubrieken, inleiding weekoverzicht); Vercel Web Analytics voor bezoekcijfers van de nieuwe versie van Infofrankrijk.com, zonder cookies (zie artikel 14)</td>
-  <td>Rekenregio Frankfurt (EU): forum Nederlanders.fr, centrale inlog en vereniging.fr. Rekenregio Washington (VS): onder meer Infopoche, Café Claude, DossierFrankrijk, Correspondentie-assistent, Nedergids, Raadplegingen, Vervoersgroep en nieuws.infofrankrijk.com (gemeten op 17 december 2026). AI Gateway van het forum: verwerking in de EU, per aanvraag afgedwongen. Vercel is een Amerikaans bedrijf en kan ook elders gegevens verwerken, bijvoorbeeld voor logbestanden</td>
+  <td>Hosting van webapplicaties en tools; Vercel AI Gateway voor de AI-functies van het forum (concepten bij hulpverzoeken, rubriekvoorstel bij het keuren, indelen in rubrieken, inleiding weekoverzicht); hosting van de nieuwe site www.infofrankrijk.com, met Vercel Web Analytics voor bezoekcijfers, zonder cookies (zie artikel 14)</td>
+  <td>Rekenregio Frankfurt (EU): forum Nederlanders.fr, centrale inlog en vereniging.fr. Rekenregio Washington (VS): onder meer www.infofrankrijk.com (gemeten op 20 december 2026), Infopoche, Café Claude, DossierFrankrijk, Correspondentie-assistent, Nedergids, Raadplegingen, Vervoersgroep en nieuws.infofrankrijk.com (gemeten op 17 december 2026). AI Gateway van het forum: verwerking in de EU, per aanvraag afgedwongen. Vercel is een Amerikaans bedrijf en kan ook elders gegevens verwerken, bijvoorbeeld voor logbestanden</td>
   <td>Gecertificeerd onder het DPF; verwerkersovereenkomst (DPA) met SCC's, onderdeel van de voorwaarden</td>
 </tr>
 <tr>
   <td>TransIP</td>
-  <td>Hosting van Infofrankrijk.com. Daar draaien WordPress en het abonnementenbeheer (de plugin Paid Member Subscriptions van Cozmoslabs)</td>
+  <td>Hosting van de oude site infofrankrijk.com, voor aanmelden, inloggen, account en betalen. Daar draaien WordPress en het abonnementenbeheer (de plugin Paid Member Subscriptions van Cozmoslabs)</td>
   <td>Nederland</td>
   <td>Binnen de EU, dus geen doorgifte. Of er een aparte verwerkersovereenkomst is, is nog niet bevestigd</td>
 </tr>
 <tr>
   <td>Stripe, PayPal en Mollie</td>
-  <td>Betalingen: abonnementen van Infofrankrijk (Stripe en PayPal), advertenties op Nederlanders.fr en betaalde vermeldingen op Nedergids (Mollie). Je vult je betaalgegevens bij de betaaldienst in. Onderdelen van Stripe en PayPal laden op Infofrankrijk.com ook als je niets betaalt (zie artikel 14)</td>
+  <td>Betalingen: abonnementen van Infofrankrijk (Stripe en PayPal), advertenties en eenmalige bijdragen op Nederlanders.fr en betaalde vermeldingen op Nedergids (Mollie). Je vult je betaalgegevens bij de betaaldienst in. Onderdelen van Stripe en PayPal laden op de oude site infofrankrijk.com ook als je niets betaalt. Op de aanmeldpagina laadt Stripe ook Google Pay en hCaptcha, een controle tegen bots (zie artikel 14)</td>
   <td>Europa; Stripe en PayPal ook daarbuiten, waaronder de VS</td>
   <td>Betaaldiensten onder financieel toezicht, met een eigen privacyverklaring</td>
 </tr>
@@ -617,7 +618,7 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 </tr>
 <tr>
   <td>Google (lettertypen, scripts en bezoekcijfers)</td>
-  <td>Infofrankrijk.com: lettertypen en een script; Google ziet dan je IP-adres. Google Analytics staat daar sinds 18 december 2026 uit. Oude forum bij NING: ook Google Analytics en doubleclick.net, voor bezoekcijfers. Niet op het nieuwe Nederlanders.fr (zie artikel 14)</td>
+  <td>Infofrankrijk.com: lettertypen en een script op de oude site, en lettertypen in sommige tools; Google ziet dan je IP-adres. Google Analytics staat daar uit (gemeten op 20 december 2026). Oude forum bij NING: ook Google Analytics en doubleclick.net, voor bezoekcijfers. Niet op het nieuwe Nederlanders.fr (zie artikel 14)</td>
   <td>Kan buiten de EER zijn, waaronder de Verenigde Staten</td>
   <td>Een verwerkersovereenkomst is nog niet bevestigd</td>
 </tr>
@@ -641,9 +642,15 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 </tr>
 <tr>
   <td>Resend (Plus Five Five, Inc.)</td>
-  <td>Versturen van losse e-mails: inloglinks, forummails (contactverzoeken, privéberichten, berichten van moderators, meldingen bij nieuwe reacties en berichten, weekoverzicht), Nedergids, Raadplegingen en de mails van vereniging.fr</td>
+  <td>Versturen van losse e-mails: inloglinks, de welkomstmail, mails bij hulp met inloggen, forummails (contactverzoeken, privéberichten, berichten van moderators, meldingen bij nieuwe reacties en berichten, weekoverzicht), Nedergids, Raadplegingen en de mails van vereniging.fr</td>
   <td>Opslag in de Verenigde Staten, ook als een mail via een Europese regio wordt verstuurd. Resend bewaart de mails en verzendgegevens 30 dagen</td>
   <td>Gecertificeerd onder het DPF; verwerkersovereenkomst (DPA) met SCC's</td>
+</tr>
+<tr>
+  <td>WhatsApp (Meta)</td>
+  <td>Contact door een moderator als je bij een hulpverzoek voor hulp via WhatsApp kiest (zie artikel 4). WhatsApp ziet je mobiele nummer</td>
+  <td>Kan buiten de EER zijn, waaronder de Verenigde Staten</td>
+  <td>Eigen verantwoordelijkheid, met een eigen privacybeleid. De waarborg voor doorgifte hebben wij niet bevestigd. Wil je geen WhatsApp, mail dan naar info@communitiesabroad.com</td>
 </tr>
 <tr>
   <td>Cloudflare, Inc. (Turnstile)</td>
@@ -679,15 +686,15 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 
 <ul>
   <li><strong>NING</strong>: het oude forum stond en staat in de VS. Een bevestigde grondslag voor die doorgifte, zoals het DPF of SCC's, hebben wij niet kunnen vaststellen. Met de overstap verkleinen wij dit: nieuwe berichten gaan niet meer naar NING en wij willen het oude forum uiterlijk in juli 2027 sluiten.</li>
-  <li><strong>Vercel</strong>: de serverfuncties van onder meer Infopoche, Café Claude, DossierFrankrijk, Correspondentie-assistent, Nedergids, Raadplegingen, Vervoersgroep en nieuws.infofrankrijk.com draaien in Washington. Wat je daar verstuurt, wordt dus in de VS verwerkt. Forum, centrale inlog en vereniging.fr draaien in Frankfurt.</li>
+  <li><strong>Vercel</strong>: de serverfuncties van onder meer www.infofrankrijk.com, Infopoche, Café Claude, DossierFrankrijk, Correspondentie-assistent, Nedergids, Raadplegingen, Vervoersgroep en nieuws.infofrankrijk.com draaien in Washington. Wat je daar verstuurt, wordt dus in de VS verwerkt. Forum, centrale inlog en vereniging.fr draaien in Frankfurt.</li>
   <li><strong>Supabase</strong>: opslag in de EU; enkele functies draaien in de regio die het dichtst bij je ligt.</li>
   <li><strong>Anthropic PBC</strong>: wat je invoert in Café Claude, de Correspondentie-assistent (modi "basis" en "vrij"), de AI-Toelichter van Financieel Kompas, de AI-assistent van DossierFrankrijk en de AI-functies van Infopoche gaat naar de VS. Bewaring: zie artikel 5.</li>
   <li><strong>Resend</strong>: alle mails uit artikel 5, met je e-mailadres en de inhoud van de mail, worden 30 dagen in de VS bewaard.</li>
   <li><strong>GitHub</strong>: de dagelijkse reservekopie van Nederlanders.fr en de inlog, en het archief van het oude forum.</li>
-  <li><strong>Cloudflare</strong> (als Turnstile aanstaat), <strong>Google</strong> (Vervoersgroep, lettertypen en een script op Infofrankrijk.com, en Google Analytics op het oude forum), <strong>Stripe en PayPal</strong> (betalingen en hun onderdelen op Infofrankrijk.com), <strong>YouTube en Vimeo</strong> (video's) en de <strong>pushdiensten</strong> van je browser.</li>
+  <li><strong>Cloudflare</strong> (als Turnstile aanstaat), <strong>Google</strong> (Vervoersgroep, lettertypen en een script op Infofrankrijk.com, en Google Analytics op het oude forum), <strong>Stripe en PayPal</strong> (betalingen en hun onderdelen op Infofrankrijk.com), <strong>YouTube en Vimeo</strong> (video's), <strong>WhatsApp</strong> (hulpverzoeken) en de <strong>pushdiensten</strong> van je browser.</li>
 </ul>
 
-<p>Voor doorgifte naar de VS baseren wij ons op het <strong>EU-US Data Privacy Framework (DPF)</strong>, het adequaatheidsbesluit van de Europese Commissie van 10 juli 2023 (Uitvoeringsbesluit (EU) 2023/1795), als de partij daaronder is gecertificeerd (Vercel, Resend, Cloudflare en GitHub). Bij Anthropic en Supabase gelden de <strong>Standaard Contractbepalingen (SCC's)</strong> van de Europese Commissie. Voor NING en Google is de waarborg niet bevestigd. Tegen het DPF loopt een beroep bij het Hof van Justitie van de EU (zaak C-703/25 P). Vervalt het, dan passen wij deze verklaring aan.</p>
+<p>Voor doorgifte naar de VS baseren wij ons op het <strong>EU-US Data Privacy Framework (DPF)</strong>, het adequaatheidsbesluit van de Europese Commissie van 10 juli 2023 (Uitvoeringsbesluit (EU) 2023/1795), als de partij daaronder is gecertificeerd (Vercel, Resend, Cloudflare en GitHub). Bij Anthropic en Supabase gelden de <strong>Standaard Contractbepalingen (SCC's)</strong> van de Europese Commissie. Voor NING, Google en WhatsApp is de waarborg niet bevestigd. Tegen het DPF loopt een beroep bij het Hof van Justitie van de EU (zaak C-703/25 P). Vervalt het, dan passen wij deze verklaring aan.</p>
 
 <p>Communities Abroad streeft ernaar alle nieuwe diensten en verwerkers binnen de EU te selecteren. Waar dat (nog) niet zo is, vertellen wij in deze verklaring waar je gegevens terechtkomen en welke waarborg er is.</p>
 
@@ -707,7 +714,7 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 <p>Artikel 4 van de AI-verordening vraagt ons om de kennis van AI te ondersteunen bij wie er voor ons mee werkt. Wie voor ons werkt, moet weten wat een AI-systeem kan en niet kan.</p>
 
 <h3>7.5 AI-conceptantwoorden bij hulpverzoeken</h3>
-<p>Bij een hulpverzoek "Kan ik niet meer bij" op Nederlanders.fr kan een moderator een AI-conceptantwoord laten maken (een taalmodel van Anthropic, via de Vercel AI Gateway). De AI krijgt alleen de uitkomst van een vergelijking (per gegeven: klopt of klopt niet), je voornaam en de vrije tekst van je verzoek. E-mailadressen, telefoonnummers en volledige namen haalt onze code er vooraf zo goed mogelijk uit. De AI beslist niets en heeft geen contact met jou. Moderatoren zien dat het om een AI-concept gaat; een moderator past het concept aan en verstuurt het antwoord.</p>
+<p>Bij een hulpverzoek "Kan ik niet meer bij" op Nederlanders.fr kan een moderator een AI-conceptantwoord laten maken (een taalmodel van Anthropic, via de Vercel AI Gateway). De AI krijgt alleen de uitkomst van een vergelijking (per gegeven: klopt of klopt niet), je voornaam en, als die er is, de vrije tekst van je verzoek. E-mailadressen, telefoonnummers en volledige namen haalt onze code er vooraf zo goed mogelijk uit. De AI beslist niets en heeft geen contact met jou. Moderatoren zien dat het om een AI-concept gaat; een moderator past het concept aan en verstuurt het antwoord.</p>
 
 <h3>7.6 AI-assistent van Nederlanders.fr: keuren, rubrieken en weekoverzicht</h3>
 <p>Op Nederlanders.fr helpt een taalmodel van Anthropic, via de Vercel AI Gateway, op drie plekken. Je naam en je profiel sturen wij nooit mee. Een naam die je zelf in je bericht zet, kan wel meegaan.</p>
@@ -736,6 +743,7 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 <ul>
   <li><strong>Correspondentie-assistent</strong>: contactkaarten: namen, adressen en referentienummers van partijen waarmee je correspondeert. Deze gegevens worden uitsluitend lokaal opgeslagen zodat je ze bij een volgend gebruik niet opnieuw hoeft in te voeren.</li>
   <li><strong>Nederlanders.fr</strong>: zie artikel 14.</li>
+  <li><strong>Infofrankrijk.com</strong> (nieuwe site): of je menu open of dicht staat, je keuzes in Hulpmiddelen en hoe vaak je die deze maand gebruikte, en of je het welkomstvenster al zag. Dit blijft op je eigen apparaat.</li>
   <li><strong>Nedergids</strong>: je postcode, de tekstgrootte, of het menu open of dicht is, en je eigen lijst in Mijn Nedergids. Die lijst gaat alleen naar DossierFrankrijk als je daar zelf voor kiest.</li>
   <li><strong>DossierFrankrijk</strong>: je inlogsessie.</li>
   <li><strong>Infopoche</strong>: je postcode en plaatsnaam, favorieten, welke modules je aan- of uitzet, de instelling Grotere tekst, je keuzes voor meldingen (rubrieken en dagen; het push-adres zelf niet), het tijdstip van je laatste bezoek en van de laatste oproep om abonnee te worden, de laatst geladen lijst van lift- en transportoproepen (openbare oproepen) en een technisch versiekenmerk. Voor de duur van een browsersessie (sessionStorage) onthoudt Infopoche of je de installatie-uitleg al zag of wegklikte. Naam, opmerking en e-mailadres uit het feedbackformulier en de foto's en vragen van de AI-functies worden nooit lokaal opgeslagen. Als je meldingen aanzet, gaan je keuzes ook naar de server (zie artikel 4).</li>
@@ -916,13 +924,15 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 <!-- ============================================================ -->
 <h2 id="cookies">14. Cookies</h2>
 
-<p><strong>Infofrankrijk.com</strong> gebruikt geen Google Analytics meer. Sinds 18 december 2026 staat het uit. Betaaldienst Stripe plaatst wel cookies, ook als je niets betaalt of kiest. PayPal en Google (lettertypen, een script) zien je IP-adres. Bij inloggen of betalen kunnen er cookies bij komen. De nieuwe versie telt bezoek met Vercel Web Analytics, zonder cookies: pagina, tijdstip, verwijzende site, plaats bij benadering, apparaat en browser. Volgens Vercel is dat niet tot jou te herleiden.</p>
+<p><strong>Infofrankrijk.com</strong> gebruikt geen Google Analytics meer (gemeten op 20 december 2026). De nieuwe site, www.infofrankrijk.com, telt bezoek met Vercel Web Analytics, zonder cookies: pagina, tijdstip, verwijzende site, plaats bij benadering, apparaat en browser. Volgens Vercel is dat niet tot jou te herleiden. Sommige tools daar laden lettertypen van Google.</p>
 
-<p><strong>Nederlanders.fr</strong> gebruikt alleen noodzakelijke cookies en vraagt daarom geen cookiekeuze. Je instellingen en een onverstuurde advertentie staan in je browser (localStorage). Toont een pagina iets van YouTube, Vimeo, NING of onze andere sites (Vercel, GitHub Pages), dan ziet die partij je IP-adres. YouTube en Vimeo kunnen zelf gegevens opslaan.</p>
+<p><strong>De oude site, infofrankrijk.com</strong>, is er nog voor aanmelden, inloggen, je account en betalen. Daar plaatst betaaldienst Stripe cookies, ook als je niets betaalt of kiest. PayPal bewaart iets in je browser. PayPal, Google (lettertypen, een script) en enkele andere diensten, zoals Mikle (een nieuwsblok), zien je IP-adres. Op de aanmeldpagina laadt Stripe ook Google Pay en hCaptcha. Bij inloggen of betalen kunnen er cookies bij komen.</p>
+
+<p><strong>Het nieuwe Nederlanders.fr</strong> gebruikt alleen noodzakelijke cookies en vraagt daarom geen cookiekeuze. Je instellingen en teksten die je nog niet verstuurde, staan in je browser (localStorage en sessionStorage). Die teksten verdwijnen na 30 dagen of als je uitlogt. Toont een pagina iets van YouTube, Vimeo, NING of onze andere sites (Vercel, GitHub Pages), dan ziet die partij je IP-adres. YouTube en Vimeo kunnen zelf gegevens opslaan.</p>
 
 <p><strong>Nedergids, Infopoche en de centrale inlog</strong> meten je bezoek niet.</p>
 
-<p><strong>Het oude forum</strong> (nederlandersfr.ning.com) laadt Google Analytics en doubleclick.net al voordat je iets kiest. Wij willen het uiterlijk in juli 2027 sluiten.</p>
+<p><strong>Het oude forum</strong> (tot de overstap op 21 december 2026 op www.nederlanders.fr, daarna op nederlandersfr.ning.com) laadt Google Analytics en doubleclick.net al voordat je iets kiest. Wij willen het uiterlijk in juli 2027 sluiten.</p>
 
 <p><strong>Oude _ga-cookies</strong> kunnen nog in je browser staan, ook als je daar nooit voor hebt gekozen. Wissen: verwijder in je browser de cookies van infofrankrijk.com en nederlanders.fr en log opnieuw in.</p>
 
@@ -930,9 +940,13 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
 <thead><tr><th>Cookie</th><th>Waarvoor</th><th>Hoe lang</th></tr></thead>
 <tbody>
 <tr><td>__stripe_mid, __stripe_sid, m</td><td>Infofrankrijk: Stripe, tegen fraude</td><td>1 jaar, 30 minuten, 2 jaar</td></tr>
+<tr><td>hmt_id, __cflb, __cf_bm</td><td>Infofrankrijk, aanmelden: hCaptcha, tegen bots</td><td>30 dagen, 30 minuten, 30 minuten</td></tr>
 <tr><td>cmplz_…</td><td>Infofrankrijk: cookiemelding</td><td>1 jaar</td></tr>
+<tr><td>if_www</td><td>Infofrankrijk: doorsturen naar de nieuwe site</td><td>1 minuut</td></tr>
 <tr><td>sb-…</td><td>Forum en inlog: ingelogd blijven</td><td>Tot je uitlogt, hooguit 400 dagen</td></tr>
-<tr><td>nl_inlog_…, na_login</td><td>Forum en inlog: het inloggen</td><td>1 uur, 15 minuten</td></tr>
+<tr><td>nl_inlog_…, na_login</td><td>Forum en inlog: het inloggen</td><td>Hooguit 1 uur</td></tr>
+<tr><td>cookieproef</td><td>Inlog: kijken of je browser cookies toelaat</td><td>1 dag</td></tr>
+<tr><td>nl_uitgelogd</td><td>Forum: na uitloggen vragen met welk account je verder wilt, als die vraag aanstaat</td><td>180 dagen</td></tr>
 <tr><td>nlfr-departement-later</td><td>Forum: je keuze "Later"</td><td>7 dagen</td></tr>
 <tr><td>nlfr_advertentie_…</td><td>Forum: taal en betaling van je advertentie</td><td>7 dagen, 2 uur</td></tr>
 <tr><td>_ga…</td><td>Oude forum: Google Analytics</td><td>Ruim een jaar</td></tr>
@@ -1011,9 +1025,9 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
   <p><strong>Versie 2.4</strong>, 21 december 2026<br>
   Wijzigingen ten opzichte van versie 2.3:</p>
   <ul>
-    <li>Nederlanders.fr verhuist van NING naar ons eigen platform bij Supabase en Vercel (Frankfurt), met de centrale inlog account.infofrankrijk.com. Beschreven zijn: wat er van NING is overgenomen, departement, vrijwillig telefoonnummer, chat, mailmeldingen en weekoverzicht, aanmeldingen, hulpverzoeken, moderatie, advertenties met betaling via Mollie en reservekopieën (artikelen 1, 3, 4, 13 en 14).</li>
+    <li>Nederlanders.fr verhuist van NING naar ons eigen platform bij Supabase en Vercel (Frankfurt), met de centrale inlog account.infofrankrijk.com. Beschreven zijn: wat er van NING is overgenomen, departement, vrijwillig telefoonnummer, chat, zoeken op ledennaam, welkomstmail, mailmeldingen en weekoverzicht, aanmeldingen, hulpverzoeken, moderatie, advertenties met betaling via Mollie en reservekopieën (artikelen 1, 3, 4, 13 en 14).</li>
     <li>Opzeggen op Nederlanders.fr: wat verdwijnt, wat blijft staan en wat wij afgeschermd bewaren. De eerdere zin dat berichten na verwijdering worden geanonimiseerd, klopte daarvoor niet en is vervangen (artikelen 4 en 15).</li>
-    <li>Verwerkers bijgewerkt (artikelen 5 en 6). Nieuw genoemd: Cloudflare, GitHub, Google, Laposta (in plaats van Mailchimp), Mistral AI, Mollie, PayPal, de pushdiensten van je browser, Stripe, TransIP, Jortt, YouTube en Vimeo. CozmosLabs is de maker van een plugin en staat niet meer als verwerker in de lijst.</li>
+    <li>Verwerkers bijgewerkt (artikelen 5 en 6). Nieuw genoemd: Cloudflare, GitHub, Google, Laposta (in plaats van Mailchimp), Mistral AI, Mollie, PayPal, de pushdiensten van je browser, Stripe, TransIP, Jortt, WhatsApp, YouTube en Vimeo. CozmosLabs is de maker van een plugin en staat niet meer als verwerker in de lijst.</li>
     <li>Plaats van verwerking per dienst: de serverfuncties van onder meer Infopoche, Café Claude en DossierFrankrijk draaien in Washington (VS), niet in de EU (artikelen 3, 5 en 6).</li>
     <li>Bewaring door Anthropic gecorrigeerd: standaard tot 30 dagen. Wij beroepen ons niet meer op Zero Data Retention bij rechtstreekse aanroepen (artikelen 5, 6 en 9.4).</li>
     <li>AI-functies toegevoegd: conceptantwoorden bij hulpverzoeken, rubriekvoorstel bij het keuren, rubrieken en weekoverzicht op Nederlanders.fr, de AI-functies van Infopoche, de AI-Toelichter van Financieel Kompas en de AI-assistent van DossierFrankrijk (artikelen 7.5 tot en met 7.8).</li>
@@ -1021,7 +1035,7 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
     <li>Raadplegingen: de afdruk tegen dubbel stemmen noemen wij niet langer volledig anoniem (artikelen 4 en 12).</li>
     <li>DossierFrankrijk: je kunt eigen notities toevoegen, er is geen knop om alles te downloaden en het dossier wordt na opzegging niet automatisch gewist. De eerdere tekst klopte daar niet (artikelen 4, 11 en 15).</li>
     <li>Bewaartermijnen die wij nog niet automatisch uitvoeren of nog niet konden bevestigen, noemen wij nu ook zo (artikel 4).</li>
-    <li>Google Analytics staat sinds 18 december 2026 uit op Infofrankrijk.com. Beschreven zijn de cookies van Stripe op die site, de bezoekerstelling van de nieuwe versie met Vercel Web Analytics, de metingen op het oude forum en hoe je oude _ga-cookies wist (artikelen 5, 6 en 14).</li>
+    <li>Google Analytics staat uit op Infofrankrijk.com. Beschreven zijn de nieuwe site www.infofrankrijk.com met de bezoekerstelling van Vercel Web Analytics, de cookies van Stripe en hCaptcha op de oude site, de metingen op het oude forum en hoe je oude _ga-cookies wist (artikelen 3, 5, 6, 8 en 14).</li>
     <li>Cookies per website beschreven (artikel 14). Financieel Kompas bewaart geen invoer in je browser; dat stond er ten onrechte (artikel 8).</li>
     <li>Klacht indienen kan ook bij de toezichthouder in Frankrijk of België (artikel 18).</li>
     <li>Aanspreekvorm overal "je" en "jouw" in plaats van "u" en "uw".</li>
@@ -1038,7 +1052,7 @@ Hosting bij Vercel; oproepen opgeslagen in een Google Sheet via Google Apps Scri
   <p><strong>Versie 2.2</strong>, 22 april 2026<br>
   Wijzigingen ten opzichte van versie 2.1:</p>
   <ul>
-    <li>Terminologische verduidelijking: de term "ecosysteem" is vervangen door "netwerk van platforms" in de gehele tekst, inclusief de titel van artikel 3 en de daaraan gekoppelde anchor-id's.</li>
+    <li>Terminologische verduidelijking: een verouderde term is vervangen door "netwerk van platforms" in de gehele tekst, inclusief de titel van artikel 3 en de daaraan gekoppelde anchor-id's.</li>
   </ul>
   <p><strong>Versie 2.1</strong>, 12 april 2026<br>
   Wijzigingen ten opzichte van versie 2.0 (24 februari 2026):</p>

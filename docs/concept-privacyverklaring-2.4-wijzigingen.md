@@ -1,5 +1,11 @@
 # Privacyverklaring 2.4: wijzigingen
 
+## Laatste controle 20-12-2026
+- Google Analytics: geen cookie en geen verzoek, zonder keuze, op www.infofrankrijk.com en op infofrankrijk.com/registreren/, /inloggen/, /account/ en /wachtwoord-herstellen/ (Playwright met Chrome, schone browser, niet ingelogd). De datum waarop het uitging is niet vastgesteld; daarom staat er "gemeten op 20 december 2026". Wel zonder keuze: cookies van Stripe, op /registreren/ ook van hCaptcha.
+- Bijgewerkt: de nieuwe site www.infofrankrijk.com bij Vercel, hulpverzoeken (WhatsApp, 48 uur bezwaar), inloggen met je profielnaam, welkomst- en hulpmail (staan aan), zoeken op ledennaam, bewaarde teksten in de browser, cookietabel.
+- Het adres nederlandersfr.ning.com stuurt een browser nu nog door naar www.nederlanders.fr en klopt pas na stap Z4b van het draaiboek.
+- Niet vastgesteld: cookies na het inloggen of betalen, en of VERDER_ALS aanstaat.
+
 ## Stand 18-12-2026 (tak `claude/privacy-2.4-maandag`)
 
 De definitieve tekst staat in `content/legal/privacyverklaring.html`, ingang 21-12-2026. `docs/concept-privacyverklaring-2.4.html` is achterhaald. Gemaakt door een AI-assistent, geen jurist. Live zetten: deze tak samenvoegen met main, na akkoord van de eigenaar, zondag 20-12 en in elk geval vóór Z5 van het draaiboek.
