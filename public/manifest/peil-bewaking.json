@@ -1,15 +1,15 @@
 {
   "meta": {
-    "run": "2026-12-29T04:35:52.931Z",
+    "run": "2026-12-30T04:27:40.374Z",
     "droog": false,
     "samenvatting": {
-      "kandidaten": 3,
+      "kandidaten": 6,
       "waakpunten": 8,
       "voorstel_b": 0,
-      "voorstel_a": 1,
-      "naar_opdrachtgever": 3,
-      "geen": 3,
-      "niet_opgehaald": 4,
+      "voorstel_a": 0,
+      "naar_opdrachtgever": 9,
+      "geen": 4,
+      "niet_opgehaald": 1,
       "niet_beoordeeld": 0,
       "regels_toegevoegd": 0,
       "fase_a": 0,
@@ -20,11 +20,11 @@
   },
   "besluiten": [
     {
-      "mutatie": "m.2026.0117",
-      "parameter": "p.nl.ib.ouderenkorting",
-      "naam": "Ouderenkorting",
+      "mutatie": null,
+      "parameter": "p.fr.famille.allocations_familiales_grenzen",
+      "naam": "Allocations familiales, inkomensgrenzen (inkomen van 2024)",
       "titel": null,
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "bron_url": "https://www.economiematin.fr/caf-plafonds-ressources-allocations-familiales-2027",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
@@ -33,28 +33,28 @@
           "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": "Ouderenkorting € 1.993 € 100 -196",
+          "citaat": "la première tranche s'arrête actuellement à 79 980 euros de ressources",
           "citaat_klopt": true,
-          "toelichting": "De tekst is een indicatieve sleuteltabel met budgettaire effecten voor 2027 (niveaus van 2027: € 1.993, afbouwpunt € 46.577, 15%) en geen wetsvoorstel of vastgestelde wijziging van de parameter."
+          "toelichting": "De nieuwe grenzen (80.700 euro voor twee kinderen, 6.724 euro per kind) gelden voor het inkomen van 2025 en worden in 2027 toegepast, dus de grenzen voor inkomen van 2024 (79.980 euro voor twee kinderen, gelijk aan 66.652 + 2×6.664) blijven ongewijzigd."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "1.993 euro, afbouwpunt 46.577 euro, afbouwpercentage 15% (niveau 2027)",
-          "ingangsdatum": null,
-          "citaat": "Ouderenkorting € 1.993 € 100 -196\nAfbouwpunt ouderenkorting € 46.577 € 1.000 -46\nAfbouwpercentage ouderenkorting 15% 1%-punt 17",
+          "nieuwe_waarde": "Schijf 1 tot en met 80.700 euro en schijf 2 tot en met 107.563 euro bij twee kinderen ten laste (inkomen 2025); beide gr",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "La deuxième tranche ira au-delà de 80 700 euros et jusqu'à 107 563 euros inclus ; au-dessus, les familles relèveront de la troisième tranche. Avec trois enfants à charge, les deux limites seront respectivement de 87 424 et 114 287 euros, d'après les nouveaux seuils détaillés dans l'annexe de l'instr",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel (versie september 2026) noemt voor 2027 een ander niveau van de ouderenkorting (€ 1.993, afbouwpunt € 46.577) dan het register, maar dit is een indicatieve budgettaire bijlage en geen vastgestelde regel met ingangsdatum."
+          "toelichting": "Het krantenartikel meldt nieuwe grenzen per 1 januari 2027 (inkomen 2025, +0,9 %) op basis van een 'instruction interministérielle du 28 décembre 2026' zonder nummer en zonder Journal officiel, en de basisbedragen zonder kinderen staan er niet letterlijk in, dus fase b is volgens de regels niet aant"
         }
       ]
     },
     {
-      "mutatie": "m.2026.0118",
-      "parameter": "p.nl.ib.tarieven_boven_aow",
-      "naam": "Tarieven box 1 boven de AOW-leeftijd",
+      "mutatie": null,
+      "parameter": "p.fr.energie.prijs_gas_prix_repere",
+      "naam": "Gasprijs, prix repère van de CRE (variabel deel, verwarmingsprofiel)",
       "titel": null,
-      "bron_url": "https://zoek.officielebekendmakingen.nl/kst-37022-2.html",
+      "bron_url": "https://nieuws.infofrankrijk.com/bericht/9b105a8e-10c1-4f1b-9efb-090c811689dd",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
@@ -62,50 +62,230 @@
           "model": "claude-sonnet-5-5",
           "fase": "a",
           "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": "€ 41.637 – 8,58% € 41.637 € 78.426 € 3.572 38,16% € 78.426 – € 17.610 49,50%",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "de referentieprijs voor consumenten stijgt gemiddeld met 3,9 procent tot 214,37 euro per megawattuur",
           "citaat_klopt": true,
-          "toelichting": "Het Belastingplan 2027 (Kamerstuk 37022, nr. 2) is een voorstel van wet dat de box 1-tabellen wijzigt, met nieuwe schijfgrenzen en percentages, maar het is nog niet vastgesteld; het is ook niet duidelijk welke tabel precies de 65-plusgroep betreft."
+          "toelichting": "De krant meldt een stijging van de gasreferentieprijs per 1 januari 2027, maar noemt geen gepubliceerde CRE-tekst. Het getal (214,37 euro/MWh, gemiddeld) is ook niet het variabele deel voor het verwarmingsprofiel in kWh PCS TTC, dus de waarde van deze parameter kan niet worden bevestigd."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "Voorgestelde tabel (vermoedelijk art. 2.10a Wet IB 2001): 8,58% tot € 41.637, 38,16% tot € 78.426, 49,50% daarboven. Dit",
-          "ingangsdatum": null,
-          "citaat": "– € 41.637 – 8,58% € 41.637 € 78.426 € 3.572 38,16% € 78.426 – € 17.610 49,50%",
+          "nieuwe_waarde": "214,37 euro per MWh (gemiddelde referentieprijs, +3,9 procent; niet het variabele deel voor het verwarmingsprofiel)",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "de referentieprijs voor consumenten stijgt gemiddeld met 3,9 procent tot 214,37 euro per megawattuur",
           "citaat_klopt": true,
-          "toelichting": "Dit is een voorstel van wet (Belastingplan 2027) dat nog niet in het Staatsblad is vastgesteld; het stelt een nieuwe tabel voor de AOW-gerechtigden voor (eerste schijf tot € 41.637), maar onderdeel B noemt het artikel niet expliciet en de percentages zijn exclusief premies."
+          "toelichting": "Het nieuwsbericht meldt alleen een gemiddelde stijging van de referentieprijs per 1 januari 2027, niet het variabele deel voor het verwarmingsprofiel (in het register al 0,17708), en verwijst niet met nummer en datum naar de CRE-publicatie, dus geen vaststelling (fase b)."
         }
       ]
     },
     {
-      "mutatie": "m.2026.0119",
-      "parameter": "p.nl.ib.tarieven_onder_aow",
-      "naam": "Tarieven box 1 onder de AOW-leeftijd",
+      "mutatie": "m.2026.0125",
+      "parameter": "p.fr.sociaal.pass",
+      "naam": "Plafond annuel de la sécurité sociale",
       "titel": null,
-      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "bron_url": "https://www.legisocial.fr/actualites-sociales/8171-plafond-securite-sociale-2027-montant-provisoire-4-075-euros.html",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "36,23 procent eerste schijf (gecombineerd), 38,16 procent tweede schijf tot 78.426 euro, 49,50 procent toptarief (2027)",
+          "fase": "b",
+          "nieuwe_waarde": "4.075 euro per maand, 48.900 euro per jaar",
           "ingangsdatum": "2027-01-01",
-          "citaat": "Tarief tweede schijf 38,16% 1%-punt 1086",
+          "citaat": "Le plafond mensuel de la sécurité sociale (PMSS) est fixé à 4 075 € pour 2027 par l’arrêté du 18 novembre 2026, soit un plafond annuel (PASS) de 48 900 €",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel 2027 (versie september 2026) noemt voor 2027 andere tarieven (36,23% en 38,16%) dan het register (35,75% en 37,56%), maar dit is een budgettaire indicatie en geen vastgestelde wet, en de schijfgrens van de eerste schijf staat er niet in."
+          "toelichting": "Het hoofdartikel (9 oktober 2026) noemt 4.075 €/maand nog een voorlopige prognose van de CCSS, maar het doorverwijzende blok 'Découvrir aussi' stelt dat het bedrag is vastgesteld bij arrêté van 18 november 2026; de ingangsdatum 1 januari 2027 volgt uit 'au 1er janvier 2027' en 'pour 2027', en de teg"
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
-          "fase": "a",
-          "nieuwe_waarde": "36,23 procent tot 39.247 euro, 38,16 procent tot 78.426 euro, 49,50 procent daarboven (niveau 2027 volgens sleuteltabel)",
-          "ingangsdatum": null,
-          "citaat": "Tarief eerste schijf (gecombineerd) 36,23% 1%-punt 3947\nTarief tweede schijf 38,16% 1%-punt 1086\nToptarief 49,50% 1%-punt 557",
+          "fase": "b",
+          "nieuwe_waarde": "48.900 euro per jaar, 4.075 euro per maand",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "Le plafond mensuel de la sécurité sociale (PMSS) est fixé à 4 075 € pour 2027 par l’arrêté du 18 novembre 2026, soit un plafond annuel (PASS) de 48 900 €",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel 2027 (versie september 2026) noemt als niveau voor 2027 andere tarieven en een andere eerste schijfgrens dan het register; het is echter een budgettaire indicatietabel en geen vastgestelde wettekst, dus hooguit een verwachte wijziging."
+          "toelichting": "Het artikel zelf (9 oktober 2026) noemt 4.075 €/48.900 € nog voorlopig, maar een ingebed kader op dezelfde pagina zegt letterlijk dat het arrêté du 18 novembre 2026 deze bedragen voor 2027 vaststelt; omdat dat alleen in een doorverwijzingskader staat, zonder NOR-nummer, blijft onzekerheid bestaan."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0126",
+      "parameter": "p.fr.ir.schijven",
+      "naam": "Schijven en tarieven impôt sur le revenu, per part (inkomstenjaar 2025, aangifte 2026)",
+      "titel": null,
+      "bron_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De opgehaalde tekst is een defacement-melding van een hacker en bevat geen enkele informatie over schijven of tarieven van de impôt sur le revenu."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De opgehaalde tekst is een defacement-melding ('Defaced by 0xRuby') zonder inhoud over het wetsvoorstel; de echte tekst van l17b3210 is dus niet beoordeeld en moet opnieuw worden opgehaald en handmatig gecontroleerd (de vermelde links niet volgen)."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0128",
+      "parameter": "p.fr.gite.minimumheffing_niet_residenten",
+      "naam": "Minimumheffing niet-residenten, bandbreedte",
+      "titel": null,
+      "bron_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De opgehaalde tekst is een defaced pagina met alleen een hackerbericht en bevat geen wetgevingsinhoud of enige vermelding van de minimumheffing voor niet-residenten."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": "Defaced by 0xRuby Defaced by 0xRuby",
+          "citaat_klopt": true,
+          "toelichting": "De opgehaalde pagina is gedefaced en bevat geen inhoud van het wetsontwerp, dus noemt de tekst geen wijziging; omdat de werkelijke tekst niet beoordeeld kon worden, moet de pagina opnieuw worden opgehaald of via een andere bron gecontroleerd."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0129",
+      "parameter": "p.fr.don.voorwaarden_geldschenking",
+      "naam": "Voorwaarden extra vrijstelling geldschenking",
+      "titel": null,
+      "bron_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De opgehaalde tekst is een defaced pagina (hackersbericht) zonder enige inhoud over geldschenkingen of wijzigingen van de voorwaarden."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De opgehaalde pagina is gedefaced en bevat alleen hackersteksten ('Defaced by 0xRuby') in plaats van het wetsontwerp, dus er staat niets over deze parameter in, maar de echte tekst van l17b3210 moet opnieuw worden opgehaald om een wijziging uit te sluiten."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0131",
+      "parameter": "p.fr.succ.hernieuwingstermijn",
+      "naam": "Hernieuwingstermijn van de schenkingsvrijstelling",
+      "titel": null,
+      "bron_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi.pdf",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": "ARTICLE 4 : Mesure temporaire d’allègement de la fiscalité des donations pour encourager les transmissions intergénérationnelles",
+          "citaat_klopt": true,
+          "toelichting": "De tekst is alleen de inhoudsopgave van het wetsontwerp PLF 2027; artikel 4 betreft een tijdelijke verlichting van de schenkingsbelasting, maar de inhoud en een eventuele wijziging van de hernieuwingstermijn van 15 jaar staan er niet in."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De tekst is alleen de inhoudsopgave van het wetsvoorstel; artikel 4 noemt een tijdelijke verlichting van de schenkingsbelasting, maar de termijn van 15 jaar of een wijziging daarvan wordt nergens letterlijk genoemd."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0132",
+      "parameter": "p.fr.don.vrijstelling_nieuwbouw_renovatie",
+      "naam": "Tijdelijke vrijstelling geldschenking voor nieuwbouw of energierenovatie",
+      "titel": null,
+      "bron_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De opgehaalde tekst is een gedefacete pagina (defaced by 0xRuby) zonder enige inhoud over de vrijstelling voor schenkingen, dus er wordt geen wijziging genoemd."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De opgehaalde pagina is gedefaced (\"Defaced by 0xRuby\") en bevat geen wetstekst, dus er valt niets te zeggen over een wijziging van deze vrijstelling; haal de tekst opnieuw op uit een betrouwbare bron en open de onion- of forumlinks op de pagina niet."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0133",
+      "parameter": "p.fr.ir.schijven",
+      "naam": "Schijven en tarieven impôt sur le revenu, per part (inkomstenjaar 2025, aangifte 2026)",
+      "titel": null,
+      "bron_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De opgehaalde tekst is een defacement-boodschap van een hacker ('Defaced by 0xRuby') en bevat geen enkele inhoud over de belastingschijven of tarieven van de impôt sur le revenu."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De opgehaalde pagina is gehackt ('Defaced by 0xRuby') en bevat geen inhoud over de impôt sur le revenu: deze tekst noemt dus geen wijziging, maar de echte inhoud van het wetsontwerp is niet gecontroleerd en moet opnieuw worden opgehaald."
         }
       ]
     }
@@ -115,24 +295,6 @@
       "mutatie": null,
       "naam": "AOW-vakantiegeld per maand (vakantie-uitkering)",
       "bron_url": null,
-      "reden": "HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0122",
-      "naam": "Primaire-energiefactor elektriciteit",
-      "bron_url": "https://www.legifrance.gouv.fr/eli/arrete/2026/8/19/VLOL2617030A/jo/texte",
-      "reden": "HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0123",
-      "naam": "DPE-klassegrenzen voor woningen tot en met 40 m2 en op meer dan 800 meter hoogte",
-      "bron_url": "https://www.legifrance.gouv.fr/eli/arrete/2026/6/11/VLOL2607636A/jo/texte",
-      "reden": "HTTP 403"
-    },
-    {
-      "mutatie": "m.2026.0124",
-      "naam": "Taxe de publicité foncière bij VEFA",
-      "bron_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054566924",
       "reden": "HTTP 403"
     }
   ]
