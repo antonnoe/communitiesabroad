@@ -556,7 +556,7 @@ test("peil-pagina-513: procent in plaats van %, kleine letter na Verwacht:, datu
 
 // ---- Herstelronde 2 (eindkeuring, 30-11-2026) ----
 import { execFileSync } from "node:child_process";
-import { naamZonderProcent, zonderHerhaling, bronNaamVolgtAdres } from "./peil-mutatie-tekst.mjs";
+import { naamZonderProcent, publiekVervang, zonderHerhaling, bronNaamVolgtAdres } from "./peil-mutatie-tekst.mjs";
 import { nietBreken as nietBrekenGedeeld, STATUS_OFFICIEEL, STATUS_WETTELIJK } from "./peil-weergave.mjs";
 
 const ruweExport = ["peil-zoek.json", "peil-mutaties.json"].map((f) => lees("public", "manifest", f)).join("\n");
@@ -607,7 +607,8 @@ test("peil-pagina-603: klikvlakken op 390 en 1366 zonder de regelafstand te vers
 
 test("peil-pagina-604: tekstopschoning in de export (leeftijden, verouderde zin, politieke discussie, drempels, loi de finances, procent, franchise, e-facturatie, herhaling)", () => {
   for (const verboden of ["leeftijden in de tekst in woorden", "is nog geen regeling gevonden", "verhoogde aandacht, politieke discussie zonder besluit", "De bron noemt de nieuwe drempels voor het jaar 2026", "wet van financiën", "gelden voor PME en TPE"]) assert.ok(!ruweExport.includes(verboden), verboden);
-  assert.ok(alleRegels.some((w) => w.tekst.startsWith("Politieke discussie, nog geen voorstel.")));
+  // De vertaling zelf toetsen, niet of er op dit moment zo'n regel in Peil staat (de laatste verviel op 30-12-2026 door de uitspraak over de pensioenaftrek).
+  assert.ok(publiekVervang("Verwacht: verhoogde aandacht, politieke discussie zonder besluit. X").startsWith("Politieke discussie, nog geen voorstel."));
   assert.equal(naamZonderProcent("Sociale bijdragen (% van de omzet)"), "Sociale bijdragen (procent van de omzet)");
   for (const p of zoek.parameters) assert.ok(!/%/.test(p.naam), p.naam);
   for (const w of alleRegels) assert.ok(!/%/.test(w.naam), w.naam);
