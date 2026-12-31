@@ -33,6 +33,7 @@ export const TREFWOORDEN = {
   "p.fr.ps": "sociale lasten prelevements sociaux csg crds vermogen beleggingen rente",
   "p.fr.pv": "meerwaarde winst verkoop huis plus-value vermogenswinst",
   "p.fr.renov": "renovatie verbouwing subsidie maprimerenov energie isolatie",
+  "p.fr.post": "post postzegel brief pakket aangetekend verzenden porto la poste timbre colis colissimo",
   "p.fr.retraite": "pensioen retraite ouderdomspensioen",
   "p.fr.secu": "sociale zekerheid zorgverzekering ziektekosten securite sociale puma ameli vergoeding",
   "p.fr.sociaal": "sociaal minimumloon smic pass sociale lasten werkgever salaris",
