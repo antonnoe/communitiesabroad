@@ -1,15 +1,15 @@
 {
   "meta": {
-    "run": "2027-01-01T04:27:29.810Z",
+    "run": "2027-01-02T04:26:02.419Z",
     "droog": false,
     "samenvatting": {
-      "kandidaten": 33,
-      "waakpunten": 9,
+      "kandidaten": 35,
+      "waakpunten": 12,
       "voorstel_b": 0,
-      "voorstel_a": 3,
-      "naar_opdrachtgever": 12,
-      "geen": 13,
-      "niet_opgehaald": 1,
+      "voorstel_a": 1,
+      "naar_opdrachtgever": 16,
+      "geen": 15,
+      "niet_opgehaald": 0,
       "niet_beoordeeld": 0,
       "regels_toegevoegd": 1,
       "fase_a": 0,
@@ -35,7 +35,7 @@
           "ingangsdatum": null,
           "citaat": null,
           "citaat_klopt": false,
-          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  {\"fase\":\"b\",\"nieuwe_waarde\":\"Tarieven 2027 (hors taxes): EURL 126, SASU 145, SARL 151, SAS 202, SCI 194, SA 406 euro (E)"
+          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  {\"fase\":\"b\",\"nieuwe_waarde\":\"Tarieven 2027 (hors taxes): EURL 126, SASU 145, SARL 151, SAS 202, SCI 194, SA 406; La)"
         },
         {
           "door": "auditor-2",
@@ -45,7 +45,7 @@
           "ingangsdatum": null,
           "citaat": null,
           "citaat_klopt": false,
-          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  ```json\n{\"fase\":\"b\",\"nieuwe_waarde\":\"Forfaitaire tarieven 2027 voor annonces légales, exclusief btw. Départements van d)"
+          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  {\"fase\":\"b\",\"nieuwe_waarde\":\"Forfaitaire tarieven 2027 voor annonces légales, exclusief btw. Departementen van de annex)"
         }
       ]
     },
@@ -63,19 +63,19 @@
           "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": "la première tranche s'arrête actuellement à 79 980 euros de ressources",
-          "citaat_klopt": true,
-          "toelichting": "De verhoging met 0,9 % geldt voor het nieuwe barème op basis van het inkomen van 2025 (rechten in 2027); de grenzen voor het inkomen van 2024 (79.980 euro voor twee kinderen, gelijk aan 66.652 + 2×6.664) blijven ongewijzigd."
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  {\"fase\":\"b\",\"nieuwe_waarde\":\"Schijf 1 tot en met 80.700 euro voor een gezin met twee kinderen, schijf 2 tot en met 107.)"
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
-          "fase": "geen",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": null,
-          "citaat_klopt": false,
-          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  ```json\n{\"fase\":\"b\",\"nieuwe_waarde\":\"Vanaf 1 januari 2027 (inkomen van 2025): schijf 1 tot en met 80.700 euro bij twee )"
+          "fase": "a",
+          "nieuwe_waarde": "Vanaf 1 januari 2027 (inkomen van 2025): schijf 1 tot en met 80.700 euro en schijf 2 tot en met 107.563 euro bij twee ki",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "L' instruction interministérielle du 28 décembre 2026 , publiée le même jour, revalorise les plafonds de plusieurs aides de 0,9 %",
+          "citaat_klopt": true,
+          "toelichting": "De krant meldt een verhoging van 0,9 % per 1 januari 2027 via een interministeriële instructie; ik kies fase a omdat die instructie alleen met datum en zonder nummer wordt genoemd en geen décret of arrêté in de Journal officiel is, en ik zet onzeker op true omdat de nieuwe grenzen bij het inkomen va"
         }
       ]
     },
@@ -90,22 +90,22 @@
         {
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
-          "fase": "b",
-          "nieuwe_waarde": "AGS-bijdrage 0,25 % tot 4 maandplafonds van de sociale zekerheid: 16.300 euro per maand in 2027",
-          "ingangsdatum": "2027-01-01",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
           "citaat": "dans la limite de 4 plafonds mensuels de la sécurité sociale (soit la somme de 16 300 € en 2027)",
           "citaat_klopt": true,
-          "toelichting": "De officiële pagina noemt voor 2027 een bijdragegrens van 16.300 euro per maand (tegen 16.020 in het register), maar verwijst niet naar een gepubliceerde tekst met nummer en datum, en de garantieplafonds worden niet genoemd."
+          "toelichting": "De pagina van Service Public noemt voor 2027 een bijdragegrens van 16 300 € (register: 16 020 € voor 2026), maar verwijst niet naar een gepubliceerde tekst met nummer en datum, en het tarief van 0,25 % blijft gelijk; de AGS-garantieplafonds worden niet genoemd."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "AGS-bijdragegrens 2027: 4 maandplafonds van de sociale zekerheid = 16.300 euro per maand (tarief ongewijzigd 0,25 procen",
+          "nieuwe_waarde": "AGS-bijdragegrens (4 maandplafonds sociale zekerheid): 16.300 euro per maand in 2027; tarief ongewijzigd 0,25 procent; g",
           "ingangsdatum": null,
-          "citaat": "La cotisation AGS est due pour un salarié à temps plein dans la limite de 4 plafonds mensuels de la sécurité sociale (soit la somme de 16 300 € en 2027).",
+          "citaat": "dans la limite de 4 plafonds mensuels de la sécurité sociale (soit la somme de 16 300 € en 2027)",
           "citaat_klopt": true,
-          "toelichting": "De informatiepagina van Service Public (geverifieerd op 1 januari 2027) noemt een bijdragegrens van 16.300 euro voor 2027 in plaats van 16.020 euro, maar verwijst niet naar een gepubliceerde regel met nummer en datum en noemt de garantieplafonds niet, dus fase b is op basis van deze tekst niet aanto"
+          "toelichting": "De informatiepagina van Service Public (geverifieerd 1 januari 2027) noemt een nieuwe bijdragegrens van 16.300 euro voor 2027 in plaats van 16.020 euro, maar verwijst niet met nummer en datum naar de vaststellende tekst (arrêté in de Journal officiel), dus fase b is niet aangetoond; de garantieplafo"
         }
       ]
     },
@@ -114,7 +114,7 @@
       "parameter": "p.fr.ajpa.dagbedrag",
       "naam": "Allocation journalière du proche aidant, dagbedrag",
       "titel": null,
-      "bron_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000045084510",
+      "bron_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16920",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
@@ -123,9 +123,9 @@
           "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": "Le montant de l'allocation journalière du proche aidant est calculé selon la formule suivante",
+          "citaat": "Son montant est de : 69,31 € par journée 34,66 € par demi-journée",
           "citaat_klopt": true,
-          "toelichting": "Het décret n° 2022-88 wijzigt alleen de berekeningsformule (A = 7 × shn / [1 − (a + b)], van toepassing vanaf 1 januari 2022) en noemt geen nieuw bedrag per dag of halve dag, geen maximum per maand, per persoon of per loopbaan."
+          "toelichting": "De tekst noemt alleen het huidige bedrag (69,31 € per dag, 34,66 € per halve dag), wat afwijkt van het register, maar kondigt geen wijziging aan en noemt geen ingangsdatum of vaststellende tekst."
         },
         {
           "door": "auditor-2",
@@ -133,9 +133,9 @@
           "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": "Le montant de l'allocation journalière du proche aidant est calculé selon la formule suivante : « A = (7 * shn) / [1 - (a + b)]",
+          "citaat": "Son montant est de : 69,31 € par journée 34,66 € par demi-journée",
           "citaat_klopt": true,
-          "toelichting": "Het décret van 28 januari 2022 legt alleen een rekenformule vast die al sinds 1 januari 2022 geldt; het noemt geen nieuw dagbedrag en geen maximumaantal dagen, dus het wijzigt de huidige registerwaarde (66,64 euro) niet."
+          "toelichting": "De fiche (geverifieerd op 01-01-2027) vermeldt 69,31 € per dag en 34,66 € per halve dag in plaats van de geregistreerde 66,64/33,32, maar noemt geen wijziging, gepubliceerde tekst of ingangsdatum, dus fase \"b\" is niet te onderbouwen; de limieten 22/66/264 komen overeen, en het verschil in bedragen w"
         }
       ]
     },
@@ -155,7 +155,7 @@
           "ingangsdatum": null,
           "citaat": "Gir 1 Au maximum 2 096,98 € par mois",
           "citaat_klopt": true,
-          "toelichting": "De tekst geeft andere maximumbedragen (Gir 1 2.096,98, Gir 2 1.695,76, Gir 3 1.225,73, Gir 4 818,02) dan het register, maar noemt geen wijziging, gepubliceerde regel of ingangsdatum; het register is waarschijnlijk verouderd."
+          "toelichting": "De tekst noemt de huidige maxima (2 096,98 / 1 695,76 / 1 225,73 / 818,02 €), die afwijken van het register, maar kondigt geen wijziging aan en noemt geen publicatie of ingangsdatum, dus het register lijkt eerder verouderd."
         },
         {
           "door": "auditor-2",
@@ -165,7 +165,7 @@
           "ingangsdatum": null,
           "citaat": "Gir 1 Au maximum 2 096,98 € par mois Gir 2 Au maximum 1 695,76 € par mois Gir 3 Au maximum 1 225,73 € par mois Gir 4 Au maximum 818,02 € par mois",
           "citaat_klopt": true,
-          "toelichting": "De Service-Public-pagina (gecontroleerd op 1 januari 2027) noemt hogere maxima dan het register, maar zegt niet letterlijk dat er iets verandert en verwijst niet naar een décret of arrêté met nummer en ingangsdatum, dus fase b kan niet worden vastgesteld en de primaire bron moet worden gecontroleerd"
+          "toelichting": "De informatiepagina (geverifieerd op 01-01-2027) noemt hogere maxima dan het register, maar verwijst niet met nummer en datum naar een gepubliceerde regel en geeft geen ingangsdatum, dus fase b kan niet worden vastgesteld."
         }
       ]
     },
@@ -183,9 +183,9 @@
           "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": null,
-          "citaat_klopt": false,
-          "toelichting": "De tekst noemt alleen het plafond voor koppels (1 649,34 € per maand sinds 1 januari 2027); het bedrag voor een alleenstaande staat niet in het opgehaalde fragment, dus er is geen wijziging van deze parameter te bevestigen."
+          "citaat": "Depuis le 1 er janvier 2027, le montant total des revenus de votre couple",
+          "citaat_klopt": true,
+          "toelichting": "De tekst toont alleen het nieuwe plafond voor koppels (1 649,34 € per maand sinds 1 januari 2027); het bedrag voor een alleenstaande staat er niet in, dus daarvoor is geen wijziging te bevestigen."
         },
         {
           "door": "auditor-2",
@@ -195,7 +195,7 @@
           "ingangsdatum": null,
           "citaat": "Depuis le 1 er janvier 2027, le montant total des revenus de votre couple : titleContent ne doit pas dépasser 1 649,34 € brut par mois.",
           "citaat_klopt": true,
-          "toelichting": "De afgekapte tekst noemt alleen een nieuw plafond per 1 januari 2027 voor een koppel (1 649,34 € per maand) en geen bedrag voor een alleenstaande; dat wijst op een mogelijke herwaardering, maar de waarde voor deze parameter staat er niet letterlijk in en service-public.gouv.fr is geen vaststellende "
+          "toelichting": "De afgekapte tekst noemt alleen het nieuwe plafond voor een koppel per 1 januari 2027 (1 649,34 €), wat op een herwaardering wijst, maar geeft geen bedrag voor een alleenstaande en verwijst niet naar een gepubliceerde regel met nummer en datum, dus is een wijziging van deze parameter niet letterlijk"
         }
       ]
     },
@@ -211,21 +211,21 @@
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
           "fase": "b",
-          "nieuwe_waarde": "1.649,34 euro per maand",
+          "nieuwe_waarde": "1.649,34 euro per maand (samen, bruto)",
           "ingangsdatum": "2027-01-01",
           "citaat": "Depuis le 1 er janvier 2027, le montant total des revenus de votre couple : titleContent ne doit pas dépasser 1 649,34 € brut par mois.",
           "citaat_klopt": true,
-          "toelichting": "De officiële pagina van Service-Public noemt 1 649,34 € per maand voor een koppel sinds 1 januari 2027, wat hoger is dan de registerwaarde 1620,18, maar verwijst niet naar een décret of arrêté met nummer en datum."
+          "toelichting": "De officiële Service-Public-pagina (gecontroleerd op 1 januari 2027) noemt voor een paar een maximum van 1 649,34 € per maand sinds 1 januari 2027, hoger dan de huidige registerwaarde van 1620,18, maar verwijst niet naar een specifiek décret of arrêté."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
-          "fase": "geen",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
+          "fase": "a",
+          "nieuwe_waarde": "1.649,34 euro bruto per maand (inkomensplafond voor een paar)",
+          "ingangsdatum": "2027-01-01",
           "citaat": "Depuis le 1 er janvier 2027, le montant total des revenus de votre couple : titleContent ne doit pas dépasser 1 649,34 € brut par mois.",
           "citaat_klopt": true,
-          "toelichting": "De tekst noemt alleen een inkomensplafond voor paren van 1 649,34 € per maand vanaf 1 januari 2027, niet letterlijk het maximale ASPA-bedrag voor een paar; bovendien is service-public geen vaststellende tekst en verwijst hij niet naar een décret met nummer en datum, dus een handmatige controle is no"
+          "toelichting": "De informatiepagina van Service Public noemt vanaf 1 januari 2027 een inkomensplafond voor paren van 1.649,34 € (register: 1.620,18 €), maar dit is formeel het inkomensplafond en niet letterlijk het ASPA-maximum voor een paar, en er wordt geen décret of Journal officiel met nummer en datum genoemd, "
         }
       ]
     },
@@ -245,7 +245,7 @@
           "ingangsdatum": null,
           "citaat": "La déduction forfaitaire est au moins de 520 € pour chaque membre du foyer fiscal",
           "citaat_klopt": true,
-          "toelichting": "De pagina gaat over de aangifte 2027 (inkomsten 2026) en noemt 520 € en 14 875 €, maar dat zijn waarden voor een ander inkomstenjaar; ze zeggen niet dat de waarden voor inkomstenjaar 2025 (509 en 14.555 €) veranderen, en er staat geen publicatie met ingangsdatum bij."
+          "toelichting": "De pagina geeft minimum 520 € en maximum 14 875 € voor de revenus 2026 (aangifte 2027), dus een ander inkomstenjaar dan het 2025 van deze parameter, en noemt geen wijziging van de waarden voor inkomstenjaar 2025."
         },
         {
           "door": "auditor-2",
@@ -255,74 +255,104 @@
           "ingangsdatum": null,
           "citaat": "Impôt sur le revenu : déclaration 2027 des revenus de 2026 Cette page est à jour de la loi de finances pour 2027",
           "citaat_klopt": true,
-          "toelichting": "De genoemde bedragen (minimaal 520 € en maximaal 14 875 € per lid van het fiscale huishouden) gelden volgens de pagina voor de inkomsten van 2026 (aangifte 2027, wet van financiën 2027), terwijl deze parameter specifiek het inkomstenjaar 2025 (aangifte 2026) betreft; de tekst zegt niet dat de waarde"
+          "toelichting": "De tekst noemt een minimum van 520 € en een maximum van 14 875 € per persoon, maar die gelden voor de inkomsten van 2026 (aangifte 2027) en niet voor het inkomstenjaar 2025 van deze parameter, waarvoor de tekst geen wijziging vermeldt."
         }
       ]
     },
     {
       "mutatie": null,
-      "parameter": "p.fr.ir.abattement_pensioen",
-      "naam": "Abattement 10 % op pensioen: minimum en maximum (inkomstenjaar 2025, aangifte 2026)",
+      "parameter": "p.fr.post.lettre_verte",
+      "naam": "Posttarief lettre verte (Frankrijk)",
       "titel": null,
-      "bron_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F415",
-      "reden": "geen van beide auditors kon oordelen",
+      "bron_url": "https://nieuws.infofrankrijk.com/bericht/9420bbeb-0cf3-4962-b6e6-0385a380c542",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
-          "fase": "geen",
-          "nieuwe_waarde": null,
-          "ingangsdatum": null,
-          "citaat": "Minimum : 464 € par pensionné Maximum : 1 000 € par foyer fiscal",
+          "fase": "a",
+          "nieuwe_waarde": "Lettre verte tot 20 g: 1,67 euro (per 1 januari 2027); de andere gewichtsklassen worden in de tekst niet genoemd",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "de groene brief kost 1,67 euro in plaats van 1,52 euro",
           "citaat_klopt": true,
-          "toelichting": "De pagina gaat over de aangifte 2027 (inkomsten 2026) en noemt daarvoor 464 € minimum en een onduidelijk maximum van 1 000 €, dus geen wijziging van de parameter voor inkomstenjaar 2025 (454 € / 4.439 €). Het genoemde maximum is bovendien tegenstrijdig met de vermelde 4 537 €, en er wordt geen wet m"
+          "toelichting": "Het nieuwsbericht meldt dat de lettre verte per 1 januari 2027 1,67 euro kost in plaats van 1,52 euro, maar verwijst niet naar een gepubliceerde officiële tekst, dus fase b is niet aangetoond."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": "de groene brief kost 1,67 euro in plaats van 1,52 euro",
+          "citaat_klopt": true,
+          "toelichting": "De tekst meldt per 1 januari 2027 een tarief van 1,67 euro voor de lettre verte tot 20 g, maar dat staat al als 2027-waarde in het register, dus er is geen nieuwe wijziging."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0063",
+      "parameter": "p.nl.box3.heffingsvrij_partners",
+      "naam": "Heffingsvrij vermogen box 3, partners",
+      "titel": null,
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
           "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
           "citaat": null,
           "citaat_klopt": false,
-          "toelichting": "geen geldig antwoord (stop: max_tokens; begin:  ```json\n{\"fase\":\"a\",\"nieuwe_waarde\":\"10 procent, minimaal 464 euro per gepensioneerde en maximaal 1.000 euro per huisho)"
+          "toelichting": "De sleuteltabel 2027 noemt alleen het heffingsvrij vermogen van € 60.098 (per persoon) als budgettaire sleutel, en geen wijziging van het bedrag voor partners (118.714)."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": "Heffingsvrij vermogen € 60.098 € 1.000 -16",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel 2027 noemt alleen een verwacht niveau van het heffingsvrij vermogen per persoon (€ 60.098) als rekengrondslag voor budgettaire effecten, niet het bedrag voor partners en geen voorgestelde of vastgestelde wijziging, al wijkt het verdubbelde bedrag af van de registerwaarde en verdient "
         }
       ]
     },
     {
-      "mutatie": null,
-      "parameter": "p.fr.energie.prijs_gas_prix_repere",
-      "naam": "Gasprijs, prix repère van de CRE (variabel deel, verwarmingsprofiel)",
+      "mutatie": "m.2026.0065",
+      "parameter": "p.nl.erf.tarieven",
+      "naam": "Tarieven erfbelasting",
       "titel": null,
-      "bron_url": "https://nieuws.infofrankrijk.com/bericht/9b105a8e-10c1-4f1b-9efb-090c811689dd",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
       "oordelen": [
         {
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
           "fase": "a",
-          "nieuwe_waarde": null,
-          "ingangsdatum": "2027-01-01",
-          "citaat": "Het gasreferentietarief stijgt in januari gemiddeld met 3,9 procent inclusief btw, naar 214,37 euro per megawattuur.",
+          "nieuwe_waarde": "Schijfgrens 162.795 euro in 2027; tarieven ongewijzigd (partner en kinderen 10/20 procent, (achter)kleinkinderen 18/36 p",
+          "ingangsdatum": null,
+          "citaat": "Schijfgrens op € 162.795",
           "citaat_klopt": true,
-          "toelichting": "De krant meldt een stijging van het gasreferentietarief in januari 2027 zonder verwijzing naar een gepubliceerde CRE-tekst met nummer of datum, en het genoemde gemiddelde van 214,37 euro/MWh is niet het variabele deel voor het verwarmingsprofiel (0,17708 euro/kWh)."
+          "toelichting": "De sleuteltabel 2027 noemt voor schenk- en erfbelasting een schijfgrens van € 162.795 (register: 158.669) bij ongewijzigde tarieven, maar dit is een indicatieve raming van budgettaire effecten en geen vastgestelde regel met ingangsdatum."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": null,
-          "ingangsdatum": "2027-01-01",
-          "citaat": "Het gasreferentietarief stijgt in januari gemiddeld met 3,9 procent inclusief btw, naar 214,37 euro per megawattuur.",
+          "nieuwe_waarde": "Tot 162.795 euro: partner en kinderen 10 procent, (achter)kleinkinderen 18 procent, overigen 30 procent; daarboven 20, 3",
+          "ingangsdatum": null,
+          "citaat": "Verlengen eerste schijf € 162.795",
           "citaat_klopt": true,
-          "toelichting": "Het krantenbericht meldt alleen een gemiddelde stijging van het gasreferentietarief naar 214,37 euro/MWh (vermoedelijk een gemiddelde inclusief abonnement, niet het variabele deel voor het verwarmingsprofiel, waarvoor het register januari al op 0,17708 heeft), zonder gepubliceerde vaststellende teks"
+          "toelichting": "De sleuteltabel (versie september 2026) noemt voor 2027 een schijfgrens van € 162.795 bij ongewijzigde tarieven, maar is een budgettaire indicatie en geen vastgestelde regeling met ingangsdatum, dus hooguit een verwachte (indexatie)wijziging."
         }
       ]
     },
     {
-      "mutatie": "m.2026.0061",
-      "parameter": "p.nl.box2.tarieven",
-      "naam": "Tarieven box 2",
+      "mutatie": "m.2026.0066",
+      "parameter": "p.nl.ib.aftrektarief_hypotheekrente",
+      "naam": "Maximaal aftrektarief hypotheekrente",
       "titel": null,
       "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
@@ -333,26 +363,56 @@
           "fase": "geen",
           "nieuwe_waarde": null,
           "ingangsdatum": null,
-          "citaat": "Schijfgrens op € 69.703",
-          "citaat_klopt": true,
-          "toelichting": "De tekst is een sleuteltabel met budgettaire effecten voor hypothetische maatregelen in 2027; de tarieven (24,5% en 31%) blijven gelijk en het 2027-niveau van de schijfgrens (€ 69.703) is een basisraming, geen voorgestelde of vastgestelde wijziging."
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De sleuteltabel geeft alleen budgettaire effecten van hypothetische maatregelen; het aftrektarief van 38,16% voor 2027 is een niveau, geen vastgestelde of voorgestelde wijziging, en hypotheekrente wordt niet apart genoemd."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "24,5 procent tot en met 69.703 euro, 31 procent daarboven",
+          "nieuwe_waarde": "38,16 procent",
           "ingangsdatum": null,
-          "citaat": "Schijfgrens op € 69.703",
+          "citaat": "Aftrektarief tariefmaatregel (a) 38,16% 1%-punt -191",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel noemt als verwacht niveau voor 2027 een box 2-schijfgrens van € 69.703 (register: € 68.843) bij ongewijzigde tarieven van 24,50% en 31,00%, maar dit is een budgettaire indicatie en geen vastgestelde regel met ingangsdatum."
+          "toelichting": "De sleuteltabel 2027 (versie september 2026) vermeldt als niveau voor 2027 een aftrektarief van 38,16% in plaats van 37,56%, maar dit is een budgettaire indicatietabel zonder vaststelling of ingangsdatum en dus hooguit een verwachte wijziging."
         }
       ]
     },
     {
-      "mutatie": "m.2026.0062",
-      "parameter": "p.nl.box3.heffingsvrij_alleenstaand",
-      "naam": "Heffingsvrij vermogen box 3, alleenstaand",
+      "mutatie": "m.2026.0068",
+      "parameter": "p.nl.ib.ak_afbouw_start",
+      "naam": "Startpunt afbouw arbeidskorting",
+      "titel": null,
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "geen",
+          "nieuwe_waarde": null,
+          "ingangsdatum": null,
+          "citaat": null,
+          "citaat_klopt": false,
+          "toelichting": "De tekst is een sleuteltabel met budgettaire effecten voor 2027 en noemt geen vastgestelde of voorgestelde wijziging; het afbouwpunt arbeidskorting staat er als niveau 2027 van € 47.834, wat iets anders is dan de registerwaarde van 45.592 maar geen wijzigingsaankondiging."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "47.834 euro",
+          "ingangsdatum": null,
+          "citaat": "Afbouwpunt arbeidskorting € 47.834 € 1.000 -212",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel noemt voor 2027 een afbouwpunt van de arbeidskorting van € 47.834 in plaats van 45.592 euro, maar dat is een budgettaire indicatie en geen gepubliceerde vaststelling met ingangsdatum."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0069",
+      "parameter": "p.nl.ib.algemene_heffingskorting_max",
+      "naam": "Algemene heffingskorting, maximum",
       "titel": null,
       "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
       "reden": "de auditors zijn het niet eens of een van beide is onzeker",
@@ -361,31 +421,84 @@
           "door": "auditor-1",
           "model": "claude-sonnet-5-5",
           "fase": "a",
-          "nieuwe_waarde": "60.098 euro",
-          "ingangsdatum": null,
-          "citaat": "Heffingsvrij vermogen € 60.098 € 1.000 -16",
+          "nieuwe_waarde": "3.154 euro",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "Algemene heffingskorting € 3.154 € 100 -853",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel 2027 noemt € 60.098 als niveau voor 2027, wat afwijkt van de huidige 59.357, maar het is een budgettaire indicatie en geen vastgestelde wet of publicatie met ingangsdatum."
+          "toelichting": "De sleuteltabel noemt voor 2027 een niveau van € 3.154 (tegenover 3.115 in het register), maar het is een raming voor budgettaire sleutels en geen vastgestelde wet of publicatie met ingangsdatum."
         },
         {
           "door": "auditor-2",
           "model": "claude-opus-5-5",
           "fase": "a",
-          "nieuwe_waarde": "60.098 euro",
+          "nieuwe_waarde": "3.154 euro",
           "ingangsdatum": null,
-          "citaat": "Heffingsvrij vermogen € 60.098 € 1.000 -16",
+          "citaat": "Algemene heffingskorting € 3.154 € 100 -853",
           "citaat_klopt": true,
-          "toelichting": "De sleuteltabel (versie september 2026) noemt als niveau voor 2027 een heffingsvrij vermogen van € 60.098 in plaats van 59.357 euro, maar is alleen een budgettaire indicatie en geen vastgestelde regel met ingangsdatum."
+          "toelichting": "De sleuteltabel (versie september 2026) noemt voor 2027 een niveau van € 3.154 in plaats van € 3.115, maar dit is een budgettaire indicatietabel zonder vaststelling, instantie of expliciete ingangsdatum, dus hooguit een verwachte wijziging."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0070",
+      "parameter": "p.nl.ib.alleenstaande_ouderenkorting",
+      "naam": "Alleenstaande ouderenkorting",
+      "titel": null,
+      "bron_url": "https://zoek.officielebekendmakingen.nl/blg-1271616.pdf",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "547",
+          "ingangsdatum": null,
+          "citaat": "Alleenstaande ouderenkorting € 547 € 100 -112",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel noemt voor 2027 een niveau van € 547 tegenover € 540 in het register, maar dit is een budgettaire raming en geen vastgestelde wet- of regeltekst met ingangsdatum."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "a",
+          "nieuwe_waarde": "547 euro",
+          "ingangsdatum": null,
+          "citaat": "Alleenstaande ouderenkorting € 547 € 100 -112",
+          "citaat_klopt": true,
+          "toelichting": "De sleuteltabel (versie september 2026) noemt een niveau van € 547 voor 2027, afwijkend van 540 euro, maar is slechts een budgettaire indicatie en geen vastgestelde regel met ingangsdatum."
+        }
+      ]
+    },
+    {
+      "mutatie": "m.2026.0187",
+      "parameter": "p.nl.zorg.nominale_premie",
+      "naam": "Standaardpremie zorgtoeslag 2026",
+      "titel": null,
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-41699.html",
+      "reden": "de auditors zijn het niet eens of een van beide is onzeker",
+      "oordelen": [
+        {
+          "door": "auditor-1",
+          "model": "claude-sonnet-5-5",
+          "fase": "b",
+          "nieuwe_waarde": "Standaardpremie zorgtoeslag 2027: 2.286 euro per jaar",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "De standaardpremie, bedoeld in de Wet op de zorgtoeslag, bedraagt voor het berekeningsjaar 2027 € 2.286,–.",
+          "citaat_klopt": true,
+          "toelichting": "De ministeriële regeling, gepubliceerd in de Staatscourant, stelt de standaardpremie voor 2027 vast op € 2.286 en treedt in werking op 1 januari 2027 (artikel 3)."
+        },
+        {
+          "door": "auditor-2",
+          "model": "claude-opus-5-5",
+          "fase": "b",
+          "nieuwe_waarde": "Standaardpremie zorgtoeslag 2027: 2.286 euro per jaar",
+          "ingangsdatum": "2027-01-01",
+          "citaat": "De standaardpremie, bedoeld in de Wet op de zorgtoeslag, bedraagt voor het berekeningsjaar 2027 € 2.286,–. Artikel 2 Artikel 6.5.2, tweede lid, van de Regeling zorgverzekering komt te luiden: 2. De bestuursrechtelijke premies, bedoeld in de artikelen 18d, eerste lid, en 18e, eerste lid, van de Zorgv",
+          "citaat_klopt": true,
+          "toelichting": "De in de Staatscourant gepubliceerde ministeriële regeling stelt de standaardpremie zorgtoeslag voor 2027 vast op € 2.286 per 1 januari 2027; dit is onzeker omdat de parameternaam expliciet naar 2026 verwijst en het id 'nominale_premie' luidt, terwijl de tekst een aparte geraamde gemiddelde nominale"
         }
       ]
     }
   ],
-  "niet_opgehaald": [
-    {
-      "mutatie": "m.2026.0054",
-      "naam": "Abattement 10 % op pensioen: minimum en maximum (inkomstenjaar 2025, aangifte 2026)",
-      "bron_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi.pdf",
-      "reden": "pdf zonder leesbare tekst; ook https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi: onderhoudspagina van de uitgever"
-    }
-  ]
+  "niet_opgehaald": []
 }
